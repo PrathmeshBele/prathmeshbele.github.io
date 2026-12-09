@@ -147,10 +147,14 @@ nav#TOC > ul { padding-left: 0; }
 nav#TOC li { margin: 3px 0; }
 .page-index li { margin: 7px 0; }
 .page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/PHASE3_0_REPORT-part-1-of-2.md">part 1 of 2</a> · <a href="text/PHASE3_0_REPORT-part-2-of-2.md">part 2 of 2</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#phase-30-do-few-step-robot-policies-lose-fine-motion-detail-on-real-demonstrations-a-closed-form-check-on-robomimic" id="toc-phase-30-do-few-step-robot-policies-lose-fine-motion-detail-on-real-demonstrations-a-closed-form-check-on-robomimic">Phase
@@ -580,7 +584,7 @@ beyond the window.</li>
 closed, open again), as the plan prescribes. No rule was relaxed.</li>
 </ul></li>
 </ul>
-<p><img role="img" aria-label="Phase segments of the first 15 demos of each PH set" src="img/50f1d64ba13e8972bb82.png" alt="Phase segments of the first 15 demos of each PH set" /></p>
+<p><img role="img" aria-label="Phase segments of the first 15 demos of each PH set" src="img/phase_tokens.png" alt="Phase segments of the first 15 demos of each PH set" /></p>
 <p><em>Figure 1. Phase labels of the first 15 demos. Can (left):
 approach, then grasp-and-place. Square (right): gripper open, closed,
 open again (the third segment is short and has too few demos to get its
@@ -992,11 +996,11 @@ R lies below 0.8, but the main rule says UNCLEAR, because E&#39;s bounds sit
 just above the line.</p>
 <h3 id="62-abs-a-large-consistent-loss">6.2 abs: a large, consistent
 loss</h3>
-<p><img role="img" aria-label="Retention R_N against network calls, deployed samplers" src="img/94f075c291efe384a142.png" alt="Retention R_N against network calls, deployed samplers" /></p>
+<p><img role="img" aria-label="Retention R_N against network calls, deployed samplers" src="img/retention_by_budget.png" alt="Retention R_N against network calls, deployed samplers" /></p>
 <p><em>Figure 2. Retention R_N of the primary cell against N (log
 scale), with pointwise 95% half-sample bands (not calibrated). Data:
 <code>retention_by_budget.npz</code>.</em></p>
-<p><img role="img" aria-label="Excess ratio E_N against network calls, deployed samplers" src="img/8c8edd99d4908eb329b7.png" alt="Excess ratio E_N against network calls, deployed samplers" /></p>
+<p><img role="img" aria-label="Excess ratio E_N against network calls, deployed samplers" src="img/excess_by_budget.png" alt="Excess ratio E_N against network calls, deployed samplers" /></p>
 <p><em>Figure 3. The excess ratio E_N for the same cells; the verdict
 line is 0.8. Data: <code>excess_by_budget.npz</code>.</em></p>
 <p><strong>How large the loss is.</strong> In abs, both deployed
@@ -1102,7 +1106,7 @@ NO-GOs are untrusted anyway.</li>
 </ul>
 <h3 id="67-what-the-covariances-look-like">6.7 What the covariances look
 like</h3>
-<p><img role="img" aria-label="Eigenvalue spectra of the residual covariances" src="img/c6eb05f83c2ff21c13d1.png" alt="Eigenvalue spectra of the residual covariances" /></p>
+<p><img role="img" aria-label="Eigenvalue spectra of the residual covariances" src="img/spectra.png" alt="Eigenvalue spectra of the residual covariances" /></p>
 <p><em>Figure 4. Eigenvalues of the whole-set residual covariance given
 the observation and phase, in DP&#39;s model units. Data:
 <code>spectra.npz</code>.</em></p>
@@ -1143,7 +1147,7 @@ verdict changes.</li>
 <hr />
 <h2 id="7-can-a-better-solver-or-time-grid-avoid-the-loss">7. Can a
 better solver or time grid avoid the loss?</h2>
-<p><img role="img" aria-label="Excess ratio of solver and schedule competitors on Can PH" src="img/2465246bd4b9c9fc0e09.png" alt="Excess ratio of solver and schedule competitors on Can PH" /></p>
+<p><img role="img" aria-label="Excess ratio of solver and schedule competitors on Can PH" src="img/gate_arms_excess.png" alt="Excess ratio of solver and schedule competitors on Can PH" /></p>
 <p><em>Figure 5. E_N of the deployed DDIM and the competitors on Can PH
 (log scale; lines at 0.8 and 1). Data:
 <code>gate_arms_excess.npz</code>.</em></p>
@@ -1268,7 +1272,7 @@ replayed grasp flag).</li>
 <p><strong>Method.</strong> For a query state, each other demo
 contributes its nearest state (on the two stacked observations), and the
 16 nearest demos are kept (<code>lead_analyses</code>).</p>
-<p><img role="img" aria-label="Switch predictability and pre-switch separation by lead" src="img/cee1bfbe58b41a420563.png" alt="Switch predictability and pre-switch separation by lead" /></p>
+<p><img role="img" aria-label="Switch predictability and pre-switch separation by lead" src="img/switch_anticipation.png" alt="Switch predictability and pre-switch separation by lead" /></p>
 <p><em>Figure 6. Left (c1): of the 16 neighbours, the median share whose
 own switch follows within 8 steps, for queries 1–16 steps before the
 demo&#39;s switch. Right (c2): the bias-corrected separation of the next

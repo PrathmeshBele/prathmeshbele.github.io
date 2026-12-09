@@ -146,10 +146,14 @@ nav#TOC > ul { padding-left: 0; }
 nav#TOC li { margin: 3px 0; }
 .page-index li { margin: 7px 0; }
 .page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASET_B_MILESTONE_REPORT-part-1-of-3.md">part 1 of 3</a> · <a href="text/DATASET_B_MILESTONE_REPORT-part-2-of-3.md">part 2 of 3</a> · <a href="text/DATASET_B_MILESTONE_REPORT-part-3-of-3.md">part 3 of 3</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#dataset-b-nonlinear-mixed-tables" id="toc-dataset-b-nonlinear-mixed-tables">Dataset B: Nonlinear Mixed
@@ -1088,7 +1092,7 @@ gives 24.97% agreement but still W1 0.042.</li>
 </ul>
 <p>So W1 alone would call the independent version perfect. Joint metrics
 are essential.</p>
-<p><img role="img" aria-label="Figure 19: agreement, continuous error and spread against network calls at the central setting" src="img/f37b6fffeb109ba9843c.png" alt="Figure 19: agreement, continuous error and spread against network calls at the central setting" /></p>
+<p><img role="img" aria-label="Figure 19: agreement, continuous error and spread against network calls at the central setting" src="img/fig19_dataset_b_three_seed_summary.png" alt="Figure 19: agreement, continuous error and spread against network calls at the central setting" /></p>
 <p><em>Figure 19. Central setting, one training seed, EMA weights.
 Horizontal axis: network calls (NFE). Dashed curves: the old synchronous
 model; solid: the asymmetric one. The filename&#39;s &quot;three_seed&quot; means
@@ -1232,7 +1236,7 @@ averager at large N.</strong> The mean oracle climbed to 0.94; the
 learned cascade stalled near 0.54 and even dropped at N = 64. Something
 in the trained model was removing more spread.</p></li>
 </ol>
-<p><img role="img" aria-label="B oracle decomposition: exact mean, learned cascade and exact sampling" src="img/30788a878aa07d8fe0c6.png" alt="B oracle decomposition: exact mean, learned cascade and exact sampling" /></p>
+<p><img role="img" aria-label="B oracle decomposition: exact mean, learned cascade and exact sampling" src="img/b_oracle_variance_decomposition.png" alt="B oracle decomposition: exact mean, learned cascade and exact sampling" /></p>
 <p><em>The EMA weights (blue) do not approach the perfect mean oracle as
 N grows; the raw weights of the same checkpoint (purple, from the
 re-scoring in §5.3) do. Both learned curves come from the 29 November
@@ -1823,7 +1827,7 @@ settings:</p>
 </tr>
 </tbody>
 </table>
-<p><img role="img" aria-label="Figure 20: signed agreement error and continuous error over the nine settings" src="img/8582242372fd3a66d3a4.png" alt="Figure 20: signed agreement error and continuous error over the nine settings" /></p>
+<p><img role="img" aria-label="Figure 20: signed agreement error and continuous error over the nine settings" src="img/fig20_dataset_b_agreement_ablations.png" alt="Figure 20: signed agreement error and continuous error over the nine settings" /></p>
 <p><em>Figure 20 (original, EMA weights, 32 network calls). Top:
 agreement minus the real-data value (zero is ideal; positive means too
 sharp). Bottom: sliced W1 divided by its floor. The raw-weight version

@@ -146,10 +146,14 @@ nav#TOC > ul { padding-left: 0; }
 nav#TOC li { margin: 3px 0; }
 .page-index li { margin: 7px 0; }
 .page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASET_C_MILESTONE_REPORT-part-1-of-3.md">part 1 of 3</a> · <a href="text/DATASET_C_MILESTONE_REPORT-part-2-of-3.md">part 2 of 3</a> · <a href="text/DATASET_C_MILESTONE_REPORT-part-3-of-3.md">part 3 of 3</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#dataset-c-graphs-and-their-shapes" id="toc-dataset-c-graphs-and-their-shapes">Dataset C: Graphs and Their
@@ -447,7 +451,7 @@ in the plane</h2>
 <strong>positions in the plane</strong> (10 numbers), and a
 <strong>graph</strong>: for each of the 10 node pairs, bonded or
 not.</p>
-<p><img role="img" aria-label="C graph geometry and evaluation design" src="img/4850342e34410c755361.png" alt="C graph geometry and evaluation design" /></p>
+<p><img role="img" aria-label="C graph geometry and evaluation design" src="img/c_geometry_design.png" alt="C graph geometry and evaluation design" /></p>
 <p><em>An example valid row: a four-edge tree with every bond at length
 1 and every unbonded pair clear of 0.6. The orange plus marks the
 centre.</em></p>
@@ -566,7 +570,7 @@ for positions and
 for bonds, and are noised independently. The network can therefore be
 asked to denoise one type while the other is clean, noisy or fully
 masked.</p>
-<p><img role="img" aria-label="C forward noising along the three paths used in training" src="img/c7c42ed1287c6c419522.png" alt="C forward noising along the three paths used in training" /></p>
+<p><img role="img" aria-label="C forward noising along the three paths used in training" src="img/fig37_dataset_c_forward_corruption.png" alt="C forward noising along the three paths used in training" /></p>
 <p><em>How rows are noised in training. Top: both types together
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><msub><mi>t</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">t_X = t_C</annotation></semantics></math>).
 Middle: positions first, then bonds. Bottom: bonds first, then
@@ -1193,7 +1197,7 @@ onto that line, so by Pythagoras</p>
 is off the line. Averaging two valid folds shortens <em>both</em>
 bonds.</p></li>
 </ul>
-<p><img role="img" aria-label="C final samples against number of steps for learned model and both oracles" src="img/6b6a25e5bad45a6ddb7c.png" alt="C final samples against number of steps for learned model and both oracles" /></p>
+<p><img role="img" aria-label="C final samples against number of steps for learned model and both oracles" src="img/fig33_dataset_c_final_samples_parallel.png" alt="C final samples against number of steps for learned model and both oracles" /></p>
 <p><em>Final samples, parallel sampler. At one step the trained network
 and the mean oracle put every node at one point; by four, shapes appear
 but most break a rule. The sampling oracle is valid at every step
@@ -1309,7 +1313,7 @@ are far smaller than B&#39;s apparent 0.53 against 0.87. <strong>That fits
 B&#39;s raw-weight finding: B&#39;s large learned shrinkage was mostly its EMA
 setting.</strong> The classification rule is
 <code>classify_cdr</code>.</p>
-<p><img role="img" aria-label="C reverse denoising trajectories for learned model and both oracles" src="img/2ad034aacca3c9f853cc.png" alt="C reverse denoising trajectories for learned model and both oracles" /></p>
+<p><img role="img" aria-label="C reverse denoising trajectories for learned model and both oracles" src="img/fig32_dataset_c_reverse_parallel.png" alt="C reverse denoising trajectories for learned model and both oracles" /></p>
 <p><em>Reverse paths from the same starting noise, parallel sampler, 16
 steps. Rows: trained network, mean oracle, sampling oracle. The trained
 network and the mean oracle follow almost the same path, the visual form
@@ -1444,7 +1448,7 @@ is at equal network calls (trained network / mean oracle):</p>
 </tr>
 </tbody>
 </table>
-<p><img role="img" aria-label="C exact mean oracle collapse and learned samplers at matched cost" src="img/41fccda30c1376b86edc.png" alt="C exact mean oracle collapse and learned samplers at matched cost" /></p>
+<p><img role="img" aria-label="C exact mean oracle collapse and learned samplers at matched cost" src="img/c_results_exact_vs_learned.png" alt="C exact mean oracle collapse and learned samplers at matched cost" /></p>
 <p><em>Left: mean-oracle validity against steps, per graph. Right:
 trained-network validity against network calls, per sampler. (The
 figure&#39;s own labels say &quot;topology-first&quot; and &quot;geometry-first&quot; for
@@ -1675,7 +1679,7 @@ shapes, its validity is 0.30 at one step, 0.49 at 16 and 0.51 at 64
 suffices. At ρ = 0.5 any shape may belong to an unrelated row, the
 possible graphs spread out and correlate, and building those
 correlations takes many unmasking steps.</p>
-<p><img role="img" aria-label="C reading generated geometry with an effective noise level, and one extra denoising call" src="img/d8673ef1aa5e79541d1f.png" alt="C reading generated geometry with an effective noise level, and one extra denoising call" /></p>
+<p><img role="img" aria-label="C reading generated geometry with an effective noise level, and one extra denoising call" src="img/c_interface_fixes.png" alt="C reading generated geometry with an effective noise level, and one extra denoising call" /></p>
 <p><em>Left: graph error when a shape is read as exact against read as
 slightly noisy. Right: validity before and after one extra network call
 (exploratory, §7.5).</em></p>

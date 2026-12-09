@@ -146,10 +146,14 @@ nav#TOC > ul { padding-left: 0; }
 nav#TOC li { margin: 3px 0; }
 .page-index li { margin: 7px 0; }
 .page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASET_D_DATA_REPORT.md">plain text</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#dataset-d-what-the-data-look-like" id="toc-dataset-d-what-the-data-look-like">Dataset D: What the Data Look
@@ -215,7 +219,7 @@ on the other: the motion decides the event, and the event decides where
 and how the arm moves next. That two-way dependence is what D tests.</p>
 <hr />
 <h2 id="2-anatomy-of-one-example">2. Anatomy of one example</h2>
-<p><img role="img" aria-label="One row, annotated" src="img/c7bc608d9035fb0706f9.png" alt="One row, annotated" /></p>
+<p><img role="img" aria-label="One row, annotated" src="img/fig46_dataset_d_row_anatomy.png" alt="One row, annotated" /></p>
 <p><strong>Figure D1. One example from the core setting</strong> (two
 events, three motion blocks of 16 steps).</p>
 <ul>
@@ -245,7 +249,7 @@ example, so a model can be scored on whether it gives each outcome the
 one.</p>
 <hr />
 <h2 id="3-what-examples-look-like">3. What examples look like</h2>
-<p><img role="img" aria-label="Gallery of eight rows" src="img/bf6c160d4754bc6913fd.png" alt="Gallery of eight rows" /></p>
+<p><img role="img" aria-label="Gallery of eight rows" src="img/fig47_dataset_d_gallery.png" alt="Gallery of eight rows" /></p>
 <p><strong>Figure D2. Eight random examples.</strong> Each title gives
 the two outcomes and their true probabilities. The dashed lines are the
 three thresholds: grasp (x = 3, approaching from home), place (y = 1.5)
@@ -259,7 +263,7 @@ at x ≈ 2.2 (P = 0.00), recoiled, then reached the object on the retry (P
 = 0.94).</li>
 <li><strong>Close calls</strong> (P around 0.5) are common.</li>
 </ul>
-<p><img role="img" aria-label="Trajectories and speed by event sequence" src="img/3bde918da008b6ec23de.png" alt="Trajectories and speed by event sequence" /></p>
+<p><img role="img" aria-label="Trajectories and speed by event sequence" src="img/fig40_dataset_d_trajectories.png" alt="Trajectories and speed by event sequence" /></p>
 <p><strong>Figure D3. Left:</strong> a dozen examples for each of the
 four event sequences. <strong>Right:</strong> speed over time by
 sequence (median and 10–90% band); dotted lines mark the event
@@ -280,7 +284,7 @@ the event when generating the next block gets the next block wrong
 (Error B in the specification).</p>
 <hr />
 <h2 id="4-how-events-are-decided">4. How events are decided</h2>
-<p><img role="img" aria-label="Decision law" src="img/2c13c6e90b5d35acc645.png" alt="Decision law" /></p>
+<p><img role="img" aria-label="Decision law" src="img/fig41_dataset_d_decision_law.png" alt="Decision law" /></p>
 <p><strong>Figure D4. Left and middle:</strong> the probability of
 success against z, the gripper&#39;s progress past the threshold in units of
 τ. The black curve is the law, Φ(z). Red dots are the observed success
@@ -314,7 +318,7 @@ uncertainty (experiment E5-D).</p>
 <hr />
 <h2 id="5-how-events-change-the-motion">5. How events change the
 motion</h2>
-<p><img role="img" aria-label="Feedback branches" src="img/f0e00c8173f9a7ccf0cf.png" alt="Feedback branches" /></p>
+<p><img role="img" aria-label="Feedback branches" src="img/fig42_dataset_d_feedback_branches.png" alt="Feedback branches" /></p>
 <p><strong>Figure D5. The block after the first event, split by its
 outcome.</strong> Thin lines are example paths; thick lines are the
 exact mean paths with the event set by intervention; the dotted line is
@@ -349,7 +353,7 @@ likelihood that is too high (§10).</p>
 <hr />
 <h2 id="6-how-much-of-the-event-is-visible-in-the-motion">6. How much of
 the event is visible in the motion</h2>
-<p><img role="img" aria-label="Encoding audit" src="img/5492883019a930556183.png" alt="Encoding audit" /></p>
+<p><img role="img" aria-label="Encoding audit" src="img/fig43_dataset_d_encoding_audit.png" alt="Encoding audit" /></p>
 <p><strong>Figure D6. Can the event be read from the motion that follows
 it?</strong> We use the motion only: how each outcome shapes the
 trajectory, not the rule that decided it. We read the event from the
@@ -411,7 +415,7 @@ motion. The question for D is whether it commits to one future at all,
 or blends them.</p>
 <hr />
 <h2 id="7-long-sequences">7. Long sequences</h2>
-<p><img role="img" aria-label="Three H = 8 rows" src="img/c80e37a2615ecdc1a9ca.png" alt="Three H = 8 rows" /></p>
+<p><img role="img" aria-label="Three H = 8 rows" src="img/fig48_dataset_d_long_horizon.png" alt="Three H = 8 rows" /></p>
 <p><strong>Figure D7. Three examples with eight events.</strong> x
 (blue) and y (orange) over 144 steps. Shading shows where each block is
 heading: object (blue) or deposit (orange). Vertical lines are events,
@@ -425,7 +429,7 @@ the same (a retry).</li>
 unlikely ones: a success at P = 0.36 and a failure at P = 0.90 in row
 1.</li>
 </ul>
-<p><img role="img" aria-label="Horizon statistics" src="img/efc999041e434780fb2b.png" alt="Horizon statistics" /></p>
+<p><img role="img" aria-label="Horizon statistics" src="img/fig44_dataset_d_horizon.png" alt="Horizon statistics" /></p>
 <p><strong>Figure D8. Statistics over eight events</strong> (50,000
 examples).</p>
 <ul>
@@ -447,7 +451,7 @@ of the data. Experiment E2-D (joint against step-by-step generation over
 <hr />
 <h2 id="8-what-a-diffusion-model-sees">8. What a diffusion model
 sees</h2>
-<p><img role="img" aria-label="Forward corruption" src="img/394e7e8bff702ff12e70.png" alt="Forward corruption" /></p>
+<p><img role="img" aria-label="Forward corruption" src="img/fig45_dataset_d_forward_corruption.png" alt="Forward corruption" /></p>
 <p><strong>Figure D9. One example under the training noise
 process,</strong> after standardising each axis. Grey is the clean path;
 blue is the noisy version at noise time t. Event outcomes are hidden

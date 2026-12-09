@@ -147,10 +147,14 @@ nav#TOC > ul { padding-left: 0; }
 nav#TOC li { margin: 3px 0; }
 .page-index li { margin: 7px 0; }
 .page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASET_E_LEARNED_REPORT-part-1-of-2.md">part 1 of 2</a> · <a href="text/DATASET_E_LEARNED_REPORT-part-2-of-2.md">part 2 of 2</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#dataset-e-learned-phase-what-a-trained-network-does-with-action-plans-and-anticipatory-motion" id="toc-dataset-e-learned-phase-what-a-trained-network-does-with-action-plans-and-anticipatory-motion">Dataset
@@ -1538,7 +1542,7 @@ extra cells run for both kinds of noise: joint with γ = 2 at N = 4 and
 8, and plan_first at N = 4 and 12 (5,000 rows at N = 4).</li>
 </ul>
 <h3 id="training">Training</h3>
-<p><img role="img" aria-label="Training, both kinds of noise" src="img/233810bb59539353f31e.png" alt="Training, both kinds of noise" /></p>
+<p><img role="img" aria-label="Training, both kinds of noise" src="img/fig87_kernel_training.png" alt="Training, both kinds of noise" /></p>
 <p><strong>Figure 87. Training under both kinds of noise.</strong> Left:
 holdout motion error of J-core seed 0 (zoomed axis). Right: final error,
 uniform divided by masking, by noise level of the corrupted coordinates,
@@ -1585,7 +1589,7 @@ enters the uncertainty. The other settings have one network per kind of
 noise, so only row noise is counted, and differences between two
 individual training runs can appear as &quot;different&quot;.</p>
 <h3 id="results">Results</h3>
-<p><img role="img" aria-label="Network against network" src="img/84ecd3cd4426a41a571b.png" alt="Network against network" /></p>
+<p><img role="img" aria-label="Network against network" src="img/fig86_kernel_scatter.png" alt="Network against network" /></p>
 <p><strong>Figure 86. The uniform network against the masking network,
 cell by cell,</strong> for plan_seq, block_seg and block_dec (every arm
 and setting), where the two kinds of noise have the same law. On the
