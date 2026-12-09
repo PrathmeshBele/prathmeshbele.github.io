@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 3.0: do few-step robot policies lose fine motion detail
+on real demonstrations? A closed-form check on Robomimic</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#phase-30-do-few-step-robot-policies-lose-fine-motion-detail-on-real-demonstrations-a-closed-form-check-on-robomimic" id="toc-phase-30-do-few-step-robot-policies-lose-fine-motion-detail-on-real-demonstrations-a-closed-form-check-on-robomimic">Phase
+3.0: do few-step robot policies lose fine motion detail on real
+demonstrations? A closed-form check on Robomimic</a>
+<ul>
+<li><a href="#0-the-short-version" id="toc-0-the-short-version">0. The
+short version</a>
+<ul>
+<li><a href="#why-this-check-exists" id="toc-why-this-check-exists">Why
+this check exists</a></li>
+<li><a href="#quick-reference" id="toc-quick-reference">Quick
+reference</a></li>
+<li><a href="#what-we-found" id="toc-what-we-found">What we
+found</a></li>
+<li><a href="#what-follows" id="toc-what-follows">What follows</a></li>
+</ul></li>
+<li><a href="#1-the-question-in-one-picture" id="toc-1-the-question-in-one-picture">1. The question, in one
+picture</a></li>
+<li><a href="#2-data-simulator-and-phase-labels-steps-30a-and-30b" id="toc-2-data-simulator-and-phase-labels-steps-30a-and-30b">2. Data,
+simulator and phase labels (steps 3.0a and 3.0b)</a>
+<ul>
+<li><a href="#21-data-and-code" id="toc-21-data-and-code">2.1 Data and
+code</a></li>
+<li><a href="#22-can-the-recorded-demos-be-trusted-the-replay-audit" id="toc-22-can-the-recorded-demos-be-trusted-the-replay-audit">2.2 Can
+the recorded demos be trusted? The replay audit</a></li>
+<li><a href="#23-phase-labels" id="toc-23-phase-labels">2.3 Phase
+labels</a></li>
+</ul></li>
+<li><a href="#3-how-go-0-predicts-retention" id="toc-3-how-go-0-predicts-retention">3. How GO 0 predicts
+retention</a>
+<ul>
+<li><a href="#31-action-chunks-and-four-ways-to-write-them" id="toc-31-action-chunks-and-four-ways-to-write-them">3.1 Action chunks,
+and four ways to write them</a></li>
+<li><a href="#32-the-covariance-of-the-next-chunk-given-what-the-robot-sees" id="toc-32-the-covariance-of-the-next-chunk-given-what-the-robot-sees">3.2
+The covariance of the next chunk, given what the robot sees</a></li>
+<li><a href="#33-from-σ-to-retention-the-closed-form" id="toc-33-from-σ-to-retention-the-closed-form">3.3 From Σ to retention:
+the closed form</a></li>
+<li><a href="#34-the-yardstick-the-excess-ratio-e_n" id="toc-34-the-yardstick-the-excess-ratio-e_n">3.4 The yardstick: the
+excess ratio E_N</a></li>
+<li><a href="#35-the-samplers" id="toc-35-the-samplers">3.5 The
+samplers</a></li>
+</ul></li>
+<li><a href="#4-how-a-verdict-is-read-rules-fixed-before-any-estimate-was-read" id="toc-4-how-a-verdict-is-read-rules-fixed-before-any-estimate-was-read">4.
+How a verdict is read (rules fixed before any estimate was read)</a>
+<ul>
+<li><a href="#41-cells-and-families" id="toc-41-cells-and-families">4.1
+Cells and families</a></li>
+<li><a href="#42-uncertainty" id="toc-42-uncertainty">4.2
+Uncertainty</a></li>
+<li><a href="#43-classes" id="toc-43-classes">4.3 Classes</a></li>
+<li><a href="#44-arm-verdicts-and-what-can-be-trusted" id="toc-44-arm-verdicts-and-what-can-be-trusted">4.4 Arm verdicts, and
+what can be trusted</a></li>
+<li><a href="#45-dp-clips-its-prediction-the-clip_sample-check" id="toc-45-dp-clips-its-prediction-the-clip_sample-check">4.5 DP clips
+its prediction: the clip_sample check</a></li>
+<li><a href="#46-early-warnings-would-something-cheaper-avoid-the-loss" id="toc-46-early-warnings-would-something-cheaper-avoid-the-loss">4.6
+Early warnings: would something cheaper avoid the loss?</a></li>
+<li><a href="#47-the-plain-rule-beside-every-verdict" id="toc-47-the-plain-rule-beside-every-verdict">4.7 The plain rule
+beside every verdict</a></li>
+</ul></li>
+<li><a href="#5-checks-that-the-machinery-is-right" id="toc-5-checks-that-the-machinery-is-right">5. Checks that the
+machinery is right</a></li>
+<li><a href="#6-results" id="toc-6-results">6. Results</a>
+<ul>
+<li><a href="#61-the-verdicts" id="toc-61-the-verdicts">6.1 The
+verdicts</a></li>
+<li><a href="#62-abs-a-large-consistent-loss" id="toc-62-abs-a-large-consistent-loss">6.2 abs: a large, consistent
+loss</a></li>
+<li><a href="#63-native-a-small-loss" id="toc-63-native-a-small-loss">6.3 native: a small loss</a></li>
+<li><a href="#64-clipping" id="toc-64-clipping">6.4 Clipping</a></li>
+<li><a href="#65-tier-b-100-step-samplers-run-fast-report-only" id="toc-65-tier-b-100-step-samplers-run-fast-report-only">6.5 Tier B:
+100-step samplers run fast (report-only)</a></li>
+<li><a href="#66-mh-quality-groups-report-only" id="toc-66-mh-quality-groups-report-only">6.6 MH quality groups
+(report-only)</a></li>
+<li><a href="#67-what-the-covariances-look-like" id="toc-67-what-the-covariances-look-like">6.7 What the covariances look
+like</a></li>
+<li><a href="#68-leaving-out-each-demos-first-chunk-build-comparison" id="toc-68-leaving-out-each-demos-first-chunk-build-comparison">6.8
+Leaving out each demo&#39;s first chunk (build comparison)</a></li>
+</ul></li>
+<li><a href="#7-can-a-better-solver-or-time-grid-avoid-the-loss" id="toc-7-can-a-better-solver-or-time-grid-avoid-the-loss">7. Can a
+better solver or time grid avoid the loss?</a>
+<ul>
+<li><a href="#71-native-the-time-grid-alone-removes-the-excess-loss" id="toc-71-native-the-time-grid-alone-removes-the-excess-loss">7.1
+native: the time grid alone removes the excess loss</a></li>
+<li><a href="#72-abs-nothing-tested-removes-it-and-heuns-warning-is-misleading" id="toc-72-abs-nothing-tested-removes-it-and-heuns-warning-is-misleading">7.2
+abs: nothing tested removes it, and Heun&#39;s warning is
+misleading</a></li>
+<li><a href="#73-other-warnings-fire-do-not-bind" id="toc-73-other-warnings-fire-do-not-bind">7.3 Other warnings (fire, do
+not bind)</a></li>
+</ul></li>
+<li><a href="#8-around-the-switches-is-there-anticipation-in-the-data-report-only" id="toc-8-around-the-switches-is-there-anticipation-in-the-data-report-only">8.
+Around the switches: is there anticipation in the data?
+(report-only)</a>
+<ul>
+<li><a href="#81-why-look" id="toc-81-why-look">8.1 Why look</a></li>
+<li><a href="#82-what-the-four-analyses-show" id="toc-82-what-the-four-analyses-show">8.2 What the four analyses
+show</a></li>
+</ul></li>
+<li><a href="#9-predictions-written-before-any-data" id="toc-9-predictions-written-before-any-data">9. Predictions, written
+before any data</a></li>
+<li><a href="#10-a-second-non-robot-domain-step-30d-desk-only" id="toc-10-a-second-non-robot-domain-step-30d-desk-only">10. A second,
+non-robot domain (step 3.0d, desk only)</a></li>
+<li><a href="#11-what-follows" id="toc-11-what-follows">11. What
+follows</a></li>
+<li><a href="#12-what-this-check-cannot-tell-us" id="toc-12-what-this-check-cannot-tell-us">12. What this check cannot
+tell us</a></li>
+<li><a href="#appendix-a-how-to-reproduce" id="toc-appendix-a-how-to-reproduce">Appendix A. How to
+reproduce</a></li>
+<li><a href="#appendix-b-where-things-are" id="toc-appendix-b-where-things-are">Appendix B. Where things
+are</a></li>
+<li><a href="#appendix-c-words-used" id="toc-appendix-c-words-used">Appendix C. Words used</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="phase-30-do-few-step-robot-policies-lose-fine-motion-detail-on-real-demonstrations-a-closed-form-check-on-robomimic">Phase
+3.0: do few-step robot policies lose fine motion detail on real
+demonstrations? A closed-form check on Robomimic</h1>
+<p><strong>Status (9 Dec 2026):</strong> complete. All 16 estimate runs
+are done and checksum-verified. The verdicts come from a script whose
+rules were frozen before any estimate was read. Nothing here trains or
+runs a policy.</p>
+<p><strong>Reviews:</strong></p>
+<ul>
+<li><strong>Verdict reading:</strong> two attempts at Gemini&#39;s review
+failed (a 30-minute timeout, then a network error).</li>
+<li><strong>This report:</strong> one Gemini review (8 findings, all
+checked against the files and fixed). It caught narrow number ranges,
+the exemption rules of the margins, and an overclaim about schedules
+&quot;avoiding&quot; the loss.</li>
+</ul>
+<p><strong>Log entries:</strong></p>
+<ul>
+<li>the frozen plan and its rules: <code>PLAN-20261205-PHASE3-0</code>,
+<code>PLAN-20261209-P3-VERDICTS</code> (FINAL),
+<code>PREREG-20261209-AFTER-GO0</code>;</li>
+<li>the results: <code>EXP-20261209-P3-GO0-VERDICTS</code>,
+<code>EXP-20261209-P3-BUILD-COMPARISON</code>,
+<code>EXP-20261209-P3-REPLAY-FRESH</code>,
+<code>EXP-20261208-P3-REPLAY</code>.</li>
+</ul>
+<hr />
+<h2 id="0-the-short-version">0. The short version</h2>
+<h3 id="why-this-check-exists">Why this check exists</h3>
+<p><strong>What Dataset E showed.</strong> On a synthetic task with an
+exact law, a reverse diffusion step that uses only the posterior
+<em>mean</em> loses the fine, within-mode variability of the motion. Few
+steps make it worse. On E, this loss was the main error of every
+sampler.</p>
+<p><strong>The question here.</strong> Does the same thing happen to the
+robot policies people actually deploy, Diffusion Policy (DP) and
+flow-matching policies, trained on real demonstrations, at the call
+counts they ship with?</p>
+<p><strong>Why the first answer can be cheap.</strong> Training policies
+is expensive, but this question has a cheap first answer. Assume the
+policy&#39;s network is perfect (it returns the exact posterior mean) and
+that, given what the robot sees, the next action chunk is Gaussian. Then
+the variance a sampler keeps can be computed in closed form from the
+data&#39;s own covariance. If even a perfect network would not lose much,
+training policies to look for the loss is not worth it. If it would, the
+expensive phase (3.1) has a target.</p>
+<p><strong>What this check is called.</strong> It is &quot;GO 0&quot;, one of the
+plan&#39;s go/no-go checks. Phase 3.0 also checked that the data, the
+simulator and the phase labels can be trusted, and picked a second,
+non-robot domain.</p>
+<h3 id="quick-reference">Quick reference</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">What it is here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Data</td>
+<td style="text-align: left;">Robomimic <strong>Can</strong> and
+<strong>Square</strong>, proficient-human (<strong>PH</strong>, 200
+demos each) and multi-human (<strong>MH</strong>, 3 quality groups × 100
+demos), in DP&#39;s own files</td>
+</tr>
+<tr>
+<td style="text-align: left;">Action chunk</td>
+<td style="text-align: left;">16 future actions predicted from 2
+observations; DP executes chunk steps 1–8</td>
+</tr>
+<tr>
+<td style="text-align: left;">Two action spaces</td>
+<td style="text-align: left;"><strong>abs</strong>: absolute
+end-effector targets (DP&#39;s default for these tasks).
+<strong>native</strong>: the controller&#39;s delta commands</td>
+</tr>
+<tr>
+<td style="text-align: left;">What is measured</td>
+<td style="text-align: left;"><strong>R_N</strong> (retention): how much
+of the variance of the executed steps&#39; <em>first differences</em>
+(step-to-step changes) a sampler keeps at N network calls</td>
+</tr>
+<tr>
+<td style="text-align: left;">The yardstick</td>
+<td style="text-align: left;"><strong>E_N</strong> (excess ratio): R_N
+divided by what the same sampler keeps of plain, structure-free noise at
+the data&#39;s own scale. E_N &lt; 1 means the fine detail is lost more than
+generic noise would be</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deployed samplers (Tier A)</td>
+<td style="text-align: left;"><strong>DP-DDIM-lead</strong> (DP&#39;s
+real-robot DDIM) at 8, 10 and 16 calls; <strong>FM-Euler-u</strong>
+(flow matching, Euler, uniform grid) at 4 and 10 calls</td>
+</tr>
+<tr>
+<td style="text-align: left;">Verdict</td>
+<td style="text-align: left;"><strong>GO</strong>: some cell is clearly
+below the 0.8 line (a loss worth measuring with trained policies).
+<strong>NO-GO</strong>: every cell clearly not.
+<strong>UNCLEAR</strong>: neither</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trust</td>
+<td style="text-align: left;">GO can be trusted; NO-GO is weak
+(§4.4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-we-found">What we found</h3>
+<ol type="1">
+<li><strong>Seven of the eight deployed-sampler verdicts are GO, and the
+eighth is UNCLEAR.</strong> No Tier A verdict is NO-GO.
+<ul>
+<li>GO: Can (both samplers, both action spaces) and Square abs (both
+samplers), plus Square native for FM-Euler-u.</li>
+<li>UNCLEAR: Square native for DP-DDIM-lead.</li>
+</ul></li>
+<li><strong>In abs (DP&#39;s own action space), the predicted loss is large
+and consistent.</strong>
+<ul>
+<li>In the primary cell (position, phases pooled), DP-DDIM-lead keeps
+29–38% of the first-difference variance (E 0.40–0.45), and FM-Euler-u
+keeps 3–13% (E 0.07–0.17). Over all of their verdict cells E is
+0.34–0.70 and 0.03–0.64.</li>
+<li>This holds on both tasks, in all six MH groups, and under a
+different normaliser.</li>
+</ul></li>
+<li><strong>For DP, most of the abs loss is there even at 100
+calls.</strong>
+<ul>
+<li>DP-DDIM-lead keeps only 48–52% at N = 100 (E 0.49–0.54). Its noise
+schedule stops at a smallest noise level that is larger than the tiny
+step-to-step changes of absolute targets in DP&#39;s normalised units.</li>
+<li>Few steps add a further factor of 0.62–0.74 at 8–16 calls.</li>
+<li>FM-Euler-u&#39;s loss, by contrast, is mostly few-step.</li>
+</ul></li>
+<li><strong>In native (delta) actions, the predicted loss is
+small.</strong>
+<ul>
+<li>In the primary cell, E is 0.76–0.93 at the deployed call counts
+(DP-DDIM-lead 0.86–0.93, FM-Euler-u 0.76–0.89). The GOs rest on one or
+two cells, and Square&#39;s DP verdict is UNCLEAR.</li>
+<li>Under a z-score normaliser, native DP-DDIM-lead becomes NO-GO.</li>
+</ul></li>
+<li><strong>Can a better solver or time grid remove the <em>excess</em>
+loss?</strong> (The overall shrinkage that every few-step sampler has
+would remain.)
+<ul>
+<li><strong>In native, yes.</strong> A quadratic DDIM grid, a quadratic
+flow grid or a tuned Karras grid show no excess loss from about 8 calls
+on Can, and from 4 calls on Square. The fine detail is then lost no more
+than structure-free noise would be, though up to about 60% of the
+variance is still shrunk away.</li>
+<li><strong>In abs, no:</strong> no grid tested shows no excess loss in
+every verdict cell (only Heun, below).</li>
+<li><strong>Heun</strong> formally &quot;shows no excess loss&quot; in abs at 4–8
+calls, but only because it <strong>over-disperses</strong>: at 4–5 calls
+its output has tens of thousands of times the target variance. That
+warning binds by the frozen rule, but it is not evidence of a fix
+(§7).</li>
+</ul></li>
+<li><strong>Clipping changes no deployed verdict.</strong> DP clips its
+predicted clean chunk to [−1, 1]; this was checked by simulation.</li>
+<li><strong>The data and labels can be trusted.</strong>
+<ul>
+<li>The simulator reproduces the recorded dynamics (P-REP-0 holds).</li>
+<li>Can&#39;s subtask tokens pass their checks. Square&#39;s do not, so Square
+uses gripper segments.</li>
+<li>DP&#39;s very first absolute action of each demo is wrong; leaving out
+that chunk is the binding choice, and including it changes no
+verdict.</li>
+</ul></li>
+<li><strong>Of the 27 predictions written before any data, 18 hold and 8
+fail.</strong> The 27th splits: the closed-form gate passed and the
+estimator gate failed. For GO 0 alone, 6 of 11 hold (§9).</li>
+</ol>
+<h3 id="what-follows">What follows</h3>
+<p><strong>The branch.</strong> By the rule written before any estimate
+was read (<code>PREREG-20261209-AFTER-GO0</code>), a Tier A GO on Can
+means branch <strong>(b)</strong>:</p>
+<ul>
+<li>Phase 3.1 is limited to Can, with Diffusion Policy only.</li>
+<li>It runs GO 1 (do trained policies actually lose the detail?) and GO
+2 (does it cost anything downstream?), plus a solver/schedule competitor
+check.</li>
+<li>Its cap is about 3 weeks, with a GPU budget the user approves.
+<strong>GO 2 decides: if it fails, the thread closes.</strong></li>
+</ul>
+<p><strong>What the warnings add.</strong> The pre-registered check
+already covers Heun and DPM-Solver. The binding warnings add the
+schedule competitors in native: DDIM on a quadratic grid and the tuned
+Karras grid. The flow-matching quadratic grid also binds, but 3.1 is
+DP-only; how to treat it is a question for the user (§11).</p>
+<p><strong>What needs separate approval.</strong> Any method work (a
+learned or structured reverse covariance) needs separate, explicit
+approval. The 3.1 plan is written after the advisor meeting.</p>
+<hr />
+<h2 id="1-the-question-in-one-picture">1. The question, in one
+picture</h2>
+<p><strong>What a policy does.</strong> A diffusion or flow policy turns
+noise into an action chunk in N steps. At each step its network predicts
+the clean chunk, and the sampler moves part of the way there. The
+prediction is an average: the posterior mean of the clean chunk given
+the noisy one.</p>
+<p><strong>Why few steps lose variation.</strong> With many steps, the
+small moves add back the variation that each average removes. With few
+steps, they cannot. The sampler lands near the average, and the fine
+variation around it (the small, demo-to-demo differences in how a motion
+is executed) is lost first.</p>
+<p><strong>What we can compute without training anything.</strong></p>
+<ul>
+<li>Take the covariance Σ of the next chunk given the observation.</li>
+<li>For each direction of Σ with variance λ, a sampler with a perfect
+network keeps a predictable share g_N(λ). Small-variance directions lose
+the most.</li>
+<li>So from Σ alone we can predict how much of each kind of variation a
+sampler keeps, at every N, for every sampler.</li>
+</ul>
+<p><strong>What &quot;fine detail&quot; means here.</strong> It is the variance of
+the <strong>first differences</strong> over the executed steps: the
+step-to-step changes a_k − a_{k−1} for chunk steps k = 1–8 (the first
+uses chunk step 0, the re-predicted previous action), in metres for
+position. Rotation is scored in each action space&#39;s own coordinates. The
+gripper is left out.</p>
+<p><strong>Why closed form first.</strong> Phase 3.1 measures the loss
+in trained policies, which costs GPU weeks. GO 0 asks the cheaper
+question first: would even a perfect network lose this detail?</p>
+<hr />
+<h2 id="2-data-simulator-and-phase-labels-steps-30a-and-30b">2. Data,
+simulator and phase labels (steps 3.0a and 3.0b)</h2>
+<h3 id="21-data-and-code">2.1 Data and code</h3>
+<p><strong>Data:</strong> Robomimic Can and Square, PH and MH, in DP&#39;s
+own HDF5 files. These contain absolute-action files for both tasks,
+alongside the native delta files. All 12 sets were checked at the
+expected demo counts (PH 200, MH 300). DP&#39;s native files equal the
+Hugging Face v1.4.1 files exactly (largest difference 0.0)
+(<code>AUDIT-20261205-P3-ENV</code>).</p>
+<p><strong>External code:</strong> pinned at fixed commits. DP is used
+with its own environment (diffusers 0.11.1, torch 1.12.1); a recent
+environment is used for the estimator.</p>
+<h3 id="22-can-the-recorded-demos-be-trusted-the-replay-audit">2.2 Can
+the recorded demos be trusted? The replay audit</h3>
+<p><strong>What the audit did.</strong> Every demo (1,000) was replayed
+in two simulator environments (<code>audit_replay.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">What it asks</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RF0</td>
+<td style="text-align: left;">Reset to a stored state and apply the
+stored action: does the simulator reach the stored next state?</td>
+<td style="text-align: left;"><strong>passes</strong> on the rerun:
+object-position error p95 0.50–0.74 mm against a 1 mm limit, every set,
+both environments. The first run&#39;s flag came from our replay code
+reading a held (stale) observation; fixed in
+<code>fresh_observation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">RF1</td>
+<td style="text-align: left;">Are the stored observations fresh for
+their states?</td>
+<td style="text-align: left;">passes: 100% of steps</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF2</td>
+<td style="text-align: left;">Does replaying the actions open-loop still
+succeed?</td>
+<td style="text-align: left;">PH 98% (Square), 100% (Can)</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF3a</td>
+<td style="text-align: left;">Do DP&#39;s absolute actions match the
+controller&#39;s goal?</td>
+<td style="text-align: left;"><strong>fails only at each demo&#39;s first
+step</strong>: median 0.02 m and 0.07 rad off, max 0.06 m and 0.22 rad;
+every later step agrees to 10⁻⁷. DP&#39;s converter carries the comment
+&quot;first step have high error for some reason&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the RF3a failure means for GO 0.</strong> The first
+difference at chunk index 1 uses index 0. So each demo&#39;s first chunk
+carries a jump of about 2 cm, against per-step changes of a few
+millimetres. The binding build therefore <strong>leaves out each demo&#39;s
+first chunk</strong> (1–3% of chunks). The build with it is reported
+beside it (§6.8).</p>
+<h3 id="23-phase-labels">2.3 Phase labels</h3>
+<p><strong>Why phases are needed.</strong> GO 0 measures retention
+within a phase, because a residual covariance pooled over a switch would
+mix &quot;when the switch happens&quot; into &quot;how finely the motion varies&quot;.</p>
+<p><strong>How the labels are built</strong>
+(<code>demo_tokens</code>):</p>
+<ul>
+<li><strong>Can:</strong> the first subtask ends at the first rise of
+the simulator&#39;s grasp flag. Its checks pass: T1, a single rise before
+success, holds for 99% of PH demos; T2, a rise within the window after a
+close command, holds for 100%.</li>
+<li><strong>Square:</strong> the subtask tokens fail both checks (T1
+86.5%, T2 64.5%).
+<ul>
+<li>Contact comes a median of 9 steps after the close command, often
+beyond the window.</li>
+<li>27 demos show pad-contact flicker during insertion.</li>
+<li>Square therefore uses <strong>gripper segments</strong> (open,
+closed, open again), as the plan prescribes. No rule was relaxed.</li>
+</ul></li>
+</ul>
+<p><img role="img" aria-label="Phase segments of the first 15 demos of each PH set" src="img/50f1d64ba13e8972bb82.png" alt="Phase segments of the first 15 demos of each PH set" /></p>
+<p><em>Figure 1. Phase labels of the first 15 demos. Can (left):
+approach, then grasp-and-place. Square (right): gripper open, closed,
+open again (the third segment is short and has too few demos to get its
+own verdict). Data: <code>phase_tokens.npz</code>.</em></p>
+<p><strong>A determinism check.</strong> The replay was rerun from
+scratch with the fixed code. The tokens it wrote are
+<strong>byte-identical</strong> to the ones every estimate used
+(<code>compare_tokens.py</code>).</p>
+<hr />
+<h2 id="3-how-go-0-predicts-retention">3. How GO 0 predicts
+retention</h2>
+<h3 id="31-action-chunks-and-four-ways-to-write-them">3.1 Action chunks,
+and four ways to write them</h3>
+<p><strong>What a chunk is.</strong> DP predicts 16 actions from 2
+observations and executes steps 1–8 (step 0 re-predicts the previous
+action). A chunk can be written in four ways
+(<code>coordinates</code>):</p>
+<ul>
+<li><strong>abs:</strong> the absolute targets (position plus a 6-number
+rotation). DP&#39;s default for Can and Square.</li>
+<li><strong>native:</strong> the controller&#39;s delta commands (the
+original Robomimic actions).</li>
+<li><strong>chunk_delta:</strong> targets relative to the current
+pose.</li>
+<li><strong>step_incr:</strong> step-to-step increments.</li>
+</ul>
+<p><strong>Normalisers.</strong> Each is put into model units by a
+normaliser:</p>
+<ul>
+<li><strong>DP&#39;s</strong> maps each coordinate&#39;s range to [−1, 1] for
+abs positions, and leaves rotations and native actions as they are.</li>
+<li>A <strong>z-score</strong> normaliser is reported beside it.</li>
+</ul>
+<p><strong>Scoring.</strong> Retention is always scored back in physical
+units through a map L: un-normalise, then take first differences
+(<code>score_map</code>).</p>
+<h3 id="32-the-covariance-of-the-next-chunk-given-what-the-robot-sees">3.2
+The covariance of the next chunk, given what the robot sees</h3>
+<p><strong>What Σ is.</strong> Σ_p is the covariance of the chunk given
+the observation and the phase p. It is estimated from the demos by
+<strong>local linear regression</strong>
+(<code>residual_covariance.fit</code>):</p>
+<ul>
+<li>For each chunk, every <em>other</em> demo contributes its nearest
+chunk in the same phase (by distance on the two stacked
+observations).</li>
+<li>A ridge regression on the K nearest predicts the chunk.</li>
+<li>The residuals, corrected for the fit&#39;s own leverage, give Σ.</li>
+</ul>
+<p><strong>Members.</strong> K and the ridge are chosen by
+cross-validation. Three neighbouring settings (half K, double K, the
+other kernel) form the &quot;sensitivity members&quot;, and a verdict needs them
+to agree. A k-nearest-neighbour estimate is reported but never decides
+anything.</p>
+<h3 id="33-from-σ-to-retention-the-closed-form">3.3 From Σ to retention:
+the closed form</h3>
+<p><strong>The per-direction share.</strong> For a Gaussian direction of
+variance λ, the sampler&#39;s output variance with an exact posterior mean
+is g_N(λ). It is computed by replaying the sampler&#39;s own step arithmetic
+(<code>linear_map</code>, arms in <code>samplers.py</code>).</p>
+<p><strong>Retention.</strong> For a cell (task, action space,
+normaliser, sampler, N, coordinate group, phase):</p>
+<blockquote>
+<p><strong>R_N = Σ_i g_N(λ_i) w_i / Σ_i λ_i w_i</strong>, with w_i = ‖L
+u_i‖² the weight of eigen-direction u_i in the scored quantity.</p>
+</blockquote>
+<p><strong>Pooling.</strong> The pooled cell pools phases as a ratio of
+chunk-weighted sums (<code>retention_tables</code>).</p>
+<h3 id="34-the-yardstick-the-excess-ratio-e_n">3.4 The yardstick: the
+excess ratio E_N</h3>
+<p><strong>Why R alone is not enough.</strong> Every first-order sampler
+loses variance at 4–8 calls, whatever the data: even a direction at the
+prior&#39;s own scale keeps only 0.63 under DP&#39;s DDIM at N = 4. So &quot;R below
+0.8&quot; alone would fire for any data set.</p>
+<p><strong>The yardstick.</strong> GO 0 compares R_N with what the same
+sampler keeps of <strong>structure-free noise at the data&#39;s own
+scale</strong>: white in time, with each coordinate at its marginal
+variance, scored with the same L. That is R_N^marg
+(<code>white_reference</code>).</p>
+<blockquote>
+<p><strong>E_N = R_N / R_N^marg.</strong> White noise gives E_N = 1
+exactly, whatever the normaliser. <strong>E_N &lt; 1 means the data&#39;s
+fine detail is lost more than generic noise would be.</strong></p>
+</blockquote>
+<p><strong>Two more numbers per cell:</strong></p>
+<ul>
+<li>R_100 (the 100-call value);</li>
+<li>the few-step factor <strong>F_N = R_N / R_100</strong>, which is
+what a later comparison &quot;the same policy at 100 calls&quot; could see.</li>
+</ul>
+<h3 id="35-the-samplers">3.5 The samplers</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">What it is</th>
+<th style="text-align: left;">Read at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A (deployed)</td>
+<td style="text-align: left;">DP-DDIM-lead</td>
+<td style="text-align: left;">DP&#39;s real-robot DDIM (diffusers 0.11.1,
+leading timesteps)</td>
+<td style="text-align: left;">8, 10, 16 calls</td>
+</tr>
+<tr>
+<td style="text-align: left;">A (deployed)</td>
+<td style="text-align: left;">FM-Euler-u</td>
+<td style="text-align: left;">flow matching, Euler steps on a uniform
+grid (as in GR00T and π0)</td>
+<td style="text-align: left;">4, 10</td>
+</tr>
+<tr>
+<td style="text-align: left;">B (shipped at 100 steps, read &quot;as if run
+fast&quot;)</td>
+<td style="text-align: left;">HDP-cont, DP-DDPM</td>
+<td style="text-align: left;">DDPM loops of Hierarchical Diffusion
+Policy and of DP&#39;s simulation setup</td>
+<td style="text-align: left;">4, 8, 16</td>
+</tr>
+<tr>
+<td style="text-align: left;">solver/schedule competitors</td>
+<td style="text-align: left;">DDIM on a smoothed grid (DDIM-sm) or a
+quadratic grid (DDIM-quad); Heun; DPM-Solver++ (2M); FM-Euler on a
+quadratic grid</td>
+<td style="text-align: left;">better integrators or time grids at the
+same call count</td>
+<td style="text-align: left;">4–16</td>
+</tr>
+<tr>
+<td style="text-align: left;">competitor</td>
+<td style="text-align: left;">DP-tuned</td>
+<td style="text-align: left;">12 Karras-grid candidates (DDIM or
+DPM-Solver++), chosen on one half of the demos and scored on the
+other</td>
+<td style="text-align: left;">4–100</td>
+</tr>
+<tr>
+<td style="text-align: left;">report only</td>
+<td style="text-align: left;">CP-teacher</td>
+<td style="text-align: left;">Consistency Policy&#39;s EDM teacher sampler,
+as its pinned code runs it</td>
+<td style="text-align: left;">4–100</td>
+</tr>
+</tbody>
+</table>
+<p>The arm definitions are in <code>samplers.py</code> and the closed
+form is checked against each library&#39;s own scheduler (§5).</p>
+<hr />
+<h2 id="4-how-a-verdict-is-read-rules-fixed-before-any-estimate-was-read">4.
+How a verdict is read (rules fixed before any estimate was read)</h2>
+<h3 id="41-cells-and-families">4.1 Cells and families</h3>
+<p><strong>Verdict cells:</strong></p>
+<ul>
+<li>position and rotation;</li>
+<li>first differences of executed steps 1–8;</li>
+<li>the pooled phases, and each phase with at least 50 demos and 50
+chunks.</li>
+</ul>
+<p><strong>Families.</strong> An arm&#39;s family is all its verdict cells
+at all its deployed N, for one task, action space and normaliser.</p>
+<h3 id="42-uncertainty">4.2 Uncertainty</h3>
+<p><strong>Half-samples.</strong> Each set&#39;s demos are split into 500
+halves, in 250 complementary pairs, and the whole estimate is redone on
+each half (<code>member_bounds</code>). The spread of log R and log E
+over halves gives a standard error.</p>
+<p><strong>Two kinds of bound:</strong></p>
+<ul>
+<li><strong>upper bounds</strong> use a family-wide simultaneous
+critical value (2.6–2.8 here), so that every cell in the family is
+covered at once;</li>
+<li><strong>the lower bound of E</strong> is pointwise (1.645 standard
+errors).</li>
+</ul>
+<h3 id="43-classes">4.3 Classes</h3>
+<p>Each cell gets a class (<code>classify</code>):</p>
+<ul>
+<li><strong>UNDER:</strong> both upper bounds, of R and of E, are below
+0.8. The fine detail is clearly lost, beyond generic noise.</li>
+<li><strong>NO-EXCESS:</strong> the lower bound of E is at least
+0.8.</li>
+<li><strong>UNCLEAR:</strong> otherwise.</li>
+</ul>
+<p><strong>Two conditions on the class:</strong></p>
+<ul>
+<li><strong>Members must agree.</strong> All four sensitivity members
+must give the same class.</li>
+<li><strong>The stability guard</strong> (<code>guard</code>) asks that
+the half-samples&#39; centre lies near the whole-set estimate and gives the
+same class.</li>
+</ul>
+<p>Otherwise the cell is UNCLEAR.</p>
+<p><strong>Descriptive labels</strong> on NO-EXCESS cells: GLOBAL (R low
+but no more than white noise), OVERSHOOT (R above 1.25), EDGE and so
+on.</p>
+<h3 id="44-arm-verdicts-and-what-can-be-trusted">4.4 Arm verdicts, and
+what can be trusted</h3>
+<p><strong>The verdict</strong> (<code>family_result</code>):</p>
+<ul>
+<li><strong>GO</strong> if some cell is UNDER (the GO window is the set
+of N with an UNDER cell);</li>
+<li><strong>NO-GO</strong> if every cell is NO-EXCESS;</li>
+<li><strong>UNCLEAR</strong> otherwise.</li>
+</ul>
+<p><strong>Why GO can be trusted and NO-GO is weak.</strong> Before real
+data, the estimator was checked on synthetic demos with a known answer
+(the recovery gate, <code>EXP-20261207-P3-G0EST-GATE</code>). It
+<strong>failed as written</strong>, and the user chose to go on under a
+waiver (<code>DEC-20261207-P3-G0EST-GATE</code>):</p>
+<ul>
+<li><strong>The upper bounds, which GO uses, covered the truth in 10 of
+10 replicates</strong> for both Tier A samplers. A GO is a one-sided
+screen and can be trusted.</li>
+<li><strong>The pointwise lower bounds, which NO-GO uses, did
+not.</strong> Coverage was 0.51 pooled, 0.20 in the worst phase and 0.00
+in the clear case: <em>these lower bounds are not calibrated</em>. A
+NO-GO therefore binds only when every cell clears extra margins
+(<code>bias_cells</code>): lower bound of E at least 0.90 and R at least
+0.2, and at least 100 demos. Cells labelled OVERSHOOT or HIGH-EDGE are
+exempt from the first two margins, but not from the demo count.
+Otherwise the NO-GO is reported as &quot;untrusted&quot;.</li>
+</ul>
+<p><strong>How the results are counted.</strong> No Tier A verdict here
+is NO-GO, so the weak side never decides anything below.</p>
+<h3 id="45-dp-clips-its-prediction-the-clip_sample-check">4.5 DP clips
+its prediction: the clip_sample check</h3>
+<p><strong>What clipping does.</strong> DP&#39;s schedulers clip the
+predicted clean chunk to [−1, 1] at every step; the closed form ignores
+this.</p>
+<p><strong>How it was checked.</strong> DP&#39;s own pinned schedulers were
+run with clipping on and off (<code>run_arm</code>):</p>
+<ul>
+<li>on Gaussians built from each phase&#39;s covariance, centred on 4,000
+real chunks;</li>
+<li>16,000 trajectories per phase;</li>
+<li>the same random numbers for both runs.</li>
+</ul>
+<p><strong>The rule</strong> (<code>clip_flags</code>). A cell is forced
+to UNCLEAR if clipping changes its class, or moves R by more than 0.05,
+unless both versions are NO-EXCESS with OVERSHOOT.</p>
+<p><strong>Bias of the check.</strong> Centring on real chunks slightly
+<em>overstates</em> clipping, so any error leans towards UNCLEAR, never
+towards a false GO.</p>
+<h3 id="46-early-warnings-would-something-cheaper-avoid-the-loss">4.6
+Early warnings: would something cheaper avoid the loss?</h3>
+<p><strong>The rule</strong> (<code>early_warnings</code>). For every GO
+deployed arm, three kinds of warning are tested:</p>
+<ul>
+<li><strong>normaliser:</strong> the same arm under z-scores;</li>
+<li><strong>representation:</strong> the same arm in chunk_delta and
+step_incr;</li>
+<li><strong>solver/schedule:</strong> each competitor arm at each N ≤
+16.</li>
+</ul>
+<p><strong>Fires and binds.</strong></p>
+<ul>
+<li>A warning <strong>fires</strong> when every cell it reads is
+NO-EXCESS.</li>
+<li>It <strong>binds</strong> when, in addition, every cell has a lower
+bound of E of at least 0.90, R of at least 0.2 and at least 100 demos
+(<code>robust_no_excess</code>). Unlike the NO-GO margins, there is no
+exemption for OVERSHOOT cells, so a sampler that over-disperses can bind
+a warning.</li>
+<li>Binding warnings on a Tier A arm name competitors that the next
+phase must include.</li>
+</ul>
+<h3 id="47-the-plain-rule-beside-every-verdict">4.7 The plain rule
+beside every verdict</h3>
+<p><strong>What it is.</strong> A second, simpler reading
+(<code>secondary_rule</code>): NO-GO if the whole-set R lies in [0.8,
+1.25] in every cell, else GO. It is reported beside each verdict, and
+each disagreement is named.</p>
+<hr />
+<h2 id="5-checks-that-the-machinery-is-right">5. Checks that the
+machinery is right</h2>
+<p><strong>G0-CF (closed form against the libraries).</strong> Each
+sampler&#39;s closed-form variance map was checked against the library&#39;s own
+scheduler, on Gaussian targets (<code>legacy_checks</code>):</p>
+<ul>
+<li>diffusers 0.11.1: 51 checks;</li>
+<li>diffusers 0.27.2: 31 checks;</li>
+<li>extension checks (DPM-Solver++ grids, the tuned candidates,
+Consistency Policy&#39;s own scheduler code): 106 checks.</li>
+<li>The grids are exact. Deterministic samplers agree to 8 × 10⁻¹⁴, and
+stochastic ones within Monte Carlo error (largest |z| 2.87 against a
+limit of 4).</li>
+</ul>
+<p><strong>The estimator recovery gate.</strong> It failed as written
+(§4.4); its result decides what the verdicts can be trusted for.</p>
+<p><strong>GPU against CPU.</strong> The production runs used one H100
+NVL card. Before production, the GPU path was checked against the CPU on
+synthetic and real data, and the two cleared card families (A100, H100
+NVL) agreed on real data to within 0.5% of the verdict-level
+allowance.</p>
+<p><strong>The clip simulation against the closed form.</strong> Without
+clipping, the simulation reproduces the stored closed-form R over 144
+cells: z-scores with mean about 0, SD 1.15–1.21, worst cell 3.2% of R.
+This confirms the unit conversions and score maps.</p>
+<p><strong>Input checks on every run.</strong> Before any verdict was
+written, every run was checked:</p>
+<ul>
+<li>data fingerprint and source hashes matching its export;</li>
+<li>the right first chunk;</li>
+<li>500 halves;</li>
+<li>float32 storage as recorded;</li>
+<li>no GPU eigendecomposition fallbacks;</li>
+<li>complementary half masks.</li>
+</ul>
+<p>All 16 runs pass.</p>
+<hr />
+<h2 id="6-results">6. Results</h2>
+<h3 id="61-the-verdicts">6.1 The verdicts</h3>
+<p><strong>Tier A, the binding verdicts</strong> (clean build, DP&#39;s
+normaliser). The primary cell is position, pooled phases.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Action space</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">GO window</th>
+<th style="text-align: left;">UNDER cells</th>
+<th style="text-align: left;">Primary cell at deployed N: R / E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Can</td>
+<td style="text-align: left;">DP-DDIM-lead</td>
+<td style="text-align: left;">abs</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">8, 10, 16</td>
+<td style="text-align: left;">18 of 18</td>
+<td style="text-align: left;">0.29 / 0.40 (N 8), 0.35 / 0.41 (N 16)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Can</td>
+<td style="text-align: left;">DP-DDIM-lead</td>
+<td style="text-align: left;">native</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">8, 10</td>
+<td style="text-align: left;">2 of 18</td>
+<td style="text-align: left;">0.63 / 0.86 (N 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Can</td>
+<td style="text-align: left;">FM-Euler-u</td>
+<td style="text-align: left;">abs</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">4, 10</td>
+<td style="text-align: left;">12 of 12</td>
+<td style="text-align: left;">0.04 / 0.08 (N 4), 0.13 / 0.17 (N 10)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Can</td>
+<td style="text-align: left;">FM-Euler-u</td>
+<td style="text-align: left;">native</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">4, 10</td>
+<td style="text-align: left;">2 of 12</td>
+<td style="text-align: left;">0.35 / 0.76 (N 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square</td>
+<td style="text-align: left;">DP-DDIM-lead</td>
+<td style="text-align: left;">abs</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">8, 10, 16</td>
+<td style="text-align: left;">12 of 18</td>
+<td style="text-align: left;">0.32 / 0.44 (N 8), 0.38 / 0.45 (N 16)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square</td>
+<td style="text-align: left;">DP-DDIM-lead</td>
+<td style="text-align: left;">native</td>
+<td style="text-align: left;"><strong>UNCLEAR</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0 of 18</td>
+<td style="text-align: left;">0.62 / 0.89 (N 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square</td>
+<td style="text-align: left;">FM-Euler-u</td>
+<td style="text-align: left;">abs</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">4, 10</td>
+<td style="text-align: left;">9 of 12</td>
+<td style="text-align: left;">0.03 / 0.07 (N 4), 0.12 / 0.16 (N 10)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square</td>
+<td style="text-align: left;">FM-Euler-u</td>
+<td style="text-align: left;">native</td>
+<td style="text-align: left;"><strong>GO</strong></td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1 of 12</td>
+<td style="text-align: left;">0.34 / 0.81 (N 4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Counts:</strong> 7 GO, 0 NO-GO, 1 UNCLEAR.</p>
+<p><strong>The plain rule</strong> agrees with every Tier A verdict
+except Square native DP-DDIM-lead. There the plain rule says GO, because
+R lies below 0.8, but the main rule says UNCLEAR, because E&#39;s bounds sit
+just above the line.</p>
+<h3 id="62-abs-a-large-consistent-loss">6.2 abs: a large, consistent
+loss</h3>
+<p><img role="img" aria-label="Retention R_N against network calls, deployed samplers" src="img/94f075c291efe384a142.png" alt="Retention R_N against network calls, deployed samplers" /></p>
+<p><em>Figure 2. Retention R_N of the primary cell against N (log
+scale), with pointwise 95% half-sample bands (not calibrated). Data:
+<code>retention_by_budget.npz</code>.</em></p>
+<p><img role="img" aria-label="Excess ratio E_N against network calls, deployed samplers" src="img/8c8edd99d4908eb329b7.png" alt="Excess ratio E_N against network calls, deployed samplers" /></p>
+<p><em>Figure 3. The excess ratio E_N for the same cells; the verdict
+line is 0.8. Data: <code>excess_by_budget.npz</code>.</em></p>
+<p><strong>How large the loss is.</strong> In abs, both deployed
+samplers lose the executed steps&#39; fine detail well beyond generic
+noise:</p>
+<ul>
+<li>DP-DDIM-lead keeps 29–38% of the first-difference variance at its
+deployed 8–16 calls (E 0.40–0.45).</li>
+<li>FM-Euler-u keeps 3–13% at 4 and 10 calls (E 0.07–0.17).</li>
+<li>Every abs primary cell is UNDER.</li>
+</ul>
+<p><strong>Where the loss comes from differs between the two
+samplers:</strong></p>
+<ul>
+<li><strong>DP-DDIM-lead: mostly the noise floor.</strong>
+<ul>
+<li>At N = 100 it still keeps only 48% (Can) and 52% (Square), with E
+0.49–0.54.</li>
+<li>DP&#39;s schedule (100 training steps, <code>squaredcos_cap_v2</code>)
+has a smallest noise level of σ_min ≈ 0.025 in model units. The last
+step returns the posterior mean there.</li>
+<li>Under DP&#39;s [−1, 1] range normaliser, absolute positions span the
+workspace. So their step-to-step changes are a few thousandths in model
+units, well below that floor, and largely averaged away even at 100
+calls.</li>
+<li>Few steps add a further factor: F_N = 0.62 (N 8), 0.63 (N 10) and
+0.73–0.74 (N 16).</li>
+<li><strong>This matters for 3.1.</strong> A comparison with &quot;the same
+policy at 100 calls&quot; would see only the few-step factor. A comparison
+with the demonstrations sees the whole loss.</li>
+</ul></li>
+<li><strong>FM-Euler-u: mostly few-step.</strong>
+<ul>
+<li>F_N is 0.04–0.18 at 4 and 10 calls.</li>
+<li>At 100 calls it keeps 69–74%, with E 0.71–0.76, still under the
+line.</li>
+</ul></li>
+</ul>
+<h3 id="63-native-a-small-loss">6.3 native: a small loss</h3>
+<p><strong>How small.</strong> In native actions, E at the deployed N is
+0.76–0.93 (DP-DDIM-lead 0.86–0.93, FM-Euler-u 0.76–0.89). The loss is
+close to what generic noise would suffer.</p>
+<p><strong>What the GOs rest on.</strong></p>
+<ul>
+<li>The Can GOs rest on 1–2 position cells in the approach phase (phase
+0), e.g. E 0.74–0.77 for DP-DDIM-lead at N 8 and 10.</li>
+<li>Square&#39;s DP-DDIM-lead verdict is UNCLEAR. It was UNCLEAR before
+clipping too: its phase 0 position cells have E 0.77–0.79, but upper
+bounds of 0.80–0.82.</li>
+</ul>
+<p><strong>Under z-scores (report-only).</strong> Native DP-DDIM-lead
+becomes <strong>NO-GO</strong> on both tasks, with 7 of its 18 cells
+changing class on each. These NO-GOs are untrusted: the smallest lower
+bound of E is 0.85–0.88, under the 0.90 margin. abs stays GO. So the
+native result leans on the normaliser, and the abs result does not.</p>
+<p><strong>A note on Square&#39;s native rotation.</strong> Its scored
+output is dominated by one direction: the top eigenvalue holds 73–81% of
+the trace. Its participation ratio (sum of eigenvalues squared over the
+sum of squared eigenvalues, an &quot;effective number of directions&quot;) is
+1.5–1.8. So its R is nearly the same in every phase (e.g. 0.580 at N 8
+for DP-DDIM-lead), with E 1.11–1.25 for DP-DDIM-lead and 1.17–1.80 for
+FM-Euler-u. This binds nothing.</p>
+<h3 id="64-clipping">6.4 Clipping</h3>
+<p><strong>Effect on the verdicts.</strong> Clipping changed no Tier A
+verdict: every unclipped verdict equals the final one.</p>
+<p><strong>Where it acts</strong> (ρ here is the clip ratio: output
+variance with clipping over without):</p>
+<ul>
+<li><strong>Native position:</strong> cells with ρ = 0.89–0.93 are
+forced to UNCLEAR by the 0.05 rule. There clipping makes the loss
+<em>larger</em>, so the rule is conservative.</li>
+<li><strong>Square abs rotation:</strong> similar (ρ 0.88–0.96).</li>
+<li><strong>abs position:</strong> essentially untouched (ρ ≥
+0.999).</li>
+</ul>
+<h3 id="65-tier-b-100-step-samplers-run-fast-report-only">6.5 Tier B:
+100-step samplers run fast (report-only)</h3>
+<p><strong>What happens.</strong> HDP&#39;s and DP&#39;s DDPM loops, run at 4–16
+calls, <strong>over-disperse massively</strong>: R ranges from about 8
+to about 78,000 across their cells (abs position 62–2,800). diffusers
+0.11.1&#39;s DDPM step always moves one training timestep per call, whatever
+the grid, so a short run ends while still very noisy.</p>
+<p><strong>The verdicts:</strong></p>
+<ul>
+<li>Can: NO-GO &quot;overshoot&quot;;</li>
+<li>Square: UNCLEAR (its rotation cells fail the stability guard).</li>
+</ul>
+<p><strong>The plain rule</strong> says GO for all of them, because R
+lies far above 1.25. The disagreement is overshoot, which the main rule
+counts as no excess <em>loss</em>.</p>
+<h3 id="66-mh-quality-groups-report-only">6.6 MH quality groups
+(report-only)</h3>
+<p><strong>abs.</strong> DP-DDIM-lead and FM-Euler-u are GO in all six
+MH groups (Can and Square × better, okay, worse). The abs result does
+not depend on demo quality.</p>
+<p><strong>native:</strong></p>
+<ul>
+<li>DP-DDIM-lead is NO-GO in five groups and UNCLEAR in one.</li>
+<li>FM-Euler-u is GO in one group, UNCLEAR in four and NO-GO in
+one.</li>
+<li>These are 100-demo groups; two have 99 demos in a phase, so their
+NO-GOs are untrusted anyway.</li>
+</ul>
+<h3 id="67-what-the-covariances-look-like">6.7 What the covariances look
+like</h3>
+<p><img role="img" aria-label="Eigenvalue spectra of the residual covariances" src="img/c6eb05f83c2ff21c13d1.png" alt="Eigenvalue spectra of the residual covariances" /></p>
+<p><em>Figure 4. Eigenvalues of the whole-set residual covariance given
+the observation and phase, in DP&#39;s model units. Data:
+<code>spectra.npz</code>.</em></p>
+<p><strong>What the spectra show.</strong></p>
+<ul>
+<li>In abs, the spectrum falls by about eight orders of magnitude over
+its 144 directions. Most directions sit far below the schedule&#39;s noise
+floor (σ_min² ≈ 6 × 10⁻⁴).</li>
+<li>In native, the 96 directions span about five orders, and the largest
+are 0.1–0.4.</li>
+<li>This is the shape behind §6.2 and §6.3: many small directions in
+abs, far fewer in native.</li>
+</ul>
+<h3 id="68-leaving-out-each-demos-first-chunk-build-comparison">6.8
+Leaving out each demo&#39;s first chunk (build comparison)</h3>
+<p><strong>What changes when the faulty first chunk is put back
+in</strong> (<code>compare_builds</code>):</p>
+<ul>
+<li><strong>No Tier A verdict or GO window changes</strong>, on any of
+the 8 sets.</li>
+<li><strong>abs rotation cells</strong> in phase 0 get <em>lower</em> R
+and E (e.g. Square, N 8: E 0.665 → 0.592). A few borderline UNCLEAR
+cells become UNDER.
+<ul>
+<li>The cause is the faulty first action, about 0.07 rad off. It falls
+in phase 0 and raises that phase&#39;s rotation spread by 38% on
+Square.</li>
+<li>Scales, marginal variances and estimator settings are
+unchanged.</li>
+</ul></li>
+<li><strong>So leaving the chunk out is the cautious choice:</strong> it
+never creates a GO.</li>
+<li><strong>native is the control</strong> (it has no faulty action). A
+handful of borderline native cells flip class, with R moving by less
+than 1%. They come from the 200 extra legitimate chunks, and no native
+verdict changes.</li>
+</ul>
+<hr />
+<h2 id="7-can-a-better-solver-or-time-grid-avoid-the-loss">7. Can a
+better solver or time grid avoid the loss?</h2>
+<p><img role="img" aria-label="Excess ratio of solver and schedule competitors on Can PH" src="img/2465246bd4b9c9fc0e09.png" alt="Excess ratio of solver and schedule competitors on Can PH" /></p>
+<p><em>Figure 5. E_N of the deployed DDIM and the competitors on Can PH
+(log scale; lines at 0.8 and 1). Data:
+<code>gate_arms_excess.npz</code>.</em></p>
+<p><strong>49 solver/schedule warnings bind</strong> on the Tier A arms;
+no normaliser or representation warning binds. What they say depends on
+the action space. Throughout, &quot;no excess loss&quot; means the fine detail is
+lost no more than structure-free noise would be; the overall few-step
+shrinkage remains.</p>
+<h3 id="71-native-the-time-grid-alone-removes-the-excess-loss">7.1
+native: the time grid alone removes the excess loss</h3>
+<p><strong>Three schedule changes show no excess loss</strong> in every
+verdict cell, with the binding margins:</p>
+<ul>
+<li>DDIM on a quadratic grid: from 5 calls on Can, from 4 on
+Square;</li>
+<li>flow Euler on a quadratic grid: from 8 calls on Can, from 4 on
+Square;</li>
+<li>the tuned Karras grid, from 8 calls. The held-out choice was the
+DDIM grid with Karras exponent 10 in every half at 8 and 10 calls, and 7
+at 16.</li>
+</ul>
+<p><strong>Their E is 0.92–0.99 on Can and 0.92–1.06 on Square</strong>,
+with R 0.40–0.83. They still shrink the motion, but evenly, not the fine
+detail in particular.</p>
+<p><strong>Heun&#39;s native warnings also bind,</strong> from 8 calls on
+Can and 10 on Square, but again because it over-disperses (R 1.6–21),
+not because it keeps the detail.</p>
+<p><strong>What this means for 3.1.</strong> In native, the excess loss
+of the deployed samplers is a property of their time grids. <strong>The
+DP-lineage competitors (quadratic and Karras DDIM grids) must be in
+3.1.</strong></p>
+<h3 id="72-abs-nothing-tested-removes-it-and-heuns-warning-is-misleading">7.2
+abs: nothing tested removes it, and Heun&#39;s warning is misleading</h3>
+<p><strong>No grid helps.</strong> In abs, no competitor grid shows no
+excess loss in every verdict cell at any N ≤ 16; some cells stay UNDER
+or UNCLEAR. E over the verdict cells at N 4–16:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Competitor</th>
+<th style="text-align: left;">Can</th>
+<th style="text-align: left;">Square</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DDIM on a smoothed grid</td>
+<td style="text-align: left;">0.33–0.61</td>
+<td style="text-align: left;">0.42–0.69</td>
+</tr>
+<tr>
+<td style="text-align: left;">DDIM on a quadratic grid</td>
+<td style="text-align: left;">0.43–0.70</td>
+<td style="text-align: left;">0.58–0.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">flow Euler, quadratic grid</td>
+<td style="text-align: left;">0.23–0.81</td>
+<td style="text-align: left;">0.37–0.85</td>
+</tr>
+<tr>
+<td style="text-align: left;">DPM-Solver++ (2M), far <em>worse</em></td>
+<td style="text-align: left;">0.02–0.49</td>
+<td style="text-align: left;">0.02–0.63</td>
+</tr>
+<tr>
+<td style="text-align: left;">tuned Karras grid</td>
+<td style="text-align: left;">0.59–1.53</td>
+<td style="text-align: left;">0.53–1.55</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Some single cells clear the line. For example, flow Euler&#39;s
+quadratic grid on Square at 16 calls has its rotation cells NO-EXCESS (E
+0.84–0.86), but its position cells are UNCLEAR.</li>
+<li>The tuned grid fires once (Can, 4 calls), without the binding
+margins.</li>
+</ul>
+<p><strong>Heun.</strong> The abs warnings that <strong>bind</strong>
+are all Heun&#39;s: 4, 5 and 8 calls on Can, and 8 on Square. Heun also
+fires at 10 calls on Square without binding. It fires because Heun
+<strong>over-disperses</strong>: on Can, R ≈ 32,000–85,000 at 4–5 calls
+and 9–22 at 8 (on Square, 8–29 at 8 calls). &quot;No excess loss&quot; is
+literally true, and the frozen rule makes this warning bind. <strong>But
+Heun does not keep the fine detail; it inflates it.</strong></p>
+<ul>
+<li>The report states this, and no rule is changed.</li>
+<li>In practice nothing changes: Heun is already part of 3.1&#39;s solver
+check.</li>
+</ul>
+<h3 id="73-other-warnings-fire-do-not-bind">7.3 Other warnings (fire, do
+not bind)</h3>
+<ul>
+<li><strong>Normaliser:</strong> native DP-DDIM-lead under z-scores
+(Can).</li>
+<li><strong>Representation</strong> (would writing actions differently,
+as offsets from the current pose or as step increments, avoid the
+loss?): step_incr under z-scores for DP-DDIM-lead (both tasks), and for
+FM-Euler-u under both normalisers (Can).</li>
+</ul>
+<hr />
+<h2 id="8-around-the-switches-is-there-anticipation-in-the-data-report-only">8.
+Around the switches: is there anticipation in the data?
+(report-only)</h2>
+<h3 id="81-why-look">8.1 Why look</h3>
+<p><strong>What GO 0 cannot see.</strong> GO 0 measures fine detail
+<em>within</em> a phase. It says nothing about what happens around a
+phase switch: whether the motion before a switch already &quot;knows&quot; the
+switch is coming, and whether one Gaussian step would blur two kinds of
+upcoming behaviour.</p>
+<p><strong>What the switches are in this data.</strong> The PH sets have
+essentially one plan (0.5% regrasps), so their switches differ in
+<em>timing</em>, not in which decision is taken. This is timing
+anticipation, not a choice between alternatives.</p>
+<p><strong>Which switches were studied:</strong></p>
+<ul>
+<li>Can: grasp contact and gripper close;</li>
+<li>Square: gripper close, release, and contact (rebuilt from the
+replayed grasp flag).</li>
+</ul>
+<p><strong>Method.</strong> For a query state, each other demo
+contributes its nearest state (on the two stacked observations), and the
+16 nearest demos are kept (<code>lead_analyses</code>).</p>
+<p><img role="img" aria-label="Switch predictability and pre-switch separation by lead" src="img/cee1bfbe58b41a420563.png" alt="Switch predictability and pre-switch separation by lead" /></p>
+<p><em>Figure 6. Left (c1): of the 16 neighbours, the median share whose
+own switch follows within 8 steps, for queries 1–16 steps before the
+demo&#39;s switch. Right (c2): the bias-corrected separation of the next
+chunk&#39;s pre-switch actions (steps 1–4), position, between neighbours
+switching &quot;soon&quot; (in 5–8 steps) and &quot;not yet&quot; (more than 8). Data:
+<code>switch_anticipation.npz</code>.</em></p>
+<h3 id="82-what-the-four-analyses-show">8.2 What the four analyses
+show</h3>
+<ul>
+<li><p><strong>c1, the timing of gripper commands is uncertain given the
+state.</strong></p>
+<ul>
+<li>For close and release, the neighbours disagree about when the switch
+comes right up to it: median rate 0.25–0.38, and 87–98% of queries at
+leads 1–8 have a rate strictly between 0.1 and 0.9.</li>
+<li>Contact is more predictable in its last 2–5 steps (median rate up to
+0.81–0.88, since the gripper is already closing). Further back it is
+uncertain again.</li>
+</ul></li>
+<li><p><strong>c2, the actions before contact already differ by
+time-to-contact</strong> (<code>separation</code>). The measure ρ²_c is
+the squared distance between the two groups&#39; mean actions, corrected for
+small-sample bias, over the groups&#39; pooled within-group variance. 0
+means no difference; 1 means the means differ by one within-group
+standard deviation.</p>
+<ul>
+<li>position, median ρ²_c over the leads with at least 30 usable
+queries: 0.33–0.72 (Can contact), 0.63–1.10 (Square contact), 0.13–0.38
+(Square close), 0.34–0.66 (Square release);</li>
+<li><strong>Can close: none.</strong> Medians around 0, and the
+demo-bootstrap intervals include 0.</li>
+</ul></li>
+<li><p><strong>c3, the actions add information about an imminent
+switch</strong> (<code>switch_predictability</code>). Predicting &quot;switch
+within 8 steps&quot;, from the state alone versus from the state and the
+pre-switch actions:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: left;">Bits added</th>
+<th style="text-align: left;">AUC, state only → with actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Square contact</td>
+<td style="text-align: left;">+0.12</td>
+<td style="text-align: left;">0.86 → 0.93</td>
+</tr>
+<tr>
+<td style="text-align: left;">Can contact</td>
+<td style="text-align: left;">+0.07</td>
+<td style="text-align: left;">0.84 → 0.89</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square close</td>
+<td style="text-align: left;">+0.08</td>
+<td style="text-align: left;">0.80 → 0.84</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square release</td>
+<td style="text-align: left;">+0.05</td>
+<td style="text-align: left;">0.76 → 0.81</td>
+</tr>
+<tr>
+<td style="text-align: left;">Can close</td>
+<td style="text-align: left;">−0.03 (nothing)</td>
+<td style="text-align: left;">0.86 → 0.84</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>c4, there is rarely a gap to bridge</strong>
+(<code>gap_masses</code>). Projected on the direction between the
+groups, &quot;soon&quot; and &quot;not yet&quot; leave a gap in only 0–11% of queries for
+position and 0–4% for rotation (mostly under 5%). So the anticipation
+structure is a <em>shift</em> within one broad mode, not two separate
+modes that a single Gaussian step would blur together.</p></li>
+<li><p><strong>Regrasps (MH)</strong>
+(<code>regrasp_predictability</code>):</p>
+<ul>
+<li>States after the first close predict a later regrasp (AUC 0.80 on
+Can, 0.67 on Square).</li>
+<li>The pre-regrasp actions add little (+0.006 and +0.03 bits).</li>
+<li>Regrasp demos: 29 of 300 on Can, 37 of 300 on Square.</li>
+</ul></li>
+</ul>
+<p><strong>In one sentence:</strong> the demonstrations show timing
+anticipation before contact, a gradual shift rather than a split, so the
+&quot;bridging&quot; failure of Dataset E has little room to appear here.</p>
+<hr />
+<h2 id="9-predictions-written-before-any-data">9. Predictions, written
+before any data</h2>
+<p>The GO 0 predictions were written on 5 Dec, before any data was read;
+their scoring rules were fixed on 9 Dec, before any estimate was read
+(<code>score_predictions</code>). The table lists the 11 GO 0
+predictions and the one replay prediction scored this week; the rest
+follow it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Id</th>
+<th style="text-align: left;">Prediction (abridged)</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P-G0-1</td>
+<td style="text-align: left;">DP-DDIM-lead abs keeps &lt; 0.8 at N = 100
+on both tasks</td>
+<td style="text-align: left;"><strong>holds</strong> (0.48, 0.52)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-2</td>
+<td style="text-align: left;">its primary cell is UNDER at 8, 10 and 16
+on both tasks</td>
+<td style="text-align: left;"><strong>holds</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-3</td>
+<td style="text-align: left;">FM-Euler-u abs is GO on both tasks</td>
+<td style="text-align: left;"><strong>holds</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-4</td>
+<td style="text-align: left;">native keeps more than abs at N 16, and
+native is GO, on both tasks</td>
+<td style="text-align: left;"><strong>fails</strong>: native keeps more
+(0.77 vs 0.35 and 0.38), but Square native is UNCLEAR</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-5</td>
+<td style="text-align: left;">z-scores keep more than DP&#39;s normaliser in
+all 4 action spaces, both tasks</td>
+<td style="text-align: left;"><strong>holds</strong> (8 of 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-6</td>
+<td style="text-align: left;">step_incr under z-scores keeps ≥ 0.8 at N
+16 on at least one task</td>
+<td style="text-align: left;"><strong>holds</strong> (0.84, 0.85)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-7</td>
+<td style="text-align: left;">no solver/schedule warning fires</td>
+<td style="text-align: left;"><strong>fails</strong> (§7)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-8</td>
+<td style="text-align: left;">CP-teacher over-disperses (lower bound of
+R &gt; 1.25) at some N in 8–16</td>
+<td style="text-align: left;"><strong>fails</strong>: R is 0.0008–0.005
+at 8–16 calls (abs). Its pinned code starts from unit noise instead of
+noise at σ_max = 80 (about 80² too little variance), which was known
+when the arm was coded</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-9</td>
+<td style="text-align: left;">Square keeps less than Can (abs, N
+16)</td>
+<td style="text-align: left;"><strong>fails</strong> (0.38 vs 0.35)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-10</td>
+<td style="text-align: left;">each MH group keeps more than its task&#39;s
+PH set</td>
+<td style="text-align: left;"><strong>fails</strong> (1 of 6; MH keeps
+slightly less)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-G0-11</td>
+<td style="text-align: left;">at least one Tier A GO on each task</td>
+<td style="text-align: left;"><strong>holds</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">P-REP-0</td>
+<td style="text-align: left;">RF0 raises no simulator-mismatch flag</td>
+<td style="text-align: left;"><strong>holds</strong> (rerun)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The other predictions of Phase 3.0, scored in the
+log:</strong></p>
+<ul>
+<li><strong>Hold:</strong>
+<ul>
+<li>P-ENV-1 and P-ENV-2: pinned code clones and env-DP builds; DP&#39;s
+default configs use native actions, with separate absolute-action
+configs.</li>
+<li>P-DATA-1 and P-DATA-2: demo counts and demo lengths.</li>
+<li>P-REP-1 and P-REP-2: fresh observations; open-loop replay succeeds
+in at least 80% of PH demos.</li>
+<li>P-TOK-3 and P-TOK-4: MH regrasps more than PH; T4 uncertainty in at
+least 10% of steps.</li>
+<li>P-D2-1 to P-D2-3: the second-domain audit.</li>
+</ul></li>
+<li><strong>Fail:</strong>
+<ul>
+<li>P-REP-3: RF3a, DP&#39;s first absolute action.</li>
+<li>P-TOK-1 and P-TOK-2: Square&#39;s subtask tokens.</li>
+</ul></li>
+<li><strong>Split:</strong> P-G0-0&#39;s closed-form gate passed, and its
+estimator gate failed.</li>
+</ul>
+<hr />
+<h2 id="10-a-second-non-robot-domain-step-30d-desk-only">10. A second,
+non-robot domain (step 3.0d, desk only)</h2>
+<p><strong>The need.</strong> The problem statement asks for a domain
+outside robotics where the same question can be tested
+(<code>AUDIT-20261205-P3-DOMAIN2</code>, decision
+<code>DEC-20261205-P3-DOMAIN2</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FlowMol3</strong> on GEOM-Drugs
+(3D molecules: atom and bond tokens with coordinates)</td>
+<td style="text-align: left;"><strong>passes</strong> all five criteria:
+(1) public code and weights, (2) open data, (3) native discrete tokens
+generated together with continuous coordinates, (4) the step count can
+be set, (5) several conformations per molecule are kept, so within-mode
+spread exists. Here: code at a fixed tag (MIT), GEOM CC0 with the split
+on Zenodo (CC-BY), tokens by a masked CTMC with Euler-integrated
+coordinates, <code>n_timesteps</code>, all conformers kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiDi, SemlaFlow, EQGAT-diff
+(molecules)</td>
+<td style="text-align: left;">fail (locked step count; one conformer per
+molecule; weights on request)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Driving planners (nuPlan, NAVSIM)</td>
+<td style="text-align: left;">none passes (per-mode counts not
+verifiable; step count hard-coded)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sports (JointDiff)</td>
+<td style="text-align: left;">fails (no model code released)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The chosen domain: molecules with FlowMol3.</strong> Nothing
+has been run on it.</p>
+<hr />
+<h2 id="11-what-follows">11. What follows</h2>
+<p><strong>The branch.</strong> By the rule fixed before any estimate
+was read, a Tier A GO on Can PH gives <strong>branch (b)</strong>:</p>
+<ul>
+<li>Phase 3.1 runs on <strong>Can only</strong>, with <strong>Diffusion
+Policy only</strong>, and is capped at <strong>about 3 weeks</strong>
+with a user-approved GPU budget.</li>
+<li>It measures <strong>GO 1</strong>: do trained policies at the
+deployed call counts actually lose this detail? Its references must
+separate the noise floor from few steps (§6.2).</li>
+<li>It measures <strong>GO 2</strong>: does the loss cost anything
+downstream? <strong>GO 2 decides: if it fails, the thread
+closes.</strong></li>
+<li>It includes the solver/schedule competitor check: <strong>Heun and
+DPM-Solver</strong> by the pre-registered rule, plus, from the binding
+warnings in native, the <strong>quadratic and Karras DDIM grids</strong>
+(§7).</li>
+<li><strong>Open question for the user:</strong> flow Euler on a
+quadratic grid also binds a warning (native, against both Tier A arms on
+Can). By plan §9 a named competitor becomes primary in 3.1, but branch
+(b) limits 3.1 to Diffusion Policy. Its DP-lineage analogue (DDIM on a
+quadratic grid) is included either way.</li>
+</ul>
+<p><strong>What needs separate approval.</strong> Any method work (a
+learned or structured reverse covariance) does not start without the
+user&#39;s explicit approval.</p>
+<p><strong>Next step.</strong> The 3.1 plan is written after the advisor
+meeting.</p>
+<hr />
+<h2 id="12-what-this-check-cannot-tell-us">12. What this check cannot
+tell us</h2>
+<p><strong>What GO 0 assumes.</strong></p>
+<ul>
+<li><strong>It assumes a perfect network and a Gaussian conditional
+law.</strong> Trained networks have their own errors, which can add
+variance back (as in Dataset E&#39;s few-call cells) or remove more. Only GO
+1 can say.</li>
+<li><strong>It predicts a loss, not a cost.</strong> Whether losing this
+detail hurts success, smoothness or safety is GO 2&#39;s question. Some of
+the fine variability may be teleoperation jitter rather than useful
+motion.</li>
+</ul>
+<p><strong>Limits of the reading.</strong></p>
+<ul>
+<li><strong>NO-GO evidence is weak</strong> (§4.4). Here it matters only
+for report-only cells.</li>
+<li><strong>Distilled and straightened samplers are outside GO
+0:</strong> Consistency Policy&#39;s student, reflow, shortcut models.
+CP-teacher is its teacher sampler as coded, not the student.</li>
+<li><strong>The data are two tasks with one plan each.</strong> The
+switches differ in timing, not choice. The MH groups add regrasps, but
+no real alternative plans.</li>
+<li><strong>Square&#39;s phases are gripper segments</strong>, not
+subtasks.</li>
+</ul>
+<hr />
+<h2 id="appendix-a-how-to-reproduce">Appendix A. How to reproduce</h2>
+<p><strong>Cluster jobs</strong> (Slurm; outputs pulled with
+<code>realdata/cluster/soc_pull.sh</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">FAMILY</span><span class="op">=</span>any <span class="va">SLICE</span><span class="op">=</span>500 <span class="va">FLOAT32</span><span class="op">=</span>1 <span class="ex">realdata/cluster/submit_all_estimates.sh</span>   <span class="co"># 16 GPU runs</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>long <span class="at">--exclude</span><span class="op">=</span>xcng1 realdata/cluster/submit_clip_check.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>long <span class="at">--exclude</span><span class="op">=</span>xcng1 realdata/cluster/submit_switch_analysis.sh</span></code></pre></div>
+<p><strong>Local</strong> (NumPy only):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> realdata.scripts.run_set_verdicts <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--estimates</span> outputs/realdata/estimates <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--estimates-step0</span> outputs/realdata/estimates_with_step0 <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--sets</span> outputs/realdata/sets <span class="at">--sets-step0</span> outputs/realdata/sets_with_step0 <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--clip-dir</span> outputs/realdata/clip_check <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--switch-dir</span> outputs/realdata/switch_analysis <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out</span> outputs/realdata/verdicts</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> realdata.scripts.compare_tokens <span class="at">--reference</span> outputs/realdata/tokens <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--candidate</span> outputs/realdata/tokens_fresh <span class="at">--sets</span> outputs/realdata/sets <span class="dt">\</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out</span> outputs/realdata/replay_fresh/tokens_comparison.json</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> realdata.scripts.plot_set_verdicts <span class="at">--verdicts</span> outputs/realdata/verdicts/clean <span class="dt">\</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--clip-dir</span> outputs/realdata/clip_check <span class="at">--tokens-dir</span> outputs/realdata/tokens <span class="dt">\</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">--switch-dir</span> outputs/realdata/switch_analysis <span class="at">--out</span> figures/realdata</span></code></pre></div>
+<h2 id="appendix-b-where-things-are">Appendix B. Where things are</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Verdicts (binding build)</td>
+<td style="text-align: left;"><code>outputs/realdata/verdicts/clean/verdicts.json</code>,
+tables in <code>clean/tables/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Report-only build, comparison</td>
+<td style="text-align: left;"><code>outputs/realdata/verdicts/with_step0/</code>,
+<code>build_comparison.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Compact digest of the binding numbers</td>
+<td style="text-align: left;"><code>outputs/realdata/verdicts/clean/binding_digest.md</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Clip check, spectra</td>
+<td style="text-align: left;"><code>outputs/realdata/clip_check/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Switch analysis</td>
+<td style="text-align: left;"><code>outputs/realdata/switch_analysis/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Replay audit and rerun</td>
+<td style="text-align: left;"><code>outputs/realdata/replay/</code>,
+<code>replay_fresh/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Figures and their data</td>
+<td style="text-align: left;"><code>figures/realdata/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Verdict rules</td>
+<td style="text-align: left;"><code>verdict_rules.py</code>,
+<code>set_verdicts.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Plan, amendments, results</td>
+<td style="text-align: left;"><a href="PHASE3_0_PLAN.html"><code>PHASE3_0_PLAN.md</code></a>,
+<code>RESEARCH_LOG.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c-words-used">Appendix C. Words used</h2>
+<ul>
+<li><strong>Action chunk:</strong> the 16 future actions a policy
+predicts at once.</li>
+<li><strong>Network call:</strong> one evaluation of the policy&#39;s
+network. N calls is the cost of one chunk.</li>
+<li><strong>Posterior mean:</strong> the network&#39;s prediction of the
+clean chunk, an average over what the clean chunk could be.</li>
+<li><strong>Retention R_N:</strong> the share of the data&#39;s variance
+(here, of executed step-to-step changes) a sampler&#39;s output keeps.</li>
+<li><strong>Excess ratio E_N:</strong> R_N over the share kept of
+structure-free noise at the data&#39;s scale. Below 1 means the fine detail
+is lost more than noise would be.</li>
+<li><strong>Few-step factor F_N:</strong> R_N over R at 100 calls.</li>
+<li><strong>Noise floor:</strong> the smallest noise level a diffusion
+schedule was trained on. Variation below it is averaged away at the last
+step.</li>
+<li><strong>Half-samples:</strong> re-estimates on random halves of the
+demos, used for uncertainty.</li>
+<li><strong>UNDER / NO-EXCESS / UNCLEAR:</strong> a cell&#39;s class (§4.3).
+<strong>GO / NO-GO / UNCLEAR:</strong> an arm&#39;s verdict (§4.4).</li>
+<li><strong>Tier A / Tier B:</strong> samplers deployed at few calls /
+shipped at 100 steps and read as if run fast.</li>
+</ul>
+</body>
+</html>

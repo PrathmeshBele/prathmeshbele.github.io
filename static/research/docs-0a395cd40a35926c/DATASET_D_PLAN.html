@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset D: Implementation Plan (data done; model, metrics and
+inferences planned)</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-d-implementation-plan-data-done-model-metrics-and-inferences-planned" id="toc-dataset-d-implementation-plan-data-done-model-metrics-and-inferences-planned">Dataset
+D: Implementation Plan (data done; model, metrics and inferences
+planned)</a>
+<ul>
+<li><a href="#1-intentions" id="toc-1-intentions">1. Intentions</a></li>
+<li><a href="#2-the-generator-as-implemented" id="toc-2-the-generator-as-implemented">2. The generator as
+implemented</a>
+<ul>
+<li><a href="#21-audit-results-python--m-scriptsaudit_dataset_d_generator" id="toc-21-audit-results-python--m-scriptsaudit_dataset_d_generator">2.1
+Audit results
+(<code>python -m scripts.audit_dataset_d_generator</code>)</a></li>
+<li><a href="#22-findings-that-shape-the-plan" id="toc-22-findings-that-shape-the-plan">2.2 Findings that shape the
+plan</a></li>
+<li><a href="#23-how-generated-history-reaches-the-next-step-two-channels" id="toc-23-how-generated-history-reaches-the-next-step-two-channels">2.3
+How generated history reaches the next step: two channels</a></li>
+</ul></li>
+<li><a href="#3-model" id="toc-3-model">3. Model</a>
+<ul>
+<li><a href="#31-training-noise-time-mixture-dd5" id="toc-31-training-noise-time-mixture-dd5">3.1 Training noise-time
+mixture (DD5)</a></li>
+</ul></li>
+<li><a href="#4-samplers-and-cost" id="toc-4-samplers-and-cost">4.
+Samplers and cost</a></li>
+<li><a href="#5-oracles-and-gate-dd1" id="toc-5-oracles-and-gate-dd1">5.
+Oracles and gate (DD1)</a>
+<ul>
+<li><a href="#51-exact-posterior-with-per-token-noise-levels" id="toc-51-exact-posterior-with-per-token-noise-levels">5.1 Exact
+posterior with per-token noise levels</a></li>
+<li><a href="#52-decision-readout-given-a-noisy-past-closed-form" id="toc-52-decision-readout-given-a-noisy-past-closed-form">5.2 Decision
+readout given a noisy past (closed form)</a></li>
+<li><a href="#53-oracle-ladder-a-22-design-plus-the-exact-sampler-72-e1a" id="toc-53-oracle-ladder-a-22-design-plus-the-exact-sampler-72-e1a">5.3
+Oracle ladder: a 2×2 design plus the exact sampler (§7.2, E1a)</a></li>
+<li><a href="#54-larger-horizons" id="toc-54-larger-horizons">5.4 Larger
+horizons</a></li>
+<li><a href="#55-gate-g0-d-before-training" id="toc-55-gate-g0-d-before-training">5.5 Gate G0-D (before
+training)</a></li>
+</ul></li>
+<li><a href="#6-metrics" id="toc-6-metrics">6. Metrics</a>
+<ul>
+<li><a href="#61-group-l-per-row-consistency" id="toc-61-group-l-per-row-consistency">6.1 Group L: per-row
+consistency</a></li>
+<li><a href="#62-group-g-whole-dataset-fidelity" id="toc-62-group-g-whole-dataset-fidelity">6.2 Group G: whole-dataset
+fidelity</a></li>
+<li><a href="#63-group-i-interface-diagnostics-new" id="toc-63-group-i-interface-diagnostics-new">6.3 Group I: interface
+diagnostics (new)</a></li>
+<li><a href="#64-always-reported-and-exploratory" id="toc-64-always-reported-and-exploratory">6.4 Always reported, and
+exploratory</a></li>
+</ul></li>
+<li><a href="#7-experiments" id="toc-7-experiments">7. Experiments</a>
+<ul>
+<li><a href="#71-overview" id="toc-71-overview">7.1 Overview</a></li>
+<li><a href="#72-designs" id="toc-72-designs">7.2 Designs</a></li>
+<li><a href="#73-compute" id="toc-73-compute">7.3 Compute</a></li>
+<li><a href="#74-phase-order-and-pre-registration-points" id="toc-74-phase-order-and-pre-registration-points">7.4 Phase order and
+pre-registration points</a></li>
+<li><a href="#75-deliberately-not-tested-in-d" id="toc-75-deliberately-not-tested-in-d">7.5 Deliberately not tested in
+D</a></li>
+</ul></li>
+<li><a href="#8-predictions-and-how-to-read-the-outcomes" id="toc-8-predictions-and-how-to-read-the-outcomes">8. Predictions and
+how to read the outcomes</a>
+<ul>
+<li><a href="#81-status-of-each-reading-dd9" id="toc-81-status-of-each-reading-dd9">8.1 Status of each reading
+(DD9)</a></li>
+<li><a href="#82-the-context-level-derivation-behind-e3" id="toc-82-the-context-level-derivation-behind-e3">8.2 The context-level
+derivation behind E3</a></li>
+<li><a href="#83-draft-predictions" id="toc-83-draft-predictions">8.3
+Draft predictions</a></li>
+<li><a href="#84-what-d-can-and-cannot-establish" id="toc-84-what-d-can-and-cannot-establish">8.4 What D can and cannot
+establish</a></li>
+</ul></li>
+<li><a href="#9-open-decisions-for-the-user" id="toc-9-open-decisions-for-the-user">9. Open decisions for the
+user</a></li>
+<li><a href="#10-files-and-commands" id="toc-10-files-and-commands">10.
+Files and commands</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-d-implementation-plan-data-done-model-metrics-and-inferences-planned">Dataset
+D: Implementation Plan (data done; model, metrics and inferences
+planned)</h1>
+<p><strong>CLOSED 2026-11-23 after the oracle phase (no model
+trained).</strong> Conclusion: <a href="DATASET_D_MILESTONE_REPORT.html"><code>DATASET_D_MILESTONE_REPORT.md</code></a>;
+log <code>WRAPUP-20261123-D</code>. The rest of this document is kept
+unchanged as the record of what was planned. The successor dataset
+(action plans with amounts and anticipatory motion) is drafted in <a href="DATASET_E_SPEC.html"><code>DATASET_E_SPEC.md</code></a>.</p>
+<p><strong>Status (2026-11-22, second revision).</strong> The generator,
+splits, audit and figures are implemented, tested, independently
+reviewed and revised (research log <code>FIX-20261122-D-DATA</code>).
+Nothing else is: no model, sampler, oracle or metric code exists yet.
+This plan follows the binding rules in <a href="DATASET_D_SPEC.html">D
+specification §9</a> (DD1–DD12) and the lessons of the <a href="DATASET_C_MILESTONE_REPORT.html">Dataset C report</a>. The
+predictions in §8 are drafts. They must be written into
+<code>RESEARCH_LOG.md</code>, with numbers, before any D model data
+exist (DD9).</p>
+<p><strong>Amended 2026-11-23 after the Phase 0 implementation</strong>
+(research log <code>IMPL-20261122-D-INFRA</code>,
+<code>AMEND-20261123-D-PHASE0</code>; spec §9.7). Oracles, metrics,
+floors, samplers and E0-S are now implemented and tested. Seven changes,
+decided by the user:</p>
+<ol type="1">
+<li>G3 out-of-support is the primary branch-averaging readout, with a
+new per-event form (G3_oos_e); G4 is reported without a verdict
+(§6.2).</li>
+<li>The gate&#39;s hard rule is calibrated on exact law draws (§5.5).</li>
+<li>Causal NFE is N + H × offset (§4).</li>
+<li>The causal regime lets finished blocks carry a context level
+(§3.1).</li>
+<li>E2a and E3a use a cross-shaped grid plus one H = 4, τ = 0.05 cell
+for E3a (§7.2).</li>
+<li>The context-level training range is [0.005, 0.3] (§3.1).</li>
+<li>Oracle runs are CPU jobs; H ≥ 4 oracles use 256 QMC points
+(§7.3).</li>
+</ol>
+<p><strong>What changed in this revision</strong> (research log
+<code>PLAN-20261122-D-REV2</code>). After reading both literature
+reviews (<code>docs/claude_deep_research.md</code>,
+<code>docs/Neon_deep_research.md</code>), the plan was corrected and
+completed:</p>
+<ul>
+<li><strong>Metrics split in two (§6).</strong> Scoring generated
+decisions against the law&#39;s probability <em>given the generated
+past</em> rewards treating the past as exact, whatever the past looks
+like. Per-row consistency and whole-dataset fidelity are now separate
+metric groups, and E3-D is judged on whole-dataset fidelity.</li>
+<li><strong>E3-D gets a mechanism and a number (§7, §8).</strong>
+Because D&#39;s law has full support, reporting a context noise level can
+only help when the generated past is off-distribution. The plan now
+predicts <em>when</em> it helps (under-dispersed history), <em>how
+much</em> (closed form in τ), and <em>which level</em> (a rule with no
+tuned parameter).</li>
+<li><strong>Oracle experiments first.</strong> The whole E3-D design,
+the oracle ladder and a sampler-order map run on the exact oracles
+before any training (E3a, E1a, E2a).</li>
+<li><strong>A second channel is named (§2.3).</strong> Generated history
+affects the next decision (strength set by τ) <em>and</em> the next
+block&#39;s motion, through the velocity carried over from the last two
+positions. τ does not control the second channel.</li>
+<li><strong>Oracle ladder made a 2×2 design (§5.3),</strong> with a new
+&quot;branch draw plus covariance&quot; rung and two gate checks that validate the
+ladder code exactly.</li>
+<li><strong>Corrections to support and cost.</strong> The training range
+of the context noise level widens from (0, 0.05] to [0.005, 0.2],
+because the level the rule asks for can exceed 0.05. The decisions-first
+training share rises from 3% to 8%: C&#39;s X-first stage was hurt by a 3%
+share. The block-AR decision step uses one network call, which is exact
+(§4).</li>
+<li><strong>All candidate experiments listed (§7),</strong> with primary
+hypotheses separated from secondary and exploratory readings (§8.1), a
+phase order (§7.4), and the deferred list stated (§7.5).</li>
+</ul>
+<hr />
+<h2 id="1-intentions">1. Intentions</h2>
+<p><strong>Central question.</strong> Does uncertainty about
+<em>generated</em> continuous states cause wrong discrete decisions and
+errors that accumulate downstream, and can conditioning that states a
+calibrated noise level for generated context prevent it, without losing
+trajectory diversity, consistency or efficiency?</p>
+<p><strong>Why D.</strong> A, B and C tested a <em>static</em> pairing
+between discrete and continuous variables. D tests a <em>sequential</em>
+one, in which a trajectory decides an event and the event changes the
+next trajectory:</p>
+<p>X⁽⁰⁾ → D₁ → X⁽¹⁾ → D₂ → … → D_H → X⁽ᴴ⁾</p>
+<p>C found that treating generated geometry as exact turned small errors
+into large topology errors (C report §6.3). D asks whether the same
+happens over time, where every step conditions on generated history. It
+is a fair test, for three reasons:</p>
+<ul>
+<li>D&#39;s decisions are written into the coarse shape of the motion, not a
+fine generator fingerprint.</li>
+<li>How sharply decisions depend on the motion is a dial (τ).</li>
+<li>Every conditional is known exactly, so the effect of an imperfect
+history can be computed, not only measured.</li>
+</ul>
+<p><strong>What the literature already settles, and what D
+adds.</strong> Both reviews agree on the following.</p>
+<ul>
+<li><strong>The few-step loss of spread from a posterior-mean step (P1)
+is known theory.</strong> It is the optimal reverse-covariance result of
+Analytic-DPM. Our check: with this repo&#39;s schedule, a unit Gaussian
+keeps 0.436 / 0.774 / 0.872 / 0.931 of its variance at N = 4 / 16 / 32 /
+64 under the exact mean step, against Dataset B&#39;s 0.430 / 0.774 / 0.880
+/ 0.940, and the covariance-corrected step keeps 1.000 at every N.</li>
+<li><strong>Conditioning on generated values as if exact (P6) is known
+within one modality,</strong> from cascaded diffusion (conditioning
+augmentation), shifted timesteps and Diffusion Forcing.</li>
+<li><strong>D&#39;s contribution is what is open:</strong>
+<ul>
+<li>the cross-modal version (continuous history → discrete
+decision);</li>
+<li>how it depends on decision sharpness;</li>
+<li>calibration of generated decisions against exact probabilities;</li>
+<li>which sampler wins at matched cost over a horizon;</li>
+<li>which correction is enough for a branching posterior: a covariance
+correction or a mixture kernel.</li>
+</ul></li>
+</ul>
+<p><strong>Two mechanisms, kept apart.</strong> The working framing &quot;a
+point estimate is used where uncertainty should be passed on&quot; covers two
+different things. The plan tests them separately:</p>
+<ul>
+<li><strong>Within a step (P1, aleatoric):</strong> the reverse step
+uses E[x₀ | x_t] where p(x₀ | x_t) is genuinely broad. This happens even
+with a perfect denoiser.</li>
+<li><strong>Across an interface (P6, epistemic):</strong> a step
+conditions on a generated value as if it were a draw from the data. If
+the generated value <em>were</em> such a draw, exact conditioning would
+be correct sampling. So P6 needs the generated value to be
+off-distribution, through model error or through P1 itself.</li>
+<li><strong>Where they meet:</strong> a P1-shrunk history is exactly the
+kind of off-distribution input that makes exact conditioning fail. D can
+test this directly (E3a).</li>
+</ul>
+<p><strong>The questions, in order of priority.</strong></p>
+<ol type="1">
+<li><strong>Context noise (P6).</strong> When a sampler conditions on
+its own generated history, does the noise level it reports for that
+history matter? When and by how much, as a function of decision
+sharpness and of how the history is wrong? (E3a on oracles, E3b on
+learned models.)</li>
+<li><strong>Averaging futures (W4) and what fixes it (P1).</strong> Does
+the posterior-mean step blend the two futures after a decision, and
+which rung of the oracle ladder removes the blend? (E1a, E1-D.)</li>
+<li><strong>Decision probabilities (W8).</strong> Do models keep the
+right decision probabilities, per event and per previous outcome? (E1-D,
+E5-D.)</li>
+<li><strong>Cost and order.</strong> How do joint, block-by-block,
+causal and decisions-first generation compare at matched NFE over 2, 4
+and 8 events? (E2a, E2-D.)</li>
+</ol>
+<p><strong>What would count as evidence.</strong></p>
+<ul>
+<li><strong>The P6 mechanism holds in D</strong> if three things hold.
+Reporting context noise improves whole-dataset decision fidelity when,
+and only when, the history is under-dispersed along the decision axis.
+The best level agrees with the no-tuning rule. The gain follows the
+closed form in τ.</li>
+<li><strong>P6 is specific to C&#39;s fingerprint</strong> if learned models
+show no gain at any τ <em>although</em> their history is
+under-dispersed.</li>
+<li><strong>W4 extends to sequences</strong> if the exact mean oracle
+blends futures at few steps and the sampling oracle does not.</li>
+<li><strong>A mixture kernel is needed</strong> if the &quot;branch draw&quot;
+rungs remove the blend and the &quot;covariance&quot; rung does not.</li>
+</ul>
+<p>Readings and thresholds are fixed in the research log, with numbers,
+before the data they concern exist (DD9).</p>
+<p><strong>What happens first.</strong> E0-D: build the exact oracles
+(with per-token noise levels), compute the floors, pass gate G0-D
+including the ladder checks, run the sensitivity analysis and the
+oracle-only experiments, generate the large reference and holdout splits
+for every setting used, and run a short training pilot. That is about
+1.5–2.5 GPU-hours. Nothing is trained before G0-D passes. The open
+decisions in §9 have stated defaults, which apply unless changed.</p>
+<hr />
+<h2 id="2-the-generator-as-implemented">2. The generator as
+implemented</h2>
+<p>A plain-language tour of the data, with all figures and what they
+mean, is in <a href="DATASET_D_DATA_REPORT.html">DATASET_D_DATA_REPORT.md</a>. The law
+is written out in spec §10 and in the docstring of
+<code>datasets/dataset_d.py</code>; parameters are in
+<code>configs/dataset_d_config.py</code>. <strong>Revised
+2026-11-22</strong> after an independent review (research log
+<code>FIX-20261122-D-DATA</code>).</p>
+<ul>
+<li><strong>Task.</strong> A 2D gripper does pick-and-place. Block 0
+heads to the object at (4, 0).
+<ul>
+<li>A successful grasp means the object is held, and the next block
+carries it to the deposit at (4, 2.5).</li>
+<li>A successful place releases it, and the next block returns to the
+object.</li>
+<li>A failure keeps the holding state, and the next block retries the
+same waypoint after a backward recoil kick (speed 0.5).</li>
+<li>Holding raises the mass from 1 to 1.6.</li>
+<li>Each block has L = 16 steps of damped spring motion with Gaussian
+force noise; position and velocity carry over.</li>
+</ul></li>
+<li><strong>Decision</strong> (&quot;reached the waypoint zone&quot;): P(D = 1 |
+past) = Φ(z), with z = (s − c)/τ. Here s is the progress along the
+block&#39;s approach axis (the mean of the last R positions, R = 1); c is
+1.0 short of the waypoint; τ = 0.25. z is stored for every row.</li>
+<li><strong>Feedback strength κ_feed</strong> scales the extra mass and
+the kick. With fixed alternating waypoints
+(<code>goal_feedback = False</code>) and κ_feed = 0, motion does not
+depend on past decisions. That is the null control.</li>
+<li><strong>Exactness.</strong>
+<ul>
+<li>Under an intervention (decisions set), the trajectory is exactly
+Gaussian: X | do(d) ~ N(μ_d, Σ_d).</li>
+<li>The joint law is p(x, d) = N(x; μ_d, Σ_d) ∏_h Φ(±z_h), so p(d | x)
+is exact.</li>
+<li>Given <em>observed</em> decisions, X is that Gaussian tilted by the
+probit factors, not Gaussian. The oracle (§5) and the metrics (§6) use
+the joint law.</li>
+</ul></li>
+<li><strong>Interventions.</strong> Any subset of decisions can be set
+(<code>forced_decisions</code>, −1 = drawn), and generation can continue
+from a given past (<code>past=</code>).</li>
+<li><strong>No hidden steps.</strong> There is no optimisation,
+rejection or relaxation (DD2).</li>
+</ul>
+<p><strong>Settings and splits</strong>
+(<code>python -m scripts.generate_dataset_d_splits</code>). Each setting
+has a folder <code>data/dataset_D/v2/&lt;tag&gt;/</code> with val (5k),
+test (10k), <code>config.json</code> and <code>metadata.json</code>.
+With <code>--large</code> (cluster) it also gets:</p>
+<ul>
+<li><code>reference.npz</code> (200k rows): the metric reference for
+every reported number;</li>
+<li><code>holdout.npz</code> (200k rows): used only to tune settings
+such as the readout noise level (DD10).</li>
+</ul>
+<p>Seeds are derived from a base seed and the setting tag, so no two
+settings share a random stream. Training data are drawn online with the
+setting&#39;s train seed. The generator produces about 420k rows per second
+on one CPU thread at H = 2 (measured by the audit).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Tag</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">core</td>
+<td style="text-align: left;"><code>H2_L16_tau0.25_kf1_rc0.5_R1_task</code></td>
+<td style="text-align: left;">E1-D and most experiments</td>
+</tr>
+<tr>
+<td style="text-align: left;">h4, h8</td>
+<td style="text-align: left;"><code>H4_…_task</code>,
+<code>H8_…_task</code></td>
+<td style="text-align: left;">horizon (E2-D)</td>
+</tr>
+<tr>
+<td style="text-align: left;">null</td>
+<td style="text-align: left;"><code>H2_L16_tau0.25_kf0_rc0.5_R1_fixed</code></td>
+<td style="text-align: left;">motion does not depend on past decisions
+(decisions still depend on the motion before them)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-audit-results-python--m-scriptsaudit_dataset_d_generator">2.1
+Audit results
+(<code>python -m scripts.audit_dataset_d_generator</code>)</h3>
+<p>All numbers are from 100k rows per setting, written to
+<code>outputs/dataset_d/audit/audit_&lt;tag&gt;.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Core (H = 2)</th>
+<th style="text-align: left;">h8</th>
+<th style="text-align: left;">null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P(D_h = 1)</td>
+<td style="text-align: left;">0.60, 0.61</td>
+<td style="text-align: left;">0.60–0.62 for events 1–3, then
+0.69–0.70</td>
+<td style="text-align: left;">0.60, 0.85</td>
+</tr>
+<tr>
+<td style="text-align: left;">P(success | previous success) / | previous
+failure</td>
+<td style="text-align: left;">0.43 / 0.88</td>
+<td style="text-align: left;">event 2: 0.43 / 0.88; from event 4: about
+0.73 / 0.63</td>
+<td style="text-align: left;">0.85 / 0.85</td>
+</tr>
+<tr>
+<td style="text-align: left;">ambiguous decisions (0.1 &lt; P &lt;
+0.9)</td>
+<td style="text-align: left;">64%, 54%</td>
+<td style="text-align: left;">54–64% at every event</td>
+<td style="text-align: left;">64%, 35%</td>
+</tr>
+<tr>
+<td style="text-align: left;">forced decisions against the exact
+Gaussian law: max |mean z| (3–5 sequences incl. all-ones), max variance
+error</td>
+<td style="text-align: left;">2.8, 2.3%</td>
+<td style="text-align: left;">3.2, 2.8%</td>
+<td style="text-align: left;">2.8, 2.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">observed decisions: gap to reweighted
+do(d) / to plain do(d) mean</td>
+<td style="text-align: left;">0.025 / 0.70 SD</td>
+<td style="text-align: left;">0.035 / 0.71 SD</td>
+<td style="text-align: left;">0.014 / 0.53 SD</td>
+</tr>
+<tr>
+<td style="text-align: left;">calibration: max |frequency − P| over
+bins</td>
+<td style="text-align: left;">0.009 (≈ 2 SE)</td>
+<td style="text-align: left;">0.003</td>
+<td style="text-align: left;">0.007</td>
+</tr>
+<tr>
+<td style="text-align: left;">per-axis coordinate mean, SD</td>
+<td style="text-align: left;">(2.98, 0.46), (1.10, 0.62)</td>
+<td style="text-align: left;">(3.65, 0.84), (0.83, 0.59)</td>
+<td style="text-align: left;">(3.12, 0.75), (1.15, 0.77)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Encoding audit (DD3): motion-only, i.e. the D → X
+channel.</strong> The accuracy of reading each decision from the motion
+alone, using the motion-only posterior prior(d) N(x; μ_d, Σ_d + σ²I)
+after adding noise of SD σ. This is not the Bayes posterior of the full
+law, which also uses the decision rule; with the rule and σ = 0,
+accuracy is 1.000. VP times are per axis (x / y).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">σ (data units)</th>
+<th style="text-align: left;">0</th>
+<th style="text-align: left;">0.02</th>
+<th style="text-align: left;">0.05</th>
+<th style="text-align: left;">0.1</th>
+<th style="text-align: left;">0.2</th>
+<th style="text-align: left;">0.5</th>
+<th style="text-align: left;">1.0</th>
+<th style="text-align: left;">majority class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">VP time t, x / y</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.012 / 0.021</td>
+<td style="text-align: left;">0.029 / 0.052</td>
+<td style="text-align: left;">0.058 / 0.104</td>
+<td style="text-align: left;">0.116 / 0.210</td>
+<td style="text-align: left;">0.30 / 0.60</td>
+<td style="text-align: left;">0.72 / 1.0</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">D₁ accuracy (core)</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">0.998</td>
+<td style="text-align: left;">0.990</td>
+<td style="text-align: left;">0.952</td>
+<td style="text-align: left;">0.593</td>
+</tr>
+<tr>
+<td style="text-align: left;">D₂ accuracy (core)</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">0.999</td>
+<td style="text-align: left;">0.994</td>
+<td style="text-align: left;">0.963</td>
+<td style="text-align: left;">0.868</td>
+<td style="text-align: left;">0.612</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Decisions are visible in the motion at the coarse
+scale.</strong> A success sends the arm to a new waypoint, and a failure
+makes it recoil and retry, so the next block&#39;s path differs strongly.
+The mean paths are 0.7, 1.0 and 1.4 apart at steps 4, 9 and 16 of the
+next block, against a per-coordinate SD of about 0.33.</li>
+<li><strong>The motion-only posterior is ambiguous (0.2–0.8) in 0.0% of
+reference rows.</strong></li>
+<li><strong>The null control</strong> reads at the majority baseline, as
+it should.</li>
+<li><strong>Consequence:</strong> unlike C, a learned model does not
+need fine precision for its decisions to be readable from its motion.
+The precision link to C is weaker in D than in the first draft; the
+averaging (W4) and context-noise (P6) questions are the main ones.</li>
+</ul>
+<p><strong>Figures</strong>
+(<code>python -m visualization.plot_dataset_d</code>; each
+<code>.png</code> has a matching <code>.npz</code>):</p>
+<ul>
+<li><strong>fig40:</strong> trajectories by decision sequence, and speed
+over time;</li>
+<li><strong>fig41:</strong> the decision law against generated
+frequencies, and ambiguity for τ ∈ {0.1, 0.25, 0.5};</li>
+<li><strong>fig42:</strong> branches after decision 1 under task logic,
+fixed waypoints and the null;</li>
+<li><strong>fig43:</strong> the encoding audit;</li>
+<li><strong>fig44:</strong> horizon statistics at H = 8;</li>
+<li><strong>fig45:</strong> forward corruption of one row, standardised
+per axis;</li>
+<li><strong>fig46:</strong> anatomy of one row;</li>
+<li><strong>fig47:</strong> a gallery of eight rows;</li>
+<li><strong>fig48:</strong> three H = 8 rows over time.</li>
+</ul>
+<h3 id="22-findings-that-shape-the-plan">2.2 Findings that shape the
+plan</h3>
+<ol type="1">
+<li><strong>The branches are well separated (fig42).</strong> After a
+failure the arm recoils and returns to y ≈ 0; after a success it climbs
+towards the deposit. At mid-block their mean heights differ by 0.85
+against an SD of about 0.33. Their average is a path that real rows
+rarely follow, so averaging (W4) should be clearly measurable. The
+strong-feedback setting proposed in the first draft (O1) is no longer
+needed.</li>
+<li><strong>Uncertainty is spread over both branches.</strong>
+<ul>
+<li>At event 2, P(success | previous failure) = 0.88 (a retry from close
+by) and P(success | previous success) = 0.43 (a loaded move to the
+deposit).</li>
+<li>From event 4 the rates settle at 0.73 and 0.63.</li>
+<li>Report calibration per event and per previous outcome, not only
+pooled.</li>
+</ul></li>
+<li><strong>Scaling is per axis.</strong> Standardise model inputs per
+axis with the mean and SD stored in <code>metadata.json</code> (core:
+mean (2.98, 0.46), SD (1.10, 0.62)), so that both axes have unit
+variance. A single pooled SD (1.52) would leave them at about 0.72 and
+0.41 SD.</li>
+<li><strong>The null removes only D → X.</strong> Decisions still depend
+on the motion before them (exact accuracy 0.81 / 0.89 against majority
+0.59 / 0.85). Null predictions must therefore be stated on the
+<em>following</em> motion.</li>
+</ol>
+<h3 id="23-how-generated-history-reaches-the-next-step-two-channels">2.3
+How generated history reaches the next step: two channels</h3>
+<p>A sampler that conditions on a generated block passes its errors on
+through two channels. Their strength can be computed from the law. The
+numbers below come from the motion equations alone (spec §10: k = 0.03,
+γ = 0.35, mass 1 or 1.6). E0-S (§7) recomputes them exactly under the
+full law, including the decision feedback.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Channel</th>
+<th style="text-align: left;">What carries the error</th>
+<th style="text-align: left;">Strength</th>
+<th style="text-align: left;">Dial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>History → decision</strong></td>
+<td style="text-align: left;">Progress s_h, the last position along the
+approach axis</td>
+<td style="text-align: left;">A position error δ along the axis shifts
+the probit argument by δ/τ: 4δ at τ = 0.25, 20δ at τ = 0.05</td>
+<td style="text-align: left;">τ</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>History → next
+motion</strong></td>
+<td style="text-align: left;">The start state of block h + 1: the last
+position, and the velocity implied by the last two positions</td>
+<td style="text-align: left;">An error δ in the final position alone,
+with the previous position unchanged, shifts the next block&#39;s mean path
+by up to 2.2δ (unladen) or 2.3δ (laden). An error shared by the last two
+positions shifts it by up to 1.0δ. The next block&#39;s first-step noise SD
+is only σ_f/m = 0.05 (unladen) or 0.031 (laden)</td>
+<td style="text-align: left;">σ_f (process noise)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consequences for the plan.</strong></p>
+<ul>
+<li>An error of 0.02 in the final generated position is small against
+the per-coordinate SD (about 0.33). It is still comparable to the
+first-step noise of the next block, so the motion channel can show a
+C-like effect even at τ = 0.25. Boundary continuity is therefore a
+metric (§6), and a process-noise experiment (E7-D) is kept as a
+contingent option.</li>
+<li>In the decision channel the law&#39;s readout is a smooth probit with
+full support. There is no fine fingerprint as in C. Exact conditioning
+is wrong only when the generated s_h is distributed wrongly (§8.2).</li>
+</ul>
+<hr />
+<h2 id="3-model">3. Model</h2>
+<p>One backbone serves every weak-link experiment, as in C (D8).</p>
+<ul>
+<li><strong>Tokens.</strong> One token per time step (a 2D position) and
+one per decision, placed in time order: a block&#39;s L position tokens,
+then its decision token. That gives (H + 1) L + H tokens (50 at H = 2,
+152 at H = 8).</li>
+<li><strong>Embeddings.</strong> Each token carries a type (position or
+decision), its step index, and its own noise time. Position tokens use
+t_X of their block; decision tokens use t_D of their decision.</li>
+<li><strong>Network.</strong> A bidirectional Transformer (width 128,
+depth 6, 4 heads, about 2M parameters, as in C). It uses relative or
+rotary time encoding, and per-token AdaLN conditioning on that token&#39;s
+noise time. A causal attention mask is <em>not</em> built in. Causality
+comes from the samplers and the training mixture, so that one network
+serves every sampler.</li>
+<li><strong>Outputs.</strong> Clean positions, with VP preconditioning
+x̂₀ = α x_t + σ F as in C, and decision logits.</li>
+<li><strong>Loss.</strong> Position MSE in per-axis standardised units
+(mean and SD from <code>metadata.json</code>), plus λ_D × BCE on
+decisions. λ_D = 1 is declared and fixed; a sweep is optional (E8-D; C&#39;s
+W6 was inconclusive).</li>
+<li><strong>Noise processes.</strong> Cosine VP for positions
+(<code>processes/continuous_noise.py</code>, α = cos(πt/2), ancestral
+steps with the q-posterior variance) and absorbing masks for decisions
+(<code>processes/discrete_noise.py</code>), unchanged from C.</li>
+<li><strong>Training.</strong> As in C: AdamW at 5 × 10⁻⁴ with warm-up
+and cosine decay, batch 1,024, fp32, EMA 0.999 with warm-up, and raw and
+EMA weights both saved; raw weights are primary (DD4). The step budget
+comes from an E0-D learning curve judged on sample metrics, not loss (C:
+100k steps). Data are drawn online with a training seed stream.</li>
+</ul>
+<h3 id="31-training-noise-time-mixture-dd5">3.1 Training noise-time
+mixture (DD5)</h3>
+<p>Every sampler in §4 queries only regimes listed here. The shares are
+drafts, fixed at E0-D and recorded in <code>run_config.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Regime</th>
+<th style="text-align: left;">Noise times</th>
+<th style="text-align: left;">Supports</th>
+<th style="text-align: left;">Draft share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">joint</td>
+<td style="text-align: left;">all blocks and decisions at one t</td>
+<td style="text-align: left;">joint parallel sampler</td>
+<td style="text-align: left;">30%</td>
+</tr>
+<tr>
+<td style="text-align: left;">per-block independent</td>
+<td style="text-align: left;">each block and decision its own uniform
+t</td>
+<td style="text-align: left;">flexible and causal schedules, E3 arms
+with separate levels</td>
+<td style="text-align: left;">18%</td>
+</tr>
+<tr>
+<td style="text-align: left;">block-AR, motion</td>
+<td style="text-align: left;">blocks &lt; h at t_ctx, block h at t,
+later blocks and decisions at 1</td>
+<td style="text-align: left;">block-AR motion step</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">block-AR, decision</td>
+<td style="text-align: left;">blocks ≤ h at t_ctx, decision h at t, the
+rest at 1</td>
+<td style="text-align: left;">block-AR decision step</td>
+<td style="text-align: left;">8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">causal pyramid</td>
+<td style="text-align: left;">noise time rising with position in the
+sequence; finished blocks may carry one context level in {0} ∪ [0.005,
+0.3] (amended 2026-11-23)</td>
+<td style="text-align: left;">causal / diffusion-forcing sampler</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">corners</td>
+<td style="text-align: left;">everything clean except one token
+group</td>
+<td style="text-align: left;">conditional tasks, endpoints,
+decisions-first second stage</td>
+<td style="text-align: left;">6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">decisions-first stage</td>
+<td style="text-align: left;">all decisions at t, all motion at 1</td>
+<td style="text-align: left;">decisions-first cascade, first stage</td>
+<td style="text-align: left;">8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context noise t_ctx (revised).</strong> In the two block-AR
+regimes, the past is clean (t_ctx = 0) half of the time. Otherwise its
+level is drawn <strong>log-uniformly on [0.005, 0.3]</strong> (widened
+from 0.2 on 2026-11-23: E0-S gives rule levels up to 0.247 at H = 4)
+with real forward noise added, the same level for every past block. The
+earlier range (0, 0.05] was too narrow, for two reasons:</p>
+<ul>
+<li>The no-tuning rule (§8.2) asks for a level that makes up the
+variance the generated history is missing. For a mean-step history at N
+= 4–8 this can exceed 0.05 (E0-S computes the range).</li>
+<li>E3&#39;s grid goes to 0.2.</li>
+</ul>
+<p>E0-S checks that the rule&#39;s predicted levels sit inside the training
+range with margin. If they do not, the range is widened before
+training.</p>
+<p><strong>Decisions-first share (revised).</strong> The share rises
+from 3% to 8%. In C the X-first stage had 3% of draws, and the C report
+names regime density as a contributor to its weakness. 8% keeps that
+confound out of E2-D&#39;s order comparison.</p>
+<hr />
+<h2 id="4-samplers-and-cost">4. Samplers and cost</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Order</th>
+<th style="text-align: left;">NFE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">joint parallel</td>
+<td style="text-align: left;">all tokens denoised together over N
+steps</td>
+<td style="text-align: left;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">block-AR</td>
+<td style="text-align: left;">for h = 0…H: denoise block h over N steps
+given the generated past, then decision h in one call</td>
+<td style="text-align: left;">(H + 1) N + H</td>
+</tr>
+<tr>
+<td style="text-align: left;">causal interleaved</td>
+<td style="text-align: left;">a pyramid schedule; earlier tokens are
+always less noisy (block b lags by b × offset steps; decision h follows
+block h + 1)</td>
+<td style="text-align: left;">N + H × offset (corrected 2026-11-23: H +
+1 blocks have H lags)</td>
+</tr>
+<tr>
+<td style="text-align: left;">decisions-first cascade</td>
+<td style="text-align: left;">all decisions over N steps with motion
+fully noised, then all motion over N steps given the clean
+decisions</td>
+<td style="text-align: left;">2N</td>
+</tr>
+<tr>
+<td style="text-align: left;">oracle versions</td>
+<td style="text-align: left;">each sampler with the mean or sampling
+oracle, or a ladder rung (§5.3), in place of the network</td>
+<td style="text-align: left;">as above</td>
+</tr>
+<tr>
+<td style="text-align: left;">mixed-source (E3b)</td>
+<td style="text-align: left;">block-AR in which the history blocks come
+from one denoiser (sampling oracle, mean oracle or network) and the
+decision and next-block steps from another</td>
+<td style="text-align: left;">as block-AR</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The block-AR decision step uses one call
+(correction).</strong> The decision is one binary absorbing token. Its
+context, the generated past, is fixed, and nothing else is being
+denoised. So every call returns the same probability, and the final draw
+is exactly a Bernoulli with that probability, however many steps are
+used. One call is exact; the earlier formula&#39;s H × N_D overstated
+block-AR&#39;s cost.</li>
+<li><strong>Context arms (E3).</strong> Block-AR and causal samplers can
+report their generated past in the ways listed in §7.2 (arms A0–A9).
+Only the reported level differs between A0, A1, A3, A7 and A9; A2 also
+adds real noise.</li>
+<li><strong>Final projection (from C, report §6.5).</strong> Every
+sampler can end with one extra network call that treats the finished
+sample as noisy at a stated level t_proj and keeps the network&#39;s
+estimate. t_proj is tuned on the holdout split. Its effect is judged on
+spread, boundary continuity and decision calibration together, never on
+one metric alone: being a posterior-mean step, it may shrink spread
+(E6-D).</li>
+<li><strong>Cost (DD6).</strong> Comparisons run at matched NFE and are
+timed on one GPU type, over a budget sweep. Block-AR is about H + 1
+times costlier per step.</li>
+</ul>
+<hr />
+<h2 id="5-oracles-and-gate-dd1">5. Oracles and gate (DD1)</h2>
+<p>The target is a finite mixture over decision sequences, so an exact
+oracle is tractable at small H.</p>
+<h3 id="51-exact-posterior-with-per-token-noise-levels">5.1 Exact
+posterior with per-token noise levels</h3>
+<p>The oracle must accept <strong>a separate noise level for every block
+and every decision token</strong>. Block-AR, causal and E3 samplers all
+need this. For a noisy state, with masked decisions summed over:</p>
+<ul>
+<li><strong>Posterior given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.</strong>
+For each sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+consistent with the unmasked decisions, the Gaussian prior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>d</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu_d, \Sigma_d)</annotation></semantics></math>
+and the Gaussian observation give a Gaussian posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msub><mi>S</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(m_d, S_d)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>,
+with evidence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>d</mi></msub><annotation encoding="application/x-tex">Z_d</annotation></semantics></math>.
+Each block is observed as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mi>x</mi><mo>+</mo><msub><mi>σ</mi><mi>i</mi></msub><mi>ε</mi></mrow><annotation encoding="application/x-tex">\alpha_i x + \sigma_i \varepsilon</annotation></semantics></math>
+at its own level; a block at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>
+carries no information. This is still conjugate.</li>
+<li><strong>Decision-rule tilt.</strong> Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>h</mi></msub><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>±</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>h</mi></msub><mo>⋅</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msub><mi>c</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\prod_h \Phi(\pm(a_h \cdot x_0 - c_h)/\tau)</annotation></semantics></math>
+tilts that posterior. Its normaliser is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>-dimensional
+normal probability in the projected variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>h</mi></msub><mo>⋅</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">a_h \cdot x_0</annotation></semantics></math>.</li>
+<li><strong>Mean oracle.</strong> Mixture weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>d</mi></msub><mo>∝</mo><msub><mi>Z</mi><mi>d</mi></msub><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">that probability</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_d \propto Z_d \cdot (\text{that probability})</annotation></semantics></math>,
+combined with tilted means. The tilted mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>d</mi></msub><mo>+</mo><msub><mi>S</mi><mi>d</mi></msub><msup><mi>A</mi><mi>⊤</mi></msup><msub><mi>∇</mi><mi>u</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_d + S_d A^\top \nabla_u \log P(u)</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>A</mi><msub><mi>m</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">u = A m_d</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+stacks the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>h</mi></msub><annotation encoding="application/x-tex">a_h</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>1</mn><mtext mathvariant="normal">–</mtext><mn>2</mn></mrow><annotation encoding="application/x-tex">H = 1\text{–}2</annotation></semantics></math>
+this is closed form or 2D quadrature. For a masked decision token the
+mean oracle returns that token&#39;s exact marginal probability, which is
+what a network&#39;s decision head learns. So parallel unmasking of several
+decision tokens with the mean oracle has the factorisation error of
+A.</li>
+<li><strong>Sampling oracle.</strong> Draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∝</mo><msub><mi>w</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">d \propto w_d</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+from the tilted Gaussian by rejection: propose from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msub><mi>S</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(m_d, S_d)</annotation></semantics></math>
+and accept with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\prod \Phi</annotation></semantics></math>.
+This is exact. The drawn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+is used for the decision tokens too, so the step is a coupled draw.</li>
+</ul>
+<h3 id="52-decision-readout-given-a-noisy-past-closed-form">5.2 Decision
+readout given a noisy past (closed form)</h3>
+<p>In the block-AR decision step every earlier decision is known, so
+only the prefix of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+matters. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>e</mi><mi>h</mi></msub><mo>⋅</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">s = e_h \cdot \bar{x}_h</annotation></semantics></math>,
+with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>s</mi></msub><annotation encoding="application/x-tex">m_s</annotation></semantics></math>
+and variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>s</mi></msub><annotation encoding="application/x-tex">v_s</annotation></semantics></math>
+under the Gaussian posterior of the past given its noisy observation. If
+earlier decision factors are ignored:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mtext mathvariant="normal">noisy past</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>m</mi><mi>s</mi></msub><mo>−</mo><msub><mi>c</mi><mi>h</mi></msub></mrow><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mi>v</mi><mi>s</mi></msub></mrow></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P(D_h = 1 \mid \text{noisy past}) = \Phi\!\left(\frac{m_s - c_h}{\sqrt{\tau^2 + v_s}}\right).</annotation></semantics></math></p>
+<p>With the earlier decision factors it becomes a ratio of
+low-dimensional normal probabilities (the machinery of §5.1). Uses:</p>
+<ul>
+<li>the E3a oracle readout at any reported
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mtext mathvariant="normal">ctx</mtext></msub><annotation encoding="application/x-tex">t_{\text{ctx}}</annotation></semantics></math>;</li>
+<li>the A3 and A7 calculations;</li>
+<li>the metric G1 (§6).</li>
+</ul>
+<p>It also shows the mechanism: reporting noise with variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+widens the probit from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><mi>v</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\tau^2 + v}</annotation></semantics></math>.</p>
+<h3 id="53-oracle-ladder-a-22-design-plus-the-exact-sampler-72-e1a">5.3
+Oracle ladder: a 2×2 design plus the exact sampler (§7.2, E1a)</h3>
+<p>The reverse step is given more of the true posterior, one piece at a
+time. All rungs use the same branch weights, means and covariances as
+§5.1.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Blend branches (one Gaussian for the whole
+mixture)</th>
+<th style="text-align: left;">Pick a branch (draw d by its weight)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mean only</strong></td>
+<td style="text-align: left;"><strong>B0</strong>: posterior mean, i.e.
+the mean oracle (what an MSE network learns)</td>
+<td style="text-align: left;"><strong>B2</strong>: that branch&#39;s tilted
+mean</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mean and covariance</strong></td>
+<td style="text-align: left;"><strong>B1</strong>: x₀ drawn from
+N(mixture mean, mixture covariance) (Analytic-DPM line)</td>
+<td style="text-align: left;"><strong>B2c</strong> (new): x₀ drawn from
+N(branch tilted mean, branch tilted covariance)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exact</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>B3</strong>: tilted-branch draw,
+i.e. the sampling oracle</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Discrete update.</strong> B0 and B1 unmask decision tokens
+from their per-token marginals, as a network would. B2, B2c and B3 use
+the drawn branch d for the decision tokens, so they are coupled kernels.
+A control <strong>B2c-f</strong> uses the branch-drawn motion but
+per-token marginals for the decisions. It separates the gain from
+coupling the discrete update from the gain from picking the branch in
+the motion.</li>
+<li><strong>What each contrast measures:</strong>
+<ul>
+<li>B0 → B1: what a correct second moment restores;</li>
+<li>B0 → B2: what not blending branches restores;</li>
+<li>B2 → B2c: the within-branch spread;</li>
+<li>B2c → B3: only the non-Gaussianity of the probit tilt.</li>
+</ul></li>
+<li><strong>What it decides.</strong> If B2c ≈ B3, a Gaussian-mixture
+reverse kernel with one component per decision branch is enough for D
+(thesis direction: mixture kernels). If B1 is already close to B3, a
+covariance correction is enough (the cheaper direction).</li>
+<li><strong>Cost.</strong> All rungs reuse quantities the oracle already
+computes. Tilted covariances are estimated from posterior draws where
+the closed form is awkward.</li>
+</ul>
+<h3 id="54-larger-horizons">5.4 Larger horizons</h3>
+<p>At H = 4 and 8 there are 16 or 256 sequences. The H-dimensional
+probabilities are estimated by Monte Carlo in the H projected
+dimensions. That is exact up to a stated Monte Carlo error, which is
+reported, and far better than a bank oracle in 96–288 dimensions.</p>
+<h3 id="55-gate-g0-d-before-training">5.5 Gate G0-D (before
+training)</h3>
+<ul>
+<li><strong>Main gate.</strong> The sampling oracle through the
+unchanged sampler code reproduces the reference within floors, for every
+sampler and N, on the primary metrics of §6 (both groups), on three
+evaluation seeds. Pass rule (amended 2026-11-23): at most 10% of the
+per-seed tests above q95 (soft), and no seed-averaged deviation above c
+× q95 (hard), where c is the 95% quantile of the largest seed-averaged
+ratio over 200 null gates of exact law draws (a max-statistic
+correction; it uses no oracle output and is fixed before the gate is
+read). The original rule (no value above 1.5 × q95) fails exact samplers
+by chance with about 1,500 tests; it is still reported.</li>
+<li><strong>Ladder and readout checks (new).</strong> Each must pass to
+Monte Carlo precision before any ladder or E3 result is read:
+<ol type="1">
+<li>Under an intervention do(d), the motion law is exactly N(μ_d, Σ_d).
+Rung B1 must reproduce its mean and covariance at every N, including N =
+1. With a Gaussian target, x₀ drawn from the exact posterior followed by
+the q-posterior step is an exact draw.</li>
+<li>Under do(d), rung B0 must match the closed-form covariance recursion
+of the mean step: the matrix version of the scalar check in §1, which
+gives 0.436 at N = 4 for a unit Gaussian.</li>
+<li>The closed-form readout of §5.2 must match Monte Carlo over the
+posterior, with and without earlier decision factors.</li>
+<li>The per-token-noise posterior must equal the single-t posterior when
+all levels are equal.</li>
+</ol></li>
+</ul>
+<hr />
+<h2 id="6-metrics">6. Metrics</h2>
+<p>All metrics are two-sided against the reference. Each has floors from
+200 independent 5,000-row draws per setting (DD8), computed for every
+setting used (core, h4, h8, null, τ = 0.05 / 0.1 / 0.5, and σ_f if E7-D
+runs). Differences between multi-seed means are judged with seed SEs.
+Because the law is known, most metrics are exact likelihood checks
+rather than sample-to-sample distances.</p>
+<p><strong>Why two groups (correction).</strong> A sampler can be
+consistent with its own generated past and still produce the wrong
+distribution. Scoring decisions against the law&#39;s probability <em>given
+the full generated past</em> rewards reading that past as exact, so it
+cannot judge E3-D. It measures the same thing validity measured in C,
+where a non-zero reported level cost 3.3 points of validity and improved
+the topology distribution. The two groups are reported side by side, and
+every E3 arm is read as a trade-off between them.</p>
+<h3 id="61-group-l-per-row-consistency">6.1 Group L: per-row
+consistency</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>L1 Decision
+consistency</strong></td>
+<td style="text-align: left;">The law&#39;s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mrow><mtext mathvariant="normal">full generated past, including block </mtext><mspace width="0.333em"></mspace></mrow><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D_h = 1 \mid \text{full generated past, including block } h)</annotation></semantics></math>,
+via <code>decision_log_likelihood</code>. Reliability of generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>
+against it, in equal-count bins, per event and per previous outcome</td>
+<td style="text-align: left;">Primary in group L. The D analogue of C&#39;s
+validity: is each decision consistent with the motion it follows?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L2 Motion–decision
+agreement</strong></td>
+<td style="text-align: left;">The exact motion-only posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(D_h \mid X_{\text{gen}})</annotation></semantics></math>
+against the generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>;
+the share of rows where the motion says the other outcome with
+probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">&gt; 0.9</annotation></semantics></math></td>
+<td style="text-align: left;">Error B: &quot;moves as if loaded, but D says
+failed&quot;</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L3 Boundary
+continuity</strong></td>
+<td style="text-align: left;">The exact conditional log-density of the
+first 3 steps of block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h + 1</annotation></semantics></math>
+given the generated past, against the reference distribution of the same
+quantity</td>
+<td style="text-align: left;">The history
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+motion channel (§2.3)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-group-g-whole-dataset-fidelity">6.2 Group G: whole-dataset
+fidelity</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>G1 Decision calibration given the
+earlier past</strong> (new)</td>
+<td style="text-align: left;">For each generated row and event
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>:
+the law&#39;s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mrow><mtext mathvariant="normal">generated past before block </mtext><mspace width="0.333em"></mspace></mrow><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D_h = 1 \mid \text{generated past before block } h)</annotation></semantics></math>,
+which integrates over block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(Gaussian given that past, §5.2). Reliability of generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>
+against it, in equal-count bins, per event and per previous outcome; a
+scalar calibration error over the bins. For learned block-AR the
+network&#39;s probability can replace the drawn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>
+within a bin to reduce variance</td>
+<td style="text-align: left;"><strong>Primary for E3-D.</strong> It
+scores the combined &quot;generate block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+then decide&quot; step against the law. It is exactly the quantity a reported
+context level can correct (§8.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G2 Decision rates and
+sequences</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D_h = 1)</annotation></semantics></math>
+per event and per previous outcome; TV over the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>H</mi></msup><annotation encoding="application/x-tex">2^H</annotation></semantics></math>
+sequences</td>
+<td style="text-align: left;">Joint decision structure; the analogue of
+B&#39;s whole-vector agreement</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G3 Joint log-density</strong></td>
+<td style="text-align: left;">The exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log p(x, d)</annotation></semantics></math>
+of each generated row against the reference distribution: its mean, the
+share below the reference&#39;s 0.1% quantile
+(<strong>out-of-support</strong>), and the share above the 99.9%
+quantile (<strong>too typical</strong>)</td>
+<td style="text-align: left;">Dispersion: a mean above the reference
+means motion too concentrated (W4). Out-of-support picks up blended or
+broken motion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G3_oos_e Per-event
+out-of-support</strong> (new 2026-11-23)</td>
+<td style="text-align: left;">The share of generated rows whose block
+after decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+has excess Mahalanobis distance (I3) under the law&#39;s conditional above
+the reference&#39;s 99.9% quantile</td>
+<td style="text-align: left;">With G3 out-of-support, the primary W4
+readout; localises blending to an event</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G4 Branch averaging</strong></td>
+<td style="text-align: left;">The share of generated rows whose
+motion-only posterior is ambiguous (0.2–0.8), against the reference
+(0.0% in core). Secondary form: spec §9.4&#39;s kinematic summary outside
+both branch-conditional central 99% ranges</td>
+<td style="text-align: left;">Reported without a verdict (amended
+2026-11-23). It calls even the noise-free midpoint of two branch means
+decisively (2.7% ambiguous), because the branch covariances differ; the
+kinematic form flags 0% because the branch ranges overlap. G3
+out-of-support catches 84% of the same rows</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G5 Conditional dispersion
+ratio</strong></td>
+<td style="text-align: left;">Per branch, generated over reference
+variance of per-step velocity innovations, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mi mathvariant="normal">Cov</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr} \operatorname{Cov}</annotation></semantics></math>
+of block features given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">past</mtext><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\text{past}, D)</annotation></semantics></math></td>
+<td style="text-align: left;">W4/W5 at the fine scale</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G6 Motion
+readability</strong></td>
+<td style="text-align: left;">Motion-only decision accuracy on generated
+rows, clean and after adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\sigma = 0.5</annotation></semantics></math>,
+against the reference (1.000; 0.990 / 0.963)</td>
+<td style="text-align: left;">Whether generated motion commits to its
+branch</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G7 Interventional
+response</strong></td>
+<td style="text-align: left;">Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>
+by force (<code>forced_decisions</code>) or continue from a fixed past
+(<code>past=</code>), generate the rest, and compare with the law under
+the same intervention</td>
+<td style="text-align: left;">The causal effect of a decision (replaces
+CAR)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-group-i-interface-diagnostics-new">6.3 Group I: interface
+diagnostics (new)</h3>
+<p>These describe <em>how</em> the generated history is wrong. The E3
+rule and the E3 predictions are built on them.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>I1
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><annotation encoding="application/x-tex">\text{DR}_s</annotation></semantics></math>,
+dispersion ratio along the decision axis</strong></td>
+<td style="text-align: left;">Mean over rows of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mtext mathvariant="normal">gen</mtext></msub><mo>−</mo><msub><mi>μ</mi><mi>s</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(s_{\text{gen}} - \mu_s)^2</annotation></semantics></math>
+divided by the mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>s</mi></msub><annotation encoding="application/x-tex">v_s</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\mu_s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>s</mi></msub><annotation encoding="application/x-tex">v_s</annotation></semantics></math>
+are the law&#39;s mean and variance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>h</mi></msub><annotation encoding="application/x-tex">s_h</annotation></semantics></math>
+given the generated past before block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Below 1: under-dispersed history; above 1: over-dispersed history or
+bias</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>I2
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">DR</mtext><mi>v</mi></msub><annotation encoding="application/x-tex">\text{DR}_v</annotation></semantics></math>,
+boundary-velocity dispersion ratio</strong></td>
+<td style="text-align: left;">The same for the velocity implied by the
+last two positions of block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(trace over the two axes)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>I3 Excess
+Mahalanobis</strong></td>
+<td style="text-align: left;">Per generated block,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msup><mi mathvariant="normal">Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mtext mathvariant="normal">dim</mtext></mrow><annotation encoding="application/x-tex">(x - \mu)^\top \Sigma^{-1} (x - \mu) / \text{dim}</annotation></semantics></math>
+under the law&#39;s conditional given the generated past, against the
+reference distribution (mean about 1). It is the per-row input of arm
+A3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-always-reported-and-exploratory">6.4 Always reported, and
+exploratory</h3>
+<ul>
+<li><strong>Horizon drift:</strong> every metric by event index h.</li>
+<li><strong>Cost:</strong> NFE and wall-clock per 1,000 rows.</li>
+<li><strong>Exploratory X1, trajectory-variance detector</strong>
+(Aithal et al., NeurIPS 2024): the variance of x̂₀ over the last reverse
+steps, scored by AUROC against rows flagged by G3 (out-of-support) or
+G4.</li>
+<li><strong>Exploratory X2, CAR</strong> (spec §9.4).</li>
+<li><strong>Exploratory X3, low-noise precision probe</strong> (E6-D):
+one network call on true reference trajectories at small t. The residual
+error is compared with the mean oracle&#39;s residual at the same t, which
+is the Bayes error.</li>
+</ul>
+<p>Reliability tables use equal-count bins: at τ = 0.05 few rows are
+ambiguous, so equal-width bins would be nearly empty.</p>
+<hr />
+<h2 id="7-experiments">7. Experiments</h2>
+<p>Each experiment changes one thing. Seeds: 3 training × 3 evaluation
+for every headline result, including the oracles (DD7). Experiments
+marked <em>oracle</em> need no training.</p>
+<h3 id="71-overview">7.1 Overview</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Compute (estimate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>E0-D</strong></td>
+<td style="text-align: left;">Is the infrastructure sound, and how large
+should the model and budget be?</td>
+<td style="text-align: left;">Oracles, floors, gate, splits, profile,
+pilot</td>
+<td style="text-align: left;">1–2 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E0-S</strong></td>
+<td style="text-align: left;">How strongly does each downstream step
+depend on errors in the generated history?</td>
+<td style="text-align: left;"><em>oracle</em>, exact calculation</td>
+<td style="text-align: left;">CPU minutes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E1a</strong></td>
+<td style="text-align: left;">Does the mean step blend futures, and
+which ladder rung removes the blend?</td>
+<td style="text-align: left;"><em>oracle</em></td>
+<td style="text-align: left;">&lt; 0.3 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E1-D</strong></td>
+<td style="text-align: left;">Does the learned model add error beyond
+the mean oracle?</td>
+<td style="text-align: left;">training (core, τ = 0.25)</td>
+<td style="text-align: left;">~2 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2a</strong></td>
+<td style="text-align: left;">Which sampler order wins at matched NFE,
+under perfect averages?</td>
+<td style="text-align: left;"><em>oracle</em></td>
+<td style="text-align: left;">&lt; 0.3 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2-D</strong></td>
+<td style="text-align: left;">Joint, block-AR, causal and
+decisions-first at matched cost over the horizon</td>
+<td style="text-align: left;">training (h4, h8)</td>
+<td style="text-align: left;">~3 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E3a</strong></td>
+<td style="text-align: left;">When and how much does a reported context
+level help, under exact denoisers?</td>
+<td style="text-align: left;"><em>oracle</em></td>
+<td style="text-align: left;">&lt; 0.3 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E3b</strong></td>
+<td style="text-align: left;">The same for learned models, with all
+context arms</td>
+<td style="text-align: left;">training (τ = 0.05) + sampling</td>
+<td style="text-align: left;">~1.5 + ~1 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E4-D</strong></td>
+<td style="text-align: left;">What does supporting the AR and causal
+conditionals cost the joint sampler?</td>
+<td style="text-align: left;">training</td>
+<td style="text-align: left;">~1.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E5-D</strong></td>
+<td style="text-align: left;">Is decision uncertainty kept as decisions
+get sharper or more ambiguous?</td>
+<td style="text-align: left;">training (τ = 0.1, 0.5)</td>
+<td style="text-align: left;">~2 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E6-D</strong></td>
+<td style="text-align: left;">Does final-step refinement help, and at
+what spread cost?</td>
+<td style="text-align: left;">sampling</td>
+<td style="text-align: left;">&lt; 0.3 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Null</strong></td>
+<td style="text-align: left;">Does the model invent a dependence of
+motion on past decisions?</td>
+<td style="text-align: left;">training (κ_feed = 0)</td>
+<td style="text-align: left;">~0.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>E7-D</em> (contingent)</td>
+<td style="text-align: left;">Does the history → motion channel produce
+a C-like effect when process noise is small?</td>
+<td style="text-align: left;">training (σ_f = 0.025)</td>
+<td style="text-align: left;">~1.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>E8-D</em> (optional)</td>
+<td style="text-align: left;">Does the decision loss weight move
+decision calibration or motion precision?</td>
+<td style="text-align: left;">training, exploratory</td>
+<td style="text-align: left;">~1 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>A5</em> (contingent)</td>
+<td style="text-align: left;">Can a model without noise-time input infer
+how noisy its context is?</td>
+<td style="text-align: left;">training</td>
+<td style="text-align: left;">~0.5 GPU-h</td>
+</tr>
+</tbody>
+</table>
+<p>Compute is scaled from C: a 1.9M-parameter model trained 100k steps
+in about 25 minutes on an A100. D sequences are 50–152 tokens against
+C&#39;s 15, so the E0-D profile sets the real budget before E1-D is
+submitted. The total is in §7.3.</p>
+<h3 id="72-designs">7.2 Designs</h3>
+<p><strong>E0-D: infrastructure.</strong></p>
+<ul>
+<li>Code the oracles of §5, including per-token noise levels, the
+closed-form readout and the ladder.</li>
+<li>Code the metrics of §6 and the samplers of §4.</li>
+<li>Generate the large reference and holdout splits (200k + 200k) for
+every setting used: core, h4, h8, null, τ = 0.05, 0.1, 0.5, and σ_f =
+0.025 only if E7-D is triggered. Re-run the generator audit for each new
+setting (ambiguity share, calibration, encoding audit).</li>
+<li>Compute floors for every setting and metric (DD8).</li>
+<li>Run gate G0-D including the four ladder and readout checks
+(§5.5).</li>
+<li>Run a 1,000-step GPU profile and a 30k-step learning-curve pilot
+judged on sample metrics.</li>
+</ul>
+<p><strong>E0-S: interface sensitivity (oracle, new).</strong> From the
+exact law, for each setting:</p>
+<ul>
+<li><strong>Gains.</strong> The gain of the next decision&#39;s probit
+argument, and of the next block&#39;s conditional mean path, with respect to
+small errors in the generated history: the last position, the last two
+positions jointly, and the whole block. This refines the motion-only
+figures of §2.3 under the full law, including mass and kick
+feedback.</li>
+<li><strong>Missing variance.</strong> The variance a mean-step history
+loses along s and along the boundary velocity at N = 4, 8, 16, 32. These
+are the DR_s and DR_v of the mean oracle, computed in closed form under
+do(d) and checked by sampling under the tilt.</li>
+<li><strong>Rule levels.</strong> The levels the no-tuning rule (§8.2)
+would ask for, converted to t_ctx with the per-axis scaling. Confirm
+they sit inside the training range [0.005, 0.2] (§3.1).</li>
+</ul>
+<p>The output is a table that turns the E3 predictions into numbers
+before E3a is run.</p>
+<p><strong>E1a: averaging futures and the oracle ladder
+(oracle).</strong></p>
+<ul>
+<li>Core setting.</li>
+<li>All samplers with rungs B0, B1, B2, B2c, B2c-f and B3, at N ∈ {1, 2,
+4, 8, 16, 32, 64}.</li>
+<li>Read on G3 (mean, out-of-support, too typical), G4, G5, G2 and
+L1.</li>
+<li>Also run on τ = 0.05 and 0.5, because branch averaging should depend
+on how ambiguous the decisions are.</li>
+</ul>
+<p><strong>E1-D: learned against oracles.</strong></p>
+<ul>
+<li>Core setting.</li>
+<li>Joint, block-AR and causal samplers, N ∈ {1, …, 64}.</li>
+<li>Raw and EMA weights, 3 training seeds.</li>
+<li>Every metric against B0 (mean oracle) and B3 (sampling oracle) at
+matched N.</li>
+<li>Includes X1 (trajectory-variance detector) on the same samples.</li>
+</ul>
+<p><strong>E2a: order map under perfect averages (oracle).</strong></p>
+<ul>
+<li>Mean oracle (B0) in joint, block-AR, causal and decisions-first
+samplers.</li>
+<li>Matched NFE ∈ {4, 8, 16, 32, 64, 128}; τ ∈ {0.05, 0.1, 0.25} at H =
+2 and H ∈ {2, 4, 8} at τ = 0.25 (a cross, amended 2026-11-23: τ variants
+exist only at H = 2). H = 8 uses 1,000 rows; H ≥ 4 uses 256 QMC
+points.</li>
+<li>Read on G1, G2, G3, G4 and horizon drift.</li>
+<li>In C, the crossover between parallel and graph-first sampling was
+already visible with the mean oracle, so this map gives an order
+prediction before any training.</li>
+</ul>
+<p><strong>E2-D: matched cost over the horizon.</strong></p>
+<ul>
+<li>H ∈ {2, 4, 8} on the E1-D recipe.</li>
+<li>Joint, block-AR (A0 and the E3b-selected level), causal and
+decisions-first, at matched NFE and wall-clock.</li>
+<li>Error by event index; interventional response (G7).</li>
+<li><strong>Exploratory extension E2c:</strong> roll the core (H = 2)
+block-AR model out to 4 and 8 events with a sliding window, if the
+rotary time encoding allows. Compare with the h4 and h8 models: does
+drift appear beyond the trained horizon?</li>
+<li><strong>Exploratory extension E2d, decision remasking:</strong> in
+the joint and causal samplers, let a committed decision token be masked
+again and re-predicted at later steps, with a small remasking
+probability, ReMDM-style (holdout-tuned). This is the discrete-side
+alternative to reporting a context level: revise a decision instead of
+conditioning on it with a stated confidence. FlowMol3
+(arXiv:2508.12629), a joint molecule generator, reports that remasking
+clearly improves sample quality. Read on L1, G1 and G2 at matched NFE.
+It is supported by the existing regimes (a masked decision with partly
+or fully clean motion); no new training.</li>
+</ul>
+<p><strong>E3a: context level under exact denoisers (oracle,
+new).</strong></p>
+<ul>
+<li><strong>Samplers:</strong> block-AR and causal, with the mean oracle
+at N ∈ {4, 8, 16, 32} and with the sampling oracle.</li>
+<li><strong>Settings:</strong> τ ∈ {0.05, 0.1, 0.25} at H = 2; H = 4 at
+τ = 0.25; and one interaction cell, H = 4 at τ = 0.05 (setting
+<code>h4_tau0.05</code>, amended 2026-11-23), with a reduced grid: B0 at
+N ∈ {4, 8, 16} and B3, arms A0, A1 at {0.02, 0.05, 0.1, 0.15, 0.2} and
+A7. H ≥ 4 uses 256 QMC points.</li>
+<li><strong>Arms:</strong>
+<ul>
+<li>A0;</li>
+<li>A1 on the grid t_ctx ∈ {0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075,
+0.1, 0.15, 0.2};</li>
+<li>A2 on the same grid;</li>
+<li>A7 (the rule);</li>
+<li>A9 (separate levels for the decision step and the motion step).</li>
+</ul></li>
+<li>The oracle&#39;s decision readout at a reported level is the closed form
+of §5.2.</li>
+<li><strong>Read on both metric groups,</strong> plus I1–I3.</li>
+<li>This tells us whether the effect exists in D&#39;s law and on which
+metrics, before any learned model. It also tests the derivation of §8.2.
+With the sampling oracle the history is exactly distributed, so every
+reported level above 0 should hurt.</li>
+</ul>
+<p><strong>E3b: context level for learned models, all arms.</strong></p>
+<ul>
+<li>Models: the E1-D models (τ = 0.25), the E5-D τ = 0.1 models, and
+three new τ = 0.05 models.</li>
+<li>Block-AR and causal samplers at N ∈ {8, 16, 32}.</li>
+<li>History source:
+<ul>
+<li>learned (the main design);</li>
+<li>sampling oracle (mixed-source sampler, §4);</li>
+<li>mean oracle at N = 8 (mixed-source).</li>
+</ul></li>
+<li>The arms, all at sampling time on the same models unless
+stated:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arm</th>
+<th style="text-align: left;">What the sampler does with its generated
+past</th>
+<th style="text-align: left;">Idea it stands for</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A0</td>
+<td style="text-align: left;">Reports it as exact (t_ctx = 0)</td>
+<td style="text-align: left;">The default</td>
+<td style="text-align: left;">primary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">Reports a fixed level tuned on the holdout
+split; input unchanged</td>
+<td style="text-align: left;">Shifted timestep; C&#39;s fix</td>
+<td style="text-align: left;">primary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A7</td>
+<td style="text-align: left;">Reports the level given by the no-tuning
+rule (§8.2), from the measured DR_s (or DR_v) on the holdout split</td>
+<td style="text-align: left;">A principled level from the measured
+error</td>
+<td style="text-align: left;">primary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">Adds real noise at a level and reports it
+(holdout-tuned)</td>
+<td style="text-align: left;">Conditioning augmentation in cascaded
+diffusion</td>
+<td style="text-align: left;">secondary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">Reports a per-row level from the block&#39;s
+excess Mahalanobis (I3) under the exact law</td>
+<td style="text-align: left;">Upper bound on a learned noise-level
+estimator</td>
+<td style="text-align: left;">secondary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A4</td>
+<td style="text-align: left;">A1, then one final-projection call on the
+motion</td>
+<td style="text-align: left;">Calibrate, then project</td>
+<td style="text-align: left;">secondary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A9</td>
+<td style="text-align: left;">Separate tuned levels for the decision
+step and the motion step</td>
+<td style="text-align: left;">The two channels of §2.3 may need
+different levels</td>
+<td style="text-align: left;">secondary</td>
+</tr>
+<tr>
+<td style="text-align: left;">A6</td>
+<td style="text-align: left;">Fractional history guidance: combines the
+outputs at t_ctx = 0 and at t_ctx = t₁ with a weight w
+(holdout-tuned)</td>
+<td style="text-align: left;">History guidance (DFoT, ICML 2025)</td>
+<td style="text-align: left;">exploratory; only if A1 shows a clear
+trade-off between groups L and G</td>
+</tr>
+<tr>
+<td style="text-align: left;">A8</td>
+<td style="text-align: left;">History annealing: the reported level
+starts at 0.2 and falls to the A1 level over the current block&#39;s reverse
+steps</td>
+<td style="text-align: left;">History-annealed planning (Diffusion
+Forcing Planner)</td>
+<td style="text-align: left;">exploratory</td>
+</tr>
+<tr>
+<td style="text-align: left;">A5</td>
+<td style="text-align: left;">A model trained without any noise-time
+input</td>
+<td style="text-align: left;">Noise-unconditional denoising (Equilibrium
+Forcing)</td>
+<td style="text-align: left;">contingent training run, only if A0–A1
+show an effect</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tuning rule for A1, A2, A6 and A9 (fixed now,
+DD10).</strong> On the holdout split, block-AR at N = 16, choose the
+level with the lowest G1 calibration error; ties go to the smaller
+level. Report it once on the reference, at every N, without re-tuning
+per N.</li>
+<li><strong>A7 rule.</strong> v_ctx = max(0, (1 − DR_s) · v̄_s), with
+DR_s and v̄_s measured on the holdout split at the same N. Convert to
+t_ctx with the per-axis scaling. For the motion step, use DR_v.</li>
+<li><strong>A3 cost.</strong> Cheap only because D&#39;s law is exact: given
+the generated past and decisions, the next block&#39;s law is Gaussian.</li>
+</ul>
+<p><strong>E4-D: support cost.</strong> A joint-only mixture against the
+full mixture, 3 seeds each; joint parallel sampler, all metrics.</p>
+<p><strong>E5-D: decision sharpness.</strong> τ ∈ {0.1, 0.25, 0.5} (τ =
+0.05 comes from E3b), core recipe otherwise. Read G1, G2, L1 and G4 by
+τ, against B0 and B3 run on the same τ.</p>
+<p><strong>E6-D: final-step refinement (P5).</strong></p>
+<ul>
+<li><strong>Variants:</strong> none; one call at t_proj, tuned on the
+holdout split; and re-noise to t_r and refine over k = 4 steps (C: this
+hurt).</li>
+<li><strong>Samplers and models:</strong> every sampler at N ∈ {16, 64},
+E1-D models.</li>
+<li><strong>Read:</strong> G3 (too typical), G5 (spread cost), L3, I3
+and L1.</li>
+<li><strong>Includes X3,</strong> the low-noise precision probe on true
+trajectories at t ∈ {1/64, 1/32, 0.05}. It shows how close the network&#39;s
+low-noise accuracy is to the Bayes error, which C found to be the larger
+part of its precision gap.</li>
+</ul>
+<p><strong>Null control.</strong> κ_feed = 0 on the E1-D recipe, 1 seed.
+Predictions are stated on the motion <em>after</em> each decision (§2.2
+item 4).</p>
+<p><strong>E7-D: process-noise dial (contingent).</strong> It runs if
+E0-S and E1-D show that the history → motion channel matters.
+Pre-registered trigger: the learned block-AR&#39;s L3 below the reference&#39;s
+5th percentile in more than 2× the reference share, or DR_v outside
+[0.8, 1.25], at N = 16. Design: σ_f = 0.025 (core 0.05), τ = 0.25, 3
+seeds, block-AR arms A0, A1 and A9.</p>
+<p><strong>E8-D: decision loss weight (optional, exploratory).</strong>
+λ_D ∈ {0.3, 3}, 1 seed each. Read L1, G1 and G5. C&#39;s analogue moved
+geometric precision, not dispersion.</p>
+<h3 id="73-compute">7.3 Compute</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">GPU-h (estimate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E0-D (+ E0-S on CPU)</td>
+<td style="text-align: left;">1–2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oracle experiments E1a, E2a, E3a</td>
+<td style="text-align: left;">&lt; 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1-D, E2-D, E3b (τ = 0.05 training +
+sampling), E4-D, E5-D, E6-D, null</td>
+<td style="text-align: left;">about 11.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Core total</strong></td>
+<td style="text-align: left;"><strong>about 13.5–14.5</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Contingent and optional: A5, E7-D,
+E8-D</td>
+<td style="text-align: left;">up to 3 more</td>
+</tr>
+</tbody>
+</table>
+<p>Floors and the generator run on CPU (about 420k rows per second per
+thread at H = 2). The E0-D profile replaces these estimates before E1-D
+is submitted (O4).</p>
+<p><strong>Amended 2026-11-23 (measured,
+<code>outputs/dataset_d/e0/budget_estimate.json</code>).</strong> The
+oracles run float64 linear algebra on the CPU, so the oracle rows above
+are CPU jobs on a CPU partition, not GPU-hours. From local timings (one
+2-thread process): phase e0 (splits, floors, gate with a 200-trial null
+calibration) about 1–2 CPU-h; oracle experiments about 42 CPU-h at 1,024
+QMC points, dominated by H = 4 E3a and H = 8 E2a. These are upper bounds
+now that H ≥ 4 runs use 256 QMC points. Heavy tasks are split into array
+shards of at most about 3.2 h. All compute runs on the cluster.</p>
+<h3 id="74-phase-order-and-pre-registration-points">7.4 Phase order and
+pre-registration points</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Written in the log before it starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">E0-D code, splits, floors, gate G0-D with
+the ladder checks</td>
+<td style="text-align: left;">Gate pass rules (as above)</td>
+</tr>
+<tr>
+<td style="text-align: left;">0b</td>
+<td style="text-align: left;">E0-S, then E1a, E2a, E3a (oracle
+only)</td>
+<td style="text-align: left;">Predictions P-a to P-d (§8.2) and the
+E1a/E2a predictions. These are derivation checks; oracle results may
+then inform the learned predictions, because DD9 concerns model
+data</td>
+</tr>
+<tr>
+<td style="text-align: left;">0c</td>
+<td style="text-align: left;">GPU profile and 30k pilot; budget approval
+(O4)</td>
+<td style="text-align: left;">Step budget rule</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">E1-D training and evaluation; E6-D;
+null</td>
+<td style="text-align: left;">H1, H2 with numbers; E6-D and null
+predictions</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">E5-D and τ = 0.05 training; E3b</td>
+<td style="text-align: left;">H3 with numbers from E0-S and E3a; the
+A1/A7 rules (fixed above)</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">E2-D, E4-D</td>
+<td style="text-align: left;">H4 with numbers from E2a</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Contingent E7-D, A5; optional E8-D</td>
+<td style="text-align: left;">Triggers (fixed above) and
+predictions</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Report, then independent verification
+(DD12)</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-deliberately-not-tested-in-d">7.5 Deliberately not tested in
+D</h3>
+<ul>
+<li><strong>Methods</strong> that would fix the problems rather than
+test the ideas behind them: distributional (scoring-rule) denoisers,
+hybrid posterior-matching distillation, Gaussian-mixture flow heads,
+training on the model&#39;s own rollouts (Self Forcing, Resampling Forcing),
+and distillation into few-step students. They wait until D chooses the
+thesis direction; the ladder (E1a) and E3 show which one is worth
+building.</li>
+<li><strong>K &gt; 2 outcomes</strong> (ordered probit), until K = 2 is
+understood (O3).</li>
+<li><strong>Coupled forward corruption:</strong> C gave no motivation
+for it (C report §11.4).</li>
+<li><strong>Architecture comparisons:</strong> one backbone throughout
+(D8).</li>
+<li><strong>The full H × K × R × κ grid:</strong> depth over
+breadth.</li>
+</ul>
+<hr />
+<h2 id="8-predictions-and-how-to-read-the-outcomes">8. Predictions and
+how to read the outcomes</h2>
+<p>All predictions below are drafts. They are written in the log, with
+numbers, at the phase points of §7.4.</p>
+<h3 id="81-status-of-each-reading-dd9">8.1 Status of each reading
+(DD9)</h3>
+<ul>
+<li><strong>Primary hypotheses (confirmatory):</strong> H1–H4 below.
+Each has one declared primary metric and cell set. Holm correction
+applies across the four.</li>
+<li><strong>Secondary:</strong> a prediction is logged before the data,
+but no confirmatory claim is made.</li>
+<li><strong>Exploratory:</strong> no prior prediction; reported as
+such.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Experiment</th>
+<th style="text-align: left;">Hypothesis (draft)</th>
+<th style="text-align: left;">Primary metric and cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>H1</strong></td>
+<td style="text-align: left;">E1a</td>
+<td style="text-align: left;">The mean step blends futures in sequences.
+Mean oracle at N = 4 and 8: G3 out-of-support above floor q95 in every
+seed; within floors by N = 32. The sampling oracle is within floors at
+every N (gate). (Amended 2026-11-23: G4 removed from the rule; per-event
+G3_oos_e reported as support)</td>
+<td style="text-align: left;">G3 out-of-support share; core; joint and
+block-AR</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>H2</strong></td>
+<td style="text-align: left;">E1-D</td>
+<td style="text-align: left;">The learned model (raw weights) adds no
+dispersion error beyond the mean oracle</td>
+<td style="text-align: left;">G5 and G3 mean within 2 seed SEs of B0 at
+N ≥ 16; joint and block-AR</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>H3</strong></td>
+<td style="text-align: left;">E3b</td>
+<td style="text-align: left;">The interface mechanism (§8.2) holds for
+learned models: (i) A1&#39;s tuned level is above 0 if and only if the
+learned history&#39;s DR_s &lt; 1 at that N; (ii) A1&#39;s level agrees with
+A7&#39;s within a factor of 2 in variance; (iii) the G1 gain at the tuned
+level against τ follows the closed form within ±50%; (iv) the gain costs
+L1</td>
+<td style="text-align: left;">G1 calibration error; block-AR, N = 16; τ
+∈ {0.05, 0.1, 0.25}</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>H4</strong></td>
+<td style="text-align: left;">E2-D</td>
+<td style="text-align: left;">At H = 8, block-AR with A0 shows G1 drift
+over the event index (slope above 0 beyond 2 seed SEs) that is smaller
+with the E3b-selected level</td>
+<td style="text-align: left;">G1 slope over h; H = 8; block-AR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-the-context-level-derivation-behind-e3">8.2 The context-level
+derivation behind E3</h3>
+<p>Fix the generated past <em>before</em> block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Under the law,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>e</mi><mi>h</mi></msub><mo>⋅</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">s = e_h \cdot \bar{x}_h</annotation></semantics></math>
+is Gaussian with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\mu_s</annotation></semantics></math>
+and variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>s</mi></msub><annotation encoding="application/x-tex">v_s</annotation></semantics></math>
+(the next decision factor concerns the future). Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mtext mathvariant="normal">earlier past</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>μ</mi><mi>s</mi></msub><mo>−</mo><mi>c</mi></mrow><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mi>v</mi><mi>s</mi></msub></mrow></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P(D_h = 1 \mid \text{earlier past}) = \Phi\!\left(\frac{\mu_s - c}{\sqrt{\tau^2 + v_s}}\right).</annotation></semantics></math></p>
+<p>Suppose a sampler produces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+with the right mean but variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo>⋅</mo><msub><mi>v</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\text{DR}_s \cdot v_s</annotation></semantics></math>,
+and then decides with a readout that reports context noise of variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mtext mathvariant="normal">ctx</mtext></msub><annotation encoding="application/x-tex">v_{\text{ctx}}</annotation></semantics></math>
+along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+Its decision rate given the earlier past is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>μ</mi><mi>s</mi></msub><mo>−</mo><mi>c</mi></mrow><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mi>s</mi></msub><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>s</mi></msub><mo>+</mo><msub><mi>v</mi><mrow><mi>c</mi><mi>t</mi><mi>x</mi></mrow></msub></mrow></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\Phi\!\left(\frac{\mu_s - c}{\sqrt{\tau^2 + \mathrm{DR}_s\, v_s + v_{ctx}}}\right).</annotation></semantics></math></p>
+<p>Consequences, each a prediction:</p>
+<ul>
+<li><strong>P-a. Exact history needs no correction.</strong> With the
+sampling oracle,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{DR}_s = 1</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mtext mathvariant="normal">ctx</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_{\text{ctx}} = 0</annotation></semantics></math>
+is best on group G. Any level above 0 hurts both groups.</li>
+<li><strong>P-b. Under-dispersed history needs the missing variance
+back.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{DR}_s &lt; 1</annotation></semantics></math>,
+the rate is right at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mtext mathvariant="normal">ctx</mtext><mo>*</mo></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">v_{\text{ctx}}^* = (1 - \text{DR}_s) v_s</annotation></semantics></math>:
+the no-tuning rule (A7). A mean-step history at small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{DR}_s &lt; 1</annotation></semantics></math>,
+so reporting a level there helps group G and costs group L. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{DR}_s &gt; 1</annotation></semantics></math>
+(over-dispersed or biased history) no level helps; the best is 0. This
+is where D can differ from C: C&#39;s readout read a fine fingerprint, D&#39;s
+does not. So learned histories with extra low-noise jitter, as C&#39;s raw
+weights had, should <em>not</em> benefit in the decision channel.</li>
+<li><strong>P-c. The size of the gain follows the formula.</strong> The
+error at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mtext mathvariant="normal">ctx</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_{\text{ctx}} = 0</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mi>/</mi><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><msub><mi>v</mi><mi>s</mi></msub></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mi>/</mi><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mi>v</mi><mi>s</mi></msub></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert \Phi(u/\sqrt{\tau^2 + \text{DR}_s v_s}) - \Phi(u/\sqrt{\tau^2 + v_s}) \rvert</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>μ</mi><mi>s</mi></msub><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">u = \mu_s - c</annotation></semantics></math>.
+It grows as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>
+falls relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>s</mi></msub><annotation encoding="application/x-tex">v_s</annotation></semantics></math>.
+This replaces &quot;grows as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+falls&quot; with a number per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>,
+from E0-S.</li>
+<li><strong>P-d. Adding real noise needs about half the
+variance.</strong> A2 (add noise of variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>n</mi></msub><annotation encoding="application/x-tex">v_n</annotation></semantics></math>
+and report it) adds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>n</mi></msub><annotation encoding="application/x-tex">v_n</annotation></semantics></math>
+twice: once in the sample and once in the readout. Its best level is
+about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mi>n</mi><mo>*</mo></msubsup><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mtext mathvariant="normal">DR</mtext><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mi>s</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v_n^* \approx (1 - \text{DR}_s) v_s / 2</annotation></semantics></math>,
+and at that level it matches A1 on G1 but adds per-row randomness, which
+shows up in L1.</li>
+</ul>
+<p><strong>Assumptions.</strong> The readout is Bayes-optimal (exact for
+the oracles, approximate for learned models). The history&#39;s error is in
+variance; bias adds to DR_s and cannot be cancelled. At larger levels
+the posterior shrinkage of s towards its prior matters; the oracle
+computes it exactly. Earlier decision factors are handled by §5.2. The
+motion step obeys the same logic with DR_v and the boundary state.</p>
+<h3 id="83-draft-predictions">8.3 Draft predictions</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Experiment</th>
+<th style="text-align: left;">Prediction (draft)</th>
+<th style="text-align: left;">If it holds</th>
+<th style="text-align: left;">If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">G0-D</td>
+<td style="text-align: left;">The sampling oracle is within floors
+everywhere; ladder checks 1–4 pass to Monte Carlo precision</td>
+<td style="text-align: left;">Infrastructure and ladder valid; every
+later deficit belongs to a denoiser</td>
+<td style="text-align: left;">A code bug, not a finding (C lesson)</td>
+</tr>
+<tr>
+<td style="text-align: left;">E0-S</td>
+<td style="text-align: left;">Decision-channel gain 1/τ; motion-channel
+gain about 2 on the final position; rule levels for N = 4–8 above
+0.05</td>
+<td style="text-align: left;">Numbers for H3 and for the training
+range</td>
+<td style="text-align: left;">Revise §2.3 and the E3 numbers before
+training</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1a, mean oracle (H1)</td>
+<td style="text-align: left;">At N ≤ 8: G3 mean above the reference (too
+concentrated) and excess out-of-support or branch-averaged rows after
+decisions; both fade with N; B3 shows neither</td>
+<td style="text-align: left;">W4 extends to sequential, branching
+posteriors (P1)</td>
+<td style="text-align: left;">With well-separated branches (§2.2), no
+averaging means W4 is weak in sequences</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1a, ladder</td>
+<td style="text-align: left;">B1 fixes G3&#39;s mean (spread) but not
+G4/out-of-support at few steps (one Gaussian still bridges the
+branches); B2 removes G4 but stays too concentrated; B2c ≈ B3 within
+floors except at N = 1–2; B2c-f shows the decision-sequence error of
+factorised unmasking</td>
+<td style="text-align: left;">A branch-mixture kernel is the needed
+correction; covariance alone is not</td>
+<td style="text-align: left;">If B1 ≈ B3, a covariance correction is
+enough (cheaper direction)</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1-D (H2)</td>
+<td style="text-align: left;">Learned (raw) within 2 seed SEs of B0 on
+dispersion; EMA (with warm-up) within 0.1 of raw</td>
+<td style="text-align: left;">P1 stays framed around the mean step</td>
+<td style="text-align: left;">A learned dispersion deficit specific to
+sequences</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1-D, calibration</td>
+<td style="text-align: left;">Joint parallel at N ≥ 32 calibrated on G1
+within floors; block-AR with A0 over-confident on G1 at N ≤ 16
+(mean-like, under-dispersed history), close at N ≥ 32; L1 within floors
+for all samplers</td>
+<td style="text-align: left;">Decision error is a history-dispersion
+effect, not a head capacity limit</td>
+<td style="text-align: left;">The learned decision head itself is
+miscalibrated (L1 off): a training issue</td>
+</tr>
+<tr>
+<td style="text-align: left;">E3a</td>
+<td style="text-align: left;">P-a to P-d hold to Monte Carlo precision;
+separate levels (A9) differ between the decision and motion steps</td>
+<td style="text-align: left;">The derivation is right; E3b&#39;s numbers
+follow</td>
+<td style="text-align: left;">An error in the derivation or the code;
+fix before E3b</td>
+</tr>
+<tr>
+<td style="text-align: left;">E3b (H3)</td>
+<td style="text-align: left;">Learned history at N = 8–16 has DR_s &lt;
+1, so A1&#39;s level is above 0 and close to A7&#39;s; the G1 gain is clear at τ
+= 0.05, small at τ = 0.25; L1 costs. With sampling-oracle history the
+tuned level is 0. A3 beats A1 only if I3 varies widely across rows</td>
+<td style="text-align: left;">C&#39;s lesson generalises as a rule tied to
+history dispersion and decision sharpness</td>
+<td style="text-align: left;">No gain at any τ although DR_s &lt; 1: the
+learned head does not use the reported level (support or training
+issue). A gain although DR_s ≥ 1: the head reads a fingerprint after
+all, as in C</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2a</td>
+<td style="text-align: left;">Decisions-first needs N ≥ H in its first
+stage (factorised unmasking otherwise). At matched NFE, joint parallel
+is best at low budgets; decisions-first or block-AR best at high
+budgets, more so as τ falls</td>
+<td style="text-align: left;">An order prediction for E2-D</td>
+<td style="text-align: left;">Order effects are not decided by averaging
+alone; learnability matters</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2-D (H4)</td>
+<td style="text-align: left;">Block-AR errors grow with h at A0; less
+with the selected level; joint does not grow but has higher local error
+at equal NFE</td>
+<td style="text-align: left;">The cost-aware choice depends on H and on
+the reported level</td>
+<td style="text-align: left;">Report which sampler dominates at matched
+cost</td>
+</tr>
+<tr>
+<td style="text-align: left;">E4-D</td>
+<td style="text-align: left;">The full mixture costs the joint sampler ≤
+1 point on primary metrics (C: about 1 point)</td>
+<td style="text-align: left;">W3 small, as in C</td>
+<td style="text-align: left;">Support is costlier for sequences (P2
+gains weight)</td>
+</tr>
+<tr>
+<td style="text-align: left;">E5-D</td>
+<td style="text-align: left;">Under-coverage of ambiguous decisions
+grows as τ falls; branch averaging grows as τ rises</td>
+<td style="text-align: left;">Uncertainty retention depends on boundary
+sharpness</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">E6-D</td>
+<td style="text-align: left;">One call at t_proj improves L3 and I3,
+costs a measurable amount of G5 spread; re-noise-and-refine hurts; the
+network&#39;s low-noise residual is above the Bayes residual at t =
+1/64</td>
+<td style="text-align: left;">C&#39;s final-step result carries over, with
+its spread cost quantified</td>
+<td style="text-align: left;">Final-step effects were specific to C&#39;s
+hard constraints</td>
+</tr>
+<tr>
+<td style="text-align: left;">Null</td>
+<td style="text-align: left;">The motion <em>after</em> each generated
+decision carries no information about it (motion-only accuracy at the
+majority level); decisions still follow the motion before them (G1 as in
+core)</td>
+<td style="text-align: left;">No invented D → X dependence</td>
+<td style="text-align: left;">The model leaks dependence into the
+following motion (W8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">E7-D (if run)</td>
+<td style="text-align: left;">With σ_f = 0.025, A0 is worse on L3 and G3
+than at σ_f = 0.05, and A9&#39;s motion-step level helps more</td>
+<td style="text-align: left;">The motion channel is a second,
+τ-independent route for P6</td>
+<td style="text-align: left;">The motion channel is negligible in
+practice</td>
+</tr>
+<tr>
+<td style="text-align: left;">A5 (if run)</td>
+<td style="text-align: left;">Two readings are possible: a single 2D
+token does not reveal its noise level, but a 32-dimensional block&#39;s
+roughness may. Exploratory</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-what-d-can-and-cannot-establish">8.4 What D can and cannot
+establish</h3>
+<p><strong>Can establish:</strong></p>
+<ul>
+<li>whether W4 (P1) is general across static and sequential hybrids, and
+which correction (covariance or mixture) removes it;</li>
+<li>whether &quot;report a calibrated noise level for generated context&quot; (P6)
+is a rule tied to history dispersion and decision sharpness, and whether
+a no-tuning rule sets the level;</li>
+<li>how joint, autoregressive and decisions-first generation trade off
+at matched cost.</li>
+</ul>
+<p><strong>Cannot establish:</strong> generality beyond linear-Gaussian
+dynamics with probit decisions, chosen for exact oracles. Real systems
+have nonlinear dynamics, richer decisions, and readouts that may rely on
+fine detail as C&#39;s did.</p>
+<hr />
+<h2 id="9-open-decisions-for-the-user">9. Open decisions for the
+user</h2>
+<ul>
+<li><strong>O1 (resolved 2026-11-22).</strong> No separate
+strong-feedback setting: with the task logic the branches after a
+decision are well separated (§2.2).</li>
+<li><strong>O2 (default: yes).</strong> Core size H = 2, L = 16, as
+implemented; expand H only in E2-D (and H = 4 in E3a).</li>
+<li><strong>O3 (default: defer).</strong> K &gt; 2 outcomes (ordered
+probit) wait until K = 2 is understood (spec §9.5).</li>
+<li><strong>O4 (needs approval).</strong> The E0-D budget, about 1–2
+GPU-hours, before the model code is run on the cluster. Core total for
+all of D: about 13.5–14.5 GPU-hours (§7.3), to be replaced by the E0-D
+profile.</li>
+<li><strong>O5 (default: as stated).</strong> The contingent runs (E7-D,
+A5) run automatically when their pre-registered triggers fire; the
+optional E8-D runs only if requested.</li>
+<li><strong>O6 (default: shared level primary).</strong> E3 reports a
+single shared context level as primary (A1, A7) and separate levels (A9)
+as secondary.</li>
+</ul>
+<hr />
+<h2 id="10-files-and-commands">10. Files and commands</h2>
+<p><strong>Implemented.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">configuration</td>
+<td style="text-align: left;"><code>configs/dataset_d_config.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">generator, exact moments and
+posterior</td>
+<td style="text-align: left;"><code>datasets/dataset_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">splits</td>
+<td style="text-align: left;"><code>scripts/generate_dataset_d_splits.py</code>
+→ <code>data/dataset_D/v2/&lt;tag&gt;/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">audit</td>
+<td style="text-align: left;"><code>scripts/audit_dataset_d_generator.py</code>
+→ <code>outputs/dataset_d/audit/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">figures 40–48</td>
+<td style="text-align: left;"><code>visualization/plot_dataset_d.py</code> →
+<code>figures/fig4[0-8]_dataset_d_*</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">tests</td>
+<td style="text-align: left;"><code>tests/test_dataset_d.py</code> (21
+tests)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planned</strong> (names provisional; each with tests before
+use):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">exact oracles, readout and ladder</td>
+<td style="text-align: left;"><code>samplers/oracle_samplers_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">interface sensitivity (E0-S)</td>
+<td style="text-align: left;"><code>scripts/dataset_d_interface_sensitivity.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">sequence model</td>
+<td style="text-align: left;"><code>models/sequence_transformer_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">training noise-time mixture</td>
+<td style="text-align: left;"><code>processes/time_mixture_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">samplers, context arms, mixed-source</td>
+<td style="text-align: left;"><code>samplers/sequence_samplers_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">metrics (groups L, G, I) and floors</td>
+<td style="text-align: left;"><code>evaluation/trajectory_metrics_d.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">training and evaluation</td>
+<td style="text-align: left;"><code>scripts/train_dataset_d.py</code>,
+<code>scripts/evaluate_dataset_d.py</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span> tests/test_dataset_d.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.generate_dataset_d_splits            <span class="co"># all settings, small splits</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.generate_dataset_d_splits <span class="at">--settings</span> core <span class="at">--large</span>  <span class="co"># 200k reference + 200k holdout (cluster)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.audit_dataset_d_generator            <span class="co"># ~20 s on CPU</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> visualization.plot_dataset_d</span></code></pre></div>
+<p>The τ = 0.05 / 0.1 / 0.5 settings (and σ_f = 0.025 if E7-D is
+triggered) need to be added to the split script&#39;s setting list in
+E0-D.</p>
+</body>
+</html>

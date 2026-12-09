@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 3 handoff: does the low-step loss of fine variability
+transfer to real data?</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="phase-3-handoff-does-the-low-step-loss-of-fine-variability-transfer-to-real-data">Phase
+3 handoff: does the low-step loss of fine variability transfer to real
+data?</h1>
+<p><strong>Status (2026-12-05):</strong> the user approved Phase 3 as
+designed in <a href="DATASET_E_PROBLEM_STATEMENT.html"><code>DATASET_E_PROBLEM_STATEMENT.md</code></a>
+§5 (<code>DEC-20261205-PHASE3</code>). Nothing for Phase 3 has been
+written or run yet. Work continues in a fresh chat; this page is its
+starting point.</p>
+<p><strong>Update (2026-12-05):</strong> step 3.0-plan is drafted: <a href="PHASE3_0_PLAN.html"><code>PHASE3_0_PLAN.md</code></a>
+(<code>PLAN-20261205-PHASE3-0</code>, now v7 after the user&#39;s answers to
+the open choices, <code>DEC-20261205-PHASE3-0-CHOICES</code>; two Gemini
+debates at xhigh converged). It was approved on 2026-12-05
+(<code>DEC-20261205-PHASE3-0-APPROVED</code>) and is binding; step 3.0a
+is in progress. The open choices of §6 below are answered in its §2.</p>
+<h2 id="1-read-first-in-this-order">1. Read first, in this order</h2>
+<ol type="1">
+<li><code>AGENTS.md</code>: the binding rules (scientific integrity,
+tests before training, logging, fair comparison). Also the memory files:
+cluster-only compute, Google Python style, no planning references in
+code, Gemini review.</li>
+<li><a href="DATASET_E_PROBLEM_STATEMENT.html"><code>DATASET_E_PROBLEM_STATEMENT.md</code></a>
+(v2): the problem, §5 (the approved Phase 3 design) and §6 (what must
+not be claimed).</li>
+<li><code>LIT_REVIEW_LOW_NFE_DISPERSION.md</code> (v4), sections
+&quot;Phase-3 robotics design&quot;, &quot;Second, non-robotics testbed&quot; and &quot;Risks
+that could end the thread&quot;. This is the full design; §5 is its
+summary.</li>
+<li><a href="DATASET_E_MILESTONE_REPORT.html"><code>DATASET_E_MILESTONE_REPORT.md</code></a>:
+what E found, in story form (§5 oracle phase, §6 learned phase, §8
+sampler check).</li>
+<li><code>RESEARCH_LOG.md</code> entries
+<code>LIT-20261130-E-REVIEW</code>, <code>NOTE-20261203-E-FLOW</code>,
+<code>NOTE-20261203-E-NEON</code>,
+<code>REVIEW-20261202-E-EXTERNAL</code> and
+<code>DEC-20261205-PHASE3</code>.</li>
+</ol>
+<h2 id="2-what-phase-3-has-to-answer">2. What Phase 3 has to answer</h2>
+<p>Does a few-step diffusion or flow policy, trained on real robot
+demonstrations, lose the fine within-mode variability (increments) that
+E showed a mean-only reverse step loses, and does that loss cost
+anything downstream (decision calibration, coverage, success)? Phase 3
+is a measurement phase: no new method is built unless GO 0–4 all
+fire.</p>
+<h2 id="3-order-of-work">3. Order of work</h2>
+<p>Phase 3.0 first. It needs no training, and its results decide whether
+the rest is worth running (<code>NOTE-20261203-E-NEON</code>: run all of
+3.0 before judging).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.0-plan</td>
+<td>Pre-registered Phase 3.0 plan: GO 0 estimator (residual covariance
+given o₀ and plan, k-NN or local regression, cross-validated bandwidth),
+parameterisations, each baseline&#39;s schedule and integrator, N ∈ {4, 5,
+8, 10, 16}, pass band [0.8, 1.25]; replay-audit checks; second-domain
+audit criteria. <strong>Gemini debate (xhigh), then user
+approval.</strong></td>
+<td><code>PLAN-…-PHASE3-0</code></td>
+</tr>
+<tr>
+<td>3.0a</td>
+<td>Cluster environment: robomimic, robosuite, MuJoCo (low-dimensional
+observations, no rendering); download Robomimic Square and Can, PH and
+MH.</td>
+<td>env notes, data manifest</td>
+</tr>
+<tr>
+<td>3.0b</td>
+<td>Replay audit: replay PH/MH demos, recover MimicGen-style
+subtask-termination and gripper-transition tokens, count subtasks per
+task, check object states and demo counts.</td>
+<td><code>AUDIT-…</code></td>
+</tr>
+<tr>
+<td>3.0c</td>
+<td>GO 0 spectral precheck: predicted mean-only retention on increments,
+per coordinate group (position, rotation, gripper), difference order,
+executed prefix and whole chunk, [−1, 1] and z-score units.</td>
+<td><code>EXP-…-GO0</code></td>
+</tr>
+<tr>
+<td>3.0d</td>
+<td>Second-domain feasibility audit (desk only): driving and 3D small
+molecules first; sports only if JointDiff&#39;s model code is out. Needs
+official code and weights at a commit, a research licence, discrete
+tokens tied to fine detail, a sampler that runs at several N.</td>
+<td><code>AUDIT-…</code></td>
+</tr>
+<tr>
+<td>3.0-report</td>
+<td>Phase 3.0 report for the advisor meeting, with the GO 0 verdict per
+arm.</td>
+<td>doc + figures</td>
+</tr>
+<tr>
+<td>3.1+</td>
+<td>Only if 3.0 says go: baselines and GO 1–4 (§5), thresholds frozen
+after a finite-sample floor simulation. Needs its own plan and
+approval.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Rough timeline (estimate, 2026-12-04): Phase 3.0 results in about 1–2
+weeks; a first trained-policy GO 1 slice about a week later; the full GO
+1–4 verdict about 6–8 weeks. Environment setup and cluster queues are
+the main risks.</p>
+<h2 id="4-facts-to-verify-before-relying-on-them">4. Facts to verify
+before relying on them</h2>
+<p>All of these come from the literature notes, not from checks in this
+repo:</p>
+<ul>
+<li>Robomimic is MIT-licensed per its official Hugging Face repository;
+PH has 200 demos per task; MH has six operators.</li>
+<li>MimicGen&#39;s subtask labels come from environment heuristics or manual
+annotation (<code>scripts/annotate_subtasks.py</code> in MimicGen);
+computing them on replayed robomimic states is an inference. Subtasks
+per task (probably about two for Square and Can) are unverified.</li>
+<li>Pinned commits: HDP <code>@e7706b9</code>, Diffusion Policy
+<code>@5ba07ac</code>, Consistency Policy <code>@eed0c46</code>.</li>
+<li>Whether Diffusion Policy&#39;s released Robomimic low-dimensional
+checkpoints are still downloadable (would shorten the first GO 1
+slice).</li>
+</ul>
+<h2 id="5-reuse-from-dataset-e">5. Reuse from Dataset E</h2>
+<ul>
+<li><code>evaluation/closed_form_e.py</code> computes E-style
+closed-form retention. It hard-codes E&#39;s cosine VP schedule (ρ = 7,
+σ_min = 0.002, Euler last step for the Karras grids), so GO 0 needs a
+general version that takes each baseline&#39;s own schedule, scaling and
+integrator (for example <code>squaredcos_cap_v2</code> on a leading
+grid, VE Karras with σ_data, flow-matching Euler). Do not modify the E
+file; Datasets A–E stay frozen.</li>
+<li>Retention is scored on increments, tr(D S_N Dᵀ) / tr(D Σ̂ Dᵀ), never
+on the full-vector trace.</li>
+</ul>
+<h2 id="6-open-choices-for-the-user-raise-them-in-the-plan-not-before">6.
+Open choices for the user (raise them in the plan, not before)</h2>
+<ul>
+<li>Where Phase 3 code lives (a new top-level package in this repo, or a
+separate repo next to the external codebases).</li>
+<li>Cluster resources: GPU budget for 3.1+, and storage for Robomimic
+and MimicGen data.</li>
+<li>Whether problem statement v2&#39;s wording (§1) is formally confirmed;
+the approval of §5 is recorded as implying it.</li>
+</ul>
+<h2 id="7-standing-rules-that-matter-most-here">7. Standing rules that
+matter most here</h2>
+<ul>
+<li>Serious compute runs on the cluster only; the user submits jobs and
+pulls results. Local: reading, editing, quick unit tests and plotting
+from saved results, with
+<code>/Users/&lt;user&gt;/miniconda3/bin/python3</code>.</li>
+<li>Check <code>squeue</code> (ask the user) before pushing code that
+running jobs use.</li>
+<li>Code files never mention plans, logs, steps or dates.</li>
+<li>Every plan, verdict and root-cause claim gets a Gemini debate; code
+changes and reports get a Gemini review.</li>
+<li>Reports are plain-language stories with code links; old versions go
+to <code>docs/archive/</code>.</li>
+<li>Frame claims domain-generally; robotics is the supported
+testbed.</li>
+</ul>
+</body>
+</html>

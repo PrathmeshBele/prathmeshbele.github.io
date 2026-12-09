@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset B Final Milestone Report: Nonlinear Mixed Tabular
+Diffusion</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-b-final-milestone-report-nonlinear-mixed-tabular-diffusion" id="toc-dataset-b-final-milestone-report-nonlinear-mixed-tabular-diffusion">Dataset
+B Final Milestone Report: Nonlinear Mixed Tabular Diffusion</a>
+<ul>
+<li><a href="#1-final-decision-and-principal-findings" id="toc-1-final-decision-and-principal-findings">1. Final decision and
+principal findings</a></li>
+<li><a href="#2-coverage-provenance-and-audit-checks" id="toc-2-coverage-provenance-and-audit-checks">2. Coverage, provenance,
+and audit checks</a></li>
+<li><a href="#3-target-law-and-experimental-controls" id="toc-3-target-law-and-experimental-controls">3. Target law and
+experimental controls</a>
+<ul>
+<li><a href="#architecture-and-training-support" id="toc-architecture-and-training-support">Architecture and training
+support</a></li>
+</ul></li>
+<li><a href="#4-metric-definitions-and-uncertainty" id="toc-4-metric-definitions-and-uncertainty">4. Metric definitions and
+uncertainty</a></li>
+<li><a href="#5-central-configuration-controlled-sampler-comparison" id="toc-5-central-configuration-controlled-sampler-comparison">5.
+Central configuration: controlled sampler comparison</a>
+<ul>
+<li><a href="#exact-clean-controls-distinguish-marginal-fidelity-from-dependence" id="toc-exact-clean-controls-distinguish-marginal-fidelity-from-dependence">Exact
+clean controls distinguish marginal fidelity from dependence</a></li>
+<li><a href="#variance-deficits-remain-after-classification-recovery" id="toc-variance-deficits-remain-after-classification-recovery">Variance
+deficits remain after classification recovery</a></li>
+</ul></li>
+<li><a href="#6-full-asymmetric-33-grid-at-matched-nfe32" id="toc-6-full-asymmetric-33-grid-at-matched-nfe32">6. Full asymmetric
+3×3 grid at matched NFE=32</a></li>
+<li><a href="#7-corrected-synchronous-controls-and-uncertainty-across-training-seeds" id="toc-7-corrected-synchronous-controls-and-uncertainty-across-training-seeds">7.
+Corrected synchronous controls and uncertainty across training
+seeds</a></li>
+<li><a href="#8-noise-grid-geometry-and-cost-diagnostics" id="toc-8-noise-grid-geometry-and-cost-diagnostics">8. Noise-grid,
+geometry, and cost diagnostics</a></li>
+<li><a href="#9-visual-evidence-and-artifact-interpretation" id="toc-9-visual-evidence-and-artifact-interpretation">9. Visual
+evidence and artifact interpretation</a></li>
+<li><a href="#10-completion-limitations-and-reproducibility" id="toc-10-completion-limitations-and-reproducibility">10. Completion,
+limitations, and reproducibility</a></li>
+<li><a href="#11-phase-1-extension-directional-reverse-factorizations-and-candidate-resampling" id="toc-11-phase-1-extension-directional-reverse-factorizations-and-candidate-resampling">11.
+Phase 1 Extension: Directional Reverse Factorizations and Candidate
+Resampling</a>
+<ul>
+<li><a href="#111-directional-reverse-factorization-benchmark" id="toc-111-directional-reverse-factorization-benchmark">11.1
+Directional Reverse Factorization Benchmark</a></li>
+<li><a href="#112-density-weighted-conditional-selection-candidate-preference-heuristic" id="toc-112-density-weighted-conditional-selection-candidate-preference-heuristic">11.2
+Density-Weighted Conditional Selection (Candidate Preference
+Heuristic)</a></li>
+</ul></li>
+<li><a href="#12-standardized-x-retrain-review-item-c1c6" id="toc-12-standardized-x-retrain-review-item-c1c6">12. Standardized-X
+Retrain (Review Item C1/C6)</a>
+<ul>
+<li><a href="#121-question-and-design" id="toc-121-question-and-design">12.1 Question and design</a></li>
+<li><a href="#122-results" id="toc-122-results">12.2 Results</a></li>
+<li><a href="#123-interpretation" id="toc-123-interpretation">12.3
+Interpretation</a></li>
+</ul></li>
+<li><a href="#13-synthesis-what-datasets-a-and-b-show-about-hybrid-diffusion" id="toc-13-synthesis-what-datasets-a-and-b-show-about-hybrid-diffusion">13.
+Synthesis: What Datasets A and B Show About Hybrid Diffusion</a>
+<ul>
+<li><a href="#131-established-weak-links" id="toc-131-established-weak-links">13.1 Established weak links</a></li>
+<li><a href="#132-what-this-means" id="toc-132-what-this-means">13.2
+What this means</a></li>
+<li><a href="#133-candidate-thesis-problems" id="toc-133-candidate-thesis-problems">13.3 Candidate thesis
+problems</a></li>
+<li><a href="#134-implications-for-datasets-c-and-d" id="toc-134-implications-for-datasets-c-and-d">13.4 Implications for
+Datasets C and D</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-b-final-milestone-report-nonlinear-mixed-tabular-diffusion">Dataset
+B Final Milestone Report: Nonlinear Mixed Tabular Diffusion</h1>
+<p><strong>Status:</strong> Completed for the declared experimental
+scope: corrected synchronous controls, a full 3×3 asymmetric-training
+grid with one training seed per cell, the directional-factorization
+extension (§11), and the standardized-X retrain C6 (§12, November 15,
+2026). §13 gives the synthesis for the overall research program.<br />
+<strong>Final audit:</strong> November 3, 2026 (Asia/Singapore).<br />
+<strong>Evidence:</strong> 16 trained scientific models, 269
+sampler/budget aggregates, 807 learned sampling-repeat records, and 96
+clean-control records. Each record evaluates 5,000 rows: 4,515,000
+evaluated generated pairs in total, including the clean controls. The
+short profiling model is excluded from these counts.<br />
+<strong>References:</strong> <a href="DATASET_B_SPEC.html">Dataset B
+specification</a>, cluster guide, and completed numerical audit.</p>
+<h2 id="1-final-decision-and-principal-findings">1. Final decision and
+principal findings</h2>
+<p><strong>The planned Dataset B experiments are complete. No additional
+checkpoints or mandatory experiments are needed to write this final
+report from the returned artifacts.</strong> The numerical record
+supports a conditional improvement in sampling, together with
+substantial remaining distributional errors. It does not establish a
+universally superior sampler or complete recovery of the target law.</p>
+<ol type="1">
+<li><strong>The central supported-cascade comparison improves at equal
+neural compute.</strong> At beta 0.5/rho 1, using the same
+asymmetric-trained EMA model and NFE=32, cascade N=16 achieves
+<strong>84.19% ± 0.18 percentage points</strong> agreement and sliced W1
+<strong>0.2833 ± 0.0042</strong>, compared with parallel N=32 at
+<strong>80.31% ± 0.28 points</strong> and <strong>0.3390 ±
+0.0029</strong>. Cascade is closer to the empirical 84.92% reference
+agreement and has 16.4% lower sliced W1. These are sampling-repeat SDs
+for one trained model.</li>
+<li><strong>Training support matters, but the repair is not
+universal.</strong> For the central seed-42 model, legacy synchronous
+cascade N=16 gives 63.96% agreement; the asymmetric model gives 84.19%.
+This is consistent with fixing unsupported conditioning. However, the
+training revisions also changed RNG handling, validation references, and
+checkpoint bookkeeping, so this before/after contrast does not isolate
+noise support alone. Comparisons among samplers using the same
+asymmetric weights provide the cleaner controlled evidence.</li>
+<li><strong>Near-reference classification agreement can conceal
+underdispersion.</strong> The central asymmetric cascade retains a
+median conditional trace-variance ratio of only <strong>0.541 at
+N=16</strong>, relative to reference, despite agreement within one
+percentage point of reference. Its sliced W1 remains <strong>7.6
+times</strong> the empirical reference/test floor. At N=1 its variance
+ratio is 0.102 and agreement is 96.75%, demonstrating why agreement must
+not be maximized as a stand-alone quality score. An exact-oracle
+decomposition at β=0 (§5) attributes this to two separable causes:
+<ul>
+<li>The cascade&#39;s agreement overshoot and the small-N shrinkage come
+from the posterior-mean reverse kernel. An exact posterior-mean denoiser
+reproduces the learned agreement to within about 1 pp at every budget;
+posterior sampling removes it.</li>
+<li>The large-N variance plateau (≈0.54 vs 0.94 for the exact-mean
+oracle at N=64) is learned-denoiser error.</li>
+<li>The sampler, noise process and metric are validated: the
+posterior-sampling oracle gives a variance ratio of 1.00 at every
+N.</li>
+</ul></li>
+<li><strong>Sampler rankings depend on the target and
+diagnostic.</strong> At beta zero/rho one, cascade has lower W1 but
+excessive agreement relative to reference. At beta 0.5/rho 0.5,
+interleaved sampling is closest to reference mean-column agreement at
+NFE=32. However, mean-column agreement cannot detect the row-level
+dependence branch. On whole-vector agreement (reference 13.5%), cascade
+is closest (8.6%), then interleaved (6.6%), then parallel (5.8%); see
+§6. At beta one/rho 0.5, cascade improves agreement over parallel but
+worsens W1 at the same NFE. There is no single winner across all cells
+and metrics.</li>
+<li><strong>High nonlinearity remains a meaningful failure
+case.</strong> At beta one/rho one and NFE=64, cascade reaches 60.81%
+agreement versus an 84.92% reference, with W1 0.5133 versus a floor of
+0.0862. The invertible transformation preserves clean-observation
+information; this deficit concerns learned generation. The experiments
+do not identify curvature drift, coordinate scale, denoiser error, or
+finite-step approximation as the unique cause. The training protocol is
+a strong confound:
+<ul>
+<li>In the same cell, the synchronous model&#39;s parallel N=64 sliced W1 is
+0.3566, against 0.6088 for the asymmetric model (1.71×).</li>
+<li>Across the five cells where both protocols were evaluated,
+asymmetric training raised parallel W1 in four (§6).</li>
+<li>The asymmetric protocol bundled several changes, so this contrast
+does not isolate a cause either.</li>
+<li>The <em>joint</em> failure, unlike the W1 cost, is present under
+both protocols. Whole-vector agreement at β1/ρ1 is 1.13% for the
+synchronous parallel N=64 sampler and 1.40% for the asymmetric one,
+against 27.2% reference. So the high-β loss of joint structure is not
+caused by the asymmetric training change. Because the variance deficit
+is β-independent (§5), flow curvature does not explain the joint failure
+either; its cause remains open.</li>
+</ul></li>
+<li><strong>Asymmetric training has a continuous-fidelity cost.</strong>
+Supported cascade conditioning comes with higher parallel-sampler W1 in
+four of five comparable cells, ranging from 11% to 71% worse (§6).</li>
+<li><strong>Input scale is not the cause of the variance deficit (C6,
+§12).</strong> Retraining with per-feature standardized X failed its
+pre-registered test: β0 cascade VR at N=32 was 0.47, against ≥ 0.80 for
+success and 0.545 for the raw-unit model. VR fell in every sampler and
+cell. The categories became sharper instead, with agreement further
+above the reference. This matches the reduced relative weight of the
+continuous loss under standardization. The variance deficit is a
+learned-denoiser property that persists across units, β, and training
+protocol.</li>
+</ol>
+<p>This report replaces the previous mixture of obsolete 2,000-row
+results and newer results. Earlier statements that cascade degradation
+was “universally solved,” variance was fully restored, or independence
+was certified are superseded by the bounded conclusions here. With §12
+complete, Dataset B is closed. §13 summarizes what Datasets A and B
+imply for the remaining datasets.</p>
+<h2 id="2-coverage-provenance-and-audit-checks">2. Coverage, provenance,
+and audit checks</h2>
+<p>The existing seven synchronous models remain useful controls: three
+training seeds (42, 10, 99) at beta 0.5/rho one, plus four seed-42
+ablations. All were reevaluated using <strong>final-step 35,000 EMA
+weights</strong>, target-matched references, 5,000 rows, and evaluation
+seeds 11001/22002/33003. Their old best-checkpoint selections at 20,000
+or 32,500 steps do not describe the current reported evaluations.</p>
+<p>The asymmetric study covers all nine beta <code>{0,0.5,1}</code> ×
+rho <code>{0,0.5,1}</code> cells, <strong>training seed 42
+only</strong>, as requested to limit overhead. The central pilot is one
+of these nine, not another model or independent replication. Every
+scientific model uses 35,000 training steps and batch size 512,
+nominally 17.92 million online training draws. Across 16 scientific
+models this is 286.72 million training exposures, not necessarily unique
+observations.</p>
+<p>Synchronous evaluations contain 14 sampler/budget combinations per
+model: parallel and cascade at N <code>{1,2,4,8,16,32,64}</code>.
+Asymmetric evaluations contain 19 combinations per model: parallel
+through N=64, cascade/interleaved through N=32, with <strong>NFE capped
+at 64</strong>. Thus cascade N=64 is available only for the synchronous
+stress test and must not be treated as matched to parallel N=64.</p>
+<p>The updated audit script checked all 16 result files and their
+training summaries without loading or resampling neural models:</p>
+<ul>
+<li>Complete status, corrected-v2 protocol, final-model filename, step
+35,000, EMA selection, architecture size, target configuration, seed,
+and frozen-parameter identity.</li>
+<li>The complete nine-cell asymmetric grid, expected condition/control
+counts, and unique checkpoint identities; no duplicate
+sampling-condition keys.</li>
+<li>Every saved numeric aggregate and sampling SD recomputed from its
+three repeat records, with finite numeric values and actual model-call
+counts matching nominal NFE.</li>
+<li>Asymmetric training setup in checkpoint metadata matching its
+training summary; all five diagnostic PNGs present for each returned
+run.</li>
+<li>Consistent server reference hashes for each target across runs.
+Independent local clean-reference reconstruction reproduced
+categorical/branch hashes exactly and W1, mean target log-density, and
+reference agreement within numerical tolerance. Continuous tensor byte
+hashes differ between the local and server CPU calculations, so
+byte-identical cross-platform continuous reconstruction is not
+claimed.</li>
+</ul>
+<p>Core generator, metric, model, sampler, and forward-process source
+hashes agree across the returned evaluations and the current local
+sources. Two evaluator source revisions are recorded; their saved
+aggregates and NFE were checked directly. Older unaudited data under
+<code>outputs/dataset_b/eval/</code> are not used as additional
+evidence.</p>
+<p><strong>Checkpoint availability:</strong> Most asymmetric checkpoint
+files were not copied from the server. Only the
+<code>final_model.pt</code> files for the central β0.5/ρ1 cell and for
+β1/ρ1 are available locally under
+<code>outputs/dataset_b/asymmetric/</code>; the central one is used for
+the §11 diagnostics. The report uses the checkpoint identifiers and
+complete metadata embedded in evaluation JSONs, cross-checked against
+training summaries. It does not claim an independent execution or rehash
+of the absent new weight files. This limits binary replay verification,
+not analysis of the returned measurements. Keep those weights on the
+server for any future model replay.</p>
+<h2 id="3-target-law-and-experimental-controls">3. Target law and
+experimental controls</h2>
+<p>Dataset B has eight categorical columns, four values each, and 32
+continuous coordinates. For group g, draw a latent component K_g
+uniformly and a four-dimensional Gaussian block:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>K</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z_g\mid K_g=k\sim\mathcal N(\mu_{g,k},\Sigma_{g,k}),\qquad X=F_\beta(Z).</annotation></semantics></math></p>
+<p>Frozen parameters use seed 42. Means have scale one; covariance
+construction is <code>S=A A^T+0.25 I</code> followed by
+<code>Sigma=4*S/tr(S)</code>. The four fixed affine coupling layers have
+an analytic inverse and Jacobian. Beta zero is the identity.
+Positive-definite Gaussian components and an invertible flow give a
+<strong>full-dimensional density</strong>, rather than a
+lower-dimensional manifold.</p>
+<p>Dependence is controlled by <strong>one Bernoulli branch for the
+entire row</strong>. With probability rho retain the paired categorical
+vector; otherwise independently redraw its eight entries. Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><msub><mi>p</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p_\rho(c,x)=\rho p_{\mathrm{paired}}(c,x)+(1-\rho)p_C(c)p_X(x).</annotation></semantics></math></p>
+<p>Both full marginal laws are invariant with rho. The categorical
+marginal factorizes; 65,536 possible categorical vectors do not
+constitute an arbitrary high-order categorical distribution. At
+intermediate rho, the shared branch nevertheless induces conditional
+cross-column structure.</p>
+<p>Writing z=F_beta^{-1}(x), phi_gk for the component Gaussian density,
+and J for the inverse-Jacobian absolute determinant,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>J</mi><munder><mo>∏</mo><mi>g</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>ϕ</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>J</mi><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><munder><mo>∏</mo><mi>g</mi></munder><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p_X(x)=J\prod_g\left[\tfrac14\sum_k\phi_{gk}(z_g)\right],\qquad
+p_{\mathrm{paired}}(c,x)=J4^{-8}\prod_g\phi_{g,c_g}(z_g).</annotation></semantics></math></p>
+<p>The full clean conditional is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><munder><mo>∏</mo><mi>g</mi></munder><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>ϕ</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>ϕ</mi><mrow><mi>g</mi><mi>j</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p_\rho(c\mid x)=\rho\prod_g w_{g,c_g}(z_g)+(1-\rho)4^{-8},\quad
+w_{g,k}=\frac{\phi_{gk}}{\sum_j\phi_{gj}}.</annotation></semantics></math></p>
+<p>Multiplying the one-column conditionals
+<code>rho*w_gc+(1-rho)/4</code> would give a different full conditional
+at intermediate rho. Invertibility preserves <code>I(C;X)=I(C;Z)</code>
+for fixed rho. Mean-column reference agreement has the expectation
+<code>A(rho)=1/4+rho*(A(1)-1/4)</code>, but mutual information does not
+generally interpolate linearly. Exact clean densities and clean
+conditional generation do not supply an exact nonlinear noisy-time
+reverse oracle.</p>
+<h3 id="architecture-and-training-support">Architecture and training
+support</h3>
+<p>All scientific models use the <strong>16,632,640-parameter</strong>
+40-token feature-identity Transformer: width 384, six blocks, six
+attention heads, MLP ratio four, AdaLN-Zero conditioning, and separate
+continuous/categorical time embeddings. Outputs are feature-indexed
+clean-coordinate predictions and categorical logits. Token-order
+equivariance requires moving feature identities and feature-specific
+input/output parameters together; semantic columns are not freely
+interchangeable.</p>
+<p>The optimizer is AdamW with peak learning rate 2.5e-4, weight decay
+1e-4, 1,000-step warmup, cosine decay to 1.25e-5, and EMA decay 0.9999.
+The objective is clean-coordinate MSE plus categorical cross entropy
+with unit modality weights. Forward corruption uses cosine VP Gaussian
+noise and absorbing categorical masks.</p>
+<p>Synchronous training supported <code>(t_X,t_C)=(t,t)</code>. The
+cascade needs <code>(1,t_C)</code> while generating categories and
+<code>(t_X,0)</code> while holding categories clean for continuous
+generation. The new shared denoiser uses the predeclared asymmetric
+mixture: 40% <code>(U,U)</code>, 30% independent <code>(U,V)</code>, 10%
+<code>(1,U)</code>, 15% <code>(U,0)</code>, and 5% exact
+<code>(1,0)</code>. U and V are uniform in <code>[0,1)</code>. Explicit
+endpoint mass is important because independent continuous draws almost
+never hit those boundaries exactly.</p>
+<p>The new protocol also uses independent saved clean-data/noise/time
+RNG streams and target-matched validation/reference data. Auxiliary best
+checkpoints use fixed validation loss; comparisons here use the final
+EMA at the fixed budget. Increasing training budget or selecting a new
+architecture was not tested. Some final training diagnostics still
+improve, so reaching step 35,000 is not proof of convergence.</p>
+<h2 id="4-metric-definitions-and-uncertainty">4. Metric definitions and
+uncertainty</h2>
+<p><strong>Agreement</strong> is average per-column match with the exact
+clean-data Bayes decision rule,
+<code>sum_{i,g} 1[C_ig=Bayes_g(X_i)]/(8*n)</code>. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X = F_\beta(Z)</annotation></semantics></math>
+is an invertible bijection, knowing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is mathematically equivalent to knowing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z = F_\beta^{-1}(X)</annotation></semantics></math>,
+and the Bayes decision rule is evaluated in closed form:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">)</mo><mi>g</mi></msub><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k_g^*(X) = \arg\max_{k \in \{0, 1, 2, 3\}} \mathcal{N}\left((F_\beta^{-1}(X))_g;\, \mu_{g,k},\, \Sigma_{g,k}\right)</annotation></semantics></math></p>
+<h4 id="reference-agreement-baselines-8492-5485-2500">Reference
+Agreement Baselines (84.92%, 54.85%, 25.00%):</h4>
+<ol type="1">
+<li><strong>Gaussian tail overlap in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^4</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(1.0)</annotation></semantics></math>):</strong><br />
+Conditional on category
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+continuous coordinates in latent group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+are drawn from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu_{g,k}, \Sigma_{g,k})</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^4</annotation></semantics></math>.
+Cluster means have separation scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>μ</mi></msub><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">s_\mu = 1.0</annotation></semantics></math>
+and covariances have trace 4 (average variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\approx 1.0</annotation></semantics></math>
+per dimension), so the four Gaussian components overlap. Even on genuine
+clean data, some samples fall in another component&#39;s Bayes decision
+region, which is why
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">A(1.0) &lt; 100\%</annotation></semantics></math>.
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(1.0)</annotation></semantics></math>
+has no simple closed form here, so it is estimated empirically:
+<strong>84.92%</strong> (84.9175%) on the 5,000-row reference set. This
+is the value used throughout §§1–10.</li>
+<li>Other finite-sample estimates of the same quantity appear in §11:
+84.81% on the 1,000-row Phase 1 test sample, and 85.02–85.20% for clean
+data with exact posterior labels. They differ only by Monte Carlo
+error.</li>
+</ul></li>
+<li><strong>Linear Interpolation Under Dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>:</strong><br />
+Because dependence is governed by the row-level switch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∼</mo><mrow><mi mathvariant="normal">Bernoulli</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B \sim \operatorname{Bernoulli}(\rho)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>
+redraws independent uniform categories (chance accuracy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>25.00</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1/4 = 25.00\%</annotation></semantics></math>),
+the expected Bayes agreement follows the linear relationship:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mi>ρ</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(\rho) = \frac{1}{4} + \rho \cdot \left(A(1.0) - \frac{1}{4}\right)</annotation></semantics></math>
+<ul>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho = 1.0</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>1.0</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8492</mn><mo>−</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mn mathvariant="bold">84.92</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 1.0 \times (0.8492 - 0.25) = \mathbf{84.92\%}</annotation></semantics></math>
+(empirical 5,000-row reference: <strong>84.9175%</strong>)</li>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\rho = 0.5</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8492</mn><mo>−</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mn mathvariant="bold">54.85</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 0.5 \times (0.8492 - 0.25) = \mathbf{54.85\%}</annotation></semantics></math>
+(empirical 5,000-row reference: <strong>54.845%</strong>)</li>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\rho = 0.0</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>0.0</mn><mo>=</mo><mrow><mn mathvariant="bold">25.00</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 0.0 = \mathbf{25.00\%}</annotation></semantics></math>
+(empirical 5,000-row reference: <strong>25.240%</strong>)</li>
+</ul></li>
+<li><strong>The Agreement Illusion:</strong><br />
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(\rho)</annotation></semantics></math>
+is a two-sided reference target, not a score to be maximized. If a model
+generates agreement significantly above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>84.92</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">84.92\%</annotation></semantics></math>
+(e.g. single-step cascade reaching
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96.75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">96.75\%</annotation></semantics></math>),
+the generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∣</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \mid X</annotation></semantics></math>
+relation is sharper than the Bayes posterior. One cause is conditional
+underdispersion of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>:
+particles collapse onto centroid cores deep inside the decision region.
+For the cascade at N=1 this is supported by the measured variance ratio
+of 0.10. Excess agreement alone does not identify that cause, though,
+because over-confident categorical draws given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+would produce it as well.</li>
+</ol>
+<p>Whole-vector agreement, also saved, requires all eight entries to
+agree and has chance baseline
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>≈</mo><mn>1.53</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4^{-8} \approx 1.53 \times 10^{-5}</annotation></semantics></math>.
+These metrics are not interchangeable. Both upward and downward
+discrepancies matter.</p>
+<p><strong>Mean-column agreement is blind to the row-level
+branch.</strong> Each column&#39;s marginal conditional is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\rho\,w_{g,c_g} + (1-\rho)/4</annotation></semantics></math>
+whether or not the eight columns share one Bernoulli branch. So
+mean-column agreement is the same for the correct joint conditional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\rho(c \mid x)</annotation></semantics></math>
+and for the incorrect product of per-column conditionals.</p>
+<p>At β=0.5/ρ=0.5 (20,000 rows, exact posteriors):</p>
+<table>
+<thead>
+<tr>
+<th>Categorical sampler given clean X</th>
+<th style="text-align: right;">Mean-column agreement</th>
+<th style="text-align: right;">Whole-vector agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference data</td>
+<td style="text-align: right;">55.21%</td>
+<td style="text-align: right;">13.53%</td>
+</tr>
+<tr>
+<td>Exact joint row-level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\rho(c \mid x)</annotation></semantics></math></td>
+<td style="text-align: right;">55.01%</td>
+<td style="text-align: right;">13.89%</td>
+</tr>
+<tr>
+<td>Product of per-column conditionals (incorrect)</td>
+<td style="text-align: right;">54.99%</td>
+<td style="text-align: right;">0.82%</td>
+</tr>
+</tbody>
+</table>
+<p>Claims about whether a sampler reproduces the branch structure at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho&lt;1</annotation></semantics></math>
+therefore rely on whole-vector agreement. The table is reproduced by
+<code>scripts/diagnostics/branch_vector_agreement.py</code>.</p>
+<p><strong>Sliced W1</strong> uses 100 fixed random projections,
+projection seed 42, and observed-coordinate units. Its independent
+reference/test discrepancy is an empirical finite-sample floor, not a
+universal acceptance threshold:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">Matched reference/test sliced W1</th>
+<th style="text-align: right;">Reference mean log p_X(X), nats/row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.03282</td>
+<td style="text-align: right;">-47.3420</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.03743</td>
+<td style="text-align: right;">-47.0735</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.08622</td>
+<td style="text-align: right;">-46.6266</td>
+</tr>
+</tbody>
+</table>
+<p><code>mean_log_likelihood</code> is
+<code>E_generated[log p_target(X)]</code>, not the learned model&#39;s
+held-out likelihood. High density scores can reward concentration. The
+saved <code>covariance_entropy_proxy_gap</code> uses regularized
+Gaussian block covariance log-determinants; it is not exact mutual
+information. Correlation Frobenius discrepancy is
+within-continuous-modality, and categorical pairwise TV is
+within-categorical-modality. Conditional means and covariances capture
+additional dependence but do not determine the full joint law.</p>
+<p>Unless explicitly identified as training-seed SD, <strong>± values
+below are sample SD across three evaluation repeats for the same trained
+model</strong>. Row-bootstrap 95% intervals in the JSON preserve
+within-row categorical dependence, but condition on the fixed reference
+and trained weights. They do not include reference-set uncertainty or
+asymmetric training-seed variability. No formal sampler-superiority
+significance claim is made from three repeats.</p>
+<h2 id="5-central-configuration-controlled-sampler-comparison">5.
+Central configuration: controlled sampler comparison</h2>
+<p>At beta 0.5/rho one, NFE=32 pairs parallel N=32 with
+cascade/interleaved N=16. All methods within each training protocol use
+the same weights. Latencies below are synchronized batch-amortized
+measurements on Tesla T4, batch size 512, rather than individual-request
+latency.</p>
+<table>
+<thead>
+<tr>
+<th>Training protocol / sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">NFE</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+<th style="text-align: right;">Subgroup mean error</th>
+<th style="text-align: right;">ms/row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synchronous / parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.24 ± 0.25</td>
+<td style="text-align: right;">0.2964 ± 0.0036</td>
+<td style="text-align: right;">0.3648</td>
+<td style="text-align: right;">9.657</td>
+</tr>
+<tr>
+<td>Synchronous / cascade (off-support)</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">63.96 ± 0.31</td>
+<td style="text-align: right;">0.4452 ± 0.0039</td>
+<td style="text-align: right;">0.8795</td>
+<td style="text-align: right;">9.282</td>
+</tr>
+<tr>
+<td>Asymmetric / parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.31 ± 0.28</td>
+<td style="text-align: right;">0.3390 ± 0.0029</td>
+<td style="text-align: right;">0.4119</td>
+<td style="text-align: right;">9.407</td>
+</tr>
+<tr>
+<td>Asymmetric / cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">84.19 ± 0.18</td>
+<td style="text-align: right;">0.2833 ± 0.0042</td>
+<td style="text-align: right;">0.2357</td>
+<td style="text-align: right;">9.407</td>
+</tr>
+<tr>
+<td>Asymmetric / interleaved</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">81.46 ± 0.08</td>
+<td style="text-align: right;">0.3326 ± 0.0012</td>
+<td style="text-align: right;">0.3667</td>
+<td style="text-align: right;">9.406</td>
+</tr>
+</tbody>
+</table>
+<p>The asymmetric cascade improves the central mean-column agreement
+discrepancy from 4.61 to 0.73 percentage points relative to reference,
+lowers W1 by 16.4%, and reduces subgroup mean discrepancy. Its wall time
+is essentially equal to parallel at this matched NFE. Interleaved
+sampling makes a smaller agreement improvement and has W1 close to
+parallel. The gains do not extend to every diagnostic: at the central
+comparison the cascade&#39;s continuous correlation error is larger than
+parallel&#39;s.</p>
+<p>Synchronous-to-asymmetric parallel agreement is almost unchanged at
+NFE=32 (80.24% versus 80.31%), while its W1 rises from 0.2964 to 0.3390.
+Thus “invariant to training protocol” is too broad even at the central
+target. The before/after cascade gain is large, but the shared-weight
+comparison is the basis for sampler conclusions.</p>
+<p><img role="img" aria-label="Figure 19: Corrected central comparison and variance diagnostics" src="img/f37b6fffeb109ba9843c.png" alt="Figure 19: Corrected central comparison and variance diagnostics" /></p>
+<p><em>Figure 19: Refreshed from corrected results. All curves use
+training seed 42 and are plotted against NFE, not equal N. Error bars in
+agreement/W1 are sampling-repeat SD. The last panel pools the 32
+category/group conditional trace-variance ratios over three repeats and
+shows their median; the log scale exposes strong single-step shrinkage.
+The historical filename includes “three_seed,” but this refreshed figure
+uses three evaluation seeds, not three asymmetric training
+seeds.</em></p>
+<h3 id="exact-clean-controls-distinguish-marginal-fidelity-from-dependence">Exact
+clean controls distinguish marginal fidelity from dependence</h3>
+<p>At the same central target, the exact clean conditional control
+samples C uniformly, then one row-level retain/redraw branch for K given
+C, Gaussian blocks given K, and the fixed flow. The terminal product
+control draws C and X independently from their exact marginals. These
+controls use the known clean law and zero denoiser NFE; their CPU
+construction time is separately recorded.</p>
+<table>
+<thead>
+<tr>
+<th>Clean terminal control</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exact_clean_conditional</td>
+<td style="text-align: right;">85.02</td>
+<td style="text-align: right;">0.0415</td>
+</tr>
+<tr>
+<td>terminal_product_marginals</td>
+<td style="text-align: right;">24.97</td>
+<td style="text-align: right;">0.0420</td>
+</tr>
+</tbody>
+</table>
+<p>The product control preserves the continuous marginal at roughly
+reference-level W1 while losing category–geometry dependence. This is an
+exact clean-terminal marginal-factorization control for Dataset B. It is
+not a noisy-time reverse oracle and does not by itself explain errors in
+a learned multi-step sampler. Learned parallel N=1 also fails continuous
+fidelity, so its failure cannot be attributed to factorization
+alone.</p>
+<h3 id="variance-deficits-remain-after-classification-recovery">Variance
+deficits remain after classification recovery</h3>
+<p>For each observed four-coordinate block g and category k, the saved
+variance ratio is
+<code>trace(Cov_generated[X_g|C_g=k])/trace(Cov_reference[X_g|C_g=k])</code>.
+The following ratios are medians over the 32 group/category combinations
+and three repeats. Conditioning on only C_g is a partial-conditional
+diagnostic after cross-group nonlinear mixing.</p>
+<table>
+<thead>
+<tr>
+<th>Asymmetric sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">NFE</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Median conditional variance ratio</th>
+<th style="text-align: right;">Whole-vector agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parallel_factorized</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25.13</td>
+<td style="text-align: right;">0.000369</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>sequential_cascade</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">96.75</td>
+<td style="text-align: right;">0.101673</td>
+<td style="text-align: right;">74.21</td>
+</tr>
+<tr>
+<td>parallel_factorized</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.31</td>
+<td style="text-align: right;">0.528047</td>
+<td style="text-align: right;">16.85</td>
+</tr>
+<tr>
+<td>sequential_cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">84.19</td>
+<td style="text-align: right;">0.540922</td>
+<td style="text-align: right;">24.65</td>
+</tr>
+<tr>
+<td>sequential_cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">83.14</td>
+<td style="text-align: right;">0.542287</td>
+<td style="text-align: right;">22.17</td>
+</tr>
+<tr>
+<td>interleaved</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">81.46</td>
+<td style="text-align: right;">0.523253</td>
+<td style="text-align: right;">18.77</td>
+</tr>
+</tbody>
+</table>
+<p>At beta zero/rho one, asymmetric cascade N=1 retains a median ratio
+of only <strong>0.000252</strong>, directly demonstrating near-zero
+within-category block variance in that linear setting. At the central
+nonlinear target, the N=1 ratio is larger because variation over the
+other categorical entries can also affect a block; it is still
+substantially below reference.</p>
+<p>MSE predicts a conditional mean at the uninformative continuous
+endpoint, and the final Gaussian bridge has zero variance. This explains
+why a one-step neural update is not an exact conditional draw. The new
+measured covariance ratios support variance-shrinkage concerns. They
+also show that <strong>multi-step generation does not fully restore
+target variance</strong>: central ratios remain around 0.52–0.54 at the
+tested higher budgets. Agreement close to reference is therefore
+insufficient evidence of a solved joint distribution.</p>
+<p>The law of total covariance shows how point-estimate reverse
+transitions can underestimate posterior uncertainty:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>𝔼</mi><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Cov}(X_s \mid X_t, C_t) = \mathbb{E}_{X_0 \mid X_t, C_t}\left[\mathrm{Cov}(X_s \mid X_t, X_0)\right] + \mathrm{Cov}_{X_0 \mid X_t, C_t}\left(\mathbb{E}[X_s \mid X_t, X_0]\right)</annotation></semantics></math>
+A bridge parameterized by a point prediction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><msub><mi>𝔼</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\hat{X}_0 = \mathbb{E}_\theta[X_0 \mid X_t, C_t]</annotation></semantics></math>
+keeps only the first term, the bridge noise variance. It drops the
+second term, which comes from posterior uncertainty in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>.
+This explains the severe shrinkage at N=1, where the omitted term is the
+whole posterior spread.</p>
+<p><strong>Exact-oracle decomposition at β=0.</strong> At β=0 the flow
+is the identity. Given clean categories, the noisy posterior is then
+closed-form:</p>
+<ul>
+<li>at ρ=1, a Gaussian per block;</li>
+<li>at ρ=0.5, a two-branch mixture (paired Gaussian, or independent
+per-group mixtures).</li>
+</ul>
+<p>An exact denoiser was passed through the <em>unchanged</em> cascade
+sampler code in two variants:</p>
+<ul>
+<li>a <strong>posterior-mean oracle</strong>: the standard reverse step
+with the exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[X_0 \mid X_t, C]</annotation></semantics></math>,
+i.e. a perfect version of what the network is trained to output;</li>
+<li>a <strong>posterior-sampling oracle</strong>: draws
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+from the exact posterior at each step.</li>
+</ul>
+<p>They are compared with the learned asymmetric cascade at the same
+cells. Oracle values are mean ± SD over 3 seeds × 5,000 rows; learned
+values are the means of the saved evaluation repeats. Source:
+<code>outputs/dataset_b/report_audit/beta0_oracle_variance_test.json</code>,
+from <code>scripts/diagnostics/beta0_oracle_variance_test.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cell</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: center;">Posterior-mean oracle: VR / agreement /
+vector</th>
+<th style="text-align: center;">Learned cascade: VR / agreement /
+vector</th>
+<th style="text-align: center;">Posterior-sampling oracle: VR /
+agreement / vector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">β0/ρ1 (ref 85.03 / 26.58)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">0.000 / 96.81 / 74.47</td>
+<td style="text-align: center;">0.000 / 96.76 / 74.12</td>
+<td style="text-align: center;">1.007 / 85.10 / 27.17</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">0.430 / 93.95 / 60.47</td>
+<td style="text-align: center;">0.369 / 93.46 / 57.71</td>
+<td style="text-align: center;">1.004 / 85.23 / 27.30</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">0.774 / 88.69 / 37.96</td>
+<td style="text-align: center;">0.542 / 88.58 / 37.32</td>
+<td style="text-align: center;">1.010 / 85.10 / 27.27</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.880 / 87.09 / 32.53</td>
+<td style="text-align: center;">0.543 / 87.39 / 33.76</td>
+<td style="text-align: center;">1.009 / 85.03 / 26.50</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: center;">0.940 / 86.29 / 30.14</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">1.011 / 85.10 / 26.82</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0/ρ0.5 (ref 54.74 / 13.12)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">0.000 / 84.27 / 20.92</td>
+<td style="text-align: center;">0.000 / 84.20 / 20.83</td>
+<td style="text-align: center;">1.003 / 55.07 / 13.71</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">0.421 / 69.59 / 30.19</td>
+<td style="text-align: center;">0.335 / 70.39 / 27.11</td>
+<td style="text-align: center;">1.003 / 54.89 / 13.51</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">0.779 / 59.83 / 18.97</td>
+<td style="text-align: center;">0.495 / 60.01 / 17.63</td>
+<td style="text-align: center;">1.000 / 55.39 / 13.49</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.882 / 57.34 / 16.19</td>
+<td style="text-align: center;">0.487 / 58.45 / 15.98</td>
+<td style="text-align: center;">1.001 / 55.29 / 13.23</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: center;">0.936 / 56.91 / 15.29</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">1.002 / 54.74 / 13.29</td>
+</tr>
+</tbody>
+</table>
+<p>VR = median conditional trace-variance ratio; agreement and vector
+agreement in %. Learned cascade N=64 was not evaluated, because of the
+NFE cap.</p>
+<p>Three conclusions follow:</p>
+<ol type="1">
+<li><strong>The sampler, noise process and metric are sound.</strong>
+The posterior-sampling oracle reproduces the target at every N: VR ≈
+1.00, with agreement and vector agreement at the reference.</li>
+<li><strong>The cascade&#39;s agreement overshoot is a property of the
+posterior-mean reverse kernel, not a learned-model defect.</strong> The
+exact posterior-mean oracle overshoots by the same amount as the learned
+model at every budget, for example 88.69% vs 88.58% at ρ=1, N=16. The
+overshoot decays only slowly with N (86.29% at N=64) and disappears with
+posterior sampling. This is the omitted second term of the law of total
+covariance: it shrinks within-cluster spread and moves points away from
+decision boundaries.</li>
+<li><strong>The large-N variance deficit is learned-denoiser
+error.</strong> With an exact mean, VR rises towards 1 as N grows (0.77
+→ 0.88 → 0.94). The learned cascade instead plateaus at about 0.54 (ρ=1)
+and 0.49 (ρ=0.5). At N=16 roughly half the shortfall is discretization
+and half is denoiser error; by N=32 the denoiser accounts for most of
+it.</li>
+</ol>
+<p>Further observations:</p>
+<ul>
+<li>The deficit does not depend on the nonlinearity. The median ratio at
+ρ=1 is 0.52/0.51/0.53 for parallel N=64 and 0.54/0.54/0.54 for cascade
+N=32 at β=0/0.5/1, and it also appears in the synchronous models. Flow
+curvature and conditioning therefore cannot explain it.</li>
+<li>The learned model matches the exact-mean oracle on
+<em>agreement</em> while falling short on <em>variance</em>. Its errors
+therefore mostly preserve which side of the Bayes boundary points fall
+on, while contracting their spread.</li>
+<li>One candidate cause was that the continuous features are not
+standardized (reference feature SD ≈ 1.6 at β=0.5), yet they enter a
+variance-preserving process with a unit-variance prior. This was tested
+and rejected (§12): standardized training lowered VR.</li>
+</ul>
+<h2 id="6-full-asymmetric-33-grid-at-matched-nfe32">6. Full asymmetric
+3×3 grid at matched NFE=32</h2>
+<p>Each cell below uses training seed 42. P32 denotes parallel N=32; C16
+cascade N=16; I16 interleaved N=16. Each uses 32 denoiser calls per
+trajectory. Agreement is a two-sided reference diagnostic; being
+numerically larger is not necessarily better.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">Reference agreement (%)</th>
+<th style="text-align: right;">P32 agreement (%)</th>
+<th style="text-align: right;">C16 agreement (%)</th>
+<th style="text-align: right;">I16 agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.79 ± 0.09</td>
+<td style="text-align: right;">25.07 ± 0.22</td>
+<td style="text-align: right;">24.99 ± 0.05</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">54.20 ± 0.24</td>
+<td style="text-align: right;">60.01 ± 0.04</td>
+<td style="text-align: right;">57.54 ± 0.31</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">84.43 ± 0.04</td>
+<td style="text-align: right;">88.58 ± 0.05</td>
+<td style="text-align: right;">86.10 ± 0.13</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.96 ± 0.16</td>
+<td style="text-align: right;">25.10 ± 0.22</td>
+<td style="text-align: right;">25.18 ± 0.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">52.28 ± 0.31</td>
+<td style="text-align: right;">58.21 ± 0.24</td>
+<td style="text-align: right;">54.91 ± 0.15</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">80.31 ± 0.28</td>
+<td style="text-align: right;">84.19 ± 0.18</td>
+<td style="text-align: right;">81.46 ± 0.08</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">25.07 ± 0.25</td>
+<td style="text-align: right;">25.04 ± 0.35</td>
+<td style="text-align: right;">25.16 ± 0.23</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">35.75 ± 0.27</td>
+<td style="text-align: right;">42.25 ± 0.18</td>
+<td style="text-align: right;">36.57 ± 0.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">57.89 ± 0.12</td>
+<td style="text-align: right;">61.91 ± 0.16</td>
+<td style="text-align: right;">58.91 ± 0.17</td>
+</tr>
+</tbody>
+</table>
+<p>Whole-vector agreement, the branch- and joint-sensitive counterpart
+(all eight columns match the Bayes rule), is shown for the dependent
+cells. The reference is computed on 20,000 exact rows; at ρ=0 both
+reference and samplers are ≈0. Source:
+<code>outputs/dataset_b/report_audit/vector_agreement_grid.json</code>,
+from <code>scripts/diagnostics/vector_agreement_grid.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">Reference vector agreement (%)</th>
+<th style="text-align: right;">P32 (%)</th>
+<th style="text-align: right;">C16 (%)</th>
+<th style="text-align: right;">I16 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">13.53</td>
+<td style="text-align: right;">10.46 ± 0.28</td>
+<td style="text-align: right;">17.63 ± 0.36</td>
+<td style="text-align: right;">13.28 ± 0.62</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">27.22</td>
+<td style="text-align: right;">25.57 ± 0.58</td>
+<td style="text-align: right;">37.32 ± 0.50</td>
+<td style="text-align: right;">29.88 ± 0.60</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">13.53</td>
+<td style="text-align: right;">5.75 ± 0.67</td>
+<td style="text-align: right;">8.63 ± 0.35</td>
+<td style="text-align: right;">6.64 ± 0.21</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">27.22</td>
+<td style="text-align: right;">16.85 ± 0.74</td>
+<td style="text-align: right;">24.65 ± 0.83</td>
+<td style="text-align: right;">18.77 ± 0.34</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">13.53</td>
+<td style="text-align: right;">0.05 ± 0.04</td>
+<td style="text-align: right;">0.16 ± 0.09</td>
+<td style="text-align: right;">0.06 ± 0.02</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">27.22</td>
+<td style="text-align: right;">1.12 ± 0.09</td>
+<td style="text-align: right;">2.21 ± 0.22</td>
+<td style="text-align: right;">1.53 ± 0.06</td>
+</tr>
+</tbody>
+</table>
+<p>The sampler closest to the reference changes with the cell: parallel
+at β0/ρ1, interleaved at β0/ρ0.5, cascade at β0.5. The cascade
+overshoots whenever the target is linear (β=0). At β=1 every sampler
+almost completely fails to reproduce joint category vectors, at under
+10% of the reference rate. That failure is much starker than the
+mean-column deficit suggests.</p>
+<p>The corresponding continuous discrepancies are:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">P32 sliced W1</th>
+<th style="text-align: right;">C16 sliced W1</th>
+<th style="text-align: right;">I16 sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.2868 ± 0.0025</td>
+<td style="text-align: right;">0.2827 ± 0.0011</td>
+<td style="text-align: right;">0.2801 ± 0.0012</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.3012 ± 0.0022</td>
+<td style="text-align: right;">0.2783 ± 0.0022</td>
+<td style="text-align: right;">0.2843 ± 0.0010</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.2481 ± 0.0026</td>
+<td style="text-align: right;">0.2084 ± 0.0026</td>
+<td style="text-align: right;">0.2328 ± 0.0008</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.3627 ± 0.0039</td>
+<td style="text-align: right;">0.3791 ± 0.0043</td>
+<td style="text-align: right;">0.3764 ± 0.0011</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.3548 ± 0.0033</td>
+<td style="text-align: right;">0.3528 ± 0.0057</td>
+<td style="text-align: right;">0.3630 ± 0.0005</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.3390 ± 0.0029</td>
+<td style="text-align: right;">0.2833 ± 0.0042</td>
+<td style="text-align: right;">0.3326 ± 0.0012</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.5459 ± 0.0096</td>
+<td style="text-align: right;">0.8262 ± 0.0115</td>
+<td style="text-align: right;">0.8247 ± 0.0038</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.7138 ± 0.0079</td>
+<td style="text-align: right;">0.8652 ± 0.0106</td>
+<td style="text-align: right;">0.9284 ± 0.0025</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.7529 ± 0.0070</td>
+<td style="text-align: right;">0.6571 ± 0.0144</td>
+<td style="text-align: right;">0.9190 ± 0.0046</td>
+</tr>
+</tbody>
+</table>
+<p><img role="img" aria-label="Figure 20: Matched-compute full-grid discrepancies" src="img/8582242372fd3a66d3a4.png" alt="Figure 20: Matched-compute full-grid discrepancies" /></p>
+<p><em>Figure 20: Refreshed for all nine asymmetric cells at NFE=32.
+Top: signed agreement minus reference, in percentage points; positive
+values denote excess agreement. Bottom: W1 divided by the target-matched
+empirical floor. The ratios are descriptive multiples, not calibrated
+goodness-of-fit scores. This figure makes agreement overconcentration
+and continuous error visible together.</em></p>
+<p>The grid qualifies the central result:</p>
+<ul>
+<li><p><strong>Linear/full dependence (beta zero/rho one):</strong> P32
+agreement is 84.43%, close to the 84.92% reference. C16 gives 88.58%, an
+overshoot of 3.66 points, although C16 has lower W1 (0.2084 versus
+0.2481). Whole-vector agreement shows the same overshoot more strongly:
+37.3% against 27.2% (P32: 25.6%). Cascade improves one diagnostic while
+moving another away from target.</p></li>
+<li><p><strong>Moderate nonlinearity/partial dependence (beta 0.5/rho
+0.5):</strong> I16 agreement is 54.91%, close to the 54.845% reference.
+C16 overshoots to 58.21%; P32 undershoots to 52.28%. W1 is similar
+across methods (0.3528–0.3630), well above the 0.0374 floor. This cell
+does not support a uniform cascade ranking. Mean-column agreement cannot
+see the row-level branch (§4), so whole-vector agreement is needed
+here:</p>
+<ul>
+<li>Whole-vector agreement: reference 13.5%, C16 8.6%, I16 6.6%, P32
+5.8%.</li>
+<li>On this branch-sensitive metric cascade is closest, but all three
+samplers reproduce less than 65% of the reference branch structure.</li>
+<li>Generating C first is itself exact, since p(C) is the correct
+marginal. The cascade&#39;s mean-column overshoot comes from its p(X|C)
+stage, and at β=0 it is reproduced by an exact posterior-mean denoiser
+(§5: 59.83% oracle vs 60.01% learned at N=16, β0/ρ0.5). The overshoot is
+therefore a property of the point-estimate reverse kernel rather than a
+learned failure to represent the independent branch. Whether the same
+holds at β=0.5 could not be checked, since no exact oracle exists
+there.</li>
+<li>How interleaved&#39;s near-reference mean-column agreement arises is not
+established.</li>
+</ul></li>
+<li><p><strong>High nonlinearity/partial dependence (beta one/rho
+0.5):</strong> C16 improves agreement to 42.25% versus P32 at 35.75%,
+but worsens W1 to 0.8652 versus 0.7138. Both remain far from reference
+agreement 54.845%. Whole-vector agreement is essentially zero for all
+samplers (≤0.16% vs 13.5%).</p></li>
+<li><p><strong>High nonlinearity/full dependence (beta one/rho
+one):</strong> At NFE=64, P64, C32, and I32 give agreement 58.30%,
+60.81%, and 58.17%, and W1 0.6088, 0.5133, and 0.7351 respectively. C32
+improves both these diagnostics relative to P64, but remains 24.11
+percentage points below reference. <em>Mechanistic Hypothesis:</em> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\beta=1.0</annotation></semantics></math>,
+Jacobian condition numbers reach 363.35 on probe rows, which can starve
+compressed directions under unweighted Euclidean MSE. Furthermore, by
+Jensen&#39;s inequality on curved manifolds,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Z</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">F_\beta(\mathbb{E}[Z_0]) \neq \mathbb{E}[F_\beta(Z_0)]</annotation></semantics></math>,
+suggesting that predicting the conditional mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[X_0 \mid X_t, C_t]</annotation></semantics></math>
+may pull reverse trajectories off curved density ridges into
+lower-density interiors. These curvature and condition-number effects
+remain plausible mechanistic hypotheses rather than uniquely isolated
+causes of the
+high-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+degradation. The loss of <em>joint</em> structure in this cell is not
+caused by the asymmetric training change: whole-vector agreement is
+1.13% for the synchronous parallel N=64 sampler and 1.40% for the
+asymmetric one, against 27.2% reference. The conditional variance
+deficit is the same at β=0 as at β=1 (§5), so curvature does not explain
+that deficit either; what drives the high-β joint failure remains
+open.</p></li>
+<li><p><strong>Independent targets (rho zero):</strong> At NFE=32,
+generated agreement spans 24.79%–25.18% across the three nonlinearities
+and three samplers, compatible with the 25% null. Low covariance-entropy
+proxy gaps are consistent with this result. Neither chance-like
+classification nor covariance summaries certify full generated
+independence. At beta one/rho zero, cascade and interleaved continuous
+fidelity is markedly worse than parallel (W1 0.8262 and 0.8247 vs
+0.5459, about 51% worse), even though there is no dependence to
+model.</p></li>
+<li><p><strong>Training-protocol cost:</strong> parallel N=64 sliced W1,
+synchronous vs asymmetric training, same target and seed:</p>
+<table>
+<thead>
+<tr>
+<th>beta/rho</th>
+<th style="text-align: right;">Synchronous</th>
+<th style="text-align: right;">Asymmetric</th>
+<th style="text-align: right;">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0/1</td>
+<td style="text-align: right;">0.2460</td>
+<td style="text-align: right;">0.2730</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr>
+<td>0.5/0</td>
+<td style="text-align: right;">0.3991</td>
+<td style="text-align: right;">0.3756</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr>
+<td>0.5/0.5</td>
+<td style="text-align: right;">0.3182</td>
+<td style="text-align: right;">0.3676</td>
+<td style="text-align: right;">1.16</td>
+</tr>
+<tr>
+<td>0.5/1</td>
+<td style="text-align: right;">0.2998</td>
+<td style="text-align: right;">0.3557</td>
+<td style="text-align: right;">1.19</td>
+</tr>
+<tr>
+<td>1/1</td>
+<td style="text-align: right;">0.3566</td>
+<td style="text-align: right;">0.6088</td>
+<td style="text-align: right;">1.71</td>
+</tr>
+</tbody>
+</table>
+<p>Asymmetric training buys supported cascade conditioning at a
+parallel-W1 cost in four of five cells, which is large at high β. The
+asymmetric protocol also changed RNG streams and validation references,
+so the cause is not isolated. The table is reproduced by
+<code>scripts/diagnostics/sync_vs_asym_w1.py</code>.</p></li>
+</ul>
+<p>Increasing N does not monotonically improve every diagnostic. For the
+central cascade, agreement descends from above reference at N=8 to below
+reference at N=16/32; W1 is smallest at N=16 among the saved cascade
+budgets. At high beta, W1 can improve with more steps while
+target-agreement discrepancy worsens. No universal optimal step count is
+established, and the full curves remain available.</p>
+<h2 id="7-corrected-synchronous-controls-and-uncertainty-across-training-seeds">7.
+Corrected synchronous controls and uncertainty across training
+seeds</h2>
+<p>The corrected seed-42 synchronous results, with final-step EMA
+weights and matching references, are retained here to document the
+original models rather than discard them:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">Reference (%)</th>
+<th style="text-align: right;">Parallel N=64 agreement (%)</th>
+<th style="text-align: right;">Parallel N=64 W1</th>
+<th style="text-align: right;">Cascade N=32 agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">84.76 ± 0.13</td>
+<td style="text-align: right;">0.2460 ± 0.0011</td>
+<td style="text-align: right;">68.26 ± 0.02</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.83 ± 0.12</td>
+<td style="text-align: right;">0.3991 ± 0.0005</td>
+<td style="text-align: right;">25.05 ± 0.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">52.76 ± 0.22</td>
+<td style="text-align: right;">0.3182 ± 0.0003</td>
+<td style="text-align: right;">34.64 ± 0.29</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">81.03 ± 0.16</td>
+<td style="text-align: right;">0.2998 ± 0.0003</td>
+<td style="text-align: right;">63.80 ± 0.49</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">56.62 ± 0.38</td>
+<td style="text-align: right;">0.3566 ± 0.0031</td>
+<td style="text-align: right;">42.50 ± 0.38</td>
+</tr>
+</tbody>
+</table>
+<p>At the central target, averaging each model&#39;s three sampling repeats
+before computing variation over training seeds 42/10/99 gives:</p>
+<table>
+<thead>
+<tr>
+<th>Sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean agreement (%) ± training-seed SD
+(pp)</th>
+<th style="text-align: right;">Mean sliced W1 ± training-seed SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parallel_factorized</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">79.82 ± 0.24</td>
+<td style="text-align: right;">0.3187 ± 0.0043</td>
+</tr>
+<tr>
+<td>parallel_factorized</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">81.21 ± 0.33</td>
+<td style="text-align: right;">0.2952 ± 0.0091</td>
+</tr>
+<tr>
+<td>sequential_cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">61.81 ± 1.78</td>
+<td style="text-align: right;">0.4437 ± 0.0059</td>
+</tr>
+<tr>
+<td>sequential_cascade</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">62.10 ± 2.02</td>
+<td style="text-align: right;">0.4626 ± 0.0068</td>
+</tr>
+</tbody>
+</table>
+<p>The asymmetric grid has no corresponding independent-training-seed
+replication. Existing synchronous multi-seed results remain useful
+evidence about that baseline, but cannot be transferred into a
+robustness claim for asymmetric training.</p>
+<h2 id="8-noise-grid-geometry-and-cost-diagnostics">8. Noise-grid,
+geometry, and cost diagnostics</h2>
+<p>The 30-point denoising grid spans six continuous noise times and five
+categorical noise times, with both raw and scale-normalized coordinate
+MSE. For the central model at <code>(t_X,t_C)=(1,0)</code>, normalized
+MSE falls from 0.7499 under synchronous training to 0.6255 under
+asymmetric training; at <code>(0.5,0)</code> it falls from 0.2153 to
+0.1925. At <code>(0.5,0.5)</code> it is similar (0.2088 versus 0.2101).
+These observations are consistent with improved off-diagonal
+conditioning, with the training-protocol caveat already stated.</p>
+<p>Bounded float64 flow checks have inverse reconstruction errors at
+most about 1.6e-14 on 256 reference rows. On the four saved Jacobian
+probe rows, maximum condition numbers are 1.00, 11.85, and 363.35 for
+beta zero/half/one. These probes document increasing coordinate
+conditioning difficulty on that subset; they are not global bounds or
+proof that conditioning is the dominant source of generative error. In
+particular, one scalar denoising-MSE summary cannot explain all
+downstream sampling behavior.</p>
+<p>Evaluation uses one warmup batch per sampler/budget and explicit
+device synchronization around sampling. Recorded inference times exclude
+CPU transfer, metrics, and plotting. Actual per-batch model calls were
+checked against N or 2N, including tail batches. Most asymmetric runs
+were evaluated on T4; the beta zero/rho half and beta half/rho half
+cells used Titan RTX. Wall times should be compared within a fixed
+checkpoint/device, not ranked across those hardware classes without
+normalization.</p>
+<p>The stored successful learned-sampling records sum to <strong>6.99
+hours</strong> of synchronized sampling intervals: 3.23 hours for
+synchronous models and 3.76 hours for asymmetric models. This excludes
+warmup, training, failed/unsaved work, and other overhead, and is not a
+complete GPU accounting bill. The 1,000-step warm profile measured
+0.2688 seconds/step on an A100 MIG device and projected 23.52 training
+GPU-hours for nine runs on that device; the actual T4/Titan training mix
+differs, so the projection is not the measured total study cost.</p>
+<h2 id="9-visual-evidence-and-artifact-interpretation">9. Visual
+evidence and artifact interpretation</h2>
+<p><img role="img" aria-label="Primary asymmetric sweep" src="img/49898d4e3b302909541e.png" alt="Primary asymmetric sweep" /></p>
+<p><em>Primary sweep: agreement, W1, continuous target log-density, and
+synchronized sampling time. Equal N on this source plot means different
+NFE across samplers; Figure 19 provides the matched-NFE view. The
+cascade/interleaved curves stop at N=32 because of the NFE cap.</em></p>
+<p><img role="img" aria-label="High-nonlinearity partial-dependence sweep" src="img/a4480dc4bc8599b810ea.png" alt="High-nonlinearity partial-dependence sweep" /></p>
+<p><em>High-beta/partial-dependence counterexample: the cascade can be
+nearer reference agreement while its continuous marginal remains
+substantially distorted. The target log-density curve is a diagnostic,
+not a distribution-distance objective.</em></p>
+<p><img role="img" aria-label="Asymmetric learned reverse trajectories" src="img/a05a0040e79f23f136ba.png" alt="Asymmetric learned reverse trajectories" /></p>
+<p><em>Reverse trajectories: 1,200 generated rows projected to the first
+two continuous coordinates, categorical column zero, N=16, seed 42.
+Actual displayed continuous times are 1.00, 0.69, 0.38, and 0.00. The
+cascade row shows only its continuous stage: categories were already
+generated and are clean at the first panel. This is NFE=16 versus
+NFE=32, not matched compute, and a two-coordinate image cannot establish
+full joint fidelity. The current central Figure 18 is byte-identical to
+this asymmetric image.</em></p>
+<p>Each of the nine asymmetric directories contains
+<code>forward_corruption.png</code>,
+<code>reverse_trajectories.png</code>,
+<code>optimization_health.png</code>, and Figures 14–15. Ground-truth
+Figure 11 uses separately fitted two-dimensional PCA projections; Figure
+12 shows ground-truth correlations/contingencies; Figure 13 illustrates
+dependence control. These are descriptive views, not additional
+independent experiments.</p>
+<p>For each current Figure 15, consult
+<code>correlation_figure_condition</code> (and retained matrix data
+where present) in its result JSON for the exact sampler, budget, and
+evaluation seed. Do not infer provenance from a generic filename.
+Trajectory arrays themselves were not retained; no new neural trajectory
+sampling was performed for this report.</p>
+<h2 id="10-completion-limitations-and-reproducibility">10. Completion,
+limitations, and reproducibility</h2>
+<p>The completed scope consists of corrected original controls, the
+requested single-seed full asymmetric grid, three sampler comparisons
+with matched NFE, three sampling repeats, exact clean-law controls,
+conditional variance/density diagnostics, a two-dimensional noise grid,
+and a recorded throughput profile. <strong>No further data transfer or
+mandatory training run is required for this scope.</strong></p>
+<p>The main limitations are:</p>
+<ul>
+<li>one asymmetric training seed;</li>
+<li>finite 5,000-row references and samples, and incomplete uncertainty
+over training and reference draws;</li>
+<li>a fixed training budget without a convergence study;</li>
+<li>unstandardized continuous inputs in the main grid (standardization
+was tested afterwards at two cells, §12, and did not help);</li>
+<li>the asymmetric protocol bundling several changes, so its effects are
+not attributed to a single cause;</li>
+<li>diagnostics that do not exhaust the joint law;</li>
+<li>exact noisy-time oracle comparisons only at β=0 (§5); none is
+available in closed form for β&gt;0. TSTR/TRTR downstream utility was
+not evaluated, so no real-world utility claim is made. Persistent
+high-beta and variance errors are measured outcomes of the completed
+study. Stronger causal or cross-seed generalization claims would require
+additional work; they are not claimed here.</li>
+</ul>
+<p>The previous draft&#39;s broad claims of universal cascade recovery,
+fully restored diversity, certified null independence, and identified
+curvature-driven score error are explicitly withdrawn. The supported
+contribution is a controlled synthetic comparison showing that training
+support and sampler ordering affect joint diagnostics, while
+classification recovery and continuous distributional fidelity can
+diverge.</p>
+<p>To reproduce the numerical audit and refresh the existing Figures
+19–20 from the returned records:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/audit_dataset_b_results.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests/ <span class="at">-q</span></span></code></pre></div>
+<p>The local interpreter was
+<code>/Users/&lt;user&gt;/miniconda3/envs/gnn_course/bin/python</code>,
+Python 3.11.16/PyTorch 2.15.0. <strong>69 tests passed</strong>, with
+one pytest-plugin deprecation warning, in 32.77 seconds. The audit
+verifies counts, means, SDs, NFE, provenance and target-reference
+statistics; it does not rerun scientific models. Source-file hashes and
+exact audit summaries are saved in the existing audit JSON.</p>
+<p>Primary numerical evidence is under
+<code>outputs/dataset_b/asymmetric/</code> and the seven
+<code>outputs/dataset_b/beta_*/</code> directories. Evaluation job
+1060625 confirms the corrected legacy evaluation, and pilot log
+1060668_0 records the completed central pilot. The full-grid per-run
+JSONs and training summaries provide the returned evidence for the
+remaining cells. Dataset A artifacts and original scientific run records
+were not modified. No experiments or server jobs were launched during
+this final audit.</p>
+<h2 id="11-phase-1-extension-directional-reverse-factorizations-and-candidate-resampling">11.
+Phase 1 Extension: Directional Reverse Factorizations and Candidate
+Resampling</h2>
+<p><strong>Execution date:</strong> November 14–15, 2026.<br />
+<strong>Hardware &amp; Environment:</strong> Apple M5 (MPS), PyTorch
+2.14.1, <code>gnn_course_project</code> conda environment.<br />
+<strong>Model:</strong> central asymmetric model (β=0.5, ρ=1.0, training
+seed 42), EMA weights (<code>ema_state_dict</code>).<br />
+<strong>Artifacts:</strong>
+<code>outputs/dataset_b/asymmetric/phase1_directional_benchmark_v2.json</code>
+(merged), with per-run files <code>phase1_seed11001_full.json</code> and
+<code>phase1_seeds22002_33003_directional.json</code>;
+<code>figures/fig29_dataset_b_directional_factorizations.png</code>;
+<code>figures/fig30_dataset_b_candidate_resampling.png</code>.<br />
+<strong>Reproduce:</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/evaluate_directional_and_candidates.py <span class="at">--seeds</span> 11001 <span class="at">--output_path</span> outputs/dataset_b/asymmetric/phase1_seed11001_full.json</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/evaluate_directional_and_candidates.py <span class="at">--seeds</span> 22002 33003 <span class="at">--skip_candidates</span> <span class="at">--output_path</span> outputs/dataset_b/asymmetric/phase1_seeds22002_33003_directional.json</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/diagnostics/merge_phase1_v2.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/plot_directional_and_candidates.py</span></code></pre></div>
+<p>Phase 1 asks whether discrete-first generation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \to X</annotation></semantics></math>)
+is intrinsically preferable, or whether the best sampling order depends
+on how informative each modality is. It evaluates the two exact
+factorizations
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">vs.</mtext><mspace width="1.0em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X, C) = p(C) p(X \mid C) \quad \text{vs.} \quad p(X, C) = p(X) p(C \mid X)</annotation></semantics></math>
+alongside parallel and interleaved updates, plus a candidate-resampling
+heuristic
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">M \in \{1, 2, 4, 8\}</annotation></semantics></math>).</p>
+<p><strong>Protocol and uncertainty:</strong></p>
+<ul>
+<li>Each condition generates 5,000 rows, compared against a fixed
+5,000-row reference sample (test-split seed).</li>
+<li><strong>Directional samplers and the masked-token test:</strong>
+mean ± sample SD over 3 evaluation seeds (11001, 22002, 33003). These
+are sampling repeats for one trained model, not training-seed
+variation.</li>
+<li><strong>Candidate study (§11.2):</strong> 1 evaluation seed (11001)
+× 5,000 rows, so no SD is reported. The effect it measures is large and
+monotonic in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.</li>
+<li>Within a seed, every sampler uses the same per-chunk random seeds
+(common random numbers), so the samplers&#39; comparisons are correlated
+rather than independent.</li>
+<li><strong>Finite-sample floor:</strong> an independent 5,000-row clean
+sample against the reference gives agreement 84.92%, whole-vector
+agreement 26.02%, sliced W1 0.0374, correlation Frobenius 0.643 and
+covariance log-det gap 0.042.</li>
+<li>Agreement is two-sided: bold marks the value closest to reference,
+not the highest.</li>
+<li>&quot;Interleaved&quot; is a two-pass update per step: a categorical update,
+then a continuous update conditioned on the new categories. It has no
+Langevin corrector step.</li>
+<li>Wall times are from seed 11001 only. Part of the seed-22002 run
+executed under battery power-saving, which inflated its timings without
+affecting its samples.</li>
+</ul>
+<h3 id="111-directional-reverse-factorization-benchmark">11.1
+Directional Reverse Factorization Benchmark</h3>
+<p>Reference (5,000 rows): mean-column agreement
+<strong>85.03%</strong>, whole-vector agreement
+<strong>26.58%</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: center;">NFE</th>
+<th style="text-align: center;">Agreement (%)</th>
+<th style="text-align: center;">Whole-vector agreement (%)</th>
+<th style="text-align: center;">Sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathcal{W}_1</annotation></semantics></math></th>
+<th style="text-align: center;">Correlation Frobenius</th>
+<th style="text-align: center;">Covariance log-det gap</th>
+<th style="text-align: center;">Wall time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Parallel Joint</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">74.11 ± 0.11</td>
+<td style="text-align: center;">8.77 ± 0.17</td>
+<td style="text-align: center;">0.5529 ± 0.0027</td>
+<td style="text-align: center;">1.173 ± 0.041</td>
+<td style="text-align: center;">36.69 ± 0.04</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">77.95 ± 0.11</td>
+<td style="text-align: center;">13.09 ± 0.48</td>
+<td style="text-align: center;">0.4134 ± 0.0014</td>
+<td style="text-align: center;">0.958 ± 0.023</td>
+<td style="text-align: center;">26.46 ± 0.07</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">79.73 ± 0.09</td>
+<td style="text-align: center;">15.69 ± 0.62</td>
+<td style="text-align: center;">0.3499 ± 0.0006</td>
+<td style="text-align: center;">0.881 ± 0.034</td>
+<td style="text-align: center;">22.35 ± 0.11</td>
+<td style="text-align: center;">92</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">80.55 ± 0.12</td>
+<td style="text-align: center;">17.34 ± 0.64</td>
+<td style="text-align: center;">0.3393 ± 0.0038</td>
+<td style="text-align: center;">0.859 ± 0.039</td>
+<td style="text-align: center;">22.02 ± 0.26</td>
+<td style="text-align: center;">165</td>
+</tr>
+<tr>
+<td style="text-align: left;">Discrete-First
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \to X</annotation></semantics></math>)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">90.59 ± 0.13</td>
+<td style="text-align: center;">44.52 ± 0.36</td>
+<td style="text-align: center;">0.3531 ± 0.0010</td>
+<td style="text-align: center;">1.726 ± 0.024</td>
+<td style="text-align: center;">25.87 ± 0.07</td>
+<td style="text-align: center;">46</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">86.75 ± 0.13</td>
+<td style="text-align: center;">31.31 ± 0.61</td>
+<td style="text-align: center;">0.2984 ± 0.0021</td>
+<td style="text-align: center;">1.208 ± 0.008</td>
+<td style="text-align: center;">20.29 ± 0.13</td>
+<td style="text-align: center;">104</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">84.36 ± 0.10</td>
+<td style="text-align: center;">25.22 ± 0.17</td>
+<td style="text-align: center;">0.2813 ± 0.0024</td>
+<td style="text-align: center;">0.979 ± 0.033</td>
+<td style="text-align: center;">18.68 ± 0.18</td>
+<td style="text-align: center;">175</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">83.13 ± 0.19</td>
+<td style="text-align: center;">22.21 ± 0.30</td>
+<td style="text-align: center;">0.2967 ± 0.0026</td>
+<td style="text-align: center;">0.920 ± 0.015</td>
+<td style="text-align: center;">19.55 ± 0.11</td>
+<td style="text-align: center;">350</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interleaved
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>↔</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \leftrightarrow X</annotation></semantics></math>)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">86.87 ± 0.07</td>
+<td style="text-align: center;">31.83 ± 0.47</td>
+<td style="text-align: center;">0.4672 ± 0.0016</td>
+<td style="text-align: center;">1.349 ± 0.005</td>
+<td style="text-align: center;">31.30 ± 0.10</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">82.87 ± 0.07</td>
+<td style="text-align: center;">21.96 ± 0.27</td>
+<td style="text-align: center;">0.3800 ± 0.0002</td>
+<td style="text-align: center;">0.981 ± 0.027</td>
+<td style="text-align: center;">24.40 ± 0.15</td>
+<td style="text-align: center;">99</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">81.50 ± 0.21</td>
+<td style="text-align: center;">18.74 ± 0.35</td>
+<td style="text-align: center;">0.3360 ± 0.0033</td>
+<td style="text-align: center;">0.833 ± 0.043</td>
+<td style="text-align: center;">21.38 ± 0.29</td>
+<td style="text-align: center;">177</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">81.11 ± 0.02</td>
+<td style="text-align: center;">17.91 ± 0.38</td>
+<td style="text-align: center;">0.3354 ± 0.0023</td>
+<td style="text-align: center;">0.821 ± 0.005</td>
+<td style="text-align: center;">21.61 ± 0.19</td>
+<td style="text-align: center;">332</td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuous-First Learned
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">X \to C</annotation></semantics></math>)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">66.19 ± 0.20</td>
+<td style="text-align: center;">3.37 ± 0.34</td>
+<td style="text-align: center;">0.5780 ± 0.0029</td>
+<td style="text-align: center;">1.071 ± 0.017</td>
+<td style="text-align: center;">39.61 ± 0.23</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">68.58 ± 0.16</td>
+<td style="text-align: center;">4.70 ± 0.23</td>
+<td style="text-align: center;">0.4374 ± 0.0040</td>
+<td style="text-align: center;">0.989 ± 0.006</td>
+<td style="text-align: center;">29.17 ± 0.36</td>
+<td style="text-align: center;">92</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">69.72 ± 0.19</td>
+<td style="text-align: center;">5.57 ± 0.30</td>
+<td style="text-align: center;">0.3699 ± 0.0029</td>
+<td style="text-align: center;">0.942 ± 0.007</td>
+<td style="text-align: center;">24.78 ± 0.16</td>
+<td style="text-align: center;">448*</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">69.94 ± 0.25</td>
+<td style="text-align: center;">5.39 ± 0.14</td>
+<td style="text-align: center;">0.3526 ± 0.0025</td>
+<td style="text-align: center;">0.930 ± 0.024</td>
+<td style="text-align: center;">24.26 ± 0.12</td>
+<td style="text-align: center;">353</td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuous-First Oracle
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo></mrow><annotation encoding="application/x-tex">X \to</annotation></semantics></math>
+exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C\mid X)</annotation></semantics></math>)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">74.11 ± 0.23</td>
+<td style="text-align: center;">8.73 ± 0.35</td>
+<td style="text-align: center;">0.5780 ± 0.0029</td>
+<td style="text-align: center;">1.071 ± 0.017</td>
+<td style="text-align: center;">39.61 ± 0.23</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">76.28 ± 0.12</td>
+<td style="text-align: center;">11.51 ± 0.29</td>
+<td style="text-align: center;">0.4374 ± 0.0040</td>
+<td style="text-align: center;">0.989 ± 0.006</td>
+<td style="text-align: center;">29.17 ± 0.36</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">77.23 ± 0.06</td>
+<td style="text-align: center;">12.01 ± 0.28</td>
+<td style="text-align: center;">0.3699 ± 0.0029</td>
+<td style="text-align: center;">0.942 ± 0.007</td>
+<td style="text-align: center;">24.78 ± 0.16</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">77.19 ± 0.22</td>
+<td style="text-align: center;">12.25 ± 0.72</td>
+<td style="text-align: center;">0.3526 ± 0.0025</td>
+<td style="text-align: center;">0.930 ± 0.024</td>
+<td style="text-align: center;">24.26 ± 0.12</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<p><em>The oracle reuses the learned continuous-first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+so its sampling time is included in the learned row. *This entry
+includes a transient stall; the other continuous-first timings are about
+twice the parallel timings at equal N, as expected.</em></p>
+<p><img role="img" aria-label="Figure 29: Directional Reverse Factorizations Comparison" src="img/74514886b533d1f667ea.png" alt="Figure 29: Directional Reverse Factorizations Comparison" /></p>
+<p><em>Figure 29: Mean ± SD over 3 evaluation seeds; most error bars are
+smaller than the markers. The dotted line in panel (a) is the reference
+agreement.</em></p>
+<h4 id="matched-nfe-comparison">Matched-NFE Comparison</h4>
+<p>Two-stage samplers need 2 network evaluations per nominal step, so
+fair comparisons match total NFE. The oracle needs only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+NFEs because its categorical stage is analytic.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Budget</th>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: center;">Nominal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: center;">Agreement (%)</th>
+<th style="text-align: center;">Whole-vector agreement (%)</th>
+<th style="text-align: center;">Sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathcal{W}_1</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NFE = 16</strong></td>
+<td style="text-align: left;">Parallel Joint</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">79.73 ± 0.09</td>
+<td style="text-align: center;">15.69 ± 0.62</td>
+<td style="text-align: center;">0.3499 ± 0.0006</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Discrete-First
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \to X</annotation></semantics></math>)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><strong>86.75 ± 0.13</strong></td>
+<td style="text-align: center;">31.31 ± 0.61</td>
+<td style="text-align: center;"><strong>0.2984 ± 0.0021</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Interleaved
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>↔</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \leftrightarrow X</annotation></semantics></math>)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">82.87 ± 0.07</td>
+<td style="text-align: center;"><strong>21.96 ± 0.27</strong></td>
+<td style="text-align: center;">0.3800 ± 0.0002</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Continuous-First Learned
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">X \to C</annotation></semantics></math>)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">68.58 ± 0.16</td>
+<td style="text-align: center;">4.70 ± 0.23</td>
+<td style="text-align: center;">0.4374 ± 0.0040</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Continuous-First Oracle
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo></mrow><annotation encoding="application/x-tex">X \to</annotation></semantics></math>
+exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C\mid X)</annotation></semantics></math>)</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">77.23 ± 0.06</td>
+<td style="text-align: center;">12.01 ± 0.28</td>
+<td style="text-align: center;">0.3699 ± 0.0029</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NFE = 32</strong></td>
+<td style="text-align: left;">Parallel Joint</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">80.55 ± 0.12</td>
+<td style="text-align: center;">17.34 ± 0.64</td>
+<td style="text-align: center;">0.3393 ± 0.0038</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Discrete-First
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \to X</annotation></semantics></math>)</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;"><strong>84.36 ± 0.10</strong></td>
+<td style="text-align: center;"><strong>25.22 ± 0.17</strong></td>
+<td style="text-align: center;"><strong>0.2813 ± 0.0024</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Interleaved
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>↔</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C \leftrightarrow X</annotation></semantics></math>)</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">81.50 ± 0.21</td>
+<td style="text-align: center;">18.74 ± 0.35</td>
+<td style="text-align: center;">0.3360 ± 0.0033</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Continuous-First Learned
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">X \to C</annotation></semantics></math>)</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">69.72 ± 0.19</td>
+<td style="text-align: center;">5.57 ± 0.30</td>
+<td style="text-align: center;">0.3699 ± 0.0029</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Continuous-First Oracle
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo></mrow><annotation encoding="application/x-tex">X \to</annotation></semantics></math>
+exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C\mid X)</annotation></semantics></math>)</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">77.19 ± 0.22</td>
+<td style="text-align: center;">12.25 ± 0.72</td>
+<td style="text-align: center;">0.3526 ± 0.0025</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the comparison.</strong> With 3 seeds, the sampling
+SDs are 0.1–0.2 pp for agreement and ≤0.004 for W1. That is far smaller
+than the gaps between samplers, so the ordering below is not a sampling
+artifact for this trained model:</p>
+<ul>
+<li><strong>Discrete-first</strong> gives the lowest W1 at both budgets
+and is closest to the reference on both agreement metrics at NFE=32:
+84.36 ± 0.10% against 85.03%, and 25.22 ± 0.17% against 26.58%.</li>
+<li>At NFE=16 (N=8), discrete-first overshoots the reference (86.75 ±
+0.13%). At N=4 it reaches 90.59 ± 0.13%, the overconcentration pattern
+of §5.</li>
+<li><strong>Interleaved</strong> sits between discrete-first and
+parallel on agreement, with W1 close to parallel.</li>
+<li><strong>Continuous-first</strong> is worst on every metric. Even
+with the exact categorical posterior (the oracle), its agreement stays
+at about 77%, because its learned
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+marginal is the poorest (highest W1).</li>
+<li>All samplers remain far above the finite-sample floor on W1 (7–15×)
+and on the covariance gap.</li>
+</ul>
+<h4 id="diagnostic-insights">Diagnostic Insights</h4>
+<ol type="1">
+<li><p><strong>Error decomposition for continuous-first
+(N=16).</strong></p>
+<ul>
+<li>For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+sampling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C \sim p(C \mid X)</annotation></semantics></math>
+from the exact posterior gives expected agreement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>π</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[\max_k \pi_k(X)]</annotation></semantics></math>,
+the same as clean data with true labels. On clean data this is the
+reference value, 85.03%.</li>
+<li><strong>Learned
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
++ exact posterior:</strong> 77.23 ± 0.06%. The deficit of about 7.8 pp
+is due entirely to distortion of the learned continuous marginal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\theta(X)</annotation></semantics></math>.</li>
+<li><strong>Learned
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
++ learned categorical stage:</strong> 69.72 ± 0.19%. The additional 7.5
+pp comes from the learned categorical reverse process.</li>
+<li><strong>Training support for continuous-first.</strong>
+Continuous-first sampling runs at times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_X, 1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, t_C)</annotation></semantics></math>,
+where the asymmetric training mixture has no explicit endpoint mass.
+Under the linear masking schedule (survival
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1-t</annotation></semantics></math>),
+only about 1.7% of training rows are fully masked with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t_X &lt; 0.5</annotation></semantics></math>,
+and 0.7% with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>&lt;</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">t_X &lt; 0.2</annotation></semantics></math>;
+all of them come from the independent-times branch. The learned
+continuous-first variant therefore runs with weaker training support
+than the discrete-first cascade, whose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1, t_C)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_X, 0)</annotation></semantics></math>
+times are explicitly supported. Its deficit is not evidence that the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">X \to C</annotation></semantics></math>
+ordering is intrinsically worse.</li>
+</ul></li>
+<li><p><strong>Categorical denoiser on masked tokens
+only.</strong><br />
+Unmasked tokens trivially reveal their labels, so aggregate token
+accuracy overstates conditioning quality. The categorical denoiser is
+scored at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_X = 0</annotation></semantics></math>
+on masked tokens only, with masks drawn from the forward process. Values
+are mean ± SD over 3 seeds × 5,000 rows.</p>
+<ul>
+<li>Generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>
+(continuous-first stage,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">N=16</annotation></semantics></math>)
+has no ground-truth categories. It is scored against labels drawn from
+the exact posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C \mid X_{\text{gen}})</annotation></semantics></math>,
+and against the Bayes labels.</li>
+<li>Clean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+(an independent clean sample) is scored against its true labels.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>C</mi></msub><annotation encoding="application/x-tex">t_C</annotation></semantics></math></th>
+<th style="text-align: left;">Conditioning context and labels</th>
+<th style="text-align: center;">Masked fraction</th>
+<th style="text-align: center;">Masked accuracy</th>
+<th style="text-align: center;">Masked CE</th>
+<th style="text-align: center;">Overall accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: left;">Clean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+true labels</td>
+<td style="text-align: center;">20.0%</td>
+<td style="text-align: center;">82.25 ± 0.22%</td>
+<td style="text-align: center;">0.432 ± 0.004</td>
+<td style="text-align: center;">96.45 ± 0.06%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim p(C \mid X_{\text{gen}})</annotation></semantics></math></td>
+<td style="text-align: center;">20.0%</td>
+<td style="text-align: center;">73.63 ± 0.75%</td>
+<td style="text-align: center;">0.604 ± 0.011</td>
+<td style="text-align: center;">94.72 ± 0.17%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+Bayes labels</td>
+<td style="text-align: center;">20.0%</td>
+<td style="text-align: center;">87.84 ± 0.42%</td>
+<td style="text-align: center;">0.422 ± 0.002</td>
+<td style="text-align: center;">97.57 ± 0.08%</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: left;">Clean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+true labels</td>
+<td style="text-align: center;">50.0%</td>
+<td style="text-align: center;">82.25 ± 0.20%</td>
+<td style="text-align: center;">0.431 ± 0.004</td>
+<td style="text-align: center;">91.12 ± 0.08%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim p(C \mid X_{\text{gen}})</annotation></semantics></math></td>
+<td style="text-align: center;">50.0%</td>
+<td style="text-align: center;">74.02 ± 0.39%</td>
+<td style="text-align: center;">0.599 ± 0.004</td>
+<td style="text-align: center;">87.00 ± 0.19%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+Bayes labels</td>
+<td style="text-align: center;">50.0%</td>
+<td style="text-align: center;">88.14 ± 0.10%</td>
+<td style="text-align: center;">0.418 ± 0.002</td>
+<td style="text-align: center;">94.07 ± 0.06%</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: left;">Clean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+true labels</td>
+<td style="text-align: center;">80.0%</td>
+<td style="text-align: center;">82.36 ± 0.05%</td>
+<td style="text-align: center;">0.427 ± 0.002</td>
+<td style="text-align: center;">85.90 ± 0.06%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim p(C \mid X_{\text{gen}})</annotation></semantics></math></td>
+<td style="text-align: center;">80.0%</td>
+<td style="text-align: center;">74.06 ± 0.03%</td>
+<td style="text-align: center;">0.596 ± 0.001</td>
+<td style="text-align: center;">79.26 ± 0.06%</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>,
+Bayes labels</td>
+<td style="text-align: center;">80.0%</td>
+<td style="text-align: center;">88.16 ± 0.19%</td>
+<td style="text-align: center;">0.416 ± 0.002</td>
+<td style="text-align: center;">90.53 ± 0.16%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> the categorical denoiser stays informative
+on generated continuous samples.</p>
+<ul>
+<li>Against posterior-sampled labels, the ceiling for any predictor is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>π</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>77.06</mn><mo>±</mo><mn>0.21</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\mathbb{E}[\max_k \pi_k(X_{\text{gen}})] = 77.06 \pm 0.21\%</annotation></semantics></math>.
+The denoiser reaches about 74%, close to it.</li>
+<li>It agrees with the Bayes label about 88% of the time, at CE ≈ 0.42,
+the same CE as on clean data (0.43).</li>
+<li>So the continuous-first deficit is not explained by the categorical
+denoiser failing under distribution shift in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><annotation encoding="application/x-tex">X_{\text{gen}}</annotation></semantics></math>.</li>
+<li>The remaining gap of about 7.5 pp between exact and learned
+categorical stages is not identified. Candidate causes are logit
+miscalibration accumulated over the unmasking trajectory, and the
+training-support gap above.</li>
+<li>For comparison, scoring the same predictions against labels from
+unrelated reference rows gives chance-level masked accuracy (25–26%, CE
+≈ 3.4–3.5), the expected result for unpaired labels
+(<code>scripts/diagnostics/masked_token_test.py</code>).</li>
+</ul></li>
+<li><p><strong>Shared row-level dependence branch at intermediate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>.</strong><br />
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho &lt; 1.0</annotation></semantics></math>,
+Dataset B controls dependence with one row-level Bernoulli switch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∼</mo><mtext mathvariant="normal">Bern</mtext><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B \sim \text{Bern}(\rho)</annotation></semantics></math>.
+The joint posterior is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><msub><mo>∏</mo><mi>g</mi></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mi>g</mi></msub><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p_\rho(C \mid X) = \rho \prod_g p(K_g \mid X) + (1-\rho) 4^{-8}</annotation></semantics></math>,
+so sampling column by column independently would destroy the row-level
+branch.</p>
+<ul>
+<li>The joint row-level sampler
+<code>compute_exact_posterior_c_given_x</code> was verified with
+whole-vector agreement: 13.89%, against 13.53% for reference data and
+0.82% for the incorrect per-column sampler (20,000 rows; table in
+§4).</li>
+<li>Mean-column agreement cannot make this distinction: 55.01% vs
+54.99%.</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="112-density-weighted-conditional-selection-candidate-preference-heuristic">11.2
+Density-Weighted Conditional Selection (Candidate Preference
+Heuristic)</h3>
+<p><strong>Single evaluation seed (11001) × 5,000 rows; no
+SD.</strong></p>
+<p>To test whether candidate selection can steer reverse trajectories
+toward target modes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+proposals targeting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X \mid C=c)</annotation></semantics></math>
+were generated per target row at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">N=16</annotation></semantics></math>
+steps, with the reference categories as targets. One proposal was kept
+with probability proportional to the exact clean joint density,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∝</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo>,</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_i \propto p(C=c, X^{(i)})</annotation></semantics></math>,
+computed in <code>sample_with_candidate_resampling</code> via
+<code>compute_clean_log_density_torch</code>. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+fixed and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=1</annotation></semantics></math>,
+this weight is proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X^{(i)} \mid C=c)</annotation></semantics></math>.
+NFE per row is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">16M</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Candidates
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>)</th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math></th>
+<th style="text-align: center;">Agreement</th>
+<th style="text-align: center;">Whole-vector agreement</th>
+<th style="text-align: center;">Sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathcal{W}_1</annotation></semantics></math></th>
+<th style="text-align: center;">Correlation Frobenius</th>
+<th style="text-align: center;">Covariance log-det gap</th>
+<th style="text-align: center;">Mean ESS</th>
+<th style="text-align: center;">Wall time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M = 1</annotation></semantics></math>
+(standard conditional generation)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">84.43%</td>
+<td style="text-align: center;">24.62%</td>
+<td style="text-align: center;">0.2820</td>
+<td style="text-align: center;">0.945</td>
+<td style="text-align: center;">18.60</td>
+<td style="text-align: center;">1.00 / 1</td>
+<td style="text-align: center;">83</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M = 2</annotation></semantics></math></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">86.42%</td>
+<td style="text-align: center;">30.30%</td>
+<td style="text-align: center;">0.3197</td>
+<td style="text-align: center;">1.153</td>
+<td style="text-align: center;">21.82</td>
+<td style="text-align: center;">1.24 / 2</td>
+<td style="text-align: center;">167</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">M = 4</annotation></semantics></math></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">88.23%</td>
+<td style="text-align: center;">35.18%</td>
+<td style="text-align: center;">0.3385</td>
+<td style="text-align: center;">1.267</td>
+<td style="text-align: center;">23.66</td>
+<td style="text-align: center;">1.62 / 4</td>
+<td style="text-align: center;">347</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">M = 8</annotation></semantics></math></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">89.42%</td>
+<td style="text-align: center;">39.26%</td>
+<td style="text-align: center;">0.3624</td>
+<td style="text-align: center;">1.495</td>
+<td style="text-align: center;">25.52</td>
+<td style="text-align: center;">2.11 / 8</td>
+<td style="text-align: center;">677</td>
+</tr>
+</tbody>
+</table>
+<p><img role="img" aria-label="Figure 30: Candidate Resampling Study" src="img/798f074212e97c3918fe.png" alt="Figure 30: Candidate Resampling Study" /></p>
+<h4 id="finite-m-candidate-selection-mathematics--density-squaring-effect">Finite-M
+Candidate Selection Mathematics &amp; Density-Squaring Effect</h4>
+<p>For a proposal distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x)</annotation></semantics></math>
+and non-negative weight function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(x)</annotation></semantics></math>,
+selecting one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+independent proposals with probability proportional to its weight
+produces the
+finite-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+marginal density:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>𝔼</mi><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>M</mi></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>M</mi></munderover><mi>w</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">p_M(x) = M q(x) \, \mathbb{E}_{X_2, \dots, X_M} \left[ \frac{w(x)}{w(x) + \sum_{j=2}^M w(X_j)} \right]</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_1(x) = q(x)</annotation></semantics></math>
+identically. Under mild regularity conditions, as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">M \to \infty</annotation></semantics></math>
+this density approaches the limiting target:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>∞</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\infty(x) \propto q(x) w(x)</annotation></semantics></math></p>
+<p>In standard importance sampling from an unconditional proposal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x) = p(x)</annotation></semantics></math>,
+the weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(x) = p(C=c \mid x)</annotation></semantics></math>
+would recover the target conditional, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x)\,p(C=c \mid x) \propto p(x \mid C=c)</annotation></semantics></math>.</p>
+<p>In this benchmark, proposals were already generated conditionally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x) \approx p(x \mid C=c)</annotation></semantics></math>,
+and weighted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(x) \propto p(x \mid C=c)</annotation></semantics></math>.
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+increases, the selection density therefore approaches a
+<strong>density-squared</strong> limit:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>∞</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p_\infty(x) \propto q(x)\,p(x \mid C=c) \approx p(x \mid C=c)^2</annotation></semantics></math>
+At β=0, where the flow is the identity, this exactly halves each
+Gaussian block&#39;s covariance. For β&gt;0 the squared Jacobian factor
+modulates it, but the target remains systematically narrower than the
+true conditional and peaked at component cores.</p>
+<p>This formulation explains the empirical trade-offs:</p>
+<ul>
+<li><strong>Progressive mode centering:</strong> density-squared
+selection favours high-density component cores, which lie deep inside
+their own Bayes decision regions. Increasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+from 1 to 8 drives agreement from <strong>84.43% to 89.42%</strong> and
+whole-vector agreement from 24.62% to 39.26%. Both overshoot their
+reference values (85.03% and 26.58%).</li>
+<li><strong>Tail truncation:</strong> down-weighting peripheral samples
+compresses the continuous distribution:
+<ul>
+<li>sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathcal{W}_1</annotation></semantics></math>
+worsens by <strong>+28.5%</strong> (0.282 → 0.362);</li>
+<li>correlation Frobenius error worsens by <strong>+58.2%</strong>
+(0.945 → 1.495);</li>
+<li>the covariance gap widens from <strong>18.60 to 25.52</strong>.</li>
+</ul></li>
+<li><strong>Sublinear effective sample size:</strong> mean ESS reaches
+only <strong>2.11 of 8</strong> at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">M=8</annotation></semantics></math>,
+because the weights concentrate on the proposal nearest the mode.</li>
+</ul>
+<p><strong>Conclusion:</strong> density-weighted selection on
+conditional proposals shows the danger of naive candidate filtering. It
+inflates category agreement by cutting off distributional tails, and
+continuous divergence grows as a result. A valid resampling scheme must
+use weights equal to target/proposal; for conditional proposals
+targeting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x \mid c)</annotation></semantics></math>,
+the correct weight is uniform. This experiment serves as a negative
+control for hybrid particle methods. A variant weighted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C=c \mid x)</annotation></semantics></math>
+was not evaluated.</p>
+<hr />
+<h2 id="12-standardized-x-retrain-review-item-c1c6">12. Standardized-X
+Retrain (Review Item C1/C6)</h2>
+<p><strong>Date:</strong> November 15, 2026. <strong>Cluster
+job:</strong> 1144605 (Slurm array; Tesla T4, the same GPU class as the
+baselines).<br />
+<strong>Artifacts:</strong>
+<code>outputs/dataset_b/asymmetric_standardized/beta_{0.0,0.5}_rho_1.0_seed_42/</code>
+(main sweep plus <code>supp_cascade_n64/</code>) and
+<code>outputs/dataset_b/asymmetric_standardized/baseline_supp_cascade_n64/</code>
+(matched cascade N=64 for the raw-unit β0 baseline). The
+pre-registration and the full table are in RESEARCH_LOG
+<code>EXP-20261115-B-C6</code>.<br />
+<strong>Launcher:</strong>
+<code>sbatch --array=0-2 scripts/submit_c6_standardized.sh</code>.
+Compute was about 11 T4 GPU-hours.</p>
+<h3 id="121-question-and-design">12.1 Question and design</h3>
+<p>The §5 oracle test located the large-N variance plateau in the
+learned denoiser. The leading hypothesis was a scale mismatch:
+unstandardized X (feature SDs 0.93–2.28, nonzero means) enters a VP
+process that assumes a unit-variance prior.</p>
+<ul>
+<li><strong>The one change:</strong>
+<code>--standardize_continuous</code>. The model trains and samples on
+(X − mean)/std per feature, using statistics from 200,000 clean rows
+(seed 6006). Samplers return X in data units, so every metric is in the
+same units as before.</li>
+<li><strong>Held fixed:</strong> the target law, seed 42, 35k steps,
+batch size, optimizer, EMA, architecture, the
+<code>asymmetric_mixture_v1</code> time mixture, and the training rows,
+noise draws, times, initial weights and evaluation protocol. These were
+checked bitwise; the default raw-unit code path was also verified
+unchanged.</li>
+<li><strong>Cells:</strong> β0/ρ1 (the decisive cell, since an exact
+oracle exists there) and β0.5/ρ1 (relative comparison).</li>
+<li><strong>Pre-registered criteria:</strong> β0 cascade VR at N=32 of ≥
+0.80 is success, ≤ 0.60 is failure, and anything between is
+partial.</li>
+<li><strong>Known confound, declared in advance:</strong> in
+standardized units the continuous MSE is scaled by 1/σ². At β0 this
+gives it about 1.4–1.7× less weight relative to the categorical
+cross-entropy. Changing the units therefore also changes the modality
+loss balance.</li>
+</ul>
+<h3 id="122-results">12.2 Results</h3>
+<p>Both runs completed 35,000 steps, with final training loss 0.878 (β0)
+and 0.885 (β0.5). VR values are listed per evaluation seed; the other
+metrics are the mean over the three seeds.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cell / sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: center;">Raw VR</th>
+<th style="text-align: center;"><strong>Standardized VR</strong></th>
+<th style="text-align: center;">Agreement raw → std (%)</th>
+<th style="text-align: center;">Vector agreement raw → std (%)</th>
+<th style="text-align: center;">Sliced W1 raw → std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">β0 cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">0.538/0.549/0.540</td>
+<td style="text-align: center;">0.486/0.494/0.492</td>
+<td style="text-align: center;">88.58 → 89.94</td>
+<td style="text-align: center;">37.32 → 42.11</td>
+<td style="text-align: center;">0.2084 → 0.2357</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0 cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.545/0.545/0.543</td>
+<td style="text-align: center;"><strong>0.467/0.475/0.470</strong></td>
+<td style="text-align: center;">87.39 → 88.94</td>
+<td style="text-align: center;">33.76 → 38.88</td>
+<td style="text-align: center;">0.2264 → 0.2688</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0 cascade</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: center;">0.509/0.507/0.514</td>
+<td style="text-align: center;">0.426/0.429/0.427</td>
+<td style="text-align: center;">86.4 → 88.02</td>
+<td style="text-align: center;">30.9 → 36.05</td>
+<td style="text-align: center;">— → 0.3157</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0 parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.551/0.556/0.543</td>
+<td style="text-align: center;">0.487/0.492/0.477</td>
+<td style="text-align: center;">84.43 → 85.92</td>
+<td style="text-align: center;">25.57 → 29.37</td>
+<td style="text-align: center;">0.2481 → 0.2873</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0 parallel</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: center;">0.514/0.513/0.518</td>
+<td style="text-align: center;">0.436/0.436/0.439</td>
+<td style="text-align: center;">84.33 → 85.86</td>
+<td style="text-align: center;">24.95 → 28.90</td>
+<td style="text-align: center;">0.2730 → 0.3276</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0.5 cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">0.540/0.550/0.533</td>
+<td style="text-align: center;">0.534/0.535/0.529</td>
+<td style="text-align: center;">84.19 → 85.91</td>
+<td style="text-align: center;">24.65 → 29.05</td>
+<td style="text-align: center;">0.2833 → 0.2840</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0.5 cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.547/0.542/0.541</td>
+<td style="text-align: center;">0.525/0.525/0.533</td>
+<td style="text-align: center;">83.14 → 84.67</td>
+<td style="text-align: center;">22.17 → 25.88</td>
+<td style="text-align: center;">0.2939 → 0.3063</td>
+</tr>
+<tr>
+<td style="text-align: left;">β0.5 parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: center;">0.528 (pooled)</td>
+<td style="text-align: center;">0.524/0.538/0.521</td>
+<td style="text-align: center;">80.31 → 82.33</td>
+<td style="text-align: center;">16.85 → 20.55</td>
+<td style="text-align: center;">0.3390 → 0.3320</td>
+</tr>
+</tbody>
+</table>
+<p>The references are 84.92% mean-column agreement and 27.2% vector
+agreement (5,000- and 20,000-row estimates; see §4). The exact
+posterior-mean oracle at β0 gives VR 0.774 at N=16, 0.880 at N=32 and
+0.940 at N=64 (§5).</p>
+<p><strong>Verdict: FAILURE under the pre-registered criteria.</strong>
+β0 cascade VR at N=32 is 0.47, below the 0.60 failure threshold and
+below the raw-unit model&#39;s 0.545. Standardization did not close any of
+the gap to the oracle.</p>
+<h3 id="123-interpretation">12.3 Interpretation</h3>
+<ol type="1">
+<li><strong>Scale is not the cause.</strong> VR fell in every sampler at
+every budget in the decisive β0 cell (by 0.05–0.09) and in most
+comparisons at β0.5 (by 0.00–0.03).</li>
+<li><strong>The model moved along a trade-off rather than
+improving.</strong> Standardization lowered continuous dispersion and
+raised categorical sharpness together. Mean-column agreement rose
+1.4–2.0 pp and vector agreement 4–5 pp, further above reference in both
+cases, while sliced W1 worsened in all but one comparison. This is the
+direction expected when the continuous loss loses relative weight: the
+shared network spends more of its capacity on the categorical head. So
+the two modalities are coupled through the loss balance, and the
+per-modality loss weights are an implicit hyperparameter that controls
+this trade-off.</li>
+<li><strong>The plateau is robust, and it declines with N.</strong> In
+both runs and both protocols, learned VR peaks around N=16–32 and then
+<em>falls</em> at N=64 (raw 0.545 → 0.51; standardized 0.47 → 0.43). The
+exact-mean oracle rises monotonically over the same range. Each learned
+reverse step therefore contracts the spread slightly more than the exact
+step does, and more steps add more of that contraction. The deficit is
+β-independent (§5), protocol-independent (synchronous and asymmetric)
+and unit-independent (§12).</li>
+<li><strong>What remains untested.</strong> The confound cannot be
+separated with these two runs. A run that restores the original loss
+balance would test whether standardization helps once the reweighting is
+removed: for example, standardized X with the continuous loss weighted
+by the mean feature variance. That run was not performed. Training seeds
+(C-opt2) and the protocol ablation (C-opt1) were deliberately skipped,
+so the comparison is single-seed.</li>
+</ol>
+<hr />
+<h2 id="13-synthesis-what-datasets-a-and-b-show-about-hybrid-diffusion">13.
+Synthesis: What Datasets A and B Show About Hybrid Diffusion</h2>
+<p>The four-dataset program (A: parity mixture; B: nonlinear mixed
+tables; C: graph topology and geometry; D: alternating sequential
+generation) is designed to find the weak links of hybrid
+continuous–discrete diffusion and to choose a thesis problem from them.
+This section states what A and B established, with each claim tied to
+the evidence above. It then lists the open problems that C and D should
+test.</p>
+<h3 id="131-established-weak-links">13.1 Established weak links</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Weak link</th>
+<th style="text-align: left;">Evidence</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">W1</td>
+<td style="text-align: left;"><strong>Factorized reverse steps lose
+cross-modal dependence at few steps.</strong> Independent per-modality
+updates within a step cannot represent the coupling.</td>
+<td style="text-align: left;">A: the exact factorized oracle drops to
+50% agreement at N=1 with near-perfect marginals. B: parallel N=1 gives
+25% agreement.</td>
+<td style="text-align: left;">Well understood; it fades with N on A. It
+is the motivation for ordered samplers, not itself a thesis
+problem.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W2</td>
+<td style="text-align: left;"><strong>Samplers need matching training
+support.</strong> A cascade queries mismatched noise times (1, t_C) and
+(t_X, 0) that synchronous training never sees.</td>
+<td style="text-align: left;">B §5: an off-support cascade gives 63.96%
+agreement and a supported one 84.19%. Continuous-first, with weak
+support, is worst (§11).</td>
+<td style="text-align: left;">Fixable by asymmetric training, at a cost
+(W3).</td>
+</tr>
+<tr>
+<td style="text-align: left;">W3</td>
+<td style="text-align: left;"><strong>Supporting more conditionals costs
+marginal fidelity</strong> in a shared network of fixed capacity.</td>
+<td style="text-align: left;">B §6: asymmetric training raises parallel
+W1 in 4 of 5 cells, up to 1.71× at β1.</td>
+<td style="text-align: left;">Measured; the cause is not isolated,
+because the protocol bundled several changes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W4</td>
+<td style="text-align: left;"><strong>The point-estimate
+(posterior-mean) reverse kernel over-concentrates.</strong> It omits the
+posterior-covariance term in the law of total covariance.</td>
+<td style="text-align: left;">B §5: the exact-mean oracle reproduces the
+learned agreement overshoot to about 1 pp; posterior sampling removes it
+(VR 1.00). §11.2: naive candidate reweighting amplifies the same
+effect.</td>
+<td style="text-align: left;">Mechanism proven at β0; it decays only
+slowly with N.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W5</td>
+<td style="text-align: left;"><strong>The learned denoiser
+under-disperses and the shortfall compounds across steps.</strong> VR
+plateaus at about 0.54 and then declines with N, while the exact-mean
+oracle rises to 0.94.</td>
+<td style="text-align: left;">B §5, §12: the plateau does not depend on
+β, protocol or units.</td>
+<td style="text-align: left;"><strong>Open, and the cause is
+unknown.</strong> Scale is ruled out; loss balance is implicated
+(§12.3).</td>
+</tr>
+<tr>
+<td style="text-align: left;">W6</td>
+<td style="text-align: left;"><strong>The modalities are coupled through
+the loss balance.</strong> Changing the relative weight of continuous
+MSE against categorical CE trades continuous dispersion for categorical
+sharpness.</td>
+<td style="text-align: left;">B §12: a 1.4–1.7× down-weighting raised
+agreement and vector agreement and lowered VR and W1 fidelity.</td>
+<td style="text-align: left;">Observed in one controlled contrast; it is
+direction-consistent across all comparisons.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W7</td>
+<td style="text-align: left;"><strong>High nonlinearity destroys joint
+structure.</strong> At β1, whole-vector agreement is 1–2% against a 27%
+reference, under both training protocols.</td>
+<td style="text-align: left;">B §1, §6.</td>
+<td style="text-align: left;">Open. Curvature does not explain the
+variance part (W5), and it is untested for the joint part.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W8</td>
+<td style="text-align: left;"><strong>Standard metrics hide joint
+failure.</strong> Marginals look perfect under collapse (A), mean-column
+agreement cannot see row-level structure (B §4), and agreement is
+two-sided, so higher is not better.</td>
+<td style="text-align: left;">A, B §4.</td>
+<td style="text-align: left;">A methodological result: use whole-vector
+and conditional-variance metrics, and an exact oracle wherever one
+exists.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-what-this-means">13.2 What this means</h3>
+<ul>
+<li><strong>The sampler mathematics is not the bottleneck; the learned
+denoiser and its objective are.</strong> With an exact denoiser, the
+unchanged sampler and noise code reproduce the target exactly
+(posterior-sampling VR 1.00). Every remaining deficit in B is either the
+deterministic choice of a mean-predicting kernel (W4) or a property of
+what the network learns (W5–W7).</li>
+<li><strong>Getting categories right is easy; getting continuous
+dispersion right is hard, and the two compete.</strong> Agreement near
+reference coexists with about half the target conditional variance.
+Improving one modality has so far moved the other in the wrong direction
+(W3, W6).</li>
+<li><strong>Sampling order matters only when it is supported.</strong>
+Discrete-first is best in B when it is trained for, but no ordering is
+uniformly best across cells and metrics.</li>
+</ul>
+<h3 id="133-candidate-thesis-problems">13.3 Candidate thesis
+problems</h3>
+<p>These are ranked by how directly the evidence supports them. Each is
+a research question, not a claimed contribution. A literature review is
+needed before claiming novelty, especially for P1 and P2, since learned
+reverse variances and loss weighting have been studied for
+single-modality diffusion.</p>
+<ol type="1">
+<li><strong>P1: Calibrated dispersion in hybrid diffusion (W4 + W5 +
+W6).</strong> Why does a jointly trained continuous–discrete denoiser
+under-disperse its continuous output, and why does more sampling make it
+worse? How should the modality losses be balanced, or the reverse kernel
+be given a posterior-covariance correction, so that both modalities are
+calibrated together? <em>Why it is strong:</em> the problem is measured
+precisely, it has an exact oracle at β0 that bounds the achievable
+result (VR 0.94 at N=64), and it is robust across three controlled
+variations. <em>Next experiments:</em> a loss-weight sweep in
+standardized units; a learned or analytic reverse-variance head;
+per-step VR traces against the oracle to locate where the contraction
+happens.</li>
+<li><strong>P2: Support without fidelity cost (W2 + W3).</strong> How
+can one network support all the conditionals an ordered or flexible
+sampler needs, without degrading the joint marginal? Candidates are
+time-mixture design, modality-specific capacity, and separate heads for
+different conditioning regimes. Dataset D&#39;s alternating structure would
+stress this most.</li>
+<li><strong>P3: Joint structure under strong nonlinearity (W7).</strong>
+What drives the near-total loss of whole-vector structure at β1? Dataset
+C (a geometry–topology coupling with hard constraints) is the natural
+testbed. An exact or tractable oracle should be built there before
+modelling.</li>
+<li><strong>P4 (methodological): Oracle-anchored evaluation of hybrid
+generators (W8).</strong> This includes two-sided agreement,
+whole-vector metrics, conditional-variance ratios and finite-sample
+floors. It is a likely chapter or benchmark contribution rather than a
+stand-alone thesis.</li>
+</ol>
+<h3 id="134-implications-for-datasets-c-and-d">13.4 Implications for
+Datasets C and D</h3>
+<ul>
+<li><strong>Test P1 first.</strong> Measure VR or an equivalent
+conditional-dispersion metric (for example, bond-length spread given
+topology in C) from the first run, against an exact or tractable
+oracle.</li>
+<li><strong>Standardize anyway, and record the effective modality loss
+weights.</strong> Standardization is good hygiene, but it is not the fix
+for W5. Treat the weights as a declared, swept hyperparameter, not a
+fixed 1:1.</li>
+<li><strong>Declare training support for every sampler before
+training.</strong> Change one protocol variable at a time (W2/W3).</li>
+<li><strong>Use joint metrics in addition to per-column ones.</strong>
+In C these are the whole-graph topology match and constraint
+satisfaction given topology; in D, the decision–trajectory consistency
+across horizons.</li>
+<li>Dataset C spec §7.8/§7.9 predate the oracle and whole-vector results
+and should be revised accordingly before implementation.</li>
+</ul>
+</body>
+</html>

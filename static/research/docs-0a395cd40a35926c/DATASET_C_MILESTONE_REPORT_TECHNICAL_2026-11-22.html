@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset C: Graph Topology and Continuous Geometry</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-c-graph-topology-and-continuous-geometry" id="toc-dataset-c-graph-topology-and-continuous-geometry">Dataset C:
+Graph Topology and Continuous Geometry</a>
+<ul>
+<li><a href="#1-summary" id="toc-1-summary">1. Summary</a></li>
+<li><a href="#2-why-dataset-c" id="toc-2-why-dataset-c">2. Why Dataset
+C</a></li>
+<li><a href="#3-experimental-setup" id="toc-3-experimental-setup">3.
+Experimental setup</a>
+<ul>
+<li><a href="#31-data" id="toc-31-data">3.1 Data</a></li>
+<li><a href="#32-model-and-training" id="toc-32-model-and-training">3.2
+Model and training</a></li>
+<li><a href="#33-samplers" id="toc-33-samplers">3.3 Samplers</a></li>
+<li><a href="#34-oracles" id="toc-34-oracles">3.4 Oracles</a></li>
+<li><a href="#35-tasks-metrics-and-floors" id="toc-35-tasks-metrics-and-floors">3.5 Tasks, metrics and
+floors</a></li>
+</ul></li>
+<li><a href="#4-validating-the-infrastructure-gate-g0" id="toc-4-validating-the-infrastructure-gate-g0">4. Validating the
+infrastructure (Gate G0)</a></li>
+<li><a href="#5-what-an-exact-denoiser-does" id="toc-5-what-an-exact-denoiser-does">5. What an exact denoiser
+does</a>
+<ul>
+<li><a href="#51-the-posterior-mean-step-collapses-multimodal-geometry" id="toc-51-the-posterior-mean-step-collapses-multimodal-geometry">5.1
+The posterior-mean step collapses multimodal geometry</a></li>
+<li><a href="#52-in-joint-generation-the-order-of-updates-matters" id="toc-52-in-joint-generation-the-order-of-updates-matters">5.2 In
+joint generation, the order of updates matters</a></li>
+<li><a href="#53-at-matched-cost-parallel-sampling-is-best-at-low-budgets" id="toc-53-at-matched-cost-parallel-sampling-is-best-at-low-budgets">5.3
+At matched cost, parallel sampling is best at low budgets</a></li>
+</ul></li>
+<li><a href="#6-the-learned-model-against-both-oracles" id="toc-6-the-learned-model-against-both-oracles">6. The learned model
+against both oracles</a>
+<ul>
+<li><a href="#61-spread-the-learned-model-behaves-like-the-exact-mean-oracle" id="toc-61-spread-the-learned-model-behaves-like-the-exact-mean-oracle">6.1
+Spread: the learned model behaves like the exact mean oracle</a></li>
+<li><a href="#62-where-the-learned-model-has-its-own-errors" id="toc-62-where-the-learned-model-has-its-own-errors">6.2 Where the
+learned model has its own errors</a></li>
+<li><a href="#63-topology-given-geometry-task-3-and-how-generated-geometry-is-read" id="toc-63-topology-given-geometry-task-3-and-how-generated-geometry-is-read">6.3
+Topology given geometry (Task 3), and how generated geometry is
+read</a></li>
+<li><a href="#64-where-the-precision-is-lost" id="toc-64-where-the-precision-is-lost">6.4 Where the precision is
+lost</a></li>
+<li><a href="#65-rare-chord-collapse-and-the-e5-trigger" id="toc-65-rare-chord-collapse-and-the-e5-trigger">6.5 Rare chord
+collapse and the E5 trigger</a></li>
+</ul></li>
+<li><a href="#7-loss-balance-e2" id="toc-7-loss-balance-e2">7. Loss
+balance (E2)</a></li>
+<li><a href="#8-the-cost-of-supporting-conditional-generation-e3" id="toc-8-the-cost-of-supporting-conditional-generation-e3">8. The cost
+of supporting conditional generation (E3)</a></li>
+<li><a href="#9-dependence-structure-e4" id="toc-9-dependence-structure-e4">9. Dependence structure (E4)</a></li>
+<li><a href="#10-verdicts" id="toc-10-verdicts">10. Verdicts</a></li>
+<li><a href="#11-what-dataset-c-changes" id="toc-11-what-dataset-c-changes">11. What Dataset C changes</a>
+<ul>
+<li><a href="#111-the-weak-links-after-a-b-and-c" id="toc-111-the-weak-links-after-a-b-and-c">11.1 The weak links after A,
+B and C</a></li>
+<li><a href="#112-candidate-research-problems" id="toc-112-candidate-research-problems">11.2 Candidate research
+problems</a></li>
+<li><a href="#113-implications-for-dataset-d" id="toc-113-implications-for-dataset-d">11.3 Implications for Dataset
+D</a></li>
+<li><a href="#114-framing-for-discussion" id="toc-114-framing-for-discussion">11.4 Framing for discussion</a></li>
+</ul></li>
+<li><a href="#12-open-questions" id="toc-12-open-questions">12. Open
+questions</a></li>
+<li><a href="#13-limitations" id="toc-13-limitations">13.
+Limitations</a></li>
+<li><a href="#appendix-a-coverage-evidence-and-review" id="toc-appendix-a-coverage-evidence-and-review">Appendix A. Coverage,
+evidence and review</a></li>
+<li><a href="#appendix-b-reproduction-and-compute" id="toc-appendix-b-reproduction-and-compute">Appendix B. Reproduction
+and compute</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-c-graph-topology-and-continuous-geometry">Dataset C:
+Graph Topology and Continuous Geometry</h1>
+<p><strong>Milestone report, final (22 November 2026).</strong> This
+report covers the experimental programme declared in the <a href="DATASET_C_SPEC.html">Dataset C specification</a> (§8, as amended
+in §8.8). Experiments E0–E4 were run in full, with three training seeds
+for every headline result. The follow-up analyses were run on the
+trained models. E5, the equivariant-architecture control, was not
+triggered. The <a href="DATASET_B_MILESTONE_REPORT.html">Dataset B
+report</a> §13 defines the weak links (W1–W8) and candidate research
+problems (P1–P4) referred to throughout.</p>
+<hr />
+<h2 id="1-summary">1. Summary</h2>
+<p>Dataset B left two explanations for why hybrid diffusion models
+under-disperse their continuous output:</p>
+<ul>
+<li><strong>A sampler property (W4):</strong> a reverse step built on
+the posterior <em>mean</em> discards the posterior&#39;s spread, even with a
+perfect denoiser.</li>
+<li><strong>A learned-model property (W5):</strong> the denoiser
+appeared to shrink its predictions further still.</li>
+</ul>
+<p>B also suggested that the loss weight between the two modalities
+trades sharpness in one against dispersion in the other (W6). Dataset C
+asks whether these results carry over from B&#39;s unimodal tabular
+posteriors to a strongly multimodal one: a small graph whose discrete
+topology and continuous 2D geometry must agree.</p>
+<ul>
+<li><strong>The posterior-mean step is the dominant error, and it
+carries over.</strong> With an exact posterior-mean denoiser, few-step
+sampling collapses the geometry. Validity is 7–64% at four steps and
+near 100% only by sixteen. Drawing a posterior <em>sample</em> instead
+removes the failure at every step count. The cost grows as topology
+constrains geometry less.</li>
+<li><strong>There is no large learned under-dispersion.</strong> Scored
+with raw weights, the trained network&#39;s spread matches the exact mean
+oracle within the pre-registered ±0.1 band in 18 of 20 large-budget
+cells, and no cell shows a B-sized gap. B&#39;s large learned shrinkage was
+mainly an artefact of evaluating EMA weights. A small learned shortfall
+of 1–7% remains in finer measures.</li>
+<li><strong>The learned model&#39;s own errors are small geometric
+inaccuracies.</strong> Its graphs are valid about 97.5% of the time,
+against 100% in the data, and almost every invalid graph is a near miss:
+two unbonded nodes about 0.01 closer than the 0.6 clearance allows. Most
+of this comes from the network&#39;s accuracy at very low noise. Even from
+true geometry, one denoising call recovers only part of the data&#39;s bond
+precision.</li>
+<li><strong>Treating generated values as exact turns small errors into
+large ones.</strong> In this data the graph is written into bond lengths
+precise to 0.005. A sampler that reads the graph off its own generated
+geometry, while telling the network that geometry is exact, produces
+topology errors five times the oracle&#39;s. Telling the network an
+effective noise level instead fixes most of them: tuned on held-out
+data, it cuts the error from 0.21 to 0.05, at a cost of 3.3 points of
+validity.</li>
+<li><strong>A single extra denoising call removes many remaining
+clashes</strong> (exploratory). Treating a finished sample as slightly
+noisy and keeping the network&#39;s estimate raises validity to about 0.99,
+with the graph unchanged.</li>
+<li><strong>Other results:</strong>
+<ul>
+<li>B&#39;s loss-balance trade-off (W6) does not reproduce: a larger edge
+weight lowers validity and precision without sharpening topology.</li>
+<li>Training for conditional generation is essential for cascades and
+costs about one point of validity and topology error.</li>
+<li>At matched cost, parallel sampling has the highest validity up to 32
+network evaluations, while deciding topology first is best at 128.</li>
+</ul></li>
+</ul>
+<p><strong>In one sentence:</strong> the few-step failure belongs to the
+mean step itself, and the learned model&#39;s distinctive failure comes from
+small errors in generated values that the sampler treats as exact. In
+both cases a single best guess is used where uncertainty should be
+carried forward. Whether one mechanism explains both is a research
+hypothesis (§11.4).</p>
+<hr />
+<h2 id="2-why-dataset-c">2. Why Dataset C</h2>
+<p>In Dataset B, each categorical column fixed a unimodal Gaussian
+block, so the posterior over clean data given a noisy state was close to
+unimodal once the category was known. There, the posterior-mean step
+only <em>shrinks</em> the distribution. A graph in the plane is
+different. Even with the topology fixed, a degree-2 node can fold to
+either side of the chord joining its neighbours. The posterior mean of
+those two positions lies on the chord, which shortens both bonds and can
+push non-bonded nodes into collision. This <em>chord collapse</em> is
+the multimodal counterpart of B&#39;s shrinkage.</p>
+<p>C also changes the relational structure. The continuous state lives
+on 5 nodes and the discrete state on the 10 node pairs. A sample is
+correct only if every bond length and every non-bonded clearance agrees
+with the generated edge set, so whole-graph validity is a strict joint
+metric that marginal statistics cannot fake.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Experiment</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Changed variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E0</td>
+<td style="text-align: left;">Is the infrastructure sound, and what does
+an <em>exact</em> denoiser do?</td>
+<td style="text-align: left;">none (oracles only)</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1</td>
+<td style="text-align: left;">Does the learned model add error beyond
+the exact mean oracle? (W4, W5)</td>
+<td style="text-align: left;">none; 3 training seeds</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2</td>
+<td style="text-align: left;">Does the edge-loss weight trade topology
+against dispersion? (W6)</td>
+<td style="text-align: left;">λ_edge ∈ {0.1, 0.3, 1, 3}; 3 seeds
+each</td>
+</tr>
+<tr>
+<td style="text-align: left;">E3</td>
+<td style="text-align: left;">What does training for conditional
+generation cost? (W2, W3)</td>
+<td style="text-align: left;">time distribution: full mixture vs
+diagonal only; 3 seeds each</td>
+</tr>
+<tr>
+<td style="text-align: left;">E4</td>
+<td style="text-align: left;">Is row-level topology–geometry dependence
+preserved? (W8)</td>
+<td style="text-align: left;">ρ ∈ {1, 0.5, 0}; 3 seeds at ρ = 0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">E5</td>
+<td style="text-align: left;">Is there an architecture-specific symmetry
+failure? (H3)</td>
+<td style="text-align: left;">EGNN backbone, only if triggered</td>
+</tr>
+</tbody>
+</table>
+<p>The pipeline is covered by tests for bitwise-exact resume,
+overfitting, sampler integration and node-permutation equivariance.
+These replaced a planned flat-MLP pilot, because training the real
+backbone was fast enough to serve as the check.</p>
+<hr />
+<h2 id="3-experimental-setup">3. Experimental setup</h2>
+<h3 id="31-data">3.1 Data</h3>
+<p>Each sample has 5 labelled nodes in the plane and a graph on the 10
+possible edges.</p>
+<ul>
+<li><strong>Graph families:</strong> paths, random spanning trees, and
+cycle-rich graphs with 5–6 edges.</li>
+<li><strong>Constraints:</strong> bonded pairs sit at distance 1 ± 0.15
+and non-bonded pairs at ≥ 0.6.</li>
+<li><strong>Coordinates</strong> are centroid-centred, with full
+rotational and reflectional freedom. The model works in units of x /
+0.64, the data&#39;s per-coordinate standard deviation.</li>
+</ul>
+<p>A dependence parameter ρ controls how much the geometry depends on
+the topology. At ρ = 1 every row pairs a topology with a compatible
+geometry. At ρ = 0 the two are drawn independently, and ρ = 0.5 is a
+row-level mixture. Reference whole-graph validity is therefore 1.000,
+0.515 and 0.031, and generated validity is compared with that value,
+two-sided.</p>
+<h3 id="32-model-and-training">3.2 Model and training</h3>
+<p>The denoiser is a node-permutation-equivariant relational Transformer
+with 1.89M parameters (width 128, depth 6, 4 heads).</p>
+<ul>
+<li><strong>Conditioning:</strong> pair-type attention biases, and
+AdaLN-Zero conditioning on the two noise times (t_X, t_C).</li>
+<li><strong>Outputs:</strong> clean coordinates, with
+variance-preserving preconditioning, and edge logits.</li>
+<li><strong>Loss:</strong> coordinate MSE plus λ_edge times edge
+BCE.</li>
+<li><strong>Recipe, the same for every run:</strong> batch 1,024, 100k
+steps, AdamW at 5 × 10⁻⁴ with 1k warm-up steps and cosine decay to 5%,
+weight decay 0.01, gradient clipping at 1, fp32, and an EMA of decay
+0.999 with warm-up.</li>
+</ul>
+<p>Raw and EMA weights are both evaluated; <strong>raw weights are
+primary.</strong></p>
+<p>The noise times are drawn from a mixture that supports joint
+generation, both conditional directions and both cascade orders:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Regime</th>
+<th style="text-align: left;">(t_X, t_C)</th>
+<th style="text-align: left;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">diagonal</td>
+<td style="text-align: left;">(t, t)</td>
+<td style="text-align: left;">40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">decoupled</td>
+<td style="text-align: left;">(u, v), independent</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;">clean topology</td>
+<td style="text-align: left;">(u, 0)</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">clean geometry</td>
+<td style="text-align: left;">(0, v)</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">topology stage</td>
+<td style="text-align: left;">(1, v)</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">geometry stage</td>
+<td style="text-align: left;">(u, 1)</td>
+<td style="text-align: left;">3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">corners</td>
+<td style="text-align: left;">(1, 0) and (0, 1)</td>
+<td style="text-align: left;">1% each</td>
+</tr>
+</tbody>
+</table>
+<p>The two modalities are corrupted independently, Gaussian noise for
+coordinates and absorbing masks for edges, each at its own time. Coupled
+forward corruption is therefore not tested here.</p>
+<p><strong>Training budget.</strong> The 100k-step budget was set from a
+learning curve on sample metrics, which plateaued by 70–100k steps. A
+posterior-mean oracle over a 200k-row bank gives the Bayes floor of the
+loss. The validation loss is within 3 × 10⁻⁴ of that floor in every
+noise bin where the floor is exact; it cannot be measured below t_X ≈
+0.1, where the bank oracle reduces to looking up single items.</p>
+<h3 id="33-samplers">3.3 Samplers</h3>
+<p>Five reverse samplers share one interface and are evaluated at N ∈
+{1, 2, 4, 8, 16, 32, 64} steps (parallel also at 128):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Network evaluations (NFE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">parallel</td>
+<td style="text-align: left;">updates topology and geometry
+together</td>
+<td style="text-align: left;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">C-first cascade</td>
+<td style="text-align: left;">denoises topology fully, then geometry
+given the clean topology</td>
+<td style="text-align: left;">2N</td>
+</tr>
+<tr>
+<td style="text-align: left;">X-first cascade</td>
+<td style="text-align: left;">denoises geometry fully, then topology
+given the clean geometry</td>
+<td style="text-align: left;">2N</td>
+</tr>
+<tr>
+<td style="text-align: left;">micro-cascade</td>
+<td style="text-align: left;">within each step, updates topology, then
+geometry given the new topology</td>
+<td style="text-align: left;">2N</td>
+</tr>
+<tr>
+<td style="text-align: left;">interleaved</td>
+<td style="text-align: left;">alternates geometry and topology
+updates</td>
+<td style="text-align: left;">2N</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-oracles">3.4 Oracles</h3>
+<p>The target has no closed-form density, so the oracles are exact for
+an empirical law. They use a bank of 200k clean rows, symmetrised over
+rotations and reflections. Given a noisy state, the bank posterior
+weights each item by the likelihood of the noisy coordinates and by
+agreement with the unmasked edges.</p>
+<ul>
+<li>The <strong>mean oracle</strong> returns the posterior-mean
+coordinates and edge probabilities: the perfect version of what the
+network is trained to output.</li>
+<li>The <strong>sampling oracle</strong> returns one bank item drawn
+from the posterior. It turns every sampler into an exact sampler of the
+bank law, so it validates the infrastructure.</li>
+</ul>
+<p>Three limits apply:</p>
+<ul>
+<li><strong>Low noise.</strong> Below t_X ≈ 0.1 the bank posterior
+concentrates on single items (median effective sample size about 1 at
+t_X = 0.02). The mean oracle then behaves like a nearest-item lookup, so
+its near-perfect validity partly reflects the bank. Doubling the bank to
+200k left validity, topology error and angle error unchanged.</li>
+<li><strong>Off-support edge states.</strong> When a partly unmasked
+edge set matches no bank topology, the oracle conditions on the closest
+topologies. It is then not the exact posterior; this affects mainly the
+C-first cascade&#39;s rare &quot;other&quot; graphs.</li>
+<li><strong>Symmetry.</strong> The bank is symmetrised over all
+rotations, but the generator is provably invariant only under the 8
+symmetries of the square. That could affect only orientation-dependent
+metrics such as sliced W1.</li>
+</ul>
+<h3 id="35-tasks-metrics-and-floors">3.5 Tasks, metrics and floors</h3>
+<p><strong>Task 1, joint generation:</strong> 5,000 rows per cell,
+scored against rows [0, 500k) of a fresh 1M-row pool. The metrics
+are:</p>
+<ul>
+<li>whole-graph validity;</li>
+<li>chord collapse, the share of degree-2 nodes whose two bonds are both
+too short;</li>
+<li>struct-class TV, over five classes: path, branched tree, connected
+with 5 edges, connected with 6 edges, and other;</li>
+<li>labelled topology TV and entropy;</li>
+<li>shape CDR, the median per-shape dispersion ratio over unlabelled
+shapes with at least 30 rows;</li>
+<li>bond-angle and non-edge-distance W1;</li>
+<li>edge–distance contingency TV;</li>
+<li>sliced W1.</li>
+</ul>
+<p><strong>Task 2, geometry given topology:</strong> 2,000 rows for each
+of five fixed topologies: the path P5, the star K14, the cycle C5, a
+Y-tree, and the most frequent 6-edge graph (top6, the complete bipartite
+graph K₂,₃). The task reports CDR, validity, chord collapse and
+bond-angle W1. <strong>CDR on Task 2 is the primary dispersion
+metric.</strong></p>
+<p><strong>Task 3, topology given geometry,</strong> is described in
+§6.3.</p>
+<p>The conformational dispersion ratio (CDR) is tr Cov(D) of the
+generated rows over that of the reference, where D is the vector of 10
+pairwise distances. It is the analogue of B&#39;s variance ratio, and a
+value below 1 means under-dispersion.</p>
+<p><strong>Floors.</strong> A finite-sample floor is the 95th percentile
+of |metric − target| over 200 independent draws from the data law (5,000
+rows for Task 1, 2,000 for Task 2), each scored against the reference,
+separately at each ρ. A floor describes one cell. Differences between
+multi-seed means are judged with seed standard errors. ρ = 1 floors:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Task 1 metric</th>
+<th style="text-align: left;">q95 floor</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Task 2 topology (reference rows)</th>
+<th style="text-align: left;">CDR floor</th>
+<th style="text-align: left;">angle W1 floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">struct-class TV</td>
+<td style="text-align: left;">0.0147</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">P5 (8,969)</td>
+<td style="text-align: left;">0.029</td>
+<td style="text-align: left;">0.019</td>
+</tr>
+<tr>
+<td style="text-align: left;">topology TV</td>
+<td style="text-align: left;">0.1205</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">K14 (2,811)</td>
+<td style="text-align: left;">0.012</td>
+<td style="text-align: left;">0.008</td>
+</tr>
+<tr>
+<td style="text-align: left;">shape CDR</td>
+<td style="text-align: left;">0.0438</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C5 (1,215)</td>
+<td style="text-align: left;">0.014</td>
+<td style="text-align: left;">0.039</td>
+</tr>
+<tr>
+<td style="text-align: left;">bond-angle W1</td>
+<td style="text-align: left;">0.0098</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Ytree (2,737)</td>
+<td style="text-align: left;">0.025</td>
+<td style="text-align: left;">0.014</td>
+</tr>
+<tr>
+<td style="text-align: left;">non-edge W1</td>
+<td style="text-align: left;">0.0112</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">top6 (1,008)</td>
+<td style="text-align: left;">0.008</td>
+<td style="text-align: left;">0.008</td>
+</tr>
+<tr>
+<td style="text-align: left;">contingency TV</td>
+<td style="text-align: left;">0.0045</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Validity and chord-collapse floors are exactly 0 at ρ = 1. Task-2
+floors come from a fixed-topology generator that relabels isomorphic
+graphs onto the target, which is exact.</p>
+<p><strong>Task-2 caveats.</strong></p>
+<ul>
+<li>The C5 and top6 references are small.</li>
+<li>The C5 reference is an atypical labelled version on bond angles,
+which inflates its angle floor.</li>
+<li>The bank holds only 186–580 rows of each fixed topology, so the
+Task-2 oracles are offset by about 0.01–0.02 at ρ = 1 and about 0.06 at
+ρ = 0.5.</li>
+</ul>
+<p><strong>Seeds.</strong> Learned values are means ± SE over 3 training
+seeds, each averaged over 3 evaluation seeds. The exception is E4 at ρ =
+0, which has one training seed. Oracle values average 3 evaluation
+seeds.</p>
+<hr />
+<h2 id="4-validating-the-infrastructure-gate-g0">4. Validating the
+infrastructure (Gate G0)</h2>
+<p>The gate was declared before it was run. The sampling oracle, passed
+through each of the 5 samplers at each of the 7 step counts, had to
+reproduce the reference within the q95 floors on validity, topology TV,
+shape CDR and bond-angle W1. Passing required no value above 1.5 × q95,
+and no more than 14 of the 140 tests above q95.</p>
+<p><strong>G0 passes at ρ = 1.</strong></p>
+<ul>
+<li>7 of 140 tests exceed q95, the largest by a factor of 1.11, and none
+is a hard failure.</li>
+<li>Validity and chord collapse match the reference exactly in all 35
+cells.</li>
+</ul>
+<p><strong>At ρ = 0.5 and ρ = 0 the same check also passes</strong> on
+three evaluation seeds: every cell mean is within q95, the largest 0.96×
+at ρ = 0.5 and 0.68× at ρ = 0. A single seed at ρ = 0.5 had three cells
+above 1.5 × q95. Over all cells, ρ = 0.5 validity is 0.003 below the
+reference on average, about the bank&#39;s own sampling error.</p>
+<p>Every deficit reported below is therefore a property of the denoiser,
+mean or learned, and not of the sampler, noise process or metric
+code.</p>
+<hr />
+<h2 id="5-what-an-exact-denoiser-does">5. What an exact denoiser
+does</h2>
+<h3 id="51-the-posterior-mean-step-collapses-multimodal-geometry">5.1
+The posterior-mean step collapses multimodal geometry</h3>
+<p>With the topology fixed (Task 2) and the exact mean oracle, no graph
+is valid at one or two steps. At N = 1 this is forced by symmetry: the
+posterior mean of a rotation-invariant law at full noise is the origin,
+so every node lands on the centroid, whatever the law. The evidence is
+the slow recovery that follows:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mean-oracle validity</th>
+<th style="text-align: left;">N = 1</th>
+<th style="text-align: left;">N = 2</th>
+<th style="text-align: left;">N = 4</th>
+<th style="text-align: left;">N = 8</th>
+<th style="text-align: left;">N = 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.39</td>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: left;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">K14</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.64</td>
+<td style="text-align: left;">0.99</td>
+<td style="text-align: left;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">C5</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.31</td>
+<td style="text-align: left;">0.96</td>
+<td style="text-align: left;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ytree</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.45</td>
+<td style="text-align: left;">0.98</td>
+<td style="text-align: left;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">top6</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.07</td>
+<td style="text-align: left;">0.88</td>
+<td style="text-align: left;">1.00</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sampling oracle:</strong> 100% valid at every N, with no
+chord collapse. The mean oracle&#39;s chord collapse falls from 100% at N =
+1 to under 0.1% by N = 8.</li>
+<li><strong>CDR is a weaker readout.</strong> It starts below 1 and
+rises with N for P5, C5 and the Y-tree, but is non-monotone for K14. For
+top6 it is about 1.02 at N = 4 while only 7% of graphs are valid.
+<strong>CDR alone can miss this failure</strong>, so validity and chord
+collapse are the primary readouts.</li>
+<li><strong>The cost lingers in the flexible topologies.</strong> At
+large N it is small on CDR: sampling minus mean CDR is at most 0.033 at
+N = 16 and 0.02 at N = 32–64. K14 recovers slowest, with mean-oracle CDR
+0.949, 0.963 and 0.975 at N = 16, 32 and 64.</li>
+<li><strong>The large-N cost is a lower bound.</strong> Because the bank
+oracle snaps onto single items at the lowest noise, its last steps
+behave like sampling.</li>
+</ul>
+<p><strong>W4 on multimodal posteriors: supported in part.</strong> The
+chord-collapse and sampling-oracle clauses of the pre-registered rule
+are met. The CDR clause is met for three of five topologies, and not on
+Task 1, where mean-oracle shape CDR at small N is 1.2–1.4.</p>
+<h3 id="52-in-joint-generation-the-order-of-updates-matters">5.2 In
+joint generation, the order of updates matters</h3>
+<p>When the mean oracle must also produce the topology (Task 1),
+struct-class TV shows how fast each order converges (mean ± SD over 3
+evaluation seeds; the null q95 for this metric is 0.016):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">N = 32</th>
+<th style="text-align: left;">N = 64</th>
+<th style="text-align: left;">N = 128</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">X-first cascade</td>
+<td style="text-align: left;">0.051 ± 0.006</td>
+<td style="text-align: left;">0.043 ± 0.006</td>
+<td style="text-align: left;">0.024 ± 0.008</td>
+</tr>
+<tr>
+<td style="text-align: left;">parallel</td>
+<td style="text-align: left;">0.034 ± 0.001</td>
+<td style="text-align: left;">0.026 ± 0.001</td>
+<td style="text-align: left;">0.008 ± 0.005</td>
+</tr>
+<tr>
+<td style="text-align: left;">micro-cascade</td>
+<td style="text-align: left;">0.032 ± 0.004</td>
+<td style="text-align: left;">0.012 ± 0.005</td>
+<td style="text-align: left;">0.009 ± 0.002</td>
+</tr>
+</tbody>
+</table>
+<p>Generating geometry first and reading topology off it converges
+slowly but steadily. The C-first cascade has its own factorisation
+error, too much mass on the &quot;other&quot; class, which falls from 4.2% at N =
+16 to 0.9% at N = 64.</p>
+<h3 id="53-at-matched-cost-parallel-sampling-is-best-at-low-budgets">5.3
+At matched cost, parallel sampling is best at low budgets</h3>
+<p>Four of the five samplers cost two network evaluations per step, so
+they are compared at equal NFE. L is the learned model (mean of 3 seeds)
+and M the mean oracle.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">NFE</th>
+<th style="text-align: left;">Sampler (N)</th>
+<th style="text-align: left;">Validity, L / M</th>
+<th style="text-align: left;">Struct TV, L / M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">parallel (4)</td>
+<td style="text-align: left;"><strong>0.218</strong> /
+<strong>0.270</strong></td>
+<td style="text-align: left;"><strong>0.280</strong> / 0.277</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (2)</td>
+<td style="text-align: left;">0.000 / 0.000</td>
+<td style="text-align: left;">0.427 / 0.426</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (2)</td>
+<td style="text-align: left;">0.000 / 0.000</td>
+<td style="text-align: left;">0.437 / 0.437</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (2)</td>
+<td style="text-align: left;">0.000 / 0.000</td>
+<td style="text-align: left;">0.560 / <strong>0.196</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">parallel (8)</td>
+<td style="text-align: left;"><strong>0.748</strong> /
+<strong>0.917</strong></td>
+<td style="text-align: left;"><strong>0.150</strong> /
+<strong>0.141</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (4)</td>
+<td style="text-align: left;">0.333 / 0.375</td>
+<td style="text-align: left;">0.264 / 0.265</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (4)</td>
+<td style="text-align: left;">0.346 / 0.400</td>
+<td style="text-align: left;">0.270 / 0.266</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (4)</td>
+<td style="text-align: left;">0.338 / 0.355</td>
+<td style="text-align: left;">0.348 / 0.156</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">parallel (16)</td>
+<td style="text-align: left;"><strong>0.927</strong> /
+<strong>0.994</strong></td>
+<td style="text-align: left;"><strong>0.082</strong> /
+<strong>0.071</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (8)</td>
+<td style="text-align: left;">0.849 / 0.960</td>
+<td style="text-align: left;">0.149 / 0.152</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (8)</td>
+<td style="text-align: left;">0.843 / 0.967</td>
+<td style="text-align: left;">0.132 / 0.123</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (8)</td>
+<td style="text-align: left;">0.839 / 0.953</td>
+<td style="text-align: left;">0.158 / 0.094</td>
+</tr>
+<tr>
+<td style="text-align: left;">32</td>
+<td style="text-align: left;">parallel (32)</td>
+<td style="text-align: left;"><strong>0.969</strong> /
+<strong>1.000</strong></td>
+<td style="text-align: left;"><strong>0.054</strong> /
+<strong>0.034</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (16)</td>
+<td style="text-align: left;">0.959 / 0.995</td>
+<td style="text-align: left;">0.082 / 0.086</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (16)</td>
+<td style="text-align: left;">0.957 / 0.998</td>
+<td style="text-align: left;">0.071 / 0.056</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (16)</td>
+<td style="text-align: left;">0.952 / 0.996</td>
+<td style="text-align: left;">0.089 / 0.060</td>
+</tr>
+<tr>
+<td style="text-align: left;">64</td>
+<td style="text-align: left;">parallel (64)</td>
+<td style="text-align: left;">0.974 / 1.000</td>
+<td style="text-align: left;">0.047 / 0.026</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (32)</td>
+<td style="text-align: left;">0.978 / 0.999</td>
+<td style="text-align: left;"><strong>0.041</strong> / 0.044</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (32)</td>
+<td style="text-align: left;">0.976 / 0.999</td>
+<td style="text-align: left;">0.054 / 0.032</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (32)</td>
+<td style="text-align: left;">0.975 / 1.000</td>
+<td style="text-align: left;">0.051 / <strong>0.022</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">128</td>
+<td style="text-align: left;">parallel (128)</td>
+<td style="text-align: left;">0.971 / 1.000</td>
+<td style="text-align: left;">0.038 / <strong>0.008</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">C-first (64)</td>
+<td style="text-align: left;">0.976 / 0.999</td>
+<td style="text-align: left;"><strong>0.017</strong> / 0.020</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">micro-cascade (64)</td>
+<td style="text-align: left;">0.977 / 1.000</td>
+<td style="text-align: left;">0.036 / 0.012</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">interleaved (64)</td>
+<td style="text-align: left;">0.977 / 1.000</td>
+<td style="text-align: left;">0.049 / 0.023</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>4 to 32 NFE:</strong> parallel sampling has the highest
+validity for both denoisers.</li>
+<li><strong>64 NFE:</strong> validity is within a few thousandths across
+samplers, but topology error is not; learned C-first is lowest.</li>
+<li><strong>128 NFE:</strong> the denoisers part ways. The mean oracle&#39;s
+parallel sampler is best (struct TV 0.008). The learned parallel sampler
+has plateaued (0.047 → 0.038 from 64 to 128 NFE), while learned C-first
+reaches 0.017, close to the floor, and beats parallel in all 9 seed
+pairs.</li>
+<li><strong>The learned X-first cascade</strong> is worst at every
+budget from 16 NFE, with struct TV 0.38, 0.33, 0.26 and 0.21 at 16, 32,
+64 and 128 NFE. The mean oracle&#39;s X-first is not; §6.3 explains the
+gap.</li>
+<li><strong>Time follows NFE:</strong> learned sampling time scales
+linearly with NFE and is the same for every sampler at a given NFE
+(0.28–0.41 s per 1,000 rows at 64 NFE).</li>
+</ul>
+<p><strong>H1 is contradicted, on a post-hoc reading.</strong> H1
+predicted that parallel sampling would be worse than cascades at matched
+NFE and low budgets. No verdict rule was pre-registered. Below about 16
+NFE every sampler fails, because the mean step fails. There, a second
+evaluation per step does not pay off; this does not show that
+coordinating the modalities is useless. At high budgets, deciding
+topology first is the best learned sampler, because it never has to read
+edges off its own geometry.</p>
+<hr />
+<h2 id="6-the-learned-model-against-both-oracles">6. The learned model
+against both oracles</h2>
+<h3 id="61-spread-the-learned-model-behaves-like-the-exact-mean-oracle">6.1
+Spread: the learned model behaves like the exact mean oracle</h3>
+<p>At N ≥ 32 the pre-registered reading compares learned CDR with the
+mean oracle&#39;s: within 0.1 is a match, at or below 0.8× is an extra
+learned gap (W5), and anything between is partial.</p>
+<ul>
+<li><strong>Task 2:</strong> all 10 cells match.</li>
+<li><strong>Task 1:</strong> 8 of 10 match. The exceptions are partial:
+the X-first cascade at N = 32 and 64 (0.887 against 0.991 at N =
+64).</li>
+<li><strong>No cell meets the W5 criterion.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">N = 64</th>
+<th style="text-align: left;">P5</th>
+<th style="text-align: left;">K14</th>
+<th style="text-align: left;">C5</th>
+<th style="text-align: left;">Ytree</th>
+<th style="text-align: left;">top6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">learned CDR</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">0.975</td>
+<td style="text-align: left;">0.991</td>
+<td style="text-align: left;">0.989</td>
+<td style="text-align: left;">1.015</td>
+</tr>
+<tr>
+<td style="text-align: left;">mean-oracle CDR</td>
+<td style="text-align: left;">0.995</td>
+<td style="text-align: left;">0.975</td>
+<td style="text-align: left;">0.999</td>
+<td style="text-align: left;">1.014</td>
+<td style="text-align: left;">1.012</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finer measures show a small, consistent learned
+shortfall:</strong></p>
+<ul>
+<li>Per-labelled-topology CDR at N = 64 is 0.942, 0.979, 0.974 and 0.967
+for parallel, C-first, micro-cascade and interleaved, against 0.992,
+1.010, 1.000 and 0.982 for the mean oracle.</li>
+<li>At ρ &lt; 1 the learned shape CDR is also slightly below the mean
+oracle&#39;s (§9).</li>
+<li>These gaps of 1–7% are far smaller than B&#39;s apparent W5, which was
+0.53 against 0.87.</li>
+</ul>
+<p><strong>Raw against EMA weights:</strong> they differ by less than
+0.1 in CDR at N ≥ 8. Raw weights carry a little extra geometric noise
+(non-edge W1 0.005–0.011 above the mean oracle), which EMA averaging
+mostly removes. This is noise, not a loss of spread.</p>
+<h3 id="62-where-the-learned-model-has-its-own-errors">6.2 Where the
+learned model has its own errors</h3>
+<p>At N = 64 (learned values ± SE over training seeds; M = mean oracle,
+S = sampling oracle):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Validity, learned / M</th>
+<th style="text-align: left;">Struct TV, learned / M / S</th>
+<th style="text-align: left;">Angle W1, learned / M / S</th>
+<th style="text-align: left;">Shape CDR, learned / M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">parallel</td>
+<td style="text-align: left;">0.974 ± 0.002 / 1.000</td>
+<td style="text-align: left;">0.047 ± 0.001 / 0.026 / 0.013</td>
+<td style="text-align: left;">0.026 / 0.024 / 0.008</td>
+<td style="text-align: left;">0.999 / 0.993</td>
+</tr>
+<tr>
+<td style="text-align: left;">C-first</td>
+<td style="text-align: left;">0.976 ± 0.001 / 0.999</td>
+<td style="text-align: left;"><strong>0.017</strong> ± 0.000 / 0.020 /
+0.007</td>
+<td style="text-align: left;">0.016 / 0.011 / 0.008</td>
+<td style="text-align: left;">0.997 / 1.009</td>
+</tr>
+<tr>
+<td style="text-align: left;">X-first</td>
+<td style="text-align: left;">0.962 ± 0.007 / 1.000</td>
+<td style="text-align: left;"><strong>0.209</strong> ± 0.025 / 0.043 /
+0.007</td>
+<td style="text-align: left;">0.034 / 0.033 / 0.005</td>
+<td style="text-align: left;">0.887 / 0.991</td>
+</tr>
+<tr>
+<td style="text-align: left;">micro-cascade</td>
+<td style="text-align: left;">0.977 ± 0.001 / 1.000</td>
+<td style="text-align: left;">0.036 ± 0.001 / 0.012 / 0.009</td>
+<td style="text-align: left;">0.017 / 0.014 / 0.006</td>
+<td style="text-align: left;">0.991 / 0.988</td>
+</tr>
+<tr>
+<td style="text-align: left;">interleaved</td>
+<td style="text-align: left;">0.977 ± 0.001 / 1.000</td>
+<td style="text-align: left;">0.049 ± 0.003 / 0.023 / 0.008</td>
+<td style="text-align: left;">0.018 / 0.016 / 0.008</td>
+<td style="text-align: left;">0.989 / 1.006</td>
+</tr>
+</tbody>
+</table>
+<p>The curves over N are in fig34 and fig35.</p>
+<p><strong>Validity plateaus at about 0.975, and the failures are near
+misses.</strong></p>
+<ul>
+<li>In Task 1, 75–88% of invalid rows fail only on clearance (a
+non-bonded pair closer than 0.6) and 6–16% only on a bond. This holds
+for every sampler, including C-first, which fixes the graph before any
+geometry exists, so these are geometric errors.</li>
+<li>The median clashing distance is 0.59, and 94–98% of clashes lie
+within 0.05 of the limit. Task-2 C5 shows the same pattern.</li>
+<li>These errors sit at the 0.01–0.05 scale: finer than the standard
+metrics resolve, coarser than the data&#39;s 0.005 bond precision
+(§6.3).</li>
+</ul>
+<p><strong>Topology is too spread across shapes,</strong> except when
+topology is decided first. Learned struct TV is two to three times the
+mean oracle&#39;s for parallel, micro-cascade and interleaved sampling, and
+five times for the X-first cascade. For C-first it matches the oracle
+(0.017 against 0.020).</p>
+<p><strong>One fixed topology is hard.</strong> top6 reaches only 0.855,
+0.896 and 0.849 validity at N = 16, 32 and 64, against 1.000 for the
+oracle; the other four topologies reach 0.988–1.000. top6 is K₂,₃: hubs
+1 and 3 are each bonded to nodes 0, 2 and 4. Each of those nodes must
+sit where two annuli around the hubs intersect, and two of them must
+share that small region while staying 0.6 apart. Its median slack to the
+nearest constraint is 0.029, against 0.076 for C5 and about 0.15 for the
+trees.</p>
+<p>Its reference geometry has two nearly rigid modes:</p>
+<ul>
+<li><strong>Close hubs</strong> (75%): hub distance 0.625–0.632 (SD
+0.0006), about 0.030 of clearance.</li>
+<li><strong>Far hubs</strong> (25%): hub distance 1.737–1.773 (SD
+0.002), only 0.021 of clearance.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">top6, N = 64, raw</th>
+<th style="text-align: left;">Validity, close hubs</th>
+<th style="text-align: left;">Validity, far hubs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">λ_edge = 1, seeds 42 / 43 / 44</td>
+<td style="text-align: left;">0.98 / 0.98 / 0.97</td>
+<td style="text-align: left;">0.43 / 0.58 / 0.44</td>
+</tr>
+<tr>
+<td style="text-align: left;">λ_edge = 0.1</td>
+<td style="text-align: left;">0.99 / 0.98 / 1.00</td>
+<td style="text-align: left;">0.61 / 0.45 / 0.82</td>
+</tr>
+<tr>
+<td style="text-align: left;">λ_edge = 0.3</td>
+<td style="text-align: left;">0.99 / 0.97 / 0.99</td>
+<td style="text-align: left;">0.71 / 0.69 / 0.80</td>
+</tr>
+<tr>
+<td style="text-align: left;">λ_edge = 3</td>
+<td style="text-align: left;">0.83 / 0.85 / 0.85</td>
+<td style="text-align: left;">0.16 / 0.39 / 0.21</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The model gets the modes right but not precise
+enough.</strong> It has the mode weights right (24–28% far-hub rows) and
+centres the far-hub rows correctly. But their hub distance has SD
+0.019–0.025, against 0.002 in the data, which causes clashes in about a
+third of far-hub rows and short bonds in about a quarter.</li>
+<li><strong>The close-hub rows are too spread as well,</strong> but they
+have more clearance and stay valid.</li>
+<li><strong>Far-hub validity falls with more steps,</strong> from
+0.63–0.74 at N = 16 to 0.43–0.58 at N = 64; §6.4 offers an
+explanation.</li>
+</ul>
+<h3 id="63-topology-given-geometry-task-3-and-how-generated-geometry-is-read">6.3
+Topology given geometry (Task 3), and how generated geometry is
+read</h3>
+<p>Task 3 asks for p(C | X): a graph for given clean coordinates. The
+test is distribution-level: if C is drawn from p(C | X) for reference
+geometry X, the pair (C, X) has the reference joint law, so the Task-1
+metrics and floors apply unchanged. At ρ = 1, phantom bonds (edges on
+pairs that cannot be bonded) and off-support graphs must be exactly
+zero. The network is called with t_X = 0, that is, told the geometry is
+exact.</p>
+<p><strong>At clean geometry the learned readout is as good as the true
+graphs</strong> (3 training seeds, N ≥ 16):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Learned</th>
+<th style="text-align: left;">True graphs</th>
+<th style="text-align: left;">Compatible prior</th>
+<th style="text-align: left;">q95 floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">validity</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">1.000</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">phantom-bond rows</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">off-support graphs</td>
+<td style="text-align: left;">&lt; 0.0001</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">struct TV</td>
+<td style="text-align: left;">0.010</td>
+<td style="text-align: left;">0.010</td>
+<td style="text-align: left;">0.247</td>
+<td style="text-align: left;">0.0147</td>
+</tr>
+<tr>
+<td style="text-align: left;">topology TV</td>
+<td style="text-align: left;">0.109</td>
+<td style="text-align: left;">0.109</td>
+<td style="text-align: left;">0.251</td>
+<td style="text-align: left;">0.1205</td>
+</tr>
+<tr>
+<td style="text-align: left;">contingency TV</td>
+<td style="text-align: left;">0.0026</td>
+<td style="text-align: left;">0.0027</td>
+<td style="text-align: left;">0.038</td>
+<td style="text-align: left;">0.0045</td>
+</tr>
+<tr>
+<td style="text-align: left;">exact match with the true graph</td>
+<td style="text-align: left;">0.984</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0.46</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The readout leans on a fingerprint in the data.</strong> By
+the constraints alone, p(C | X) is multimodal: 64% of reference
+geometries admit more than one compatible graph. Yet the network
+recovers the exact true graph 98.4% of the time, for every edge-loss
+weight. The reason is a fingerprint of the data generator:</p>
+<ul>
+<li>The geometry is relaxed for 120 optimiser steps with a bond term
+that pulls each bond to exactly length 1.</li>
+<li>As a result, 82.8% of reference bonds lie within 0.005 of 1 (median
+deviation 0.00015).</li>
+<li>Unbonded pairs in the bondable range spread across the whole band
+(median deviation 0.074).</li>
+<li>A simple threshold on |d − 1| already recovers 73–78% of whole
+graphs.</li>
+</ul>
+<p>This is part of the true p(C | X), but it means topology is written
+into geometric detail at the 0.005 scale, below what the standard
+metrics resolve. The learned geometry does not reproduce it: 28–36% of
+learned C5 bonds lie within 0.005, against 73% in that reference.</p>
+<p><strong>Reading generated geometry: the stated noise level is what
+matters.</strong> When geometry is imprecise and the network is told it
+is exact, the readout fails. Told an effective noise level instead, it
+recovers.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Geometry read (learned readout, N =
+64)</th>
+<th style="text-align: left;">struct TV, told exact (t_X = 0)</th>
+<th style="text-align: left;">struct TV, told noisy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">reference geometry + jitter 0.02</td>
+<td style="text-align: left;">0.243</td>
+<td style="text-align: left;"><strong>0.008</strong> (t_X = 0.02; true
+graphs 0.010)</td>
+</tr>
+<tr>
+<td style="text-align: left;">reference geometry + jitter 0.05</td>
+<td style="text-align: left;">0.316</td>
+<td style="text-align: left;"><strong>0.014</strong> (t_X = 0.05)</td>
+</tr>
+<tr>
+<td style="text-align: left;">mean oracle&#39;s imprecise X-first geometry
+(N = 16)</td>
+<td style="text-align: left;">0.186</td>
+<td style="text-align: left;"><strong>0.029</strong> (t_X = 0.01; the
+bank&#39;s own readout 0.067)</td>
+</tr>
+<tr>
+<td style="text-align: left;">exact reference geometry</td>
+<td style="text-align: left;"><strong>0.010</strong></td>
+<td style="text-align: left;">0.034 (t_X = 0.02)</td>
+</tr>
+</tbody>
+</table>
+<p>The readout itself is sound; it fails only when imprecise geometry is
+declared exact. On exact geometry any t_X &gt; 0 makes it worse.</p>
+<p><strong>The same change repairs most of the X-first cascade,</strong>
+whose second stage reads edges off its own generated geometry. The noise
+level was chosen on a held-out split by a fixed rule (the lowest
+topology error at N = 64), which picked t_X = 0.03, and was then
+reported once on the reference:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">X-first cascade, N = 64</th>
+<th style="text-align: left;">told exact (t_X = 0)</th>
+<th style="text-align: left;">tuned (t_X = 0.03)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">struct TV, ρ = 1</td>
+<td style="text-align: left;">0.209</td>
+<td style="text-align: left;"><strong>0.052</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">validity, ρ = 1</td>
+<td style="text-align: left;"><strong>0.962</strong></td>
+<td style="text-align: left;">0.929</td>
+</tr>
+<tr>
+<td style="text-align: left;">validity, ρ = 0.5 (reference 0.515)</td>
+<td style="text-align: left;">0.228</td>
+<td style="text-align: left;"><strong>0.440</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">contingency TV, ρ = 0.5</td>
+<td style="text-align: left;">0.099</td>
+<td style="text-align: left;"><strong>0.026</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The topology gain costs 3.3 points of validity at ρ = 1, because the
+readout now accepts slightly imperfect bonds. The level is an effective,
+calibrated value, not a model of the error: generated errors are not
+Gaussian forward noise.</p>
+<p><strong>At ρ = 0.5,</strong> learned p(C | X) needs many steps but
+matches the reference by N = 64:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ρ = 0.5</th>
+<th style="text-align: left;">N = 1</th>
+<th style="text-align: left;">N = 16</th>
+<th style="text-align: left;">N = 64</th>
+<th style="text-align: left;">Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">validity</td>
+<td style="text-align: left;">0.296</td>
+<td style="text-align: left;">0.485</td>
+<td style="text-align: left;">0.513 ± 0.003</td>
+<td style="text-align: left;">0.516</td>
+</tr>
+<tr>
+<td style="text-align: left;">phantom-bond rows</td>
+<td style="text-align: left;">0.70</td>
+<td style="text-align: left;">0.51</td>
+<td style="text-align: left;">0.487</td>
+<td style="text-align: left;">0.484</td>
+</tr>
+<tr>
+<td style="text-align: left;">off-support graphs</td>
+<td style="text-align: left;">0.44</td>
+<td style="text-align: left;">0.023</td>
+<td style="text-align: left;">0.004</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">struct TV</td>
+<td style="text-align: left;">0.53</td>
+<td style="text-align: left;">0.045</td>
+<td style="text-align: left;">0.010</td>
+<td style="text-align: left;">0.013 (true graphs)</td>
+</tr>
+</tbody>
+</table>
+<p>At ρ = 1, p(C | X) is close to a point mass, so one step drawing
+edges independently is enough. At ρ = 0.5 any geometry may belong to a
+decoupled row, the posterior spreads over many correlated graphs, and
+the reverse process needs many unmasking steps to build those
+correlations.</p>
+<h3 id="64-where-the-precision-is-lost">6.4 Where the precision is
+lost</h3>
+<p>Two checks on the trained models separate the network&#39;s own accuracy
+from the sampling trajectory. No model was retrained.</p>
+<p><strong>Denoising true geometry.</strong> Reference rows were noised
+to small t_X and denoised with one network call, as the sampler&#39;s last
+step does. At t_X = 1/64 (the last call of a 64-step run), with the true
+graph, 58% of output bonds lie within 0.005 of length 1, against 83% in
+the data and 51% in generated samples. Validity is 0.987.</p>
+<ul>
+<li><strong>The network is the larger part.</strong> About three
+quarters of the precision gap, and half of the validity gap, appear even
+from true inputs; the trajectory adds the rest.</li>
+<li><strong>Without the graph it is worse:</strong> with all edges
+masked, 41% of bonds are precise. That is consistent with the X-first
+cascade&#39;s geometry being the least precise.</li>
+<li><strong>Rule outcome:</strong> the pre-registered reading classes
+this as &quot;mixed&quot; (60% and 0.99 were needed to call the network
+accurate).</li>
+</ul>
+<p><strong>Refinement does not help.</strong> Re-noising finished
+samples to t ∈ {0.02, 0.05} and running 4 or 16 more steps makes them
+worse; for example, parallel validity falls from 0.974 to 0.957.</p>
+<p><strong>One call at a larger stated noise level does help</strong>
+(exploratory: planned, but its reading was not pre-registered). Feeding
+a finished sample to the network <em>as if</em> it carried noise at t =
+0.05, with no noise added, and keeping the network&#39;s estimate, removes
+about half of the clashes:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Validity, N = 64</th>
+<th style="text-align: left;">parallel</th>
+<th style="text-align: left;">C-first</th>
+<th style="text-align: left;">X-first</th>
+<th style="text-align: left;">Task 2 top6</th>
+<th style="text-align: left;">top6 far-hub mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">sample as generated</td>
+<td style="text-align: left;">0.974</td>
+<td style="text-align: left;">0.977</td>
+<td style="text-align: left;">0.962</td>
+<td style="text-align: left;">0.849</td>
+<td style="text-align: left;">0.49</td>
+</tr>
+<tr>
+<td style="text-align: left;">after one call at t = 0.05</td>
+<td style="text-align: left;"><strong>0.987</strong></td>
+<td style="text-align: left;"><strong>0.987</strong></td>
+<td style="text-align: left;"><strong>0.993</strong></td>
+<td style="text-align: left;"><strong>0.976</strong></td>
+<td style="text-align: left;"><strong>0.93</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The graph is held fixed, so topology metrics do not change. The
+correction makes each graph and its geometry consistent; it does not
+repair a graph drawn from the wrong distribution. It costs one extra
+network call and slightly lowers spread (parallel shape CDR 0.985
+against 0.999).</p>
+<p><strong>A possible reading.</strong> The network corrects errors up
+to the noise level it is told about. At the last step of a 64-step run
+(nominal noise SD about 0.016), the generated sample carries larger
+errors than that, so it under-corrects. Told a larger level, one call
+removes most near-miss clashes. Multi-step refinement adds fresh noise
+and ends at very small t, where the network barely corrects. This would
+also explain why top6&#39;s far-hub validity falls with more steps: the
+final call then happens at a smaller t.</p>
+<p>An alternative is that the call acts as a learned projection towards
+common configurations, whatever the input&#39;s true error. The experiments
+do not separate the two.</p>
+<h3 id="65-rare-chord-collapse-and-the-e5-trigger">6.5 Rare chord
+collapse and the E5 trigger</h3>
+<p>The specification called for the EGNN control only if E1 showed &quot;a
+learned chord-collapse rate above the posterior-sampling oracle&#39;s at N ≥
+32&quot;. The sampling oracle never collapses, so the rule needs a
+statistical form. It was set as a one-sided exact conditional binomial
+test on pooled counts at p &lt; 0.01. <strong>That form was fixed after
+the first training seed&#39;s data had been seen.</strong> Read literally,
+the specification&#39;s wording would have fired on single events.</p>
+<p>Pooling 9 learned runs against 3 oracle runs, a cell needs at least
+17 events to trigger. No cell does: the largest counts are 3 collapsed
+nodes, among about 110,000 degree-2 nodes in Task 1 and 54,000 in Task 2
+(p ≥ 0.41). Learned chord collapse in Task 1 is at most 2 × 10⁻⁴ at any
+N ≥ 16. <strong>E5 was not run;</strong> at these rates the conclusion
+would hold under any reasonable reading, but the formal verdict depends
+on the post-hoc form.</p>
+<p>At λ_edge = 3 collapse does appear: 45 nodes in Task 2 top6 at N = 64
+(seeds 10 / 35 / 0, p &lt; 10⁻⁴) and 24 in the Task-1 X-first cascade at
+N = 32 (p = 0.0009, which would not survive a correction for the 20
+cells tested). The E5 rule applies to E1 only, so these are reported,
+not acted on.</p>
+<hr />
+<h2 id="7-loss-balance-e2">7. Loss balance (E2)</h2>
+<p>E2 changes only λ_edge, with three training seeds at each weight (λ =
+1 is E1):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric (N = 64, raw)</th>
+<th style="text-align: left;">λ = 0.1</th>
+<th style="text-align: left;">λ = 0.3</th>
+<th style="text-align: left;">λ = 1</th>
+<th style="text-align: left;">λ = 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">validity, parallel</td>
+<td style="text-align: left;">0.984 ± 0.001</td>
+<td style="text-align: left;">0.984 ± 0.003</td>
+<td style="text-align: left;">0.974 ± 0.002</td>
+<td style="text-align: left;">0.949 ± 0.006</td>
+</tr>
+<tr>
+<td style="text-align: left;">validity, Task 2 top6</td>
+<td style="text-align: left;">0.892 ± 0.033</td>
+<td style="text-align: left;">0.913 ± 0.014</td>
+<td style="text-align: left;">0.849 ± 0.010</td>
+<td style="text-align: left;">0.697 ± 0.022</td>
+</tr>
+<tr>
+<td style="text-align: left;">validity, Task 2 C5</td>
+<td style="text-align: left;">0.993</td>
+<td style="text-align: left;">0.992</td>
+<td style="text-align: left;">0.988</td>
+<td style="text-align: left;">0.954</td>
+</tr>
+<tr>
+<td style="text-align: left;">struct TV, parallel</td>
+<td style="text-align: left;">0.046</td>
+<td style="text-align: left;">0.043</td>
+<td style="text-align: left;">0.047</td>
+<td style="text-align: left;">0.055</td>
+</tr>
+<tr>
+<td style="text-align: left;">struct TV, C-first</td>
+<td style="text-align: left;">0.019</td>
+<td style="text-align: left;">0.018</td>
+<td style="text-align: left;">0.017</td>
+<td style="text-align: left;">0.018</td>
+</tr>
+<tr>
+<td style="text-align: left;">struct TV, X-first</td>
+<td style="text-align: left;">0.136 ± 0.013</td>
+<td style="text-align: left;">0.151 ± 0.009</td>
+<td style="text-align: left;">0.209 ± 0.025</td>
+<td style="text-align: left;">0.238 ± 0.014</td>
+</tr>
+<tr>
+<td style="text-align: left;">C5 bonds within 0.005 of 1, per seed
+(reference 0.73)</td>
+<td style="text-align: left;">0.49–0.52</td>
+<td style="text-align: left;">0.38–0.46</td>
+<td style="text-align: left;">0.28–0.36</td>
+<td style="text-align: left;">0.22–0.25</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 3 exact match, reference
+geometry</td>
+<td style="text-align: left;">0.983</td>
+<td style="text-align: left;">0.984</td>
+<td style="text-align: left;">0.985</td>
+<td style="text-align: left;">0.985</td>
+</tr>
+<tr>
+<td style="text-align: left;">shape CDR, parallel</td>
+<td style="text-align: left;">0.988</td>
+<td style="text-align: left;">0.994</td>
+<td style="text-align: left;">0.999</td>
+<td style="text-align: left;">0.980</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 2 CDR, K14 / top6</td>
+<td style="text-align: left;">0.989 / 1.013</td>
+<td style="text-align: left;">0.986 / 1.018</td>
+<td style="text-align: left;">0.975 / 1.015</td>
+<td style="text-align: left;">0.970 / 0.993</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 2 CDR, C5 / Ytree</td>
+<td style="text-align: left;">0.996 / 0.991</td>
+<td style="text-align: left;">0.996 / 0.993</td>
+<td style="text-align: left;">0.991 / 0.989</td>
+<td style="text-align: left;">0.990 / 0.982</td>
+</tr>
+</tbody>
+</table>
+<p>The pre-registered reading was &quot;supported&quot; if raising λ_edge raises
+topology sharpness or validity <em>and</em> lowers CDR, and
+&quot;contradicted&quot; if CDR does not respond.</p>
+<p><strong>W6: inconclusive, and B&#39;s trade-off does not
+reproduce.</strong></p>
+<ul>
+<li><strong>No sharpness or validity gain:</strong> a larger edge weight
+lowers validity and does not sharpen topology. That is the reverse of
+the predicted gain.</li>
+<li><strong>CDR responds only weakly,</strong> in W6&#39;s direction, and in
+two of five topologies. From λ = 0.3 to 3, K14 falls by 0.016 (1.4× its
+floor, 2.3 SE, monotone in λ) and top6 by 0.025 (3.2× its floor, 2.6
+SE). C5 and the Y-tree fall within their floors, P5 does not move, and
+Task-1 CDR shows no trend.</li>
+</ul>
+<p><strong>λ_edge goes together with geometric precision.</strong></p>
+<ul>
+<li>The share of precise C5 bonds roughly halves from λ = 0.1 to 3, with
+no overlap between neighbouring weights. Task-1 mean bond residual moves
+the same way, while angle and non-edge W1 hardly change.</li>
+<li>Validity, the X-first error and top6&#39;s rigid mode follow precision,
+while the readout on clean geometry does not change. So a larger edge
+weight costs coordinate accuracy without improving the edges.</li>
+<li>This is a correlation across training runs: λ_edge changes the whole
+loss balance.</li>
+</ul>
+<p><strong>The default weight is not the best tested.</strong> λ = 0.1
+and 0.3 tie on validity (0.984) and on parallel and C-first topology,
+and λ = 0.1 places bonds more precisely. Lower weights were not tried.
+Curves are in fig36.</p>
+<hr />
+<h2 id="8-the-cost-of-supporting-conditional-generation-e3">8. The cost
+of supporting conditional generation (E3)</h2>
+<p>E3 trains on the diagonal (t, t) only, with three training seeds:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric (N = 64, raw)</th>
+<th style="text-align: left;">Full mixture (E1)</th>
+<th style="text-align: left;">Diagonal only (E3)</th>
+<th style="text-align: left;">q95 floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">parallel angle W1</td>
+<td style="text-align: left;">0.026 ± 0.002</td>
+<td style="text-align: left;">0.024 ± 0.003</td>
+<td style="text-align: left;">0.0098</td>
+</tr>
+<tr>
+<td style="text-align: left;">parallel non-edge W1</td>
+<td style="text-align: left;">0.026 ± 0.003</td>
+<td style="text-align: left;">0.025 ± 0.003</td>
+<td style="text-align: left;">0.0112</td>
+</tr>
+<tr>
+<td style="text-align: left;">parallel struct TV</td>
+<td style="text-align: left;">0.047 ± 0.001</td>
+<td style="text-align: left;">0.039 ± 0.002</td>
+<td style="text-align: left;">0.0147</td>
+</tr>
+<tr>
+<td style="text-align: left;">parallel shape CDR</td>
+<td style="text-align: left;">0.999 ± 0.011</td>
+<td style="text-align: left;">0.987 ± 0.014</td>
+<td style="text-align: left;">0.0438</td>
+</tr>
+<tr>
+<td style="text-align: left;">parallel validity</td>
+<td style="text-align: left;">0.974 ± 0.002</td>
+<td style="text-align: left;">0.982 ± 0.002</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">micro-cascade / interleaved struct TV</td>
+<td style="text-align: left;">0.036 / 0.049</td>
+<td style="text-align: left;">0.030 / 0.036</td>
+<td style="text-align: left;">0.0147</td>
+</tr>
+<tr>
+<td style="text-align: left;">micro-cascade / interleaved validity</td>
+<td style="text-align: left;">0.977 / 0.977</td>
+<td style="text-align: left;">0.985 / 0.985</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">X-first validity</td>
+<td style="text-align: left;">0.962</td>
+<td style="text-align: left;"><strong>0.003</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">C-first struct TV</td>
+<td style="text-align: left;">0.017</td>
+<td style="text-align: left;"><strong>0.065</strong></td>
+<td style="text-align: left;">0.0147</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 2 P5 / Ytree angle W1</td>
+<td style="text-align: left;">0.026 / 0.018</td>
+<td style="text-align: left;"><strong>0.137</strong> /
+<strong>0.059</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>W3: not confirmed under the floor-based rule, but a small
+cost is real.</strong> Geometry and spread do not differ. Topology error
+and validity are about one point worse under the full mixture for the
+near-diagonal samplers (3–3.5 SE), inside the floors.</p>
+<p><strong>W2: confirmed (descriptively; no criterion was
+pre-registered).</strong> Without the mixture the off-support samplers
+fail:</p>
+<ul>
+<li>the X-first cascade collapses (validity 0.003, chord collapse
+12–16%);</li>
+<li>C-first topology degrades;</li>
+<li>graph-conditioned geometry is distorted, with bond-angle error 5×
+higher for P5, although its graphs stay valid.</li>
+</ul>
+<hr />
+<h2 id="9-dependence-structure-e4">9. Dependence structure (E4)</h2>
+<p>E4 retrains the E1 configuration at ρ = 0.5 (three seeds) and ρ = 0
+(one seed), with mean and sampling oracles at the same ρ. &quot;Main
+samplers&quot; are parallel, C-first, micro-cascade and interleaved.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">N = 64</th>
+<th style="text-align: left;">Learned</th>
+<th style="text-align: left;">Mean oracle</th>
+<th style="text-align: left;">Sampling oracle</th>
+<th style="text-align: left;">Reference (q95)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ρ = 0.5 validity, main samplers</td>
+<td style="text-align: left;">0.458–0.476</td>
+<td style="text-align: left;">0.515–0.525</td>
+<td style="text-align: left;">0.509–0.522</td>
+<td style="text-align: left;">0.515 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ρ = 0.5 validity, X-first</td>
+<td style="text-align: left;"><strong>0.228</strong> ± 0.039 (0.440 with
+tuned readout)</td>
+<td style="text-align: left;">0.512</td>
+<td style="text-align: left;">0.512</td>
+<td style="text-align: left;">0.515</td>
+</tr>
+<tr>
+<td style="text-align: left;">ρ = 0.5 contingency TV, main samplers</td>
+<td style="text-align: left;">0.016–0.020</td>
+<td style="text-align: left;">0.011–0.012</td>
+<td style="text-align: left;">0.003–0.005</td>
+<td style="text-align: left;">(0.0077)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ρ = 0 validity, all samplers</td>
+<td style="text-align: left;">0.034–0.035</td>
+<td style="text-align: left;">0.032–0.036</td>
+<td style="text-align: left;">0.030–0.033</td>
+<td style="text-align: left;">0.031 (0.005)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ρ = 0 contingency TV</td>
+<td style="text-align: left;">0.017–0.019</td>
+<td style="text-align: left;">0.011–0.016</td>
+<td style="text-align: left;">0.002–0.005</td>
+<td style="text-align: left;">(0.0055)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>At ρ = 0 the model does not invent dependence in
+validity.</strong> The edge–distance joint misses its floor, mostly
+through the posterior-mean cost: at N = 16 the learned model and mean
+oracle are indistinguishable, and at N = 64 the learned excess is
+0.002–0.008.</li>
+<li><strong>At ρ = 0.5 the learned model loses part of the
+mixture,</strong> with 4–6 points too few valid graphs (about 2.5 at ρ =
+1). The oracles keep the reference, and all three seeds show the
+deficit.
+<ul>
+<li><em>X-first:</em> most of its larger failure comes from reading
+generated geometry as exact (§6.3).</li>
+<li><em>Main samplers:</em> these unmask edges along the trajectory from
+noisy coordinates. Task 3 rules out only the clean-geometry readout as
+the cause.</li>
+</ul></li>
+<li><strong>Weaker coupling raises the posterior-mean cost.</strong>
+Shape CDR at N = 16 is 0.99–1.01 at ρ = 1, but about 0.78–0.80 at ρ &lt;
+1 for the learned model and 0.78–0.88 for the mean oracle, while the
+sampling oracle stays at 0.96–1.03. By N = 64 the learned CDR sits up to
+0.07 below the mean oracle&#39;s in 4 of 5 samplers: within the ±0.1 band,
+but consistent in direction.</li>
+</ul>
+<p><strong>Graph-conditioned geometry at ρ = 0.5 (Task 2).</strong> A
+fixed graph&#39;s geometry is half coupled and half unrelated, so reference
+validity is about 0.51–0.53:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ρ = 0.5, N = 64</th>
+<th style="text-align: left;">Validity: learned / mean oracle / sampling
+oracle / reference</th>
+<th style="text-align: left;">CDR: learned / mean oracle / sampling
+oracle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;">0.50 / 0.50 / 0.50 / 0.52</td>
+<td style="text-align: left;">0.971 / 0.989 / 1.012</td>
+</tr>
+<tr>
+<td style="text-align: left;">K14</td>
+<td style="text-align: left;">0.53 / 0.56 / 0.55 / 0.51</td>
+<td style="text-align: left;">0.920 / 0.869 / 0.909</td>
+</tr>
+<tr>
+<td style="text-align: left;">C5</td>
+<td style="text-align: left;"><strong>0.41</strong> / 0.49 / 0.47 /
+0.53</td>
+<td style="text-align: left;">0.974 / 1.008 / 1.053</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ytree</td>
+<td style="text-align: left;">0.51 / 0.51 / 0.51 / 0.52</td>
+<td style="text-align: left;">0.966 / 0.960 / 0.998</td>
+</tr>
+<tr>
+<td style="text-align: left;">top6</td>
+<td style="text-align: left;"><strong>0.31</strong> / 0.47 / 0.44 /
+0.51</td>
+<td style="text-align: left;">0.946 / 0.897 / 0.929</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The oracles are bank-limited here,</strong> off by up to
+0.06 in validity, so they are a rough baseline.</li>
+<li><strong>The trees are at the reference.</strong></li>
+<li><strong>The two cyclic topologies are well short,</strong> even
+against the oracles: about 6 and 13 points below the sampling oracle.
+They are the tightly constrained topologies the learned geometry cannot
+reproduce precisely, now compounded by the mixture.</li>
+<li><strong>No topology shows a clear learned spread
+deficit.</strong></li>
+<li><strong>At ρ = 0,</strong> learned validity is within the floors for
+every topology.</li>
+</ul>
+<hr />
+<h2 id="10-verdicts">10. Verdicts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">G0</td>
+<td style="text-align: left;">Do the samplers reproduce the reference
+with an exact posterior sampler?</td>
+<td style="text-align: left;"><strong>Pass</strong> at ρ = 1
+(pre-registered); also at ρ &lt; 1 on three seeds</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">W4</td>
+<td style="text-align: left;">Does the mean kernel over-concentrate
+multimodal posteriors?</td>
+<td style="text-align: left;"><strong>Supported in part</strong>:
+chord-collapse and sampling-oracle clauses met; CDR clause met for 3 of
+5 topologies; cost grows as ρ falls</td>
+<td style="text-align: left;">§5.1, §9</td>
+</tr>
+<tr>
+<td style="text-align: left;">H1</td>
+<td style="text-align: left;">Is parallel sampling worse than cascades
+at matched NFE and low budget?</td>
+<td style="text-align: left;"><strong>Contradicted</strong> (post-hoc
+reading): parallel has the highest validity up to 32 NFE; C-first is
+best on topology at 128</td>
+<td style="text-align: left;">§5.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">W5</td>
+<td style="text-align: left;">Does the learned denoiser under-disperse
+beyond the mean oracle?</td>
+<td style="text-align: left;"><strong>No W5-sized gap</strong> (18 of 20
+cells match, none ≤ 0.8×); a 1–7% shortfall in finer measures</td>
+<td style="text-align: left;">§6.1, §9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 3</td>
+<td style="text-align: left;">Does the learned model sample p(C | X)
+correctly?</td>
+<td style="text-align: left;"><strong>Yes</strong> on clean geometry at
+ρ = 1, and by N = 64 at ρ = 0.5. On imprecise geometry, only when told
+an effective noise level</td>
+<td style="text-align: left;">§6.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">H4</td>
+<td style="text-align: left;">Does chord collapse persist at large
+N?</td>
+<td style="text-align: left;"><strong>No</strong> at the default weight
+(≤ 2 × 10⁻⁴); rare collapse at λ_edge = 3</td>
+<td style="text-align: left;">§6.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 / E5</td>
+<td style="text-align: left;">Is there an architecture-specific symmetry
+failure?</td>
+<td style="text-align: left;"><strong>Not triggered</strong> under the
+post-hoc form of the rule; EGNN not run</td>
+<td style="text-align: left;">§6.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">W6</td>
+<td style="text-align: left;">Does λ_edge trade topology sharpness
+against dispersion?</td>
+<td style="text-align: left;"><strong>Inconclusive</strong>: no
+sharpness or validity gain; CDR falls weakly in 2 of 5 topologies</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">W3</td>
+<td style="text-align: left;">Does supporting the conditionals cost
+unconditional fidelity?</td>
+<td style="text-align: left;"><strong>Not confirmed</strong> under the
+floor rule; a small real cost (about one point of validity and topology
+error)</td>
+<td style="text-align: left;">§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">W2</td>
+<td style="text-align: left;">Do samplers need matching training
+support?</td>
+<td style="text-align: left;"><strong>Confirmed</strong> (descriptive):
+off-support samplers fail</td>
+<td style="text-align: left;">§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">W8</td>
+<td style="text-align: left;">Do samplers preserve row-level
+dependence?</td>
+<td style="text-align: left;">ρ = 0: validity passes, joint misses
+mostly through the mean step; ρ = 0.5: <strong>fails, learned</strong>,
+worst for cyclic topologies</td>
+<td style="text-align: left;">§9</td>
+</tr>
+<tr>
+<td style="text-align: left;">H2</td>
+<td style="text-align: left;">MLP vs Transformer</td>
+<td style="text-align: left;">Not run, by design</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-what-dataset-c-changes">11. What Dataset C changes</h2>
+<h3 id="111-the-weak-links-after-a-b-and-c">11.1 The weak links after A,
+B and C</h3>
+<ul>
+<li><strong>W4 is established on multimodal relational
+geometry,</strong> confirmed with exact oracles on all three datasets.
+It is the dominant error at low budgets, and its cost grows as the
+conditional law of the continuous state becomes broader and more
+multimodal.</li>
+<li><strong>W5, as a large effect, does not generalise.</strong> With
+raw weights and EMA warm-up the learned denoiser does not under-disperse
+beyond the mean oracle by a B-sized margin. P1 should be framed around
+W4.</li>
+<li><strong>W6 is not supported.</strong> A larger edge weight costs
+geometric precision without sharpening topology.</li>
+<li><strong>W3 is small when isolated as a single variable,</strong>
+consistent with B&#39;s larger apparent cost coming from bundled protocol
+changes.</li>
+<li><strong>A new, learned-specific weak link: small geometric errors,
+and how the sampler conditions on them.</strong> The learned geometry is
+slightly imprecise, mainly through the network&#39;s accuracy at very low
+noise. That shows as near-miss clashes for every sampler, and as
+failures in the low-clearance top6 mode. When a sampler then treats
+generated geometry as exact, a readout that relies on fine detail turns
+the imprecision into large topology errors. An effective noise level for
+the generated value removes most of them, at a cost in validity.</li>
+</ul>
+<h3 id="112-candidate-research-problems">11.2 Candidate research
+problems</h3>
+<p>These are research questions, not claimed contributions; the
+literature review follows Dataset D.</p>
+<ol type="1">
+<li><strong>P1: sampler-level dispersion.</strong> The posterior-mean
+reverse kernel loses spread and validity at few steps even with a
+perfect denoiser. Candidate directions are moment-matched or
+covariance-aware reverse steps, learned reverse variances, and
+sample-predicting denoisers. The mean and sampling oracles bound what
+any of them can achieve.</li>
+<li><strong>P6: uncertainty-aware conditioning on generated
+values.</strong> When one modality is conditioned on a generated value
+of the other, the stated noise level of that value matters a great deal.
+<ul>
+<li>In C, a fixed effective level cuts the X-first topology error by a
+factor of four, and one call at a larger stated level repairs many
+clashes.</li>
+<li>Open: how to set the level in a principled way, from the sampler&#39;s
+own error or learned, and how to avoid the validity cost.</li>
+<li>This is the problem the next dataset tests most directly.</li>
+</ul></li>
+<li><strong>P5: low-noise precision of learned joint denoisers.</strong>
+The network recovers only part of the data&#39;s fine geometric detail even
+from true inputs. It matters wherever the discrete state is encoded
+finely in the continuous one. C&#39;s fingerprint is generator-specific, so
+this needs a second dataset before it can be called general.</li>
+<li><strong>P4: oracle-anchored evaluation.</strong> Finite-sample
+floors, raw against EMA weights, joint metrics, matched-NFE comparison,
+held-out tuning and count-based tests for rare events.</li>
+</ol>
+<h3 id="113-implications-for-dataset-d">11.3 Implications for Dataset
+D</h3>
+<ul>
+<li>Build exact oracles before training: the sampling oracle as the
+gate, and the mean oracle as the W4 baseline.</li>
+<li>Evaluate raw and EMA weights from the first run, and compare
+samplers at matched NFE.</li>
+<li>Measure how finely the data encode the discrete state in the
+continuous state before training, and include a metric at that
+scale.</li>
+<li>When a sampler conditions on its own generated values, test the
+stated noise level of that context, tuned on held-out data.</li>
+<li>Fix the statistical form of every test, and every verdict threshold,
+before the data exist.</li>
+</ul>
+<p>These are written into the <a href="DATASET_D_SPEC.html">D
+specification §9</a> and the <a href="DATASET_D_PLAN.html">D
+plan</a>.</p>
+<h3 id="114-framing-for-discussion">11.4 Framing for discussion</h3>
+<blockquote>
+<p>We investigated hybrid diffusion across analytically tractable
+mixtures, nonlinear tabular distributions and constrained graph–geometry
+data. A posterior-mean reverse step loses spread and joint consistency
+at few steps. This is a property of the mean step itself, confirmed with
+exact oracles on all three datasets, and it is the dominant error at low
+budgets. Sequential sampling is not universally better at matched
+compute. In graph–geometry generation, the learned model captures the
+global structure and the conformational diversity. Yet small geometric
+errors cause substantial topology errors when generated coordinates are
+treated as exact. Telling the model that the generated coordinates are
+slightly noisy largely removes those errors, at a small cost in
+validity. Both findings can be seen as a single best guess used where
+uncertainty should be carried forward: within a modality (the mean step)
+and between modalities (the exact-context readout). Whether one
+mechanism explains both is a research hypothesis. We are now testing
+whether the second effect persists when discrete and continuous
+variables depend on each other over time.</p>
+</blockquote>
+<p>Three qualifications go with it:</p>
+<ul>
+<li><strong>C neither tests nor rules out a coupled forward
+process.</strong> It shows only that the dominant errors here do not
+call for one.</li>
+<li><strong>The low-budget advantage of parallel sampling is a
+comparison between samplers that all fail</strong> through the mean
+step.</li>
+<li><strong>The noise-level corrections are effective heuristics, not
+models of the error.</strong> The one-call correction is exploratory,
+and it leaves topology unchanged.</li>
+</ul>
+<hr />
+<h2 id="12-open-questions">12. Open questions</h2>
+<p>Each of the following can be run on the existing models without
+retraining, except where noted:</p>
+<ul>
+<li><strong>Confirm the one-call correction:</strong> choose its noise
+level on the held-out split by a fixed rule, report it once, and
+evaluate validity, topology, spread and the geometry metrics together.
+Test whether it acts as calibrated denoising or as a learned
+projection.</li>
+<li><strong>Set the conditioning noise level during sampling,</strong>
+from the sampler&#39;s own estimate of its error. Rerun the X-first cascade
+against C-first at matched NFE up to 128, and check whether a small t_X
+&gt; 0 helps the other samplers&#39; final edge-unmasking steps.</li>
+<li><strong>Larger fixed-topology references and banks,</strong> built
+by relabelling every isomorphic row of the pool, to remove the Task-2
+small-sample offsets. This would mean rescoring Task 2.</li>
+<li><strong>Edge weights below 0.1</strong> (needs training): precision
+and the X-first error are still improving at λ = 0.1.</li>
+<li><strong>A dataset without the bond-length fingerprint</strong>
+(needs new data and training), to test whether the precision and readout
+findings depend on it. Dataset D partly plays this role.</li>
+</ul>
+<hr />
+<h2 id="13-limitations">13. Limitations</h2>
+<ul>
+<li><strong>Generator-specific fingerprint.</strong> The 0.005 bond
+precision comes from the generator&#39;s fixed relaxation. Data without such
+a fingerprint may not show the same readout failure, and the 0.005
+threshold was chosen after seeing the data.</li>
+<li><strong>Empirical-bank oracle.</strong> It is exact for the bank&#39;s
+law, not the true law. At low noise it snaps to single items, so its
+near-perfect validity partly reflects the bank, and the large-N W4 cost
+is a lower bound. The fixed-topology banks and the Task-2 references are
+small, and the C5 reference is an atypical labelled version.</li>
+<li><strong>One architecture.</strong> E5 was not run, so the findings
+are for one relational Transformer.</li>
+<li><strong>Correlational links.</strong> The connection between bond
+precision, near-miss clashes and training choices rests on the E2
+correlation across runs. The readout tests are controlled (only the
+stated noise level changes).</li>
+<li><strong>Exploratory analyses.</strong> Task 3, the matched-NFE
+reading of H1, λ_edge = 0.1, the precision metric, the top6 mode split
+and the one-call correction were decided after the main results. The
+tuned readout noise level and the precision check were
+pre-registered.</li>
+<li><strong>Post-hoc test form for E5.</strong> The rule&#39;s statistical
+form was fixed after one seed&#39;s data were seen, and it needs at least 17
+events to trigger.</li>
+<li><strong>Floors and multiplicity.</strong> Floors describe single
+cells. Seed SEs are given for differences between means. Many cells are
+compared without a multiplicity correction.</li>
+<li><strong>Single training seed for E4 at ρ = 0.</strong></li>
+<li><strong>Reconstructed counts and mixed hardware.</strong> Early
+Task-1 chord-collapse counts are reconstructed from stored rates.
+Training ran on A100s, H100 slices and partly Apple MPS, all fp32 with
+TF32 off, so hardware affects only rounding.</li>
+</ul>
+<hr />
+<h2 id="appendix-a-coverage-evidence-and-review">Appendix A. Coverage,
+evidence and review</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Experiment</th>
+<th style="text-align: left;">Runs</th>
+<th style="text-align: left;">What was evaluated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E0</td>
+<td style="text-align: left;">oracles, GPU profile, 30k-step pilot</td>
+<td style="text-align: left;">G0 at every ρ; mean-oracle sweeps on Tasks
+1 and 2; bank doubling; N = 128</td>
+</tr>
+<tr>
+<td style="text-align: left;">E1</td>
+<td style="text-align: left;">e1_seed42 / 43 / 44</td>
+<td style="text-align: left;">Tasks 1–3, raw + EMA; parallel N = 128;
+readout and precision checks; saved Task-2 samples</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2</td>
+<td style="text-align: left;">λ_edge 0.1 / 0.3 / 3, seeds 42–44 (+
+E1)</td>
+<td style="text-align: left;">Tasks 1–3, raw + EMA; saved Task-2
+samples</td>
+</tr>
+<tr>
+<td style="text-align: left;">E3</td>
+<td style="text-align: left;">e3_diagonal_seed42 / 43 / 44 (+ E1)</td>
+<td style="text-align: left;">Tasks 1–2, raw + EMA</td>
+</tr>
+<tr>
+<td style="text-align: left;">E4</td>
+<td style="text-align: left;">ρ = 0.5 seeds 42–44; ρ = 0 seed 42</td>
+<td style="text-align: left;">Tasks 1–2 (Task 3 and tuned readout at ρ =
+0.5); same-ρ oracles and floors</td>
+</tr>
+<tr>
+<td style="text-align: left;">E5</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">trigger not met (post-hoc test form)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Volume.</strong> 19 trained models (100k steps each) and
+7,980 learned-model cells (Task 1 and Task 2, raw and EMA). 989 oracle
+cells, plus 4 bank-doubling cells.</p>
+<p><strong>Review process.</strong> The programme and this report were
+checked several times:</p>
+<ul>
+<li>an audit after E0;</li>
+<li>an audit against the specification and result files;</li>
+<li>an independent read-only verification of the report against code and
+results (DATASET_C_INDEPENDENT_REVIEW.md);</li>
+<li>two external scientific reads.</li>
+</ul>
+<p>No check found a code error that changes a verdict. Each led to
+corrections and further analyses, which are included above. The full
+history of corrections, pre-registrations and decisions is in the
+research log, under the Dataset C entries. Code checks include a
+behaviour fingerprint that is bit-identical across a refactor,
+bitwise-exact training resume, and the full test suite (198 tests).</p>
+<p><strong>Figures</strong> (<code>figures/</code>; each sampled figure
+has a matching <code>.npz</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Figure</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">fig37, fig37g</td>
+<td style="text-align: left;">Forward corruption as used in training,
+along the paths the samplers reverse</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig32 / fig32g (per sampler)</td>
+<td style="text-align: left;">Reverse trajectories from one prior draw
+for the sampling oracle, mean oracle and learned model</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig33 / fig33g (per sampler)</td>
+<td style="text-align: left;">Final samples at N = 1, 2, 4, 16 and
+64</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig34, fig35, fig36</td>
+<td style="text-align: left;">Task-1, Task-2 and E2/E3 metrics against
+N, with floor bands</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Records.</strong> Results are in
+<code>outputs/dataset_c/eval/summary_*.json</code> (tables in
+<code>summary_*.txt</code>), oracle sweeps in
+<code>outputs/dataset_c/e0/</code>, and the follow-up analyses in
+<code>outputs/dataset_c/eval/</code>
+(<code>precision_c5_n64.json</code>, <code>top6_modes.json</code>,
+<code>causes_*.json</code>, per-run
+<code>precision_checks_raw.jsonl</code> and
+<code>task*_rtx*_raw.jsonl</code>).</p>
+<hr />
+<h2 id="appendix-b-reproduction-and-compute">Appendix B. Reproduction
+and compute</h2>
+<p>Run from the repository root. Cluster jobs are submitted from the
+login node; push and pull with
+<code>scripts/soc_push_dataset_c.sh</code> and
+<code>scripts/soc_pull_dataset_c.sh</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span> tests/                                   <span class="co"># tests</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Oracles, training and evaluation (cluster)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> scripts/submit_c_e0.sh                                 <span class="co"># E0 oracles and gate</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/submit_c_e1_e4.sh</span>                                     <span class="co"># E1-E4 training runs</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/submit_c_followup.sh</span>                                  <span class="co"># replication runs</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/submit_any_gpu.sh</span> <span class="at">--opt</span> <span class="at">--cpus-per-task</span><span class="op">=</span>16 <span class="at">--opt</span> <span class="at">--mem</span><span class="op">=</span>96G <span class="dt">\</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  scripts/submit_c_eval.sh pack <span class="op">&lt;</span>run<span class="op">&gt;</span> [<span class="op">&lt;</span>run<span class="op">&gt;</span> ...]            <span class="co"># full evaluation</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/submit_any_gpu.sh</span> <span class="at">--opt</span> <span class="at">--cpus-per-task</span><span class="op">=</span>24 <span class="at">--opt</span> <span class="at">--mem</span><span class="op">=</span>128G <span class="dt">\</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  scripts/submit_c_eval.sh followup <span class="op">&lt;</span>run<span class="op">&gt;</span> [<span class="op">&lt;</span>run<span class="op">&gt;</span> ...]        <span class="co"># Task 3, N = 128, saved samples</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/submit_c_checks.sh</span>                                    <span class="co"># precision check + tuned readout</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Summaries and analyses (local)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.eval_dataset_c_learned summarize <span class="at">--label</span> e1 <span class="at">--runs</span> e1_seed42 e1_seed43 e1_seed44</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.analyze_dataset_c_followups <span class="dt">{nfe</span><span class="op">,</span><span class="dt">ess</span><span class="op">,</span><span class="dt">precision</span><span class="op">,</span><span class="dt">top6</span><span class="op">,</span><span class="dt">causes</span><span class="op">,</span><span class="dt">readout}</span> ...</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.c_precision_checks summary <span class="at">--runs</span> e1_seed42 e1_seed43 e1_seed44</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> visualization.plot_dataset_c_reverse</span></code></pre></div>
+<p><strong>Compute</strong> (from job logs):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Training, per run</td>
+<td style="text-align: left;">22–28 min on one A100 (100k steps at
+12.6–16.4 ms/step)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Training, all 19 runs</td>
+<td style="text-align: left;">about 8 GPU-hours</td>
+</tr>
+<tr>
+<td style="text-align: left;">Full evaluation</td>
+<td style="text-align: left;">about 29 min per run; 37 min for 4 runs
+packed on one GPU</td>
+</tr>
+<tr>
+<td style="text-align: left;">Follow-up checks</td>
+<td style="text-align: left;">about 35 GPU-minutes in total (two
+jobs)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Main code:</strong></p>
+<ul>
+<li>model: <code>models/graph_transformer.py</code>;</li>
+<li>training: <code>scripts/train_dataset_c.py</code>;</li>
+<li>samplers and oracles: <code>samplers/graph_samplers.py</code>,
+<code>samplers/graph_bank_oracle.py</code>;</li>
+<li>metrics: <code>evaluation/graph_metrics.py</code>,
+<code>evaluation/graph_task3.py</code>;</li>
+<li>evaluation: <code>scripts/eval_dataset_c_learned.py</code>,
+<code>scripts/analyze_dataset_c_followups.py</code>,
+<code>scripts/c_precision_checks.py</code>;</li>
+<li>figures: <code>visualization/plot_dataset_c_reverse.py</code>.</li>
+</ul>
+</body>
+</html>

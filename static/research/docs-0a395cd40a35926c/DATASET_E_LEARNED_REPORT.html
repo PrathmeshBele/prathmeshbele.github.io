@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset E, Learned Phase: What a Trained Network Does with
+Action Plans and Anticipatory Motion</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-e-learned-phase-what-a-trained-network-does-with-action-plans-and-anticipatory-motion" id="toc-dataset-e-learned-phase-what-a-trained-network-does-with-action-plans-and-anticipatory-motion">Dataset
+E, Learned Phase: What a Trained Network Does with Action Plans and
+Anticipatory Motion</a>
+<ul>
+<li><a href="#1-summary" id="toc-1-summary">1. Summary</a>
+<ul>
+<li><a href="#why-we-did-this" id="toc-why-we-did-this">Why we did
+this</a></li>
+<li><a href="#what-we-did-in-one-paragraph" id="toc-what-we-did-in-one-paragraph">What we did, in one
+paragraph</a></li>
+<li><a href="#what-we-found" id="toc-what-we-found">What we
+found</a></li>
+<li><a href="#terms-used-in-this-report" id="toc-terms-used-in-this-report">Terms used in this report</a></li>
+</ul></li>
+<li><a href="#2-the-setting-briefly" id="toc-2-the-setting-briefly">2.
+The setting, briefly</a></li>
+<li><a href="#3-the-network-and-how-it-was-trained" id="toc-3-the-network-and-how-it-was-trained">3. The network and how it
+was trained</a>
+<ul>
+<li><a href="#31-the-network" id="toc-31-the-network">3.1 The
+network</a></li>
+<li><a href="#32-what-it-was-trained-on" id="toc-32-what-it-was-trained-on">3.2 What it was trained on</a></li>
+<li><a href="#33-training-choices-and-why" id="toc-33-training-choices-and-why">3.3 Training choices, and
+why</a></li>
+</ul></li>
+<li><a href="#4-how-we-evaluated" id="toc-4-how-we-evaluated">4. How we
+evaluated</a>
+<ul>
+<li><a href="#41-samplers-cells-and-arms" id="toc-41-samplers-cells-and-arms">4.1 Samplers, cells and
+arms</a></li>
+<li><a href="#42-metrics-in-words" id="toc-42-metrics-in-words">4.2
+Metrics, in words</a></li>
+<li><a href="#43-the-rules-and-how-they-changed-before-any-data" id="toc-43-the-rules-and-how-they-changed-before-any-data">4.3 The
+rules, and how they changed before any data</a></li>
+</ul></li>
+<li><a href="#5-is-the-network-trained-well-enough" id="toc-5-is-the-network-trained-well-enough">5. Is the network trained
+well enough?</a></li>
+<li><a href="#6-results" id="toc-6-results">6. Results</a>
+<ul>
+<li><a href="#61-h-e1-the-network-inherits-the-missing-noise-except-where-its-own-error-takes-over" id="toc-61-h-e1-the-network-inherits-the-missing-noise-except-where-its-own-error-takes-over">6.1
+H-E1: the network inherits the missing noise, except where its own error
+takes over</a></li>
+<li><a href="#62-h-e2-the-order--anticipation-error-appears-but-smaller" id="toc-62-h-e2-the-order--anticipation-error-appears-but-smaller">6.2
+H-E2: the order × anticipation error appears, but smaller</a></li>
+<li><a href="#63-h-e4-a-measure-moved-but-not-the-one-that-would-show-a-leak" id="toc-63-h-e4-a-measure-moved-but-not-the-one-that-would-show-a-leak">6.3
+H-E4: a measure moved, but not the one that would show a leak</a></li>
+<li><a href="#64-h-fix-the-standard-fixes-over-disperse-and-help-calibration-only-partly" id="toc-64-h-fix-the-standard-fixes-over-disperse-and-help-calibration-only-partly">6.4
+H-FIX: the standard fixes over-disperse, and help calibration only
+partly</a></li>
+</ul></li>
+<li><a href="#7-controls-and-checks" id="toc-7-controls-and-checks">7.
+Controls and checks</a></li>
+<li><a href="#8-follow-ups-exploratory" id="toc-8-follow-ups-exploratory">8. Follow-ups (exploratory)</a>
+<ul>
+<li><a href="#81-where-the-few-call-error-sits" id="toc-81-where-the-few-call-error-sits">8.1 Where the few-call error
+sits</a></li>
+<li><a href="#82-per-pattern-losses" id="toc-82-per-pattern-losses">8.2
+Per-pattern losses</a></li>
+<li><a href="#83-a-direct-leak-test" id="toc-83-a-direct-leak-test">8.3
+A direct leak test</a></li>
+<li><a href="#84-one-calls-error-against-the-exact-answer" id="toc-84-one-calls-error-against-the-exact-answer">8.4 One call&#39;s
+error against the exact answer</a></li>
+</ul></li>
+<li><a href="#9-what-we-learned" id="toc-9-what-we-learned">9. What we
+learned</a></li>
+<li><a href="#10-limits" id="toc-10-limits">10. Limits</a></li>
+<li><a href="#11-repeat-with-uniform-action-noise-added-2026-12-01" id="toc-11-repeat-with-uniform-action-noise-added-2026-12-01">11. Repeat
+with uniform action noise (added 2026-12-01)</a>
+<ul>
+<li><a href="#why" id="toc-why">Why</a></li>
+<li><a href="#what-changed-in-training-and-what-did-not" id="toc-what-changed-in-training-and-what-did-not">What changed in
+training, and what did not</a></li>
+<li><a href="#training" id="toc-training">Training</a></li>
+<li><a href="#how-the-two-were-compared" id="toc-how-the-two-were-compared">How the two were compared</a></li>
+<li><a href="#results" id="toc-results">Results</a></li>
+<li><a href="#what-we-learned" id="toc-what-we-learned">What we
+learned</a></li>
+</ul></li>
+<li><a href="#appendix-a-reproduce" id="toc-appendix-a-reproduce">Appendix A. Reproduce</a></li>
+<li><a href="#appendix-b-log-entries" id="toc-appendix-b-log-entries">Appendix B. Log entries</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-e-learned-phase-what-a-trained-network-does-with-action-plans-and-anticipatory-motion">Dataset
+E, Learned Phase: What a Trained Network Does with Action Plans and
+Anticipatory Motion</h1>
+<p><strong>Status: 2026-11-29; §11 added 2026-12-01 (the repeat with
+uniform action noise).</strong> Stage 3 of Dataset E is trained and
+evaluated, and the exploratory follow-ups are done, including a per-call
+comparison of the network with the exact answer (§8). This report tells
+the story of the learned phase in plain words: what we asked, why, how
+we tested it, and what we found. The oracle phase that came before it,
+with exact samplers and no network, is in <a href="DATASET_E_ORACLE_REPORT.html"><code>DATASET_E_ORACLE_REPORT.md</code></a>.</p>
+<p><strong>Where the numbers come from:</strong></p>
+<ul>
+<li>Every number below comes from a stored result file made by committed
+code:
+<ul>
+<li>the learned cells:
+<code>outputs/dataset_e/learned_eval/&lt;run&gt;/cells/&lt;cell&gt;__&lt;arm&gt;.json</code>;</li>
+<li>the verdicts:
+<code>outputs/dataset_e/learned_eval/verdicts.json</code>, from
+<code>scripts/dataset_e_learned_verdicts.py</code>;</li>
+<li>the oracle values: <code>outputs/dataset_e/oracle/</code>.</li>
+</ul></li>
+<li>The research-log entries named in each section hold the full tables.
+The main one is <code>EXP-20261129-E-LEARNED</code>.</li>
+</ul>
+<hr />
+<h2 id="1-summary">1. Summary</h2>
+<h3 id="why-we-did-this">Why we did this</h3>
+<p>The oracle phase found one big problem and one smaller one.</p>
+<ul>
+<li><strong>The big problem:</strong> an exact posterior-mean step
+(called <strong>B0</strong>) loses almost all of the small random wiggle
+in the motion. We call this the <strong>motion noise</strong>: the
+step-to-step randomness of the arm and the object. B0 keeps only 0–28%
+of it.</li>
+<li><strong>The smaller problem:</strong> when a sampler draws an arm
+movement <em>before</em> the action that movement is preparing for, few
+steps can collapse the plan. We call this the <strong>order ×
+anticipation</strong> error.</li>
+</ul>
+<p>Both were shown with exact oracles. A real model is a trained
+network, not an oracle, so the obvious next question was:</p>
+<blockquote>
+<p><strong>Does a network trained the usual way (mean-squared error for
+the motion, cross-entropy for the actions) behave like B0, and do the
+standard variance fixes help?</strong></p>
+</blockquote>
+<h3 id="what-we-did-in-one-paragraph">What we did, in one paragraph</h3>
+<p>We trained one Transformer per setting (6 runs: three seeds of
+J-core, plus F-core, J-no-anticipation and open-loop). Each was trained
+for 100,000 steps with the same recipe. From each network we read four
+<strong>arms</strong>, meaning four ways of taking a reverse step:</p>
+<ul>
+<li>the plain mean, with raw weights (mean_raw);</li>
+<li>the plain mean, with averaged (EMA) weights (mean_ema);</li>
+<li>the mean plus a learned per-coordinate variance (diag);</li>
+<li>the mean plus Analytic-DPM&#39;s single variance per step (adpm).</li>
+</ul>
+<p>We ran every arm through the same samplers and cells as the oracle
+phase and scored them with the same exact metrics. Four hypotheses with
+numeric pass/fail rules were written down <strong>before</strong> any
+learned sample existed.</p>
+<h3 id="what-we-found">What we found</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Pre-registered rule</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H-E1: does the mean model lose the motion
+noise like B0?</td>
+<td style="text-align: left;">in every joint, plan_seq and block_dec N ≤
+4 cell: motion noise &lt; 0.5 × the law&#39;s; in plan_seq and block_dec
+also too-typical share ≥ 0.5</td>
+<td style="text-align: left;"><strong>fails</strong> (27 of 96
+checks)</td>
+<td style="text-align: left;">Yes wherever the network is accurate. In
+the coarsest cells (1–2 calls per block, or 4 joint steps) the network&#39;s
+own error adds jitter, partly impossible jitter, so the rule fails
+there</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-E2: does the order × anticipation error
+appear?</td>
+<td style="text-align: left;">block_seg minus block_dec plan error ≥
+0.10 at N = 2; near 0 without anticipation</td>
+<td style="text-align: left;"><strong>fails</strong> (1 of 12
+checks)</td>
+<td style="text-align: left;">It appears in every setting with
+anticipation and not in the control, but at about half to three quarters
+of the oracle&#39;s size. One arm in one run fell just short (0.089)</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-E4: does the network invent a link from
+motion to the next action where the law has none?</td>
+<td style="text-align: left;">learned rows not more decisive than
+B0&#39;s</td>
+<td style="text-align: left;"><strong>fails</strong> (2–3 of 12
+tests)</td>
+<td style="text-align: left;">One decisiveness measure drops; the
+action-aware ones do not. A direct follow-up test finds no leak (§6.3,
+§8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-FIX: do the standard variance fixes
+over-disperse motion yet fix the action calibration?</td>
+<td style="text-align: left;">≥ 3× the motion noise; calibration error ≤
+half the mean model&#39;s</td>
+<td style="text-align: left;"><strong>fails</strong> (clause b, adpm,
+J-core)</td>
+<td style="text-align: left;">Over-dispersion: yes, 9–327×, every row
+impossible. Calibration: diag halves the error; adpm improves it less
+than predicted in J-core</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The one-sentence result:</strong> a trained network
+reproduces the oracle&#39;s missing-noise failure wherever it is accurate.
+In the few-call regime its own error takes over, and none of the
+standard fixes gives law-like motion.</p>
+<p><strong>A caveat found afterwards</strong>
+(<code>EXP-20261129-E-DDIM</code>, §10): all of E&#39;s samplers use
+stochastic steps on a uniform time grid. In an exact closed-form check,
+a second-order deterministic sampler on a grid dense near t = 0 keeps
+94–99% of the motion noise at about 31 calls. So the missing-noise
+failure is a low-NFE problem (about 16 calls or fewer) and a
+sampler-configuration problem, not a property of every diffusion
+sampler.</p>
+<p><strong>Added 2026-12-01 (§11):</strong> all six networks were
+retrained with uniform action noise (a corrupted action is replaced by a
+random one instead of being masked). Every main finding above holds
+under both (H-E2&#39;s pass/fail flips only because one masking seed sat
+just under its threshold). Where the sampler decides each action in one
+step, the two kinds of networks agree (0 differences in 280 J-core
+comparisons). With few steps, joint and plan_first trade grammar
+violations against plan accuracy. The uniform networks are 3–4% less
+accurate at high noise levels.</p>
+<h3 id="terms-used-in-this-report">Terms used in this report</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">oracle, B0</td>
+<td style="text-align: left;">the exact answer, computed from the known
+law; B0 is the exact posterior mean, which is what an MSE-trained
+network tries to output</td>
+</tr>
+<tr>
+<td style="text-align: left;">posterior mean</td>
+<td style="text-align: left;">the average clean row consistent with a
+noisy input</td>
+</tr>
+<tr>
+<td style="text-align: left;">noise level t</td>
+<td style="text-align: left;">0 = clean, 1 = pure noise; the noisy value
+is cos(πt/2)·x + sin(πt/2)·noise</td>
+</tr>
+<tr>
+<td style="text-align: left;">call, NFE</td>
+<td style="text-align: left;">one use of the network (or oracle) inside
+a sampler; NFE counts calls per row</td>
+</tr>
+<tr>
+<td style="text-align: left;">EMA weights</td>
+<td style="text-align: left;">an exponential moving average of the
+weights over training (decay 0.9999), often smoother than the raw
+weights</td>
+</tr>
+<tr>
+<td style="text-align: left;">Analytic-DPM (adpm)</td>
+<td style="text-align: left;">a published fix that adds one variance per
+reverse step, estimated from the model&#39;s errors (Bao et al., ICLR
+2022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">MSE, cross-entropy, NLL</td>
+<td style="text-align: left;">the usual losses for numbers, for
+categories, and for a predicted variance</td>
+</tr>
+<tr>
+<td style="text-align: left;">AdaLN-Zero</td>
+<td style="text-align: left;">a way to feed the noise level into each
+Transformer layer</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan TV</td>
+<td style="text-align: left;">total variation distance between the
+generated and the true distribution of the 142 plans: half the summed
+absolute difference of their frequencies</td>
+</tr>
+<tr>
+<td style="text-align: left;">motion noise (innov_step)</td>
+<td style="text-align: left;">the step-to-step randomness of the motion,
+recovered exactly from a row and divided by the law&#39;s value; the law
+gives 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">row log-density</td>
+<td style="text-align: left;">the law&#39;s log-probability of a whole row;
+a posterior-mean row is smoother than real rows, so its log-density is
+<em>higher</em> than typical law rows&#39;</td>
+</tr>
+<tr>
+<td style="text-align: left;">oos_row / typ_row</td>
+<td style="text-align: left;">share of rows below the law&#39;s 0.1% density
+quantile (nearly impossible) / above its 99.9% quantile (too typical,
+i.e. too smooth)</td>
+</tr>
+<tr>
+<td style="text-align: left;">cal_e, amb_e, nace_e, nac_e</td>
+<td style="text-align: left;">for decision e (1–4): calibration error of
+the action probabilities; ambiguity (share of rows where the law&#39;s best
+next action has probability below 0.9); next-action cross-entropy;
+next-action inconsistency (the law&#39;s best action differs from the
+generated one)</td>
+</tr>
+<tr>
+<td style="text-align: left;">floor, q95, q99</td>
+<td style="text-align: left;">values that true law rows give at the same
+row count, and their 95% / 99% quantiles over repeated draws</td>
+</tr>
+<tr>
+<td style="text-align: left;">SE, z</td>
+<td style="text-align: left;">standard error; z = difference / its
+SE</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-the-setting-briefly">2. The setting, briefly</h2>
+<p>A Dataset E row is a short 2D tabletop episode. Full details are in
+§1 of the <a href="DATASET_E_ORACLE_REPORT.html">oracle report</a> and
+in the <a href="DATASET_E_SPEC.html">spec</a>.</p>
+<ul>
+<li><strong>Discrete part:</strong> 4 actions, each from {REACH, PUSH,
+PULL, GRASP, PLACE}, following a grammar that allows 142 plans.</li>
+<li><strong>Continuous part:</strong> an 8-step approach, then per
+action 2 amounts and 16 motion steps of the gripper (position, opening)
+and the object. That is 372 numbers.</li>
+<li><strong>The two parts depend on each other:</strong>
+<ul>
+<li>actions read the state;</li>
+<li>motion follows the actions;</li>
+<li>the end of each segment (the <strong>transition</strong>) moves the
+arm toward the <em>next</em> action&#39;s starting pose. That is
+<strong>anticipation</strong>.</li>
+</ul></li>
+<li><strong>Two laws:</strong>
+<ul>
+<li><strong>F</strong>, forward: decide, then move.</li>
+<li><strong>J</strong>, joint: the decision also reads how the arm is
+prepared.</li>
+</ul></li>
+<li><strong>Settings used:</strong>
+<ul>
+<li><strong>J-core</strong>: law J with anticipation; the main
+case.</li>
+<li><strong>F-core</strong>: law F with anticipation.</li>
+<li><strong>J-no-anticipation</strong>: transitions do not anticipate;
+this is the control.</li>
+<li><strong>open-loop</strong>: actions ignore the state.</li>
+</ul></li>
+</ul>
+<p>Because the motion is Gaussian once the plan is fixed, every quantity
+can be scored <strong>exactly</strong> against the true law. That is why
+E is useful: we know the right answer.</p>
+<hr />
+<h2 id="3-the-network-and-how-it-was-trained">3. The network and how it
+was trained</h2>
+<h3 id="31-the-network">3.1 The network</h3>
+<p>A Transformer reads the whole row as 81 <strong>tokens</strong>: one
+per action, per amount pair, per motion step and so on. It is defined in
+<code>models/sequence_transformer_e.py</code>.</p>
+<ul>
+<li><strong>Size:</strong> width 256, 8 layers (&quot;m&quot; in
+<code>SIZES</code>), 9.78 M parameters with the variance head.</li>
+<li><strong>Noise level:</strong> each token carries its own noise level
+t. It enters through AdaLN-Zero, a standard way to condition each layer
+on t.</li>
+<li><strong>Motion output:</strong> the network outputs the clean motion
+through a &quot;v-target&quot; preconditioning,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mi>α</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>σ</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{x}_0 = \alpha x_t + \sigma F(x_t)</annotation></semantics></math>,
+which keeps the target well scaled at every noise level.</li>
+<li><strong>Action output:</strong> logits over the actions.</li>
+<li><strong>Variance output:</strong> a small <strong>variance
+head</strong> outputs a log-variance per coordinate. Its gradient is
+stopped, so it cannot change the mean (one small caveat: the gradient
+clip is shared with the mean model, so when it binds the head can
+rescale the mean&#39;s update slightly).</li>
+</ul>
+<h3 id="32-what-it-was-trained-on">3.2 What it was trained on</h3>
+<p>At each training step a row of the law is noised with one of five
+<strong>pattern kinds</strong>. Each kind matches a way the samplers
+call the network (<code>processes/token_patterns_e.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: left;">What is noised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">joint</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: left;">all tokens at one level; actions masked as
+time passes</td>
+</tr>
+<tr>
+<td style="text-align: left;">independent</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: left;">each token at its own level</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan_seq</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: left;">actions one by one, then motion</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_seg</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: left;">one segment-aligned block at a time</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_dec</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: left;">one decision-aligned block at a time</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The loss</strong> (<code>losses/sequence_loss_e.py</code>)
+has three parts:</p>
+<ul>
+<li>a weighted MSE on the noisy motion tokens;</li>
+<li>cross-entropy on the masked actions;</li>
+<li>a Gaussian negative log-likelihood for the variance head, on the
+detached error.</li>
+</ul>
+<h3 id="33-training-choices-and-why">3.3 Training choices, and why</h3>
+<p>Training is in <code>scripts/train_dataset_e.py</code>.</p>
+<ul>
+<li><strong>Precision:</strong> full float32 (TF32 off), as in Dataset
+C. The GPU profile showed bf16 would be 5× cheaper, but H-E1 reads a
+tiny quantity (the motion noise), so the user chose not to risk
+precision (<code>DEC-20261128-E-LEARNED-CHOICES</code>).</li>
+<li><strong>Data:</strong> fresh exact rows from a rolling GPU pool (1 M
+rows, renewed about every 1,950 steps), so the network never sees a row
+twice.</li>
+<li><strong>Optimiser:</strong> AdamW at 3e-4, warm-up of 1,000 steps,
+then cosine decay to 10%.</li>
+<li><strong>EMA:</strong> an average of the weights, kept with decay
+0.9999 and its own warm-up. Dataset A and B taught us that EMA without
+warm-up can mislead.</li>
+<li><strong>How many steps:</strong> a 30,000-step pilot on J-core
+decided it. The pre-registered rule said 100,000 steps if the holdout
+loss improved by less than 2% between 20k and 30k, else 200,000.
+<ul>
+<li>The first version of the rule used the total loss. That total
+includes the variance head&#39;s likelihood, which is negative, so the
+rule&#39;s sign flipped.</li>
+<li>We found this mid-pilot and fixed it with the user&#39;s approval, by
+applying the rule to the two parts separately
+(<code>FIX-20261128-E-STEP-RULE</code>).</li>
+<li>Both parts improved by under 1%, so the main runs used 100,000 steps
+(<code>EXP-20261128-E-PILOT</code>). The original rule would also have
+given 100,000 (r = −0.023).</li>
+</ul></li>
+<li><strong>Hardware:</strong> the cluster allows one GPU of each type
+per user at a time, so the six runs went two to a card type, one after
+the other: H100 NVL (about 102 ms per step), H200 (about 81) and H100-47
+slices (about 230). These times include the evaluations.</li>
+</ul>
+<hr />
+<h2 id="4-how-we-evaluated">4. How we evaluated</h2>
+<h3 id="41-samplers-cells-and-arms">4.1 Samplers, cells and arms</h3>
+<p>We used the samplers of the oracle phase. The definitions and the
+call counts (NFE) are in §1 of the <a href="DATASET_E_ORACLE_REPORT.html">oracle report</a>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Steps N</th>
+<th style="text-align: left;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">joint (γ = 1: a masked action is revealed
+by noise level t with probability 1 − t)</td>
+<td style="text-align: left;">4, 8, 24</td>
+<td style="text-align: left;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan_seq</td>
+<td style="text-align: left;">4, 20</td>
+<td style="text-align: left;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_dec (decision-aligned blocks)</td>
+<td style="text-align: left;">1, 2, 4, 8</td>
+<td style="text-align: left;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_seg (segment-aligned blocks)</td>
+<td style="text-align: left;">1, 2, 4, 8</td>
+<td style="text-align: left;">5,000 at N ≤ 2, else 1,000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Each cell was sampled with all four arms. adpm skips joint, because
+joint has no fixed call pattern.</li>
+<li>The arms of a cell share the sampler seed, so arm differences are
+not seed noise.</li>
+<li>Sampling ran on a GPU (<code>run_sample</code>); exact scoring ran
+on CPU nodes (<code>run_metrics</code>).</li>
+<li><strong>Which weights the fix arms use</strong>
+(<code>arm_weights</code>): adpm and diag use the EMA weights unless the
+raw weights have the lower holdout loss on what each arm needs. In every
+run, EMA was chosen, except J-no-anticipation&#39;s adpm, which used
+raw.</li>
+</ul>
+<h3 id="42-metrics-in-words">4.2 Metrics, in words</h3>
+<p>All metrics compare generated rows with the exact law. Each has a
+<strong>floor</strong>: the value that true law rows themselves give at
+the same number of rows. &quot;At floor&quot; means indistinguishable from the
+law.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Measures</th>
+<th style="text-align: left;">Law value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">motion noise (innov_step)</td>
+<td style="text-align: left;">mean squared step-to-step randomness,
+recovered exactly and divided by the law&#39;s value</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">oos_row</td>
+<td style="text-align: left;">share of rows the law calls (nearly)
+impossible</td>
+<td style="text-align: left;">about 0.001</td>
+</tr>
+<tr>
+<td style="text-align: left;">typ_row</td>
+<td style="text-align: left;">share of rows that are &quot;too typical&quot;, i.e.
+suspiciously smooth</td>
+<td style="text-align: left;">about 0.001</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan TV</td>
+<td style="text-align: left;">how far the distribution of the 142 plans
+is from the law&#39;s</td>
+<td style="text-align: left;">about 0.07–0.15 at 1,000 rows (floor)</td>
+</tr>
+<tr>
+<td style="text-align: left;">calibration error (cal_e)</td>
+<td style="text-align: left;">how well the action probabilities match
+the actions taken</td>
+<td style="text-align: left;">small floor</td>
+</tr>
+<tr>
+<td style="text-align: left;">ambiguity (amb_e), next-action
+cross-entropy (nace_e)</td>
+<td style="text-align: left;">how decisive the state makes the next
+action</td>
+<td style="text-align: left;">law&#39;s own value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-the-rules-and-how-they-changed-before-any-data">4.3 The
+rules, and how they changed before any data</h3>
+<p>The hypotheses and numbers were fixed in
+<code>PLAN-20261128-E-LEARNED</code>, with the user&#39;s choices added in
+<code>DEC-20261128-E-LEARNED-CHOICES</code>.</p>
+<p>After the runs were submitted, but <strong>before any sample
+existed</strong>, a debate between Claude and Gemini found 11 problems
+in the evaluation code and rules
+(<code>REVIEW-20261128-E-LEARNED-DEBATE</code>). They were fixed in a
+binding amendment (<code>AMEND-20261128-E-LEARNED-EVAL</code>). The
+amendment openly records that it was written after submission. The main
+changes:</p>
+<ul>
+<li><strong>H-E2 always came out &quot;incomplete&quot;.</strong> The verdict
+script asked for a cell (block_dec N = 8) that the evaluation never
+made, and a test had hidden it. The cell was added, and a new test
+checks that the verdicts read only cells that exist.</li>
+<li><strong>H-E2 compared 5,000 rows with 1,000.</strong> Plan TV
+shrinks with more rows, so that comparison was biased. We now cut the
+5,000 rows into five blocks of 1,000 and average
+(<code>matched_contrast</code>).
+<ul>
+<li>The thresholds were re-derived from the oracle&#39;s matched values by a
+rule fixed in advance (<code>EXP-20261128-E-H2-B0</code>).</li>
+<li>The result: 0.10 kept; the control band widened from 0.05 to
+0.06.</li>
+</ul></li>
+<li><strong>Both mean arms</strong> (raw and EMA) must pass H-E2.</li>
+<li><strong>H-FIX&#39;s calibration clause</strong> became &quot;not testable&quot;
+when the mean model&#39;s own calibration error is close to its floor. That
+avoids a meaningless ratio.</li>
+<li><strong>A report-only training-adequacy check</strong> compares the
+learned model with B0 in the best-converged cells.</li>
+<li><strong>All three J-core seeds</strong> must pass every
+hypothesis.</li>
+</ul>
+<hr />
+<h2 id="5-is-the-network-trained-well-enough">5. Is the network trained
+well enough?</h2>
+<p>Before reading any hypothesis we checked that the network is a
+reasonable mean model (<code>adequacy</code>).</p>
+<ul>
+<li>In joint N = 24 and plan_seq N = 20, the EMA mean model matches B0
+on grammar violations, valid rows and plan TV, within the tolerances.
+<strong>No run was flagged.</strong></li>
+<li>The holdout loss curves were flat by the end of training. In all six
+runs the EMA holdout loss (MSE + CE) improved by only 0.01–0.10% between
+70k and 100k steps.</li>
+<li><strong>Caveat</strong> (from the Gemini review of the verdicts):
+this check looks only at the mean EMA arm, only at the two most
+converged cells and only at discrete metrics. It cannot see the few-call
+errors of §6.1, and it missed a small drift in J-no-anticipation&#39;s
+plan_seq N = 20 motion (§6.3).
+<ul>
+<li>A per-pattern adequacy readout is part of the follow-ups (§8).</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="6-results">6. Results</h2>
+<h3 id="61-h-e1-the-network-inherits-the-missing-noise-except-where-its-own-error-takes-over">6.1
+H-E1: the network inherits the missing noise, except where its own error
+takes over</h3>
+<p><strong>Where the network is accurate, it behaves like B0.</strong>
+In joint N = 8 and 24, plan_seq N = 4 and 20, and block_dec N = 4, all
+60 checks pass:</p>
+<ul>
+<li>the motion noise is at most 0.48 × the law&#39;s;</li>
+<li>almost every row is too typical (typ_row ≥ 0.95).</li>
+</ul>
+<p>That is B0&#39;s failure, reproduced by trained networks in all six
+runs.</p>
+<p><strong>Where the network is called only once or twice per block (or
+4 times for a whole joint row), something else happens.</strong> In
+joint N = 4 and block_dec N = 1–2, the learned rows carry 0.4 to 1.5 ×
+the law&#39;s motion noise. B0 has about 0. Of these 36 checks, 27 fail; the
+other 9 sit just under 0.5, or are J-no-anticipation&#39;s block_dec N = 1
+(0.37–0.43).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cell (EMA)</th>
+<th style="text-align: left;">Motion noise: learned / B0</th>
+<th style="text-align: left;">Impossible rows: learned / B0</th>
+<th style="text-align: left;">Row log-density: learned / B0 / law</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J-core s0, joint N = 4</td>
+<td style="text-align: left;">1.06 / 0.07</td>
+<td style="text-align: left;">0.18 / 0.07</td>
+<td style="text-align: left;">993 / 1173 / 1005</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core s0, block_dec N = 1</td>
+<td style="text-align: left;">0.73 / 0.00</td>
+<td style="text-align: left;">0.02 / 0.00</td>
+<td style="text-align: left;">1058 / 1190 / 1005</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-core, block_dec N = 2</td>
+<td style="text-align: left;">0.59 / 0.01</td>
+<td style="text-align: left;">0.02 / 0.00</td>
+<td style="text-align: left;">1093 / 1197 / 1012</td>
+</tr>
+<tr>
+<td style="text-align: left;">open-loop, block_dec N = 1</td>
+<td style="text-align: left;">1.48 / 0.00</td>
+<td style="text-align: left;">0.51 / 0.00</td>
+<td style="text-align: left;">926 / 1192 / 1006</td>
+</tr>
+</tbody>
+</table>
+<p>Is the network &quot;getting the noise right&quot; there? No, for three
+reasons.</p>
+<ul>
+<li><strong>The impossible-row share rises</strong>, to 51% in the worst
+cell. The law&#39;s motion noise never makes impossible rows.</li>
+<li><strong>The row density falls below the law&#39;s</strong> in several
+cells. The rows are not law-like; they are off.</li>
+<li><strong>The amount innovation stays near zero.</strong> The mean
+sampler adds no randomness, so all the &quot;noise&quot; must be deterministic
+error in the network&#39;s prediction.</li>
+</ul>
+<p><strong>Why small errors look large:</strong> the motion noise is
+measured in units of the law&#39;s noise, and the law&#39;s noise is tiny. The
+object moves with a noise scale of 0.005, so an error of 0.005 in the
+object&#39;s position already counts as one full unit of noise
+(<code>dataset_e.innovations</code>). In units of the law&#39;s own noise,
+the network&#39;s small absolute errors are as large as the law&#39;s own
+noise.</p>
+<p><strong>Where the error sits</strong> (follow-up, §8):</p>
+<ul>
+<li><strong>block_dec N = 1–2:</strong> mostly in the
+<strong>object</strong> coordinates, whose noise scale is the smallest.
+In open-loop the object even &quot;moves&quot; during transitions, where it should
+stand still.</li>
+<li><strong>joint N = 4:</strong> in F-core and J-core, mostly in the
+<strong>arm</strong> during the act phase. That joint sampler reveals
+actions while the motion is still noisy, so motion and actions can
+disagree: its grammar violations are 8.0–11.5%, against B0&#39;s
+6.9–9.1%.</li>
+</ul>
+<p><strong>Why the error is largest here</strong> (still a hypothesis):
+the few-call cells make their decisive calls at high noise (t = 1, and
+0.5 at N = 2), and the network may be least accurate there.</p>
+<ul>
+<li>The training loss weights the noisiest levels least, and each block
+pattern is only about 1.4% of training.</li>
+<li>The holdout error per noise level is U-shaped, but it is measured
+against the clean row, so its high end mostly reflects irreducible
+uncertainty, not network error (the same confound as §8.2). It does not
+support the hypothesis.</li>
+</ul>
+<p>The per-call experiment of §8.4 tested it directly.</p>
+<ul>
+<li>One network call at t = 1, on clean law contexts, already produces
+2–4 × the law&#39;s object motion noise.</li>
+<li>In block_dec the error falls 6–24× by t = 0.25.</li>
+<li>It is about the same size in model units for every coordinate, and
+only looks largest on the object because of the object&#39;s tiny noise
+scale.</li>
+<li>Block calls err 5–25 × more than plan_seq calls at t = 1.</li>
+</ul>
+<p>Why block calls err more (too little training on block patterns, or a
+harder task) is still open.</p>
+<p><strong>Verdict:</strong> H-E1 fails as written. The rule &quot;motion
+noise below half the law&#39;s&quot; cannot tell &quot;escaped B0&#39;s collapse&quot; from
+&quot;added deterministic error&quot;, and the cell metrics show it is the
+second.</p>
+<h3 id="62-h-e2-the-order--anticipation-error-appears-but-smaller">6.2
+H-E2: the order × anticipation error appears, but smaller</h3>
+<p><strong>What D measures:</strong> D(N) = plan TV of block_seg minus
+plan TV of block_dec, at N steps per block and with the same number of
+rows.</p>
+<ul>
+<li>block_seg draws each transition <strong>before</strong> the action
+it prepares for; block_dec draws it <strong>after</strong>.</li>
+<li>If anticipation causes trouble, D is large in the settings with
+anticipation and near 0 in J-no-anticipation.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Run / arm</th>
+<th style="text-align: right;">D(1)</th>
+<th style="text-align: right;">D(2)</th>
+<th style="text-align: left;">Rule at N = 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J-core s0 raw / EMA</td>
+<td style="text-align: right;">0.405 / 0.398</td>
+<td style="text-align: right;"><strong>0.089</strong> / 0.108</td>
+<td style="text-align: left;">≥ 0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core s1 raw / EMA</td>
+<td style="text-align: right;">0.388 / 0.371</td>
+<td style="text-align: right;">0.112 / 0.131</td>
+<td style="text-align: left;">≥ 0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core s2 raw / EMA</td>
+<td style="text-align: right;">0.377 / 0.388</td>
+<td style="text-align: right;">0.153 / 0.143</td>
+<td style="text-align: left;">≥ 0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-core raw / EMA</td>
+<td style="text-align: right;">0.136 / 0.115</td>
+<td style="text-align: right;">0.156 / 0.164</td>
+<td style="text-align: left;">≥ 0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">open-loop raw / EMA</td>
+<td style="text-align: right;">0.837 / 0.837</td>
+<td style="text-align: right;">0.311 / 0.335</td>
+<td style="text-align: left;">≥ 0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation raw / EMA</td>
+<td style="text-align: right;">0.012 / 0.003</td>
+<td style="text-align: right;">−0.002 / −0.001</td>
+<td style="text-align: left;">within ±0.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">oracle B0 (J / F / open-loop /
+control)</td>
+<td style="text-align: right;">0.434 / 0.123 / 0.839 / −0.001</td>
+<td style="text-align: right;">0.227 / 0.217 / 0.434 / 0.026</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The effect is real:</strong></p>
+<ul>
+<li>at N = 1 in every anticipating setting, at about the oracle&#39;s
+size;</li>
+<li>at N = 2 in 11 of 12 run–arm checks;</li>
+<li>it is absent in the control:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo stretchy="false" form="postfix">|</mo><mo>≤</mo><mn>0.012</mn></mrow><annotation encoding="application/x-tex">\lvert D \rvert \le 0.012</annotation></semantics></math>.</li>
+</ul>
+<p><strong>But at N = 2 the learned D is only 39–77% of the
+oracle&#39;s.</strong> It shrinks from both ends (J-core s0 raw):</p>
+<ul>
+<li>block_dec gets worse (plan TV 0.339 against B0&#39;s 0.253), because the
+network&#39;s error disturbs the action choices;</li>
+<li>block_seg gets <em>better</em> (0.428 against 0.480), because that
+same error breaks B0&#39;s tight collapse onto one plan.</li>
+</ul>
+<p><strong>Verdict:</strong> H-E2 fails as written. J-core seed 0&#39;s raw
+arm reached D(2) = 0.089, below 0.10. The direction holds everywhere
+else.</p>
+<h3 id="63-h-e4-a-measure-moved-but-not-the-one-that-would-show-a-leak">6.3
+H-E4: a measure moved, but not the one that would show a leak</h3>
+<p>In J-no-anticipation the law has no anticipation. If the network made
+the motion lean toward the next action anyway, that would be a
+<strong>leak</strong>, and the rows would become more decisive about the
+next action.</p>
+<p><strong>What moved:</strong> at plan_seq N = 20, the
+<strong>ambiguity</strong> of the next action dropped below B0&#39;s by
+0.05–0.09. That happened in 2 (raw) and 3 (EMA) of the 6 tests per arm
+in that cell; the rule&#39;s 12 tests per arm cover N = 4 and N = 20. That
+breaks the pre-registered rule, which allows at most one test below
+−q95. (The null stores absolute differences, so −q95 and −2 × q99 are
+one-sided levels of about 2.5% and 0.5%.) At plan_seq N = 4 everything
+is clean.</p>
+<p><strong>Why we do not read this as a leak:</strong></p>
+<ul>
+<li><strong>Ambiguity ignores which action was generated.</strong> It
+only asks whether the law is sure about <em>some</em> action
+(<code>evaluate</code>).</li>
+<li><strong>The action-aware measures did not move.</strong> Next-action
+cross-entropy and next-action inconsistency, which check the generated
+action, show no drop.</li>
+<li><strong>The diag and adpm arms show the same drop.</strong> They add
+random noise around the same mean, which cannot create a targeted
+leak.</li>
+<li><strong>The learned motion at plan_seq N = 20 drifted slightly from
+B0&#39;s</strong> (row log-density 4.8–7.2 below B0&#39;s, against a floor of
+about 1). That alone can change ambiguity.</li>
+</ul>
+<p><strong>A direct test</strong> (follow-up, §8) then asked the
+question H-E4 was about.</p>
+<ul>
+<li><strong>The question:</strong> does the learned motion put the arm
+closer to the next action&#39;s target than the law does?</li>
+<li><strong>The answer, in plan_seq N = 20 (the cell where H-E4 failed),
+for both mean arms: no.</strong> The learned rows match the law within 2
+standard errors, and any difference is under 1% of the real anticipation
+the same test measures in J-core.</li>
+</ul>
+<p><strong>Verdict:</strong> H-E4 fails as written; the rule&#39;s measure
+reacted to the drift, not to a leak. The direct test, which is
+exploratory, finds no leak.</p>
+<h3 id="64-h-fix-the-standard-fixes-over-disperse-and-help-calibration-only-partly">6.4
+H-FIX: the standard fixes over-disperse, and help calibration only
+partly</h3>
+<p><strong>The fix arms add noise to the network&#39;s mean:</strong> diag
+adds the variance head&#39;s per-coordinate variance; adpm adds
+Analytic-DPM&#39;s single variance per step.</p>
+<ul>
+<li><strong>Over-dispersion: yes, everywhere.</strong> In all 24 cells
+of clause (a) (diag and adpm, at plan_seq N = 4 and 20 and block_dec N =
+2, in the three J-core runs and F-core), they put 9 to 327 × the law&#39;s
+motion noise into the steps, and every row is impossible (oos_row =
+1.000). This repeats the oracle&#39;s stage-1 result with real
+networks.</li>
+<li><strong>Calibration:</strong> the clause was that each fix arm&#39;s
+calibration error be at most half the mean model&#39;s, at plan_seq N =
+4.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Run</th>
+<th style="text-align: right;">diag / mean</th>
+<th style="text-align: right;">adpm / mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J-core s0</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;"><strong>0.505</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core s1</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;"><strong>0.57</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core s2 (not testable)</td>
+<td style="text-align: right;">(0.51)</td>
+<td style="text-align: right;">(0.63)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-core</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.44</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>diag</strong> passes wherever the test is possible. In the
+untestable J-core seed 2 its ratio is 0.51, just above half.</li>
+<li><strong>adpm</strong> passes in F-core but misses in J-core. The
+amendment had warned this margin was tight: even the exact oracle
+version of adpm only reaches 0.43 there.</li>
+</ul>
+<p><strong>Verdict:</strong> H-FIX fails as written, on adpm&#39;s
+calibration in J-core.</p>
+<hr />
+<h2 id="7-controls-and-checks">7. Controls and checks</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">tests in every cluster job</td>
+<td style="text-align: left;">sampling 22 passed, metrics 17 passed;
+error logs empty</td>
+</tr>
+<tr>
+<td style="text-align: left;">completeness</td>
+<td style="text-align: left;">294 of 294 cell records</td>
+</tr>
+<tr>
+<td style="text-align: left;">matched-n contrast vs unmatched</td>
+<td style="text-align: left;">differ by at most 0.012</td>
+</tr>
+<tr>
+<td style="text-align: left;">row order of the 5,000-row cells
+(exchangeability)</td>
+<td style="text-align: left;">all p ≥ 0.09</td>
+</tr>
+<tr>
+<td style="text-align: left;">oracle B0 matched contrast reproduces the
+plan&#39;s values</td>
+<td style="text-align: left;">yes
+(<code>EXP-20261128-E-H2-B0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation control for H-E2</td>
+<td style="text-align: left;">clean (|D| ≤ 0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">training adequacy</td>
+<td style="text-align: left;">no flag (limits in §5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">independent reading</td>
+<td style="text-align: left;">Gemini debate, 2 rounds, converged; it
+rejected calling the misses &quot;artefacts&quot;</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-follow-ups-exploratory">8. Follow-ups (exploratory)</h2>
+<p>These were pre-registered in <code>PLAN-20261129-E-FOLLOWUP</code>,
+with the code in <code>scripts/run_dataset_e_followups.py</code>. The
+results are in <code>EXP-20261129-E-FOLLOWUP</code>. None of them can
+change a verdict.</p>
+<h3 id="81-where-the-few-call-error-sits">8.1 Where the few-call error
+sits</h3>
+<p>We recovered each generated row&#39;s step-by-step random draws, exactly
+as the metric does, and split them by coordinate and by phase:</p>
+<ul>
+<li>coordinates: arm, gripper, object;</li>
+<li>phases: the act steps, and the transition steps between
+actions.</li>
+</ul>
+<p>On the law&#39;s own rows every group gives about 1.00 (0.996–1.004), so
+the split is sound.</p>
+<p>EMA weights shown (raw weights are similar or larger, e.g. block_dec
+N = 2 object up to 2.30 in open-loop):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cell</th>
+<th style="text-align: right;">Arm</th>
+<th style="text-align: right;">Gripper</th>
+<th style="text-align: right;">Object</th>
+<th style="text-align: right;">Object share of the total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">block_dec N = 2, all runs</td>
+<td style="text-align: right;">0.22–0.32</td>
+<td style="text-align: right;">about 0.07</td>
+<td style="text-align: right;">0.84–1.50</td>
+<td style="text-align: right;">74–81%</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_dec N = 1, J-core</td>
+<td style="text-align: right;">0.61–0.79</td>
+<td style="text-align: right;">about 0.01</td>
+<td style="text-align: right;">0.99–1.26</td>
+<td style="text-align: right;">about 62%</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_dec N = 1, open-loop</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">2.85 (transition steps: 5.2)</td>
+<td style="text-align: right;">77%</td>
+</tr>
+<tr>
+<td style="text-align: left;">joint N = 4, J-core seeds 0 and 1</td>
+<td style="text-align: right;">1.97–2.92 (act steps: 2.8–4.3)</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.54–0.78</td>
+<td style="text-align: right;">about 20%</td>
+</tr>
+<tr>
+<td style="text-align: left;">joint N = 4, J-core seed 2</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">about 48%</td>
+</tr>
+<tr>
+<td style="text-align: left;">joint N = 24 and plan_seq N = 4
+(converged)</td>
+<td style="text-align: right;">0.05–0.22</td>
+<td style="text-align: right;">0.21–0.67</td>
+<td style="text-align: right;">0.10–0.29</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What it means:</strong></p>
+<ul>
+<li>In block_dec the network&#39;s small errors land mostly on the object.
+The object has the smallest noise scale, so those errors look
+largest.</li>
+<li>In joint N = 4 there is a second source in two of the three J-core
+seeds and in F-core: the arm&#39;s act steps disagree with the actions,
+which that sampler reveals early. Seed 2 is more balanced, so this
+varies between trainings.</li>
+<li>We expected the object to dominate everywhere. It dominates only in
+block_dec.</li>
+</ul>
+<h3 id="82-per-pattern-losses">8.2 Per-pattern losses</h3>
+<p>We scored each run&#39;s final weights on 5,000 holdout rows, separately
+for each pattern kind.</p>
+<ul>
+<li><strong>The expectation failed as written:</strong> we expected the
+block patterns&#39; error at the noisiest level to be at least the joint
+pattern&#39;s. It is lower in every run.</li>
+<li><strong>We had missed a confound:</strong> this loss includes how
+unpredictable the clean row is, and that differs by pattern. A joint
+pattern at high noise hides everything, while a block pattern sees its
+earlier blocks clean.</li>
+<li><strong>The seeds agree to four decimals</strong>, which shows the
+loss is dominated by that unpredictable part. So this readout cannot
+isolate the network&#39;s own error, and the mechanism of §6.1 stays
+untested.</li>
+<li><strong>One useful signal:</strong> open-loop&#39;s block losses are far
+above every other run&#39;s (block_dec 0.53 against 0.18–0.33), and
+open-loop also has the worst few-call errors.</li>
+</ul>
+<h3 id="83-a-direct-leak-test">8.3 A direct leak test</h3>
+<p><strong>The idea:</strong> in law J, the next action is chosen partly
+by how close the prepared arm is to that action&#39;s starting pose. So the
+law itself ties the arm to the next action. We measured that tie, S: how
+much nearer the arm is to the chosen action&#39;s target than average. A
+leak would make the learned tie stronger than the law&#39;s.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rows</th>
+<th style="text-align: left;">S at decisions 2–4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J-core law (strong anticipation)</td>
+<td style="text-align: left;">−10.4, −10.1, −10.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core learned, plan_seq N = 20</td>
+<td style="text-align: left;">within 1 SE of the law (decision 1: z up
+to +1.6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation law</td>
+<td style="text-align: left;">−0.11, −0.22, −0.19</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation learned, plan_seq N =
+20, raw / EMA</td>
+<td style="text-align: left;">z = −1.9, +0.2, −1.4 / −1.1, +0.3, −0.9
+against the law</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The test sees anticipation where it exists:</strong>
+J-core&#39;s tie is about 50 times J-no-anticipation&#39;s, and the network
+reproduces it.</li>
+<li><strong>In J-no-anticipation, plan_seq N = 20, the learned tie is
+not stronger than the law&#39;s.</strong> No decision reaches 2 standard
+errors in either mean arm, so there is no evidence of a leak there. Any
+difference is under 1% of real anticipation.</li>
+<li><strong>Other cells:</strong>
+<ul>
+<li>Elsewhere, one fix-arm value goes a little past 2 SE (adpm at
+plan_seq N = 4, decision 3: z = −2.6, a difference of 1.6% of real
+anticipation).</li>
+<li>In block_dec N = 4 the mean arms tie the arm to the action
+<em>less</em> than the law does (z up to +5.2), which collapsed or wrong
+motion would do. That is the opposite of a leak, but it also shows a
+leak could be partly masked there.</li>
+</ul></li>
+</ul>
+<h3 id="84-one-calls-error-against-the-exact-answer">8.4 One call&#39;s
+error against the exact answer</h3>
+<p>§8.2 could not separate network error from irreducible uncertainty.
+This experiment can.</p>
+<ul>
+<li><strong>Design:</strong> we take 500 law rows and noise them exactly
+as each sampler call does. We then ask the network and the exact oracle
+(B0) for their posterior mean on the same input. The difference is the
+network&#39;s error alone.</li>
+<li><strong>Two scores:</strong>
+<ul>
+<li>the squared difference in model units;</li>
+<li>the motion noise of the steps the call finalizes, measured as in
+H-E1.</li>
+</ul></li>
+<li><strong>The oracle&#39;s own floor:</strong> the oracle uses random
+sampling internally, so a second oracle call gives it. It is at most
+7e-8 for block_dec calls, 4e-7 for joint and 7e-6 for plan_seq, and
+exactly 0 in open-loop (no random sampling needed). That is always well
+below the network&#39;s error.</li>
+<li><strong>Calls scored:</strong> block_dec at N = 1, 2, 4, plan_seq at
+N = 4 and joint at N = 4.</li>
+<li><strong>&quot;Model units&quot;</strong> are the standardised units the
+network works in (each coordinate scaled to unit spread), so errors in
+different coordinates are directly comparable. The error is the mean
+squared difference per coordinate.</li>
+<li>Pre-registered in <code>PLAN-20261129-E-PERCALL</code>, results in
+<code>EXP-20261129-E-PERCALL</code>, code in
+<code>scripts/run_dataset_e_percall.py</code>.</li>
+</ul>
+<p><strong>block_dec, J-core, by call time</strong> (EMA weights,
+averaged over the three seeds and the four blocks; from block_dec N =
+4&#39;s calls; the t = 1 call is the same at N = 1 and 2):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Call time t</th>
+<th style="text-align: left;">Motion noise of the call&#39;s steps: oracle →
+network (arm / gripper / object)</th>
+<th style="text-align: left;">Network error in model units (arm /
+gripper / object)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0.00 / 0.00 / 0.00 → 1.25 / 0.02 /
+2.29</td>
+<td style="text-align: left;">3.0e-3 / 4.0e-3 / 2.2e-3</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.75</td>
+<td style="text-align: left;">0.00 / 0.02 / 0.00 → 0.72 / 0.03 /
+2.00</td>
+<td style="text-align: left;">6.8e-4 / 8.0e-4 / 8.0e-4</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: left;">0.00 / 0.09 / 0.00 → 0.36 / 0.09 /
+1.24</td>
+<td style="text-align: left;">3.5e-4 / 5.0e-4 / 4.2e-4</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">0.01 / 0.30 / 0.01 → 0.17 / 0.30 /
+0.62</td>
+<td style="text-align: left;">1.4e-4 / 1.7e-4 / 1.9e-4</td>
+</tr>
+</tbody>
+</table>
+<p>The other settings look similar. At t = 1 the network&#39;s object motion
+noise is 2.1–2.2 (F-core), 2.7 (J-no-anticipation) and 3.8 (open-loop),
+while the oracle&#39;s is 0.00 everywhere. One exception to the steady fall:
+in F-core the object motion noise <em>rises</em> at t = 0.75 (2.84,
+against 2.16 at t = 1), and so does that of some single blocks in
+open-loop and J-no-anticipation.</p>
+<p><strong>What it shows:</strong></p>
+<ol type="1">
+<li><strong>One call is enough to cause the failure.</strong> On clean
+law contexts, a single network call at t = 1 already produces 2–4 × the
+law&#39;s object motion noise, while the exact mean produces none.
+<ul>
+<li>So the few-call failure is the network&#39;s own error in one high-noise
+call, not something that builds up along the sampler.</li>
+<li>In fact the full sampler shows <em>less</em> of it (J-core block_dec
+N = 1: object 0.99–1.26). A possible reason is that the network&#39;s own,
+smoother generated contexts calm it down, but this was not tested: the
+generated actions and scene also differ from the law&#39;s.</li>
+</ul></li>
+<li><strong>In block_dec the error shrinks as the noise level
+falls.</strong> In model units it falls 6–24× from t = 1 to t = 0.25,
+depending on the coordinate and setting, and falls at every step in
+between. That does not hold for every sampler: in plan_seq and joint the
+error <em>rises</em> from t = 1 to t = 0.75 before falling.</li>
+<li><strong>The object is not predicted worse.</strong> In model units
+the error is about the same size for the arm, the gripper and the
+object. The object only <em>looks</em> worst because its law noise is
+tiny (0.005), so the same error counts as several units of motion noise.
+That is the amplification suspected in §6.1, now shown directly.</li>
+<li><strong>Block calls err much more than plan_seq calls at the same
+noise level:</strong> 5–25 × at t = 1 (the object lowest, e.g. 4.8× in
+J-no-anticipation) and 2.4–4 × at t = 0.5. This happens even though a
+block call sees the clean past and so has <em>more</em> to go on.
+<ul>
+<li>That fits the block patterns getting too little training (about 1.4%
+each), but it does not prove it. Only a retraining with more block
+patterns would.</li>
+</ul></li>
+<li><strong>Joint calls:</strong> the error is tiny at t = 1 (nothing is
+observed, so the answer is nearly a plain average), largest at the
+second call (t = 0.75), then falls.
+<ul>
+<li>Here the actions were revealed by an approximation of the joint
+sampler&#39;s rule, and only the model-unit error is meaningful.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="9-what-we-learned">9. What we learned</h2>
+<ol type="1">
+<li><strong>The missing-noise failure is not an oracle
+curiosity.</strong> Trained networks show it in every setting, wherever
+they are accurate. That is the main transfer from the oracle phase.</li>
+<li><strong>The few-call regime is its own problem.</strong> With 1–2
+calls per block (or 4 joint steps), neither &quot;exact mean&quot; nor &quot;trained
+mean&quot; gives law-like motion.
+<ul>
+<li>The exact mean is too smooth; the trained mean is wrong, sometimes
+impossibly so.</li>
+<li>The trained mean&#39;s error comes from a single high-noise call (§8.4),
+and it is largest for the block patterns.</li>
+<li>More training on the usual objective is not an obvious fix, because
+the loss weights exactly those noise levels least.</li>
+</ul></li>
+<li><strong>Coordinate-space variance fixes are the wrong shape for
+trajectories.</strong> Adding independent noise to every coordinate of
+every step destroys the motion (9–327 × too much) even while it improves
+the action calibration. Real motion noise is correlated along time.</li>
+<li><strong>Order matters, but less than the oracle suggested at N =
+2.</strong> The network&#39;s own error partly masks the order ×
+anticipation effect.</li>
+<li><strong>No sign of invented anticipation.</strong> In
+J-no-anticipation&#39;s plan_seq N = 20, the network does not tie the arm to
+the next action more than the law (§8.3), even though a coarse
+decisiveness measure moved. This rests on one seed, one mechanism (the
+proximity tie) and a post-hoc test, and collapsed motion could partly
+mask a leak in other cells.</li>
+<li><strong>Process lessons:</strong>
+<ul>
+<li>a review before data caught a verdict that could never have passed
+(block_dec N = 8);</li>
+<li>pre-registered rules can be too blunt (H-E1), and saying so after
+the fact is honest only if the verdict is left as it is;</li>
+<li>floating-point boundary values in tests cost one cluster cycle;</li>
+<li>a loss against the clean row cannot measure network error per
+pattern, because the unpredictable part of the target dominates it
+(§8.2).</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="10-limits">10. Limits</h2>
+<ul>
+<li><strong>Sampler configuration (added 2026-11-29,
+<code>EXP-20261129-E-DDIM</code>).</strong> Every sampler result here
+uses stochastic DDPM steps on a uniform time grid. That is the worst
+case of the configurations later checked in closed form (exact Gaussian
+mean, plan resolved): it keeps 0.17–0.18 of the motion noise at N = 16.
+<ul>
+<li>On a grid dense near t = 0, a second-order deterministic sampler
+(Heun) keeps 0.94–0.99 at 31 network calls.</li>
+<li>At about 16 calls no tested configuration keeps more than about two
+thirds, and stochastic DDPM at most 0.48.</li>
+<li>So the missing-motion-noise finding is specific to the low-NFE
+regime and to this sampler configuration. It does not hold for
+well-configured deterministic samplers at about 30 calls in that
+idealised case.</li>
+</ul></li>
+<li><strong>Seeds:</strong> one seed each for F-core, J-no-anticipation
+and open-loop. Their results are directionally consistent with J-core
+but not replicated.</li>
+<li><strong>Correlated arms:</strong> raw and EMA share sampler seeds,
+so their values are correlated.</li>
+<li><strong>The cause of the few-call error is only partly
+established.</strong>
+<ul>
+<li>§8.4 shows it is single-call network error at high noise, amplified
+on the object by the noise scale.</li>
+<li>Why block calls err more (pattern share against task difficulty),
+and whether the loss weighting matters, would need retraining.</li>
+<li>The joint per-call figures use an approximate reveal rule.</li>
+</ul></li>
+<li><strong>No covariance-correct learned arm</strong> was trained
+(<code>DEC-20261128-E-SCOPE</code>), so the learned phase cannot show
+what a correct reverse step would do.</li>
+<li><strong>No grammar-masked sampler variant:</strong> spec §8 asks for
+one and it was not run. Grammar violations are at most 0.1% outside
+joint sampling.</li>
+<li><strong>E is a toy with linear-Gaussian motion.</strong> It shows
+which failures can happen when everything is known. It cannot show how
+large they are on real robot data.</li>
+</ul>
+<hr />
+<h2 id="11-repeat-with-uniform-action-noise-added-2026-12-01">11. Repeat
+with uniform action noise (added 2026-12-01)</h2>
+<h3 id="why">Why</h3>
+<p>Every network above was trained with <strong>masked</strong> actions:
+a corrupted action is hidden behind a MASK token, so the network knows
+exactly which actions are missing. The other common choice is
+<strong>uniform</strong> noise: a corrupted action is replaced by one of
+the five actions at random, so every action looks real. The user plans
+to use either one in later work. So all six networks were retrained with
+uniform noise and evaluated in the same cells. The oracle side of this
+comparison is in the <a href="DATASET_E_ORACLE_REPORT.html">oracle
+report</a> §9, and the plain-language story of both is in the <a href="DATASET_E_MILESTONE_REPORT.html">milestone report</a> §9.</p>
+<p><strong>Where the numbers come from:</strong></p>
+<ul>
+<li>uniform networks:
+<code>outputs/dataset_e/learned_uniform/&lt;run&gt;/</code>;</li>
+<li>their cells:
+<code>outputs/dataset_e/learned_eval_uniform/&lt;run&gt;/cells/</code>;</li>
+<li>comparisons and verdicts:
+<code>outputs/dataset_e/uniform_full/verdicts.json</code>, from
+<code>scripts/dataset_e_uniform_full_verdicts.py</code>.</li>
+</ul>
+<p>The log entries are <code>PLAN-20261130-E-UNIFORM-FULL</code>
+(predictions, written before any data),
+<code>IMPL-20261130-E-UNIFORM-FULL</code>,
+<code>AMEND-20261201-E-UNIFORM-NA</code> and
+<code>EXP-20261201-E-UNIFORM-FULL</code>.</p>
+<h3 id="what-changed-in-training-and-what-did-not">What changed in
+training, and what did not</h3>
+<ul>
+<li><strong>Same:</strong> the network, the training patterns, the data,
+the recipe and the 100,000 steps of §3, and the same six runs.</li>
+<li><strong>The action noise:</strong> at action noise level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>a</mi></msub><annotation encoding="application/x-tex">t_a</annotation></semantics></math>
+an action is replaced by a random one with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>t</mi><mi>a</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">p = 1 - (1-t_a)^\gamma</annotation></semantics></math>.
+The network is told
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+for each action (under masking this is always 0 or 1). One network
+therefore serves every γ: the sampler converts its own noise level to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+(<code>LearnedDenoiserE</code>).</li>
+<li><strong>The action loss</strong> is the cross-entropy over every
+action that might be corrupted, divided by the expected number of
+corrupted actions (<code>sequence_loss</code>). This keeps its size
+close to masking&#39;s. Because it covers different actions, the action
+losses of the two kinds of noise cannot be compared directly.</li>
+<li><strong>Evaluation:</strong> the same 13 cells × 4 arms, plus 4
+extra cells run for both kinds of noise: joint with γ = 2 at N = 4 and
+8, and plan_first at N = 4 and 12 (5,000 rows at N = 4).</li>
+</ul>
+<h3 id="training">Training</h3>
+<p><img role="img" aria-label="Training, both kinds of noise" src="img/233810bb59539353f31e.png" alt="Training, both kinds of noise" /></p>
+<p><strong>Figure 87. Training under both kinds of noise.</strong> Left:
+holdout motion error of J-core seed 0 (zoomed axis). Right: final error,
+uniform divided by masking, by noise level of the corrupted coordinates,
+all six runs.</p>
+<ul>
+<li><strong>Both settle.</strong> Over the last 30,000 steps the EMA
+holdout motion error moved by 0.05–0.14% in all 12 runs.</li>
+<li><strong>Uniform&#39;s error is 3.1–4.1% higher</strong> in every
+setting, for example J-core 0.2204 against 0.2128–0.2130 (the three
+uniform seeds lie within 0.0001 of each other, the three masking seeds
+within 0.0002).</li>
+<li><strong>The gap sits at the noisiest levels:</strong> under 0.5%
+below the middle of the noise range, up to 7% near pure noise.</li>
+<li><strong>A plausible reason, not established:</strong> a mask tells
+the network which actions are missing, while a random action must first
+be recognised as noise.</li>
+</ul>
+<p><strong>Does the network ignore pure-noise actions?</strong>
+Redrawing the fully random actions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p = 1</annotation></semantics></math>)
+of a row changes the network&#39;s mean output by at most 0.51% of its error
+size, and its action probabilities by a negligible amount (KL
+divergence, a standard distance between probability lists, at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.1 \times 10^{-4}</annotation></semantics></math>)
+(<code>token_invariance</code>). So it does, as it should. This was
+tested on the EMA mean, for patterns where every action is either clean
+or pure noise.</p>
+<h3 id="how-the-two-were-compared">How the two were compared</h3>
+<p>For each cell, arm and key metric, the rule takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= uniform − masking (<code>dataset_e_kernel_compare.py</code>):</p>
+<ul>
+<li><strong>similar:</strong> the 90% range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+lies inside a margin fixed in advance (for example ±0.02 for grammar
+violations, ±0.05 for plan TV);</li>
+<li><strong>different:</strong> the 95% range excludes 0 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|d|</annotation></semantics></math>
+is above the margin;</li>
+<li><strong>unclear:</strong> anything else.</li>
+</ul>
+<p>For J-core, the three seeds are averaged and their disagreement
+enters the uncertainty. The other settings have one network per kind of
+noise, so only row noise is counted, and differences between two
+individual training runs can appear as &quot;different&quot;.</p>
+<h3 id="results">Results</h3>
+<p><img role="img" aria-label="Network against network" src="img/84ecd3cd4426a41a571b.png" alt="Network against network" /></p>
+<p><strong>Figure 86. The uniform network against the masking network,
+cell by cell,</strong> for plan_seq, block_seg and block_dec (every arm
+and setting), where the two kinds of noise have the same law. On the
+line = identical.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prediction (fixed in advance)</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L-1: plan_seq, block_seg, block_dec cells
+(every arm): &quot;different&quot; ≤ 5%, &quot;similar&quot; ≥ 80% of the comparisons with
+enough rows to decide</td>
+<td style="text-align: left;"><strong>INCOMPLETE as written;
+HOLDS</strong> under <code>AMEND-20261201-E-UNIFORM-NA</code> (made
+before any uniform learned data)</td>
+<td style="text-align: left;">22 of 1,116 different (2.0%); 1,034 of the
+1,090 decidable comparisons similar (94.9%); 4 n/a: the F-core block_seg
+N = 1 mean arms never reach a free decision 3 under either kind of
+noise, so their calibration and log-score averages do not exist</td>
+</tr>
+<tr>
+<td style="text-align: left;">L-2: joint and plan_first mean arms do not
+reverse the oracle&#39;s direction</td>
+<td style="text-align: left;"><strong>FAILS</strong> (1 cell)</td>
+<td style="text-align: left;">J-no-anticipation plan_first N = 12
+mean_raw, grammar violations 0.050 against 0.072 (d −0.022, SE 0.011).
+The oracle has the same sign in that setting (oracle report §9.3). A
+later oracle confirmation with 10,000 fresh rows found this effect real
+but small (about 1.3 points) and shared by F-core (oracle report
+§9.5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">L-3: J-core 3-seed readouts of H-E1, H-E2
+and H-FIX(b): none &quot;different&quot;</td>
+<td style="text-align: left;"><strong>HOLDS</strong></td>
+<td style="text-align: left;">0 of 26 different; 9 unclear (4 of them
+without enough data to decide: H-E1 joint N = 4 and 8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the law is the same, the networks agree.</strong></p>
+<ul>
+<li>J-core, where the seed spread is counted, has <strong>0
+differences</strong> in 280 comparisons.</li>
+<li>The 22 differences are all in the one-network settings: F-core 8,
+J-no-anticipation 3, open-loop 11.
+<ul>
+<li>All are at N ≤ 4 in block_dec and block_seg, and they point both
+ways (17 towards uniform, 5 towards masking).</li>
+<li>The same network can flip sign between its raw and EMA weights:
+F-core block_dec N = 2, too-typical share +0.175 raw, −0.219 EMA.</li>
+<li>So these are differences between single training runs.</li>
+</ul></li>
+<li>Open-loop&#39;s 40 logscore comparisons are exactly equal (−ln 4 under
+both). Without them L-1 is 2.04% and 94.7%.</li>
+</ul>
+<p><strong>In joint and plan_first, the networks repeat the oracle&#39;s
+trade-off</strong> (diamonds in the oracle report&#39;s Figures 84 and
+85).</p>
+<ul>
+<li><strong>joint at N = 4:</strong> uniform has far fewer grammar
+violations in every setting and arm (J-core EMA 0.005 against 0.095),
+but a higher plan TV (0.437 against 0.327).</li>
+<li><strong>By N = 24 (joint) or N = 8 (joint with γ = 2):</strong> the
+violation shares are similar everywhere.</li>
+<li><strong>plan_first at N = 4:</strong> uniform is worse in F-core,
+J-core and open-loop (open-loop EMA 0.311 against 0.227), and unclear in
+J-no-anticipation.</li>
+</ul>
+<p><strong>The hypotheses under both kinds of noise (report
+only):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Hypothesis</th>
+<th style="text-align: left;">Masking</th>
+<th style="text-align: left;">Uniform</th>
+<th style="text-align: left;">Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H-E1</td>
+<td style="text-align: left;">fails (27 of 96 checks)</td>
+<td style="text-align: left;">fails (37 of 96)</td>
+<td style="text-align: left;">same pattern; all 10 extra uniform
+failures are in the coarsest cells, block_dec N = 1–2 and joint N = 4–8
+(below)</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-E2</td>
+<td style="text-align: left;">fails (1 of 12)</td>
+<td style="text-align: left;">holds (0 of 12)</td>
+<td style="text-align: left;">a threshold crossing: masking J-core seed
+0 raw had D(2) = 0.0885, just under 0.10; uniform&#39;s is 0.111–0.150. The
+3-seed averages agree: 0.128 against 0.118 raw, 0.137 against 0.127
+EMA</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-E4</td>
+<td style="text-align: left;">fails</td>
+<td style="text-align: left;">fails</td>
+<td style="text-align: left;">same</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-FIX</td>
+<td style="text-align: left;">fails (adpm, J-core)</td>
+<td style="text-align: left;">fails (adpm, J-core)</td>
+<td style="text-align: left;">same: adpm fails the calibration half (it
+should halve the mean model&#39;s calibration error) in J-core seeds 0 and 1
+under both; seed 2 cannot be tested under either</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One small difference in a consistent direction.</strong> In
+all 16 H-E1 readouts (J-core, 3 seeds), the uniform networks keep more
+motion noise than the masking networks, by 0.003 to 0.35. None is called
+&quot;different&quot;: two are above the margin on average (joint N = 4 and 8, raw
+weights) but driven by one seed, with ranges that include zero, and five
+are unclear.</p>
+<ul>
+<li>In the cells with enough calls this means slightly less missing
+noise (for example plan_seq N = 4 EMA: 0.147 against 0.138).</li>
+<li>In the coarsest cells it is the network&#39;s own error (§6.1). That is
+where H-E1&#39;s 10 extra failures come from (block_dec N = 1–2 and joint N
+= 4–8; for example block_dec N = 2 raw: 0.68 against 0.59).</li>
+<li>It fits the higher training error at high noise levels. It is small
+next to the effects in §6, but it is a direction, not noise.</li>
+<li>One run&#39;s training-adequacy check (is the network&#39;s plan error close
+to the exact oracle&#39;s where both should be good?) is flagged, by one
+cell: J-core seed 1, joint N = 24 EMA plan TV 0.176 against the uniform
+oracle&#39;s 0.121, 0.005 over the 0.05 tolerance. It decides no
+hypothesis.</li>
+</ul>
+<h3 id="what-we-learned">What we learned</h3>
+<ul>
+<li><strong>The kind of action noise does not change any finding of this
+report.</strong> The trained network still loses the motion noise where
+it is accurate, still shows the order × anticipation error, still leaks
+nothing, and the standard variance fixes still over-disperse.</li>
+<li><strong>Where the sampler decides each action in one step, either
+kind of noise can be used.</strong> Where actions are revealed gradually
+with few steps, test both: uniform trades plan accuracy for fewer
+impossible action orders.</li>
+<li><strong>The uniform networks are slightly less accurate at high
+noise</strong> (3–4% overall). This shows up as a small, consistent
+excess in the coarsest cells.</li>
+<li><strong>Limits:</strong>
+<ul>
+<li>one network per kind of noise outside J-core;</li>
+<li>only γ = 1 (and γ = 2 for one joint variant);</li>
+<li>only E&#39;s samplers; no sampler designed for uniform noise was
+tried;</li>
+<li>the Gemini review agreed with every reading here
+(<code>REVIEW-20261201-E-UNIFORM-FULL</code>).</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="appendix-a-reproduce">Appendix A. Reproduce</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># train (GPU, per run; tests first)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--export</span><span class="op">=</span>ALL,STEPS=100000 <span class="at">--array</span><span class="op">=</span>0-5 scripts/submit_e_train.sh runs</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># sample (GPU) and score (CPU), per run r</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--export</span><span class="op">=</span>ALL,RUN=<span class="op">&lt;</span>run<span class="op">&gt;</span> scripts/submit_e_eval_sample.sh</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>long <span class="at">--exclude</span><span class="op">=</span>xcng1 <span class="at">--array</span><span class="op">=&lt;</span>4r<span class="op">&gt;</span>-<span class="op">&lt;</span>4r+3<span class="op">&gt;</span> scripts/submit_e_eval_metrics.sh</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># oracle B0 matched contrast (CPU)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>long <span class="at">--exclude</span><span class="op">=</span>xcng1 scripts/submit_e_h2_b0.sh</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># verdicts (torch-free, local on the pulled JSON)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> scripts.dataset_e_learned_verdicts</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># §11, uniform action noise: every stage (train, sample, score, oracle grid,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># bootstrap) in dependency order by one small driver job</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>long scripts/submit_e_uniform_all.sh</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> scripts.dataset_e_uniform_full_verdicts</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> visualization.plot_dataset_e_kernels</span></code></pre></div>
+<h2 id="appendix-b-log-entries">Appendix B. Log entries</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Entry</th>
+<th style="text-align: left;">What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PLAN-20261128-E-LEARNED</code></td>
+<td style="text-align: left;">hypotheses, cells, budget frame</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EXP-20261128-E-PROFILE</code></td>
+<td style="text-align: left;">GPU profile</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DEC-20261128-E-LEARNED-CHOICES</code></td>
+<td style="text-align: left;">precision, seeds, open-loop, floor
+rules</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IMPL-20261128-E-TRAIN</code>,
+<code>IMPL-20261128-E-EVAL</code></td>
+<td style="text-align: left;">trainer; evaluation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FIX-20261128-E-STEP-RULE</code>,
+<code>EXP-20261128-E-PILOT</code></td>
+<td style="text-align: left;">step rule; pilot</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REVIEW-20261128-E-LEARNED-DEBATE</code>,
+<code>AMEND-20261128-E-LEARNED-EVAL</code>,
+<code>IMPL-20261128-E-AMEND-EVAL</code></td>
+<td style="text-align: left;">pre-data review and binding amendment</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EXP-20261128-E-H2-B0</code></td>
+<td style="text-align: left;">frozen H-E2 thresholds</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EXP-20261129-E-LEARNED</code></td>
+<td style="text-align: left;">results and verdicts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PLAN-20261129-E-FOLLOWUP</code>,
+<code>EXP-20261129-E-FOLLOWUP</code></td>
+<td style="text-align: left;">exploratory follow-ups and results</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PLAN-20261129-E-PERCALL</code>,
+<code>EXP-20261129-E-PERCALL</code></td>
+<td style="text-align: left;">one call&#39;s error against the exact
+posterior mean</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FIX-20261129-E-REPORT-NUMBERS</code></td>
+<td style="text-align: left;">corrections from the report review</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PLAN-20261130-E-UNIFORM-FULL</code>,
+<code>IMPL-20261130-E-UNIFORM-FULL</code></td>
+<td style="text-align: left;">the repeat with uniform action noise:
+predictions and code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AMEND-20261201-E-UNIFORM-NA</code>,
+<code>EXP-20261201-E-UNIFORM-FULL</code>,
+<code>REVIEW-20261201-E-UNIFORM-FULL</code></td>
+<td style="text-align: left;">its amendment, verdicts and review</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

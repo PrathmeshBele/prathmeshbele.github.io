@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Prompt: independent verification of the Dataset C work</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="prompt-independent-verification-of-the-dataset-c-work">Prompt:
+independent verification of the Dataset C work</h1>
+<p>You are an independent reviewer. Check whether the Dataset C
+milestone report is supported by the code that produced it and by the
+stored result files. Nobody expects you to agree with the report. A
+finding that the report is wrong, overstated, or rests on a bug is the
+most useful thing you can produce.</p>
+<h2 id="ground-rules">Ground rules</h2>
+<ul>
+<li><strong>Do not execute anything.</strong> No Python, no shell
+commands that compute, no tests, no notebooks, no re-running of scripts.
+You may only read files: open them, search them, list directories.</li>
+<li><strong>Work from three sources only:</strong> the code, the result
+files, and the written documents. Do not rely on outside knowledge of
+what &quot;should&quot; happen, except standard statistics and diffusion-model
+theory, which you may use to judge whether a method is sound.</li>
+<li><strong>Every claim you make must cite its evidence</strong> as
+<code>path:line</code>, or <code>path</code> plus the JSON key or JSONL
+record that holds the number.</li>
+<li><strong>Separate what you checked from what you inferred.</strong>
+If a number cannot be confirmed from a stored file without computing it,
+say &quot;not verifiable without execution&quot;. Do not guess.</li>
+<li><strong>Simple arithmetic you may do by hand,</strong> for example a
+difference, a ratio, or the mean of three numbers copied from a file.
+Show the numbers you used.</li>
+</ul>
+<h2 id="repository">Repository</h2>
+<p>Root: <code>ToyExpt/hybrid_diffusion_research/</code>. All paths
+below are relative to it.</p>
+<p><strong>Documents (what is claimed):</strong></p>
+<ul>
+<li><code>docs/DATASET_C_MILESTONE_REPORT.md</code>: the report under
+review.</li>
+<li><code>docs/DATASET_C_SPEC.md</code>: the binding specification. §8
+(with the §8.8 amendment) defines experiments E0–E5, decisions D1–D9,
+pre-registered verdict rules, and metrics.</li>
+<li><code>RESEARCH_LOG.md</code>: the Dataset C entries (search for
+<code>-C-</code>) hold pre-registered predictions, plans, audits and
+corrections, with dates.</li>
+<li><code>docs/DATASET_B_MILESTONE_REPORT.md</code> §13: defines the
+weak links W1–W8 and problems P1–P4 that the C report refers to.</li>
+</ul>
+<p><strong>Code (how it was produced):</strong></p>
+<ul>
+<li>Data: <code>datasets/dataset_c.py</code>,
+<code>datasets/dataset_c_fixed_topology.py</code>,
+<code>scripts/generate_dataset_c_pools.py</code>,
+<code>scripts/generate_dataset_c_splits.py</code>,
+<code>scripts/audit_dataset_c_generator.py</code>.</li>
+<li>Model and training: <code>models/graph_transformer.py</code>,
+<code>models/ema.py</code>,
+<code>scripts/train_dataset_c.py</code>.</li>
+<li>Samplers and oracles: <code>samplers/graph_samplers.py</code>
+(parallel, C-first and X-first cascades, micro-cascade, interleaved),
+<code>samplers/graph_bank_oracle.py</code> (mean and sampling bank
+oracles).</li>
+<li>Metrics: <code>evaluation/graph_metrics.py</code> (validity, chord
+collapse, struct / topology / contingency TV, CDR, W1 metrics,
+finite-sample floors), <code>evaluation/graph_task3.py</code> (Task 3,
+p(C | X)).</li>
+<li>Evaluation and summaries:
+<code>scripts/run_dataset_c_oracle_sweep.py</code>,
+<code>scripts/eval_dataset_c_learned.py</code> (including the
+<code>summarize</code> subcommand and the E5 trigger test),
+<code>scripts/analyze_dataset_c_followups.py</code>.</li>
+<li>Cluster wrappers (only to see which settings were run):
+<code>scripts/submit_c_*.sh</code>.</li>
+<li>Tests: <code>tests/</code> (read them to judge what is and is not
+covered; do not run them).</li>
+</ul>
+<p><strong>Results (what was measured):</strong></p>
+<ul>
+<li><code>outputs/dataset_c/e0/</code>: oracle sweeps
+(<code>sweep_*</code>, <code>task2_*</code> JSONL), gate
+<code>gate_G0.json</code>, floors <code>floors_n5000.json</code>, ESS
+<code>ess_bank*.json</code>.</li>
+<li><code>outputs/dataset_c/eval/&lt;run&gt;/</code>: per-run learned
+results (<code>task1_{raw,ema}.jsonl</code>, <code>task2_*.jsonl</code>,
+<code>task3_*.jsonl</code>) and <code>samples/</code>.</li>
+<li><code>outputs/dataset_c/eval/summary_*.json</code> and
+<code>summary_*.txt</code>: aggregated tables. The three-seed summaries
+are <code>summary_e1.json</code>,
+<code>summary_e2_lam{0.1,0.3,3}_3seeds.json</code> and
+<code>summary_e4_rho0.5_3seeds.json</code>.</li>
+<li><code>outputs/dataset_c/train/&lt;run&gt;/</code>:
+<code>run_config.json</code>, training summaries and logs.</li>
+</ul>
+<h2 id="what-to-check">What to check</h2>
+<p>Work through these in order. For each, give a verdict:
+<strong>confirmed</strong>, <strong>wrong</strong> (with the correct
+value or reasoning), <strong>overstated</strong>,
+<strong>unsupported</strong>, or <strong>not verifiable without
+execution</strong>.</p>
+<h3 id="1-code-correctness-against-the-specification">1. Code
+correctness against the specification</h3>
+<ol type="1">
+<li><strong>Data generator.</strong> Does
+<code>datasets/dataset_c.py</code> implement the spec&#39;s constraints
+(bond length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>±</mo><msub><mi>ε</mi><mtext mathvariant="normal">tol</mtext></msub></mrow><annotation encoding="application/x-tex">\ell_0 = 1 \pm \varepsilon_{\text{tol}}</annotation></semantics></math>,
+clearance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi mathvariant="normal">min</mi></msub><annotation encoding="application/x-tex">d_{\min}</annotation></semantics></math>,
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+mixture of coupled and decoupled rows)? Is the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho &lt; 1</annotation></semantics></math>
+marginal correct, so that the decoupled half really has independent
+geometry? Does the relaxation explain the &quot;bond-length fingerprint&quot; that
+the report relies on (most bonds within 0.005 of ideal length)?</li>
+<li><strong>Validity and the constraints.</strong> Is
+<code>whole_graph_validity</code> in
+<code>evaluation/graph_metrics.py</code> the same rule as the
+generator&#39;s? Is the edge indexing (<code>EDGE_PAIRS</code>,
+<code>topology_codes</code>) consistent across data, metrics, samplers
+and Task 3?</li>
+<li><strong>Forward process and training mixture.</strong> Does
+<code>scripts/train_dataset_c.py</code> draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_X, t_C)</annotation></semantics></math>
+from the time mixture in the spec (diagonal, interior, boundaries,
+including the 15% clean-geometry draws the report mentions)? Is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mtext mathvariant="normal">edge</mtext></msub><annotation encoding="application/x-tex">\lambda_{\text{edge}}</annotation></semantics></math>
+applied where the report says?</li>
+<li><strong>Samplers.</strong> For each sampler in
+<code>samplers/graph_samplers.py</code>, does it do what the report says
+(order of updates, evaluations per step for the NFE accounting: 1 for
+parallel, 2 for the others)? Could any sampler be evaluated off its
+training support in a way the report does not admit?</li>
+<li><strong>Oracles.</strong> In
+<code>samplers/graph_bank_oracle.py</code>, is the mean oracle the exact
+posterior mean over the bank, and the sampling oracle an exact posterior
+draw over the bank? Are they computed with the same noise schedule as
+the learned model? Does the report&#39;s caveat (the oracle snaps to bank
+items at low noise) follow from the code?</li>
+<li><strong>Metrics and floors.</strong> Are CDR, struct TV, contingency
+TV and chord collapse computed as the report defines them? Are the
+finite-sample floors (q95 over repeated reference subsamples) built at
+the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+as the cells they are compared with? Is the E5 test (a one-sided exact
+conditional binomial test on pooled counts) implemented correctly?</li>
+<li><strong>Task 3.</strong> Is the distribution-level argument in
+<code>evaluation/graph_task3.py</code> sound: if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C \sim p(C \mid X)</annotation></semantics></math>
+at reference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C, X)</annotation></semantics></math>
+has the reference joint law? Are &quot;phantom bonds&quot; and &quot;off-support&quot;
+defined so that their target is exactly zero at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = 1</annotation></semantics></math>,
+and not at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho &lt; 1</annotation></semantics></math>?</li>
+<li><strong>Raw versus EMA.</strong> Are both weight sets scored, with
+raw primary, as spec §8.8 requires? Is the EMA warm-up implemented in
+<code>models/ema.py</code>?</li>
+</ol>
+<h3 id="2-numbers-in-the-report-against-the-result-files">2. Numbers in
+the report against the result files</h3>
+<p>Check at least these, by finding the value in a stored file:</p>
+<ul>
+<li>§5 (oracle-only): mean-oracle validity at N = 1, 2, 4 and 16; the
+matched-NFE table in §5.3, including the N = 128 rows.</li>
+<li>§6.1: the claim that learned CDR matches the mean oracle in 18 of 20
+large-budget cells (see <code>readings</code> in
+<code>summary_e1.json</code>).</li>
+<li>§6.2: the N = 64 table (validity, struct TV, angle W1, CDR for all
+five samplers), and the top6 validity values.</li>
+<li>§6.3: the Task 3 table at ρ = 1, and the ρ = 0.5 table by N
+(<code>task3.learned.raw[&quot;reference|0.0|&lt;N&gt;&quot;]</code> in
+<code>summary_e4_rho0.5_3seeds.json</code>).</li>
+<li>§6.4 and §7: the E5 event counts and p-values
+(<code>task1.readings.e5</code>, <code>task2.readings.e5</code>).</li>
+<li>§7: every cell of the E2 table at λ = 0.1, 0.3, 1 and 3.</li>
+<li>§9: the E4 tables at ρ = 0.5 and ρ = 0, and the Task-2 ρ = 0.5
+table.</li>
+<li>Appendix A: the counts of models, cells and tests.</li>
+</ul>
+<p>Some numbers in the report come from analyses that were run but not
+saved, for example the share of bonds within 0.005 of ideal length and
+the top6 split by hub mode. For those, check that the code in
+<code>scripts/analyze_dataset_c_followups.py</code> and
+<code>evaluation/graph_task3.py</code> computes the stated quantity, and
+mark the value itself as &quot;not verifiable without execution&quot;.</p>
+<h3 id="3-conclusions-against-the-evidence">3. Conclusions against the
+evidence</h3>
+<p>For each of the following, judge whether the evidence supports the
+claim at the strength it is stated, and whether a simpler explanation
+fits equally well:</p>
+<ol type="1">
+<li><strong>W4 is supported:</strong> the posterior-mean reverse step
+collapses multimodal geometry even with an exact denoiser, and its cost
+grows as ρ falls.</li>
+<li><strong>W5 is absent:</strong> the learned model does not
+under-disperse beyond the mean oracle (raw weights). Is the bank oracle
+a fair stand-in for an exact mean denoiser here?</li>
+<li><strong>The learned weak link is fine-scale geometric precision, not
+the edge readout.</strong> Weigh the Task 3 readout result, the jitter
+probe, the readout on oracle X-first geometry, and the E2 dose–response
+between λ_edge and bond precision. Is &quot;precision&quot; the cause, or could it
+be a correlate of something else (for example the last reverse steps,
+the noise schedule near t = 0, or the bank&#39;s advantage at low
+noise)?</li>
+<li><strong>H1 is budget-dependent:</strong> parallel sampling wins at
+matched NFE up to 32, and the C-first cascade wins on topology at 128.
+Is NFE counted correctly for each sampler?</li>
+<li><strong>W6 is &quot;inconclusive, leaning contradicted&quot;.</strong> Apply
+the pre-registered rule in the spec and the log exactly. Is that the
+right verdict, or should it be &quot;contradicted&quot;?</li>
+<li><strong>W3 not confirmed and W2 confirmed (E3).</strong> Note that
+E3 has only one training seed.</li>
+<li><strong>E4: at ρ = 0.5 the failure is learned, and at N = 64 it is
+in the generated geometry, not in p(C | X).</strong> Does the Task 3
+convergence with N support this?</li>
+<li><strong>E5 was correctly not run.</strong> The test&#39;s form was fixed
+after one seed&#39;s data had been seen. Does that change the conclusion?
+Are the λ = 3 counts handled consistently with the rule?</li>
+</ol>
+<p>Also check the report&#39;s own corrections (the ρ = 0.5 Task 3
+correction in §6.3, the CDR shrinkage in §7, and the audit corrections
+listed in Appendix A) against the log.</p>
+<h3 id="4-process-and-reporting">4. Process and reporting</h3>
+<ul>
+<li>Were the pre-registered predictions in <code>RESEARCH_LOG.md</code>
+written before the results, judging by entry order and dates? Do the
+report&#39;s verdicts match the pre-registered rules, or were rules changed
+after seeing data without saying so?</li>
+<li>Are evaluation seeds, training seeds and floors used consistently?
+Is any comparison made at mismatched n, ρ, N or weights (raw vs
+EMA)?</li>
+<li>Are the limitations in §13 complete? List any important ones that
+are missing.</li>
+</ul>
+<h2 id="output">Output</h2>
+<p>Write a report with these sections:</p>
+<ol type="1">
+<li><strong>Verdict in brief:</strong> three to six sentences. Is the
+report&#39;s main story supported?</li>
+<li><strong>Findings table:</strong> one row per issue, ranked from most
+to least serious. Columns: severity (critical / major / minor), report
+section, claim, what the evidence shows (with <code>path:line</code> or
+file key), and your verdict.</li>
+<li><strong>Confirmed claims:</strong> a short list of the main claims
+you confirmed, each with its evidence.</li>
+<li><strong>Not verifiable without execution:</strong> what would need
+running, and why.</li>
+<li><strong>Recommended fixes:</strong> concrete edits to the report or
+the code, in priority order.</li>
+</ol>
+<p>Severity guide:</p>
+<ul>
+<li><strong>critical:</strong> a bug or error that would change a main
+conclusion;</li>
+<li><strong>major:</strong> a number or verdict that is wrong or
+overstated, or a missing control that weakens a conclusion;</li>
+<li><strong>minor:</strong> wording, a small numeric slip, or a missing
+caveat.</li>
+</ul>
+<p>Be specific and terse. Do not restate the report. If you find nothing
+wrong in a section, say so in one line.</p>
+</body>
+</html>

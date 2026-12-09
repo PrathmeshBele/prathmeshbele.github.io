@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset D Milestone Report: Alternating Trajectories and Binary
+Decisions</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="dataset-d-milestone-report-alternating-trajectories-and-binary-decisions">Dataset
+D Milestone Report: Alternating Trajectories and Binary Decisions</h1>
+<p><strong>Status: CLOSED 2026-11-23 after the oracle phase</strong>
+(research log <code>WRAPUP-20261123-D</code>). No model was trained. D
+is closed because its formulation does not match the research question
+the user intended. The intended question needs chosen actions from a
+vocabulary of more than two, whose motion anticipates future actions. D
+has binary outcomes generated strictly forward in time. The intended
+question moves to a new dataset (draft spec <a href="DATASET_E_SPEC.html"><code>DATASET_E_SPEC.md</code></a>). D&#39;s
+data, code, results and log entries stay as they are and are
+archived.</p>
+<p>Every number below comes from committed code and a stored result
+file:</p>
+<ul>
+<li><code>outputs/dataset_d/e0/gate_gate_H2_L16_tau0.25_kf1_rc0.5_R1_task.json</code>
+(gate);</li>
+<li><code>outputs/dataset_d/e0/oracle_verdicts.json</code>, written by
+<code>python -m scripts.dataset_d_oracle_verdicts</code> from the stored
+E1a, E2a and E3a records, floors and E0-S closed form.</li>
+</ul>
+<p>Full verdicts are in <code>EXP-20261123-D-ORACLE</code> and the
+literature in <code>LIT-20261123-D-GAP</code>.</p>
+<h2 id="1-what-d-is">1. What D is</h2>
+<p>Each row is a 2D gripper trajectory of H + 1 motion blocks of 16
+steps. A binary decision (success or failure) follows every block except
+the last. The core setting has H = 2.</p>
+<ul>
+<li><strong>Motion</strong> in a block is a damped spring toward the
+block&#39;s target, with Gaussian force noise.</li>
+<li><strong>The decision</strong> is drawn from the end of the block:
+P(success) = Φ((progress along the approach axis − threshold) / τ).</li>
+<li><strong>The decision changes the next block</strong> through its
+target (deposit after a successful grasp, retry after a failure), its
+mass (1.6 when holding) and a recoil kick after a failure.</li>
+</ul>
+<p>Given the decisions, the trajectory is exactly Gaussian. The joint
+law is that Gaussian times one probit factor per decision, so every
+oracle is exact. Settings: τ ∈ {0.05, 0.1, 0.25, 0.5}, H ∈ {2, 4, 8}, a
+null setting with no feedback, and H = 4 at τ = 0.05. Data, splits and
+audit: <a href="DATASET_D_DATA_REPORT.html"><code>DATASET_D_DATA_REPORT.md</code></a>.</p>
+<h2 id="2-what-was-done">2. What was done</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Oracles</td>
+<td style="text-align: left;">Per-token Gaussian posterior with exact
+probit tilt (closed form for up to 2 free decisions, RQMC beyond);
+ladder rungs B0 (posterior mean), B1, B2, B2c, B2c-f, B3 (exact
+sampler); four exactness tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">Samplers</td>
+<td style="text-align: left;">joint, block-AR, causal pyramid,
+decisions-first; context arms A0–A9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Metrics</td>
+<td style="text-align: left;">per-row consistency (L), whole-dataset
+fidelity (G), interface diagnostics (I); floors from 200 × 5,000-row law
+draws per setting</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gate G0-D</td>
+<td style="text-align: left;"><strong>Pass.</strong> B3 through every
+sampler × N ∈ {1 … 64} × 3 seeds. 3.0% of 1,512 per-seed tests above q95
+(limit 10%); largest 3-seed deviation 1.08 × q95, below the calibrated c
+= 1.30 (200 null trials; calibrated false-fail rate 0.05)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oracle experiments</td>
+<td style="text-align: left;">E1a ladder (3 settings × 504 cells), E2a
+matched-NFE order map (5 settings), E3a context arms (5 settings,
+168–870 cells each). All grids complete; about 21 cluster CPU-hours</td>
+</tr>
+</tbody>
+</table>
+<p>Here N is the number of denoising steps, H the number of
+decisions.</p>
+<h2 id="3-results">3. Results</h2>
+<ol type="1">
+<li><strong>The mean-only step makes motion too concentrated, and this
+dominates at H = 2.</strong>
+<ul>
+<li>B0&#39;s variance ratio of the decision statistic matches the closed
+form in all 12 two-decision cells (core 0.384 / 0.567 / 0.724 / 0.823 at
+N = 4 / 8 / 16 / 32, predicted 0.384 / 0.567 / 0.718 / 0.834).</li>
+<li>At N = 4–16, 92–98% of B0 rows are above the law&#39;s 99.9% log-density
+quantile; the law has 0.1% there. The mean log-density is 204–213
+against 167.3.</li>
+<li>Exact branch weights do not fix this: B2 behaves like B0. Adding
+within-branch covariance does: B2c matches B3 at τ ≥ 0.25.</li>
+</ul></li>
+<li><strong>Branch blending was not the main failure (H1
+fails).</strong>
+<ul>
+<li>B0 has <em>fewer</em> out-of-support rows than the law (0–0.0002
+against 0.001).</li>
+<li>Excess out-of-support appears only at N ≤ 2 in joint and causal
+(core joint N = 2: 0.0046; τ = 0.05 joint N = 1: 0.52), and in the
+deliberately wrong rungs B1 and B2c-f at N ≤ 4.</li>
+<li>Binary outcomes produce two futures too similar, and resolved too
+early, for blending to show at realistic N.</li>
+</ul></li>
+<li><strong>Under-dispersed motion miscalibrates the decisions that read
+it, as derived.</strong>
+<ul>
+<li>Decision calibration error given the earlier past, above the floor
+mean, at N = 4: 0.047 at τ = 0.05 (predicted 0.063) and 0.040 at τ = 0.1
+(predicted 0.055).</li>
+<li>The order τ = 0.05 &gt; 0.1 &gt; 0.25 holds at N = 4, 8 and 16.</li>
+</ul></li>
+<li><strong>Context noise trades consistency for calibration.</strong>
+<ul>
+<li>In block-AR with B0 history, reporting the generated block as noisy
+(A1, rule level A7, re-noising A2) lowers the calibration error (core N
+= 4: 0.033 → 0.023 / 0.024 / 0.020) and raises the per-row consistency
+error (0.014 → 0.041 / 0.032 / 0.040).</li>
+<li>With exact history, no level helps, and every level ≥ 0.05 raises
+the per-row error at τ ≤ 0.1.</li>
+<li>At N = 4 the best A1 level was the top of the grid (0.2), so the
+optimum lies above it.</li>
+</ul></li>
+<li><strong>Causal decisions barely react to the context level</strong>
+(core B0 N = 4: 0.0620 → 0.0612 over levels 0 → 0.2, against 0.0329 →
+0.0234 for block-AR).
+<ul>
+<li>In the pyramid, a decision runs on the next block&#39;s schedule and
+sees that block partly denoised. The context derivation covers block-AR
+only.</li>
+<li>This explanation is unconfirmed: the check designed for it (E3c) was
+not run.</li>
+</ul></li>
+<li><strong>At matched NFE, joint gives the lowest calibration
+error</strong> at every budget ≤ 32 in all settings.
+<ul>
+<li>Decisions-first with fewer steps than decisions breaks the sequence
+distribution (H = 4, N = 2: sequence TV 0.18 against q95 0.027).</li>
+</ul></li>
+</ol>
+<p><strong>Pre-registered predictions</strong>
+(<code>PLAN-20261122-D-ORACLE</code>):</p>
+<ul>
+<li>held: P-b&#39;s variance law, P-c&#39;s size and order, P-d&#39;s placement for
+core, the E1a over-concentration, B2c ≈ B3 at τ ≥ 0.25, the per-event
+readout, decisions-first factorisation, no H = 8 drift;</li>
+<li>failed: H1, A9, B2c-f beyond N = 4, the τ ordering of blending, and
+the E2a claim that block-AR or decisions-first wins at high NFE;</li>
+<li>held partly: P-a (block-AR yes, causal no) and the level-matching
+part of P-b (only where the effect is resolvable, N ≤ 8).</li>
+</ul>
+<h2 id="4-what-we-infer">4. What we infer</h2>
+<ul>
+<li><strong>Where D&#39;s evidence holds.</strong> For a hybrid model in
+which discrete tokens read continuous context, the continuous variance
+error is the primary failure. It reaches the discrete tokens as
+miscalibration with a predictable size. Context noise repairs population
+calibration only at the cost of per-row consistency. Only a
+covariance-correct step gets both, at least in this setting. This
+matches A–C: the mean step is the dominant few-step error.</li>
+<li><strong>What D could not test.</strong> Coupling between discrete
+choices and continuous motion. Its tokens are outcomes of motion (motion
+→ decision), with two similar futures and no anticipation. The motion
+never depends on a future token in the generating process, so a
+left-to-right sampler is exact and blending has little room.</li>
+<li><strong>Literature</strong> (<code>LIT-20261123-D-GAP</code>,
+source-checked, provisional):
+<ul>
+<li>context-noise levels are chosen by hand in every work checked
+(Cascaded Diffusion, Imagen, GameNGen, Diffusion Forcing, History-Guided
+Video Diffusion);</li>
+<li>hybrid models choose the relative discrete/continuous schedule by
+hand and report inconsistency (MiDi, Multiflow, JointDiff, Hybrid
+Diffusion Planner);</li>
+<li>no work found maps step count × relative schedule, or separates
+continuous under-dispersion from cross-modal blending.</li>
+<li>D&#39;s results bear on the first gap. The new dataset is designed for
+the second.</li>
+</ul></li>
+</ul>
+<h2 id="5-carried-forward-to-the-new-dataset">5. Carried forward to the
+new dataset</h2>
+<ul>
+<li><strong>Infrastructure to generalise:</strong> Gaussian posterior
+and tilt oracles, the oracle ladder, the four exactness tests, floors at
+matched n, the null-calibrated gate, matched-NFE accounting, the cluster
+scripts and the verdict script pattern.</li>
+<li><strong>Process:</strong> predictions logged before data; one-sided
+readouts for each failure mode (too concentrated vs out of support), so
+one cannot mask the other as in H1; a resolvability clause on every
+level-matching prediction; context grids that reach at least 0.3.</li>
+<li><strong>Hypotheses to retest where they can be decisive:</strong>
+<ul>
+<li>variance → miscalibration (now also with action amounts);</li>
+<li>blending as a function of N and of the relative schedule γ of
+discrete vs continuous tokens;</li>
+<li>whether the samplers that cannot see future actions (block-AR in
+time order) blend even with exact per-step oracles.</li>
+</ul></li>
+</ul>
+<h2 id="6-not-done">6. Not done</h2>
+<ul>
+<li>No learned model (E0-D onward).</li>
+<li>The draft <code>PLAN-20261123-D-TRACKS</code> (E3c, E3d, E4a, E4b)
+was withdrawn before any code or run.</li>
+<li>Contingent settings (σ_f = 0.025) and the H = 8 floors at 1,000 rows
+were not generated.</li>
+</ul>
+</body>
+</html>

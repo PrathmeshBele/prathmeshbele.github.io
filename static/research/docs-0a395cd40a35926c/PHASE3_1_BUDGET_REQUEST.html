@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 3.1 budget request: Can, Diffusion Policy only, about 3
+weeks</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="phase-31-budget-request-can-diffusion-policy-only-about-3-weeks">Phase
+3.1 budget request: Can, Diffusion Policy only, about 3 weeks</h1>
+<p><strong>The ask.</strong> Approve Phase 3.1 as scoped below, capped
+at about 3 weeks, <strong>80 A100 GPU-hours</strong> and about 150
+CPU-hours. It would start after the meeting. No cluster GPU is used
+before 14 Dec noon in any case. The scope follows branch (b), fixed
+before GO 0 was read, because Can has binding Tier A GO arms:</p>
+<ul>
+<li>DP-DDIM-lead in abs at 8, 10 and 16 calls;</li>
+<li>DP-DDIM-lead in native at 8 and 10 calls.</li>
+</ul>
+<p>Under branch (b), 3.1 runs GO 1 and GO 2, and GO 2 decides.</p>
+<p><strong>Scope.</strong></p>
+<ul>
+<li><strong>Task:</strong> Can PH.</li>
+<li><strong>Policy:</strong> Diffusion Policy&#39;s low-dim CNN U-Net, with
+its own config (100 training steps, horizon 16, 8 executed steps).</li>
+<li><strong>Models:</strong> abs and native actions, 3 seeds each.</li>
+<li><strong>Call counts:</strong> N ∈ {4, 5, 8, 10, 16, 32, 100}.</li>
+<li><strong>Not in scope:</strong> other policy families, Square,
+chunk-delta and step-increment actions (their GO 0 warnings fire but do
+not bind), and the method stage.</li>
+</ul>
+<p><strong>Step 0 (CPU, days 1–2).</strong></p>
+<ul>
+<li>Check DP&#39;s released Can PH low-dim checkpoints: their action space
+and normaliser, from the config only (&lt; 1 GB).</li>
+<li>Run a warmed-up 1,000-step training benchmark (about 0.2 GPU-h). Its
+timings replace the estimates below before any main job.</li>
+</ul>
+<p><strong>Why we would still train our own:</strong> DP holds out only
+2% of demos (<code>val_ratio: 0.02</code>, 4 of 200). With its
+checkpoints, GO 1 would run on training states or on those 4 demos.
+Training our own with a larger held-out split is the cleaner choice, and
+the cap assumes it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item (estimates, before the
+benchmark)</th>
+<th style="text-align: left;">GPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Train 6 policies (abs and native × 3
+seeds), about 5–10 h each</td>
+<td style="text-align: left;">30–60</td>
+</tr>
+<tr>
+<td style="text-align: left;">GO 1 sampling: about 2,000 held-out states
+× 32 chunks × 7 N × 6 samplers × 6 models</td>
+<td style="text-align: left;">2–4</td>
+</tr>
+<tr>
+<td style="text-align: left;">GO 2 rollouts: 50 episodes × 5 samplers ×
+5 N × 6 models, plus the 100-call references</td>
+<td style="text-align: left;">8–15</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"><strong>40–79 (cap 80)</strong>; 25–49 if
+released checkpoints were used for one action space</td>
+</tr>
+</tbody>
+</table>
+<p>CPU: the finite-sample floor simulation for the thresholds,
+nearest-demo switch rates, and the data-side estimator.</p>
+<p><strong>GO 1: is there a within-mode deficit with learned
+weights?</strong> It uses the increment-variance ratio of generated
+chunks: first differences, executed steps, position and rotation, at N ≤
+16. The problem statement&#39;s rule has two branches:</p>
+<ul>
+<li>the ratio is ≤ 0.5 against <em>both</em> PH data and the same model
+at 100 calls;</li>
+<li>or the spread-skill ratio is ≤ 0.7, with a U-shaped rank histogram
+and no dominant CRPS accuracy error.</li>
+</ul>
+<p>Thresholds are frozen in the 3.1 plan after a finite-sample floor
+simulation. The two references measure different things:</p>
+<ul>
+<li><strong>against the same model at 100 calls:</strong> the few-step
+part, F̂_N. Both sides are generated, so this part needs no
+estimator.</li>
+<li><strong>against the data:</strong> the total, R̂_N = R̂_100 × F̂_N,
+which includes the schedule&#39;s noise floor. It uses GO 0&#39;s estimator: a
+GO can be trusted, a NO-GO is weak.</li>
+</ul>
+<p><strong>Prediction from GO 0&#39;s closed form (perfect network), Can,
+primary cell:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">total, vs data</th>
+<th style="text-align: left;">few-step, vs 100 calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">abs, N 8 / 10 / 16</td>
+<td style="text-align: left;">R_N 0.29 / 0.30 / 0.35</td>
+<td style="text-align: left;">F_N 0.62 / 0.63 / 0.74</td>
+</tr>
+<tr>
+<td style="text-align: left;">native, N 8 / 10 / 16</td>
+<td style="text-align: left;">R_N 0.63 / 0.66 / 0.77</td>
+<td style="text-align: left;">F_N 0.67 / 0.70 / 0.82</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>GO 1 as written is predicted to fail for DP in both action
+spaces</strong>: the few-step part never reaches 0.5. In abs only the
+total passes, and that loss is mostly the floor, present even at 100
+calls. Learned-network error can move these numbers either way, and GO 1
+measures it.</p>
+<p><strong>Decision for the meeting: which loss is 3.1
+about?</strong></p>
+<ul>
+<li><strong>(A) Few-step loss only:</strong> keep GO 1 as written. It is
+predicted to fail. GO 2 still runs, since it decides under branch (b),
+but a GO 1 failure rules out any few-step claim.</li>
+<li><strong>(B) The loss DP has at deployment, whatever its cause
+(recommended):</strong> GO 1 reads the total against the data, with the
+few-step part reported beside it.
+<ul>
+<li>Predicted: passes in abs (0.29–0.35), fails in native
+(0.63–0.77).</li>
+<li>A pass supports a narrower claim: &quot;DP&#39;s deployed sampler loses fine
+variability, mostly through its schedule floor&quot;. It does not support
+&quot;few steps lose it&quot;.</li>
+<li>(B) changes the problem statement&#39;s GO 1 for 3.1, so it needs
+approval. GO 2 is unchanged.</li>
+</ul></li>
+</ul>
+<p><strong>GO 2: does the loss cost anything? This test
+decides.</strong> At a deployed N ≤ 16, compared with the same model at
+100 calls, GO 2 passes if any of these holds:</p>
+<ul>
+<li><strong>decision calibration</strong> of generated chunks gets worse
+by more than 2× its matched floor. It is scored on the timing of the
+gripper-close command within the executed steps (log score, Brier score,
+ECE), against the 16 nearest demos&#39; switch rates.</li>
+<li><strong>coverage</strong> gets worse by more than 2× its matched
+floor. It is scored by the spread part of the energy score and by
+feasibility exceedance against human percentiles.</li>
+<li><strong>in closed loop,</strong> success drops by at least 5 points,
+pooled over the 3 seeds (150 episodes per cell). The contact switch is
+read here from the simulator, because contact is a state event, not an
+action. The exact interval rule goes in the plan.</li>
+</ul>
+<p>The floor part&#39;s cost is read separately: the 100-call model against
+held-out demo pairs.</p>
+<p>Prior from the demos (report §8):</p>
+<ul>
+<li>contact switches show anticipation in the pre-switch actions;</li>
+<li>Can&#39;s close does not;</li>
+<li>timing is uncertain in most pre-switch states, so there is something
+to calibrate.</li>
+</ul>
+<p><strong>Competitors: the solver/schedule gate (GO 3), same
+weights.</strong></p>
+<ul>
+<li><strong>GO 1 runs six samplers:</strong>
+<ul>
+<li>the deployed DDIM (leading spacing);</li>
+<li>DDIM on a quadratic grid;</li>
+<li>DDIM on Karras grids with ρ 7 and ρ 10 (GO 0&#39;s held-out
+choices);</li>
+<li>Heun;</li>
+<li>DPM-Solver++ (2M).</li>
+</ul></li>
+<li><strong>GO 2 rollouts run five:</strong> the same set with one
+Karras grid (ρ 10).</li>
+<li>In native, the quadratic and Karras grids are the primary
+competitors, because they carry the binding warnings.</li>
+<li><strong>Rule</strong> (problem statement, solver part): the deficit
+and its cost survive if no competitor removes them at matched calls
+while keeping success. Native is the delta parameterisation tested.</li>
+</ul>
+<p><strong>Open question: flow Euler on a quadratic grid.</strong> It
+carries a binding native warning on Can. It needs a flow-matching
+policy: 3 more models and about 20–30 GPU-h, outside the one-family
+scope. Its DP analogue, DDIM on the quadratic grid, is included either
+way. <strong>Recommendation:</strong> leave it out, record it as a
+limit, and revisit only if GO 2 passes.</p>
+<p><strong>Stop rule (fixed before GO 0).</strong></p>
+<ul>
+<li>If GO 2 fails, the dispersion thread closes as a write-up.</li>
+<li>If GO 2 passes, results are reported, and the method stage needs
+separate approval.</li>
+</ul>
+<p><strong>Timeline.</strong></p>
+<ul>
+<li>Week 1: step 0 and training.</li>
+<li>Week 2: GO 1 sampling and rollouts.</li>
+<li>Week 3: GO 2, the gate, and the report.</li>
+</ul>
+<p><strong>Not settled by this page:</strong> exact thresholds and
+floors, the held-out split and the rollout seeds. These go in the 3.1
+plan, with predictions written before any data.</p>
+</body>
+</html>

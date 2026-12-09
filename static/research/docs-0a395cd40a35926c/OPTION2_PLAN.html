@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Option 2 plan: calibrated cross-modal readout and pairing
+abstention</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="option-2-plan-calibrated-cross-modal-readout-and-pairing-abstention">Option
+2 plan: calibrated cross-modal readout and pairing abstention</h1>
+<p><strong>Status (9 Dec 2026): DRAFT for the user.</strong></p>
+<ul>
+<li>Desk work only. Nothing has run. Predictions are frozen in
+<code>PLAN-20261209-OPT2</code>.</li>
+<li>Lower priority than Dataset F and the meeting figures.
+<strong>Update (the user, 9 Dec): only A1 may run this week, in idle
+time.</strong> A2, A3 and T1–T3 come after the meeting.</li>
+<li>No GPU training and no new toy datasets.</li>
+<li>No reviewer has checked this plan yet, because Gemini&#39;s quota is
+exhausted.</li>
+</ul>
+<p><strong>The question in one sentence.</strong> When a model reads one
+modality off another that it generated itself, two things need
+deciding:</p>
+<ul>
+<li>what noise level it should be told the generated part has (bonds
+read from geometry; gripper or phase decisions read from a
+trajectory);</li>
+<li>when it should abstain because a generated (decision, continuous)
+pair is invalid together, even though each part looks valid.</li>
+</ul>
+<p><strong>What we already know</strong> (repo facts, with sources in
+the log):</p>
+<ul>
+<li><strong>C (<code>EXP-20261122-C-CHECKS</code>):</strong> telling the
+network that its generated geometry is slightly noisy (t_X = 0.03, tuned
+on a holdout) cut topology error 4×: struct TV 0.052 against 0.209 at N
+= 64. Validity dropped a little (0.929 against 0.962). The report calls
+the level &quot;an effective, tuned value, not a model of the error&quot;. No rule
+predicts it.</li>
+<li><strong>D (<code>EXP-20261123-D-ORACLE</code>):</strong> stating a
+generated past as noisy lowered calibration error (0.033 → 0.020–0.024)
+but raised per-row inconsistency (0.014 → 0.032–0.041). So the readout
+level is a trade-off, not a free gain.</li>
+<li><strong>The pairing literature:</strong> one verified result
+(Counterfactual Pairing Cycles, 2610.23248) shows that any additive
+per-part score scores ½ on swapped pairs. FIPER (an
+entropy-plus-conformal failure predictor) is cited only in unverified
+text, so it is a design reference, not evidence.</li>
+</ul>
+<hr />
+<h2 id="t1-robomimic-reading-gripper-or-phase-decisions-off-generated-motion">T1.
+Robomimic: reading gripper or phase decisions off generated motion</h2>
+<ul>
+<li><strong>Question.</strong> In a hybrid policy, decisions are read
+off the policy&#39;s own motion. Does reporting that motion at a calibrated
+noise level, instead of as exact (t = 0), give better-calibrated
+decisions and fewer invalid (decision, motion) pairs at deployed call
+counts? And does it do better than generating both jointly, or than
+Diffusion Policy&#39;s continuous gripper with a threshold?</li>
+<li><strong>Data.</strong>
+<ul>
+<li>Can PH first: subtask tokens, 2 phases, which passed the replay
+audit at 99–100%.</li>
+<li>Square PH second, with gripper segments, since its subtask labels
+failed the audit.</li>
+<li>The replay audit, tokens and exports are reused
+(<code>outputs/realdata/</code>).</li>
+</ul></li>
+<li><strong>Model.</strong>
+<ul>
+<li>A hybrid policy: Diffusion Policy&#39;s backbone with a discrete
+phase/gripper token head, trained with masked tokens (adapted from HDP,
+a planned Phase 3 baseline).</li>
+<li>It is <strong>not built yet.</strong> GO 0 has only the closed-form
+continuous arm HDP-cont.</li>
+<li>Reference: Diffusion Policy (released checkpoints if their action
+space fits, else trained).</li>
+</ul></li>
+<li><strong>Arms</strong> (each at N ∈ {4, 8, 10} calls, matched):
+<ol type="1">
+<li>motion first, decisions read off the motion reported as exact (t =
+0);</li>
+<li>motion first, decisions read off the motion at a calibrated level
+t_X, by two rules:
+<ul>
+<li><strong>tuned:</strong> C&#39;s rule, on held-out demos;</li>
+<li><strong>predicted, no tuning:</strong> σ(t_X) set to the policy&#39;s
+own RMS denoising error of the motion at its last step, measured on
+held-out demos (the A1 rule);</li>
+</ul></li>
+<li>joint generation of motion and tokens;</li>
+<li>Diffusion Policy with a threshold on its continuous gripper
+(non-hybrid reference).</li>
+</ol></li>
+<li><strong>Metrics, each with a floor from held-out demos against
+training demos at the same counts:</strong>
+<ul>
+<li><strong>Decision calibration:</strong> ECE (10 equal-count bins) and
+log score of the decision probability, against demo labels.
+<ul>
+<li>Where the simulator allows, sim-reset Monte Carlo labels are added:
+<code>env.reset_to</code> on a held-out demo state, K = 16 rollouts per
+decision, label = task success.</li>
+<li><strong>Caveats:</strong> the gripper command ramp is not part of
+the MuJoCo state, and the one-step dynamics check (RF0) is not yet
+scored. So the Monte Carlo labels are secondary until RF0 passes.</li>
+</ul></li>
+<li><strong>Pairing validity:</strong> the share of generated
+gripper-close (or phase-switch) commands that fall where the demos&#39;
+motion supports them. The support region is the 99% region of the demo
+(end-effector-to-object distance, speed, phase) at close events. The
+floor is held-out demos.</li>
+<li><strong>Success rate:</strong> 50 rollouts per arm and task.</li>
+</ul></li>
+<li><strong>Predictions</strong> (in the log):
+<ul>
+<li><strong>P-T1a (60%):</strong> at N ≤ 10, the calibrated readout
+lowers decision ECE by at least 30% (relative) against the t = 0
+readout.</li>
+<li><strong>P-T1b (55%):</strong> it raises pairing validity by at least
+0.05 (absolute) against t = 0.</li>
+<li><strong>P-T1c (50%):</strong> joint generation is worse than the
+calibrated readout on pairing validity at N = 4.</li>
+<li><strong>P-T1d (60%):</strong> the no-tuning level lands within a
+factor of 2 of the tuned level.</li>
+</ul></li>
+<li><strong>Kill rule:</strong> T1 loses its premise if, at N ≤ 10:
+<ul>
+<li>the t = 0 readout is already within the floor on both ECE and
+pairing validity; or</li>
+<li>joint generation matches the calibrated readout within the floor on
+both.</li>
+</ul></li>
+<li><strong>Compute:</strong>
+<ul>
+<li><strong>GPU:</strong> 5–10 GPU-h per hybrid policy (Phase 3.1
+scoping note), × 2 seeds × Can = 10–20 GPU-h; Square adds the same.
+Diffusion Policy needs under 1 GPU-h with released checkpoints, or 4–10
+GPU-h per model if trained.</li>
+<li><strong>Rollouts:</strong> CPU, about 2–4 task-hours per task.</li>
+<li><strong>Missing piece:</strong> a rollout harness does not exist yet
+(about 1 day of code).</li>
+</ul></li>
+<li><strong>Before 16 Dec:</strong> desk only (this section, and the
+support-region definition from the exports). <strong>After:</strong>
+training, after the meeting and with the user&#39;s GPU approval.</li>
+</ul>
+<h2 id="t2-flowmol3-bonds-read-off-generated-geometry">T2. FlowMol3:
+bonds read off generated geometry</h2>
+<ul>
+<li><strong>Question.</strong> When FlowMol3&#39;s bond tokens are read off
+generated geometry, does reporting the geometry at a small t &gt; 0
+instead of clamping it as exact improve bond–geometry consistency?
+Compare against joint generation and FlowMol3&#39;s own re-masking.</li>
+<li><strong>Data and model:</strong> GEOM-Drugs, the pretrained FlowMol3
+(tag v3.1.0 = <code>40b42309</code>; checkpoint
+<code>trained_models_v3.1/flowmol3/checkpoints/last.ckpt</code>, ETag
+recorded), in a separate environment.</li>
+<li><strong>Desk check first</strong> (from the domain audit):
+<ul>
+<li>Positions take a deterministic Euler step. Atom types, charges and
+bonds follow a masked CTMC that re-masks committed tokens.</li>
+<li>One time grid serves all modalities, and <strong>no graph-fixed
+mode</strong> exists.</li>
+<li>What T2 needs is the reverse, a geometry-fixed mode: hold the
+coordinates while bonds denoise.</li>
+<li>Proposed: a hook in a copy of the integration loop (never in the
+pinned repo) that overwrites the positions at every step, by either:
+<ul>
+<li>(i) the final generated coordinates (clamped, t = 0), or</li>
+<li>(ii) those coordinates noised to t_X with fresh noise, while the
+bond, atom-type and charge tokens start masked and run the CTMC.</li>
+</ul></li>
+<li>A3 checks that this hook runs.</li>
+</ul></li>
+<li><strong>Arms:</strong>
+<ol type="1">
+<li>joint (default sampler, default re-masking);</li>
+<li>geometry from arm 1, then bonds re-generated against geometry
+clamped at t = 0;</li>
+<li>the same with the geometry reported at t_X ∈ {0.01, 0.03, 0.1}, plus
+a no-tuning t_X from the model&#39;s coordinate denoising RMS (A1
+rule);</li>
+<li>joint with re-masking turned off (stochasticity 0), to isolate
+FlowMol3&#39;s own revision.</li>
+</ol></li>
+<li><strong>Metrics</strong> (floor: the same metrics on GEOM-Drugs test
+molecules):
+<ul>
+<li><strong>Bond–geometry consistency:</strong> the share of bonds whose
+length falls in the training range for their (element pair, bond order),
+and bond-order TV conditional on the length bin;</li>
+<li><strong>Validity:</strong> RDKit sanitisation and connectivity;</li>
+<li><strong>A PoseBusters-style physical check:</strong> bond lengths,
+angles, internal clashes.</li>
+</ul></li>
+<li><strong>Predictions:</strong>
+<ul>
+<li><strong>P-T2a (55%):</strong> at t_X = 0.03, consistency beats the t
+= 0 clamp by at least 0.03.</li>
+<li><strong>P-T2b (65%):</strong> the t = 0 clamp beats joint generation
+on consistency (bonds see a finished geometry).</li>
+<li><strong>P-T2c (50%):</strong> FlowMol3&#39;s re-masking (arm 1 against
+arm 4) improves validity by at least 0.02.</li>
+</ul></li>
+<li><strong>Kill rule:</strong> T2 loses its premise if the t = 0 clamp
+is already within the floor on consistency, or if no t_X beats it by
+more than the floor&#39;s d_null.</li>
+<li><strong>Compute:</strong> inference only.
+<ul>
+<li>A3: 200 molecules, under 1 GPU-h.</li>
+<li>T2: 4 arms × 3 levels × 1,000 molecules, about 3–5 GPU-h.</li>
+<li>Metrics on CPU.</li>
+</ul></li>
+<li><strong>Before 16 Dec:</strong> A3 at most. <strong>After:</strong>
+T2.</li>
+</ul>
+<h2 id="t3-pairing-abstention">T3. Pairing abstention</h2>
+<ul>
+<li><strong>Question.</strong> Can a pointwise-mutual-information score
+flag generated (decision, continuous) pairs that are invalid together
+though each part is valid, where per-modality scores cannot? The score
+is log p(c | x) − log p(c); the per-modality scores are FIPER-style
+decision entropy plus an OOD score of x alone.</li>
+<li><strong>Exact versions, on existing laws only:</strong>
+<ul>
+<li><strong>E, open-loop law</strong> (exact log p(a | x) and log p(a)
+from <code>DatasetEOracle.components</code>, all tokens clean or
+unobserved).
+<ul>
+<li>Valid-together pairs: law rows.</li>
+<li>Valid apart, invalid together: a law row&#39;s motion paired with a
+different grammar plan of similar prior probability. These are &quot;swaps&quot;,
+plus &quot;near misses&quot;: a plan that differs in one action whose pre-pose is
+closest.</li>
+</ul></li>
+<li><strong>C</strong> (exact validity via
+<code>whole_graph_validity</code>; posteriors from the exact-for-bank
+oracle): geometry and topology swapped between rows with the same atom
+count and each part valid alone.</li>
+</ul></li>
+<li><strong>Scores:</strong>
+<ul>
+<li><strong>PMI</strong> (exact);</li>
+<li><strong>per-modality:</strong>
+<ul>
+<li>decision entropy H(p(c | x));</li>
+<li>an OOD score of x (−log p(x) under the law);</li>
+<li>an OOD score of c (−log p(c));</li>
+</ul></li>
+<li>the best monotone combination of the per-modality scores (logistic,
+fitted on a calibration split).</li>
+</ul></li>
+<li><strong>Calibration:</strong> split conformal on valid law pairs
+sets the abstention threshold at α = 0.05. Report:
+<ul>
+<li>the realised false-abstention rate (should be ≤ α within binomial
+error);</li>
+<li>the true-abstention rate on invalid pairs;</li>
+<li>AUROC with bootstrap CIs.</li>
+</ul></li>
+<li><strong>Predictions:</strong>
+<ul>
+<li><strong>P-T3a (85%):</strong> on swaps, the combined per-modality
+AUROC is ≤ 0.75, and PMI&#39;s is ≥ 0.95, in both E and C. Swaps keep both
+marginals exactly, as the verified pairing result implies.</li>
+<li><strong>P-T3b (55%):</strong> on near misses in E, PMI&#39;s AUROC is at
+least 0.10 above the per-modality combination.</li>
+</ul></li>
+<li><strong>Kill rule (the user&#39;s):</strong> if the per-modality scores
+reach AUROC ≥ 0.95 on these pairs, the abstention leg loses its premise.
+It is checked separately for swaps and near misses; the leg survives
+only if it holds for near misses.</li>
+<li><strong>Compute:</strong> exact laws, CPU, about 1–2 task-hours. It
+can run before 16 Dec only if F&#39;s jobs leave a gap; otherwise
+after.</li>
+<li><strong>Learned follow-up (after):</strong> PMI estimated by a
+trained network&#39;s decision head (E&#39;s networks, C&#39;s networks) against the
+exact PMI.</li>
+</ul>
+<h2 id="cheap-analyses-on-existing-checkpoints-only-in-gaps-before-14-dec">Cheap
+analyses on existing checkpoints (only in gaps before 14 Dec)</h2>
+<ul>
+<li><strong>A1 (C): is t_X ≈ 0.03 predictable?</strong>
+<ul>
+<li><strong>Method:</strong>
+<ul>
+<li>On held-out rows, generate with the X-first cascade (N = 64, raw
+weights, e1 seeds 42–44).</li>
+<li>For each generated row, measure the RMS distance from its geometry
+to the exact-for-bank posterior given its topology (the nearest
+posterior mode; σ floor 0.01 noted).</li>
+<li>Predicted level: t_X^pred = (2/π) arcsin(RMS / 0.64), since the
+stated SD is 0.64 sin(πt/2).</li>
+<li>Report struct TV and validity at t_X^pred next to the tuned
+0.03.</li>
+</ul></li>
+<li><strong>Prediction P-A1 (55%):</strong> t_X^pred lies in [0.015,
+0.06], and its struct TV is within 0.02 of the tuned level&#39;s.</li>
+<li><strong>Compute and risks:</strong> a short GPU sampling job, under
+1 GPU-h. The checkpoints are on cluster scratch only and may already
+have been purged (trained around 18–20 Nov). If they are gone, A1 cannot
+run without retraining, which is out of scope.</li>
+</ul></li>
+<li><strong>A2 (E): C&#39;s readout test on trajectories.</strong>
+<ul>
+<li><strong>Method:</strong> continuous-first order: motion over N steps
+with all actions masked, then the actions decided from the motion
+reported as exact or at a calibrated level. Scored by plan TV and
+decision calibration against the exact law.</li>
+<li><strong>Two versions:</strong>
+<ul>
+<li><strong>exact:</strong> B1 motion with an exact-oracle readout;</li>
+<li><strong>learned:</strong> E&#39;s networks, on cluster scratch only,
+with the same purge risk.</li>
+</ul></li>
+<li><strong>Caveat:</strong> no E training pattern has all motion clean
+with all actions masked. So the learned readout is off its training
+support, and a failure there may come from that and not from the level.
+The exact version separates the two.</li>
+<li><strong>Prediction P-A2 (60%):</strong> in J-core with the exact
+oracle at N = 4, the calibrated readout lowers decision calibration
+error against t = 0 without raising plan TV by more than 0.02.</li>
+<li><strong>Compute:</strong> CPU, about 2–3 task-hours.</li>
+</ul></li>
+<li><strong>A3 (FlowMol3 feasibility only):</strong>
+<ul>
+<li><strong>Steps:</strong> install at the tag in a separate environment
+(a Slurm job with a connectivity check), generate about 200 molecules
+with the pretrained model, and confirm that the clamp hook runs.</li>
+<li><strong>Prediction P-A3 (75%):</strong> it installs and the clamp
+runs without changing the network.</li>
+<li><strong>Compute:</strong> under 1 GPU-h. No measurement yet.</li>
+</ul></li>
+</ul>
+<h2 id="what-can-run-when">What can run when</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Before 16 Dec (gaps only)</th>
+<th style="text-align: left;">After 16 Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">This plan</td>
+<td style="text-align: left;">yes (now)</td>
+<td style="text-align: left;">review, approval</td>
+</tr>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">if C&#39;s checkpoints still exist</td>
+<td style="text-align: left;">otherwise needs retraining (out of
+scope)</td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">exact version, CPU</td>
+<td style="text-align: left;">learned version</td>
+</tr>
+<tr>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">install + 200 molecules + clamp check</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">desk (support region, label protocol)</td>
+<td style="text-align: left;">training (GPU, needs approval),
+rollouts</td>
+</tr>
+<tr>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">inference runs</td>
+</tr>
+<tr>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">exact laws, CPU, if a gap remains</td>
+<td style="text-align: left;">learned PMI follow-up</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open points for the user:</strong></p>
+<ol type="1">
+<li>The T1 decision label. Demo labels are primary. Sim-reset Monte
+Carlo labels wait for the RF0 rerun.</li>
+<li>Whether F&#39;s exact law (now built) may serve as a third exact testbed
+for T3. It is an existing law, not a new dataset.</li>
+<li>GPU budget for T1: 10–20 GPU-h for Can.</li>
+</ol>
+</body>
+</html>

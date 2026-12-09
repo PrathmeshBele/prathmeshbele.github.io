@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset D: What the Data Look Like</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-d-what-the-data-look-like" id="toc-dataset-d-what-the-data-look-like">Dataset D: What the Data Look
+Like</a>
+<ul>
+<li><a href="#1-in-one-paragraph" id="toc-1-in-one-paragraph">1. In one
+paragraph</a></li>
+<li><a href="#2-anatomy-of-one-example" id="toc-2-anatomy-of-one-example">2. Anatomy of one example</a></li>
+<li><a href="#3-what-examples-look-like" id="toc-3-what-examples-look-like">3. What examples look like</a></li>
+<li><a href="#4-how-events-are-decided" id="toc-4-how-events-are-decided">4. How events are decided</a></li>
+<li><a href="#5-how-events-change-the-motion" id="toc-5-how-events-change-the-motion">5. How events change the
+motion</a></li>
+<li><a href="#6-how-much-of-the-event-is-visible-in-the-motion" id="toc-6-how-much-of-the-event-is-visible-in-the-motion">6. How much of
+the event is visible in the motion</a></li>
+<li><a href="#7-long-sequences" id="toc-7-long-sequences">7. Long
+sequences</a></li>
+<li><a href="#8-what-a-diffusion-model-sees" id="toc-8-what-a-diffusion-model-sees">8. What a diffusion model
+sees</a></li>
+<li><a href="#9-checks-that-the-data-follow-their-law" id="toc-9-checks-that-the-data-follow-their-law">9. Checks that the data
+follow their law</a></li>
+<li><a href="#10-what-this-means-for-the-experiments" id="toc-10-what-this-means-for-the-experiments">10. What this means for
+the experiments</a></li>
+<li><a href="#reproduce" id="toc-reproduce">Reproduce</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-d-what-the-data-look-like">Dataset D: What the Data Look
+Like</h1>
+<p><strong>Data report, revised 22 November 2026.</strong> This report
+shows the Dataset D data and explains what each picture means. It covers
+the generator only: no model has been trained. The exact law is in <a href="DATASET_D_SPEC.html">D specification §10</a>; the model and
+experiment plan is in <a href="DATASET_D_PLAN.html">DATASET_D_PLAN.md</a>. Every figure is
+produced by <code>python -m visualization.plot_dataset_d</code> and has
+a matching <code>.npz</code> file of the plotted numbers in
+<code>figures/</code>. Every number below comes from
+<code>python -m scripts.audit_dataset_d_generator</code> or from those
+<code>.npz</code> files.</p>
+<p>The first version of this report (20 November) described an earlier
+law. An independent review found that its task story was inconsistent:
+after a failed grasp the arm still went on to the deposit, and a
+successful <em>deposit</em> made it &quot;loaded&quot;. It also found several
+imprecise statements. The law, data and figures were revised; the
+research log entry <code>FIX-20261122-D-DATA</code> lists every
+change.</p>
+<hr />
+<h2 id="1-in-one-paragraph">1. In one paragraph</h2>
+<p>Each example is a short pick-and-place story in 2D.</p>
+<ul>
+<li>A gripper starts at home and moves towards an object. At the end of
+the move, a grasp either succeeds or fails, with a probability that
+depends on how close the gripper got.</li>
+<li><strong>After a successful grasp,</strong> the arm holds the object,
+which makes it heavier, and carries it towards a deposit point, where a
+place attempt follows.</li>
+<li><strong>After a failure,</strong> it recoils and tries the same spot
+again.</li>
+<li><strong>After a successful place,</strong> it lets go and heads back
+to the object.</li>
+</ul>
+<p>The data therefore alternate between <strong>continuous
+motion</strong> and <strong>discrete events</strong>, and each depends
+on the other: the motion decides the event, and the event decides where
+and how the arm moves next. That two-way dependence is what D tests.</p>
+<hr />
+<h2 id="2-anatomy-of-one-example">2. Anatomy of one example</h2>
+<p><img role="img" aria-label="One row, annotated" src="img/c7bc608d9035fb0706f9.png" alt="One row, annotated" /></p>
+<p><strong>Figure D1. One example from the core setting</strong> (two
+events, three motion blocks of 16 steps).</p>
+<ul>
+<li><strong>Left:</strong> the path, coloured by block.
+<ul>
+<li>Block 0 (blue) goes from home towards the object.</li>
+<li>It ends just past the grasp threshold (dashed line at x = 3), and
+the grasp succeeds (D₁ = 1, circle) with true probability P = 0.57.</li>
+<li>Holding the object, block 1 (orange) turns towards the deposit.</li>
+<li>It ends almost exactly on the place threshold (y = 1.5), and the
+place fails (D₂ = 0, cross) with P = 0.47, nearly a coin flip.</li>
+<li>So block 2 (green) recoils and retries the deposit, still holding
+the object.</li>
+</ul></li>
+<li><strong>Top right:</strong> x and y over time; shading marks the
+blocks.</li>
+<li><strong>Bottom right:</strong> progress along each block&#39;s own
+approach direction (solid), the threshold for that block (dotted), and
+speed (dashed). Progress restarts at each block because each block
+measures progress along its own direction.</li>
+</ul>
+<p><strong>What this means.</strong> An event is never a hard rule: its
+probability rises smoothly with how far the gripper got (§4). The
+probability, and the exact probit value behind it, are stored with every
+example, so a model can be scored on whether it gives each outcome the
+<em>right probability</em>, not only on whether it picks the likelier
+one.</p>
+<hr />
+<h2 id="3-what-examples-look-like">3. What examples look like</h2>
+<p><img role="img" aria-label="Gallery of eight rows" src="img/bf6c160d4754bc6913fd.png" alt="Gallery of eight rows" /></p>
+<p><strong>Figure D2. Eight random examples.</strong> Each title gives
+the two outcomes and their true probabilities. The dashed lines are the
+three thresholds: grasp (x = 3, approaching from home), place (y = 1.5)
+and re-grasp (y = 1, approaching the object from the deposit).</p>
+<ul>
+<li><strong>Successful grasps</strong> (circles near x ≈ 3–3.5) are
+followed by a climb towards the deposit.</li>
+<li><strong>Failed grasps</strong> (crosses) are followed by a short
+recoil and a second approach to the object. The bottom-left row stopped
+at x ≈ 2.2 (P = 0.00), recoiled, then reached the object on the retry (P
+= 0.94).</li>
+<li><strong>Close calls</strong> (P around 0.5) are common.</li>
+</ul>
+<p><img role="img" aria-label="Trajectories and speed by event sequence" src="img/3bde918da008b6ec23de.png" alt="Trajectories and speed by event sequence" /></p>
+<p><strong>Figure D3. Left:</strong> a dozen examples for each of the
+four event sequences. <strong>Right:</strong> speed over time by
+sequence (median and 10–90% band); dotted lines mark the event
+times.</p>
+<ul>
+<li><strong>Before the first event,</strong> rows that will succeed are
+slightly faster (median peak speed 0.34 against 0.31). Faster approaches
+get further.</li>
+<li><strong>Right after a failure</strong> the recoil kick shows as a
+sharp speed spike (median peak 0.23–0.25), against 0.14 after a success.
+The same happens after the second event.</li>
+<li>The four sequences occur with frequencies 0.05, 0.36, 0.34 and 0.25
+for (0, 0), (0, 1), (1, 0) and (1, 1).</li>
+</ul>
+<p><strong>What this means.</strong> The event leaves a clear mark on
+the next motion: where the arm goes and how fast. A model that ignores
+the event when generating the next block gets the next block wrong
+(Error B in the specification).</p>
+<hr />
+<h2 id="4-how-events-are-decided">4. How events are decided</h2>
+<p><img role="img" aria-label="Decision law" src="img/2c13c6e90b5d35acc645.png" alt="Decision law" /></p>
+<p><strong>Figure D4. Left and middle:</strong> the probability of
+success against z, the gripper&#39;s progress past the threshold in units of
+τ. The black curve is the law, Φ(z). Red dots are the observed success
+frequency in 20 bins of the data. The grey histogram shows where
+examples fall. <strong>Right:</strong> how spread out the probabilities
+are for three settings of the sharpness τ.</p>
+<ul>
+<li><strong>The data follow their law.</strong> Across ten probability
+bins the largest gap between observed frequency and probability is
+0.009. That is about 2 standard errors in a bin of 12,769 events, so
+consistent with sampling noise.</li>
+<li><strong>About 55–65% of events are genuine close calls</strong> (0.1
+&lt; P &lt; 0.9) at the default τ = 0.25. With τ = 0.1, events become
+nearly deterministic (28% close calls for the first event); with τ =
+0.5, almost all are uncertain (93%).</li>
+<li><strong>The second event depends on the first.</strong>
+<ul>
+<li>After a failed grasp, the retry starts close to the object and
+succeeds 88% of the time.</li>
+<li>After a successful grasp, the loaded move to the deposit succeeds
+43% of the time.</li>
+</ul></li>
+</ul>
+<p><strong>What this means.</strong> Near a threshold both outcomes are
+correct answers. A model that always picks the likelier outcome is wrong
+there, even though it looks &quot;accurate&quot;; this is the agreement illusion
+from Dataset B. D will score models on <strong>calibration</strong>:
+does a generated event succeed as often as the law says it should, given
+the generated motion? τ is the dial for testing whether models keep this
+uncertainty (experiment E5-D).</p>
+<hr />
+<h2 id="5-how-events-change-the-motion">5. How events change the
+motion</h2>
+<p><img role="img" aria-label="Feedback branches" src="img/f0e00c8173f9a7ccf0cf.png" alt="Feedback branches" /></p>
+<p><strong>Figure D5. The block after the first event, split by its
+outcome.</strong> Thin lines are example paths; thick lines are the
+exact mean paths with the event set by intervention; the dotted line is
+the average of the two means. The three panels are:</p>
+<ul>
+<li>the task logic (the real data);</li>
+<li>fixed waypoints, where only the extra mass and the recoil depend on
+the event;</li>
+<li>the null control, where nothing does.</li>
+</ul>
+<p>The right panel shows the height at mid-block.</p>
+<ul>
+<li><strong>Task logic.</strong> After a failure (orange) the arm
+recoils and re-approaches the object along y ≈ 0. After a success (blue)
+it climbs towards the deposit. At mid-block their mean heights are 0.00
+and 0.85, against a spread of about 0.33 within each branch. The two
+futures are clearly different.</li>
+<li><strong>Fixed waypoints.</strong> Both branches head to the deposit;
+the event only changes speed and the initial kick. The branches differ
+less (1.27 against 0.86 at mid-block) and overlap more.</li>
+<li><strong>Null control.</strong> The two branches are identical.</li>
+<li><strong>The dotted average</strong> lies between the two futures,
+where real examples rarely go. A model that predicts the
+<em>average</em> future would put samples there.</li>
+</ul>
+<p><strong>What this means.</strong> C showed that predicting an average
+squashes samples. In D the danger is that a model blends &quot;retry&quot; and
+&quot;carry to deposit&quot; into a path that does neither. Because the branches
+are well separated, that blending would be clearly visible: as rows
+whose motion does not commit to either branch, and as an exact
+likelihood that is too high (§10).</p>
+<hr />
+<h2 id="6-how-much-of-the-event-is-visible-in-the-motion">6. How much of
+the event is visible in the motion</h2>
+<p><img role="img" aria-label="Encoding audit" src="img/5492883019a930556183.png" alt="Encoding audit" /></p>
+<p><strong>Figure D6. Can the event be read from the motion that follows
+it?</strong> We use the motion only: how each outcome shapes the
+trajectory, not the rule that decided it. We read the event from the
+trajectory after adding random noise of a chosen size to every position.
+Dashed lines show the accuracy of always guessing the more common
+outcome.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Noise added (SD)</th>
+<th style="text-align: left;">0</th>
+<th style="text-align: left;">0.05</th>
+<th style="text-align: left;">0.1</th>
+<th style="text-align: left;">0.2</th>
+<th style="text-align: left;">0.5</th>
+<th style="text-align: left;">1.0</th>
+<th style="text-align: left;">guessing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">event 1, read from motion</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">99.8%</td>
+<td style="text-align: left;">99.0%</td>
+<td style="text-align: left;">95.2%</td>
+<td style="text-align: left;">59.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">event 2, read from motion</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">99.9%</td>
+<td style="text-align: left;">99.4%</td>
+<td style="text-align: left;">96.3%</td>
+<td style="text-align: left;">86.8%</td>
+<td style="text-align: left;">61.2%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The outcome is obvious from the motion that follows
+it,</strong> even under heavy noise: 87–95% at noise SD 1, comparable to
+the size of the whole movement. That is because a success and a failure
+send the arm to different places.</li>
+<li><strong>In real data the motion always commits to one
+outcome:</strong> reading it from the clean motion is never uncertain
+(0.0% of examples fall between 0.2 and 0.8).</li>
+<li><strong>In the null control</strong> the following motion says
+nothing about the event: accuracy equals guessing, as it should.</li>
+</ul>
+<p><strong>What this means.</strong> Unlike Dataset C, where a hidden
+detail of the data (bond lengths precise to 0.005) carried the graph,
+D&#39;s events are written into the coarse shape of the motion. A model does
+not need extreme precision for its events to be readable from its own
+motion. The question for D is whether it commits to one future at all,
+or blends them.</p>
+<hr />
+<h2 id="7-long-sequences">7. Long sequences</h2>
+<p><img role="img" aria-label="Three H = 8 rows" src="img/c80e37a2615ecdc1a9ca.png" alt="Three H = 8 rows" /></p>
+<p><strong>Figure D7. Three examples with eight events.</strong> x
+(blue) and y (orange) over 144 steps. Shading shows where each block is
+heading: object (blue) or deposit (orange). Vertical lines are events,
+labelled with the outcome (1 = success, green) and its true
+probability.</p>
+<ul>
+<li><strong>The arm shuttles between object and deposit.</strong> The
+heading changes only after a success; after a failure the shading stays
+the same (a retry).</li>
+<li><strong>Outcomes follow their probabilities,</strong> including
+unlikely ones: a success at P = 0.36 and a failure at P = 0.90 in row
+1.</li>
+</ul>
+<p><img role="img" aria-label="Horizon statistics" src="img/efc999041e434780fb2b.png" alt="Horizon statistics" /></p>
+<p><strong>Figure D8. Statistics over eight events</strong> (50,000
+examples).</p>
+<ul>
+<li><strong>Left: success rates by event.</strong> The success rate
+settles at about 0.70 from event 4. After a success the next event
+succeeds about 73% of the time; after a failure about 63%. At least 54%
+of events are close calls at every event.</li>
+<li><strong>Middle:</strong> most examples have 5–7 successes out of
+8.</li>
+<li><strong>Right:</strong> the spread of positions across examples
+jumps after each event, as the branches separate, then settles. It does
+not grow without bound.</li>
+</ul>
+<p><strong>What this means.</strong> Long sequences are stable and
+stationary, so any error that grows with the event index in a
+<em>model&#39;s</em> output is the model&#39;s own accumulation, not a property
+of the data. Experiment E2-D (joint against step-by-step generation over
+2, 4 and 8 events) relies on this.</p>
+<hr />
+<h2 id="8-what-a-diffusion-model-sees">8. What a diffusion model
+sees</h2>
+<p><img role="img" aria-label="Forward corruption" src="img/394e7e8bff702ff12e70.png" alt="Forward corruption" /></p>
+<p><strong>Figure D9. One example under the training noise
+process,</strong> after standardising each axis. Grey is the clean path;
+blue is the noisy version at noise time t. Event outcomes are hidden
+(&quot;?&quot;) with probability t.</p>
+<ul>
+<li>At t = 0.05 the path is slightly jittered.</li>
+<li>By t = 0.5 its shape is mostly gone. At t = 1 it is pure noise and
+both events are hidden.</li>
+<li>The model learns to reverse this, recovering paths and events
+together.</li>
+</ul>
+<p><strong>Standardisation.</strong> The model sees (x − mean) / SD,
+<em>per axis</em>. For the core setting the mean is (2.98, 0.46) and the
+SD (1.10, 0.62), computed on a separate random stream and stored in each
+setting&#39;s <code>metadata.json</code>. A single shared scale would leave
+the two axes at very different spreads (about 0.72 and 0.41), so full
+noise would not match the model&#39;s starting distribution.</p>
+<hr />
+<h2 id="9-checks-that-the-data-follow-their-law">9. Checks that the data
+follow their law</h2>
+<p>From <code>python -m scripts.audit_dataset_d_generator</code>
+(100,000 examples per setting) and <code>tests/test_dataset_d.py</code>
+(21 tests):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Event frequencies against stored
+probabilities</td>
+<td style="text-align: left;">largest gap 0.003–0.009 across bins (about
+2 standard errors at most)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paths with events <em>set</em> by
+intervention, against the exact mean and covariance</td>
+<td style="text-align: left;">largest mean deviation 2.8–3.3 standard
+errors over 96–288 coordinates; variances within 3%; checked on 3–5
+event sequences per setting, including all successes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paths with events <em>observed</em></td>
+<td style="text-align: left;">as predicted, these are not plain
+Gaussian. They match the Gaussian reweighted by the event probabilities
+(0.03 SD gap), not the plain Gaussian (0.70 SD gap)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interventions and continuation</td>
+<td style="text-align: left;">setting one event while drawing the others
+works; continuing from a given past reproduces the law&#39;s distribution of
+the rest</td>
+</tr>
+<tr>
+<td style="text-align: left;">Null control</td>
+<td style="text-align: left;">the motion after an event is bit-identical
+whatever the event; block 0 is identical to the core setting</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reproducibility and seeds</td>
+<td style="text-align: left;">the same seed gives identical files; every
+setting and split has its own random stream</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extreme probabilities</td>
+<td style="text-align: left;">the stored probit value Z keeps every log
+score finite, even where the stored probability rounds to exactly 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Splits</strong> are in
+<code>data/dataset_D/v2/&lt;setting&gt;/</code>.</p>
+<ul>
+<li><strong>Always present:</strong> 5,000 validation and 10,000 test
+examples.</li>
+<li><strong>Generated on the cluster</strong> (<code>--large</code>): a
+200,000-example reference (used for every reported number) and a
+200,000-example holdout (used only for tuning).</li>
+<li><strong>Settings:</strong> core (2 events), 4 events, 8 events, and
+the null control.</li>
+<li><strong>Training examples</strong> are drawn fresh from the
+generator, at about 420,000 per second on one CPU thread (core
+setting).</li>
+</ul>
+<hr />
+<h2 id="10-what-this-means-for-the-experiments">10. What this means for
+the experiments</h2>
+<ol type="1">
+<li><strong>D has an exact answer key.</strong> For any generated
+example, the law gives the exact probability of each event and the exact
+likelihood of each motion block. The experiments can check generated
+data directly against the truth, rather than comparing samples with
+samples.</li>
+<li><strong>Averaging futures is the main thing to watch.</strong> After
+each event, real paths commit to one of two well-separated futures (§5,
+§6). A model that blends them produces in-between paths, which the exact
+likelihood and the motion-only reading will both expose. This is the
+sequential version of the failure seen in B and C.</li>
+<li><strong>Uncertainty is real.</strong> 55–65% of events are close
+calls. Models must reproduce the right probabilities, per event and per
+previous outcome (§4, §7).</li>
+<li><strong>Generated history matters.</strong> Step-by-step samplers
+condition each block on blocks they generated themselves. Following C,
+one experiment tests what noise level to report for that history.</li>
+<li><strong>Long sequences are stable</strong> (§7), so errors that grow
+over time belong to the model.</li>
+</ol>
+<p><strong>Limits of the data.</strong></p>
+<ul>
+<li>The dynamics are linear springs with Gaussian noise and the events
+are probit thresholds. These were chosen so that the exact answers
+exist. Real tasks have nonlinear dynamics and richer events.</li>
+<li>Only two outcomes per event are implemented.</li>
+<li>In the null control, events still depend on the motion before them;
+only their effect on the following motion is removed.</li>
+</ul>
+<hr />
+<h2 id="reproduce">Reproduce</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span> tests/test_dataset_d.py          <span class="co"># 21 tests</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.generate_dataset_d_splits          <span class="co"># val/test for all settings</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.generate_dataset_d_splits <span class="at">--settings</span> core <span class="at">--large</span>   <span class="co"># cluster</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> scripts.audit_dataset_d_generator          <span class="co"># checks of §9</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> visualization.plot_dataset_d               <span class="co"># figures 40–48</span></span></code></pre></div>
+</body>
+</html>

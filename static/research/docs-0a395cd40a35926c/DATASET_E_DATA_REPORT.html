@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset E: What the Data Look Like</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-e-what-the-data-look-like" id="toc-dataset-e-what-the-data-look-like">Dataset E: What the Data Look
+Like</a>
+<ul>
+<li><a href="#1-in-one-paragraph" id="toc-1-in-one-paragraph">1. In one
+paragraph</a></li>
+<li><a href="#2-anatomy-of-one-example" id="toc-2-anatomy-of-one-example">2. Anatomy of one example</a></li>
+<li><a href="#3-what-episodes-look-like" id="toc-3-what-episodes-look-like">3. What episodes look like</a></li>
+<li><a href="#4-how-actions-are-chosen" id="toc-4-how-actions-are-chosen">4. How actions are chosen</a></li>
+<li><a href="#5-how-the-arm-anticipates-the-next-action" id="toc-5-how-the-arm-anticipates-the-next-action">5. How the arm
+anticipates the next action</a></li>
+<li><a href="#6-amounts" id="toc-6-amounts">6. Amounts</a></li>
+<li><a href="#7-calibration-how-the-values-were-fixed" id="toc-7-calibration-how-the-values-were-fixed">7. Calibration: how the
+values were fixed</a></li>
+<li><a href="#8-checks-that-the-data-follow-their-law" id="toc-8-checks-that-the-data-follow-their-law">8. Checks that the data
+follow their law</a></li>
+<li><a href="#9-what-this-means-for-the-next-phases" id="toc-9-what-this-means-for-the-next-phases">9. What this means for
+the next phases</a></li>
+<li><a href="#reproduce" id="toc-reproduce">Reproduce</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-e-what-the-data-look-like">Dataset E: What the Data Look
+Like</h1>
+<p><strong>Data report, 24 November 2026.</strong> This report shows the
+Dataset E data, explains what each picture means and records how well
+the data follow their law. It covers the generator only: no oracle and
+no model has been run on E yet. The law is in <a href="DATASET_E_SPEC.html">E specification</a> (v2) §2–§5. Figures come
+from <code>python -m visualization.plot_dataset_e</code>. Each figure
+has a matching <code>.npz</code> file of the plotted numbers in
+<code>figures/dataset_e/</code>, and all figures are drawn from the val
+split. Other numbers come from:</p>
+<ul>
+<li><code>data/dataset_E/v1/calibration.json</code>;</li>
+<li><code>outputs/dataset_e/audit/&lt;setting&gt;.json</code> (computed
+on the 200,000-row reference split unless a val or test split is
+named);</li>
+<li>the split metadata;</li>
+<li>the research-log entries <code>AUDIT-20261124-E-PREVIEW</code>,
+<code>AUDIT-20261124-E-PREVIEW2</code> and
+<code>AUDIT-20261124-E-DATA</code>, which also list every pre-registered
+expectation and its outcome.</li>
+</ul>
+<hr />
+<h2 id="1-in-one-paragraph">1. In one paragraph</h2>
+<p>Each example is a 2D tabletop episode: one gripper, one object and
+one goal region. The arm carries out a plan of <strong>four
+actions</strong>, chosen from REACH, PUSH, PULL, GRASP and PLACE. Each
+action has <strong>continuous amounts</strong>: a push distance, a grip
+force, a place location. Between actions, the arm <strong>moves towards
+the next action&#39;s starting pose and gripper opening</strong>
+(anticipation). Two laws share one family:</p>
+<ul>
+<li><strong>Law F (forward).</strong> Each action is decided from the
+object&#39;s offset to the goal, then the arm moves. It is a forward
+process: decide, then move.</li>
+<li><strong>Law J (joint).</strong> The decision also depends on how the
+arm is already prepared, and the arm prepared for that decision. There
+is no forward simulator: plan and motion are generated together,
+&quot;everything affects everything&quot;.</li>
+</ul>
+<p>One knob, β, moves from F (β = 0) to increasingly joint versions of
+J. Nine settings vary that knob, the choice sharpness τ and the
+anticipation λ, and include two controls where actions ignore the
+motion. Every quantity is linear-Gaussian given the plan, and choices
+are probit. So every probability needed later can be computed
+exactly.</p>
+<hr />
+<h2 id="2-anatomy-of-one-example">2. Anatomy of one example</h2>
+<p><img role="img" aria-label="One J-core episode" src="img/a928d1ae2d33de274779.png" alt="One J-core episode" /></p>
+<p><strong>Figure E1. One J-core episode (val row 0): PULL &gt; GRASP
+&gt; PLACE &gt; PUSH.</strong></p>
+<ul>
+<li><strong>Left:</strong> the 2D path. The gripper path goes light to
+dark through the approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+and segments 1–4. The object is dashed, the goal region is the yellow
+disc, and a marker sits at each decision (shape = action).</li>
+<li><strong>Right, top:</strong> gripper opening
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+over the 72 steps.</li>
+<li><strong>Right, bottom:</strong> gripper position relative to the
+object.</li>
+<li><strong>Shading:</strong> grey is the 8-step approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>;
+blue are the transition phases (steps 11–16 of each segment), where the
+arm prepares for the next action.</li>
+</ul>
+<p>A row stores:</p>
+<ul>
+<li><strong>Scene
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+[4]:</strong> object start
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>
+and goal centre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>.</li>
+<li><strong>Actions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+[4]:</strong> four action tokens.</li>
+<li><strong>Amounts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+[4, 2]:</strong> two amounts per action.</li>
+<li><strong>Motion:</strong> the 8-step approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+and four 16-step segments of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>,</mo><msub><mi>p</mi><mi>y</mi></msub><mo>,</mo><mi>w</mi><mo>,</mo><msub><mi>q</mi><mi>x</mi></msub><mo>,</mo><msub><mi>q</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_x, p_y, w, q_x, q_y)</annotation></semantics></math>.
+That is 372 continuous numbers and 4 tokens.</li>
+</ul>
+<p>Each 16-step segment has three phases:</p>
+<ul>
+<li><strong>align</strong> (4 steps): move to the action&#39;s contact
+pose;</li>
+<li><strong>act</strong> (6 steps): carry out the action;</li>
+<li><strong>transition</strong> (6 steps): move to the <em>next</em>
+action&#39;s pre-pose and pre-shape.</li>
+</ul>
+<p>How to read the example:</p>
+<ul>
+<li><strong>Approach.</strong> The arm ends on the far side of the
+object
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub><mo>≈</mo><mi>+</mi><mn>0.3</mn></mrow><annotation encoding="application/x-tex">p_x - q_x \approx +0.3</annotation></semantics></math>)
+with the opening near 0.4. That is the PULL pre-pose, prepared before
+the first decision.</li>
+<li><strong>PULL.</strong> It drags the object 0.24 to the left.</li>
+<li><strong>Transition to GRASP.</strong> The arm opens wide
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">w \approx 1.2</annotation></semantics></math>),
+which is GRASP&#39;s pre-shape.</li>
+<li><strong>GRASP and PLACE.</strong> It closes on the object and
+carries it to the goal region (PLACE location
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2.77</mn><mo>,</mo><mn>0.34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2.77, 0.34)</annotation></semantics></math>).</li>
+<li><strong>PUSH.</strong> It moves round to the near side
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub><mo>≈</mo><mi>−</mi><mn>0.3</mn></mrow><annotation encoding="application/x-tex">p_x - q_x \approx -0.3</annotation></semantics></math>)
+and pushes.</li>
+<li><strong>End.</strong> After the last action the arm lifts to the
+neutral pose (0.9 above the object).</li>
+</ul>
+<p>The probabilities of the chosen actions given the state were 0.854,
+0.993, 1.000 (forced) and 0.898. Alongside each row the generator stores
+exact quantities that are never shown to models: the decision features,
+the prepared-arm readout, the float64 log choice factors and the plan
+index.</p>
+<hr />
+<h2 id="3-what-episodes-look-like">3. What episodes look like</h2>
+<p><img role="img" aria-label="J-core gallery" src="img/42392446c0aac0b070e1.png" alt="J-core gallery" /></p>
+<p><strong>Figure E2. One real J-core episode per plan type.</strong>
+There is one gallery per setting
+(<code>fig51_gallery_&lt;setting&gt;.png</code>) and one episode figure
+per plan type for F-core, J-core and J-strong
+(<code>fig50_episode_*</code>).</p>
+<p>The panels show the vocabulary at work:</p>
+<ul>
+<li>PUSH and PULL slide the object along x;</li>
+<li>GRASP + PLACE lift it into the goal region;</li>
+<li>REACH repositions the gripper above and behind the object without
+contact.</li>
+</ul>
+<p>Grammar: after GRASP the arm is holding and only PLACE is allowed.
+That leaves <strong>142</strong> allowed 4-action plans, 33 of which end
+while holding.</p>
+<p><img role="img" aria-label="Gripper paths" src="img/e45f8c0005081c089227.png" alt="Gripper paths" /></p>
+<p><strong>Figure E3. Gripper paths relative to the object start,
+coloured by the first action (150 val rows per setting).</strong></p>
+<ul>
+<li><strong>λ = 1 settings:</strong> paths fan out by action: PUSH along
+the x axis, GRASP/PLACE upwards, REACH to the hover region up and to the
+left.</li>
+<li><strong>J-no-anticipation:</strong> transitions converge on the
+neutral pose above the object, whatever comes next.</li>
+<li><strong>Open-loop and independent:</strong> the first action ignores
+the scene, so the colours mix.</li>
+</ul>
+<hr />
+<h2 id="4-how-actions-are-chosen">4. How actions are chosen</h2>
+<p>At each free decision the utilities are:</p>
+<ul>
+<li>b_PUSH = −0.3 + 2.5 Δ;</li>
+<li>b_PULL = −0.45 − 2.5 Δ;</li>
+<li>b_GRASP = −0.8 + 1.5 Υ;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">REACH</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_{\text{REACH}} = 0</annotation></semantics></math>.</li>
+</ul>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi mathvariant="normal">Υ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Delta, \Upsilon)</annotation></semantics></math>
+is the object&#39;s offset to the goal at the end of the previous act phase.
+Under J each utility also loses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>r</mi><mo>−</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>W</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">(\beta/2)\lVert r - m_k \rVert_W^2</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+is the prepared arm (position relative to the object, and opening) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>k</mi></msub><annotation encoding="application/x-tex">m_k</annotation></semantics></math>
+is action
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>&#39;s
+nominal pre-pose. The choice is the argmax of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub><mo>+</mo><mi>τ</mi><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">V_k + \tau e_k</annotation></semantics></math>
+with Gaussian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math>
+(probit).</p>
+<p><img role="img" aria-label="Actions by position" src="img/27fe7c1bb8625dfbffcc.png" alt="Actions by position" /></p>
+<p><strong>Figure E4. Action shares by position (top) and the eight most
+frequent plan types (bottom), per setting (val).</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: right;">REACH</th>
+<th style="text-align: right;">PUSH</th>
+<th style="text-align: right;">PULL</th>
+<th style="text-align: right;">GRASP</th>
+<th style="text-align: right;">PLACE</th>
+<th style="text-align: right;">plans with freq
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\ge 10^{-4}</annotation></semantics></math></th>
+<th style="text-align: left;">most frequent plan (share)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-core</td>
+<td style="text-align: right;">0.273</td>
+<td style="text-align: right;">0.262</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.194</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: left;">PUSH &gt; GRASP &gt; PLACE &gt; REACH
+(0.247)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-weak</td>
+<td style="text-align: right;">0.279</td>
+<td style="text-align: right;">0.266</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.178</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: left;">same (0.191)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core</td>
+<td style="text-align: right;">0.290</td>
+<td style="text-align: right;">0.284</td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: right;">0.150</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: left;">same (0.080)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-strong</td>
+<td style="text-align: right;">0.277</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;">0.192</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: left;">PUSH &gt; PULL &gt; REACH &gt; GRASP
+(0.013)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-sharp</td>
+<td style="text-align: right;">0.303</td>
+<td style="text-align: right;">0.285</td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">0.112</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: left;">PUSH &gt; GRASP &gt; PLACE &gt; REACH
+(0.076)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-soft</td>
+<td style="text-align: right;">0.269</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">0.166</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: left;">same (0.084)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation</td>
+<td style="text-align: right;">0.366</td>
+<td style="text-align: right;">0.214</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">0.190</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: left;">same (0.313)</td>
+</tr>
+<tr>
+<td style="text-align: left;">open-loop</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: left;">GRASP &gt; PLACE &gt; GRASP &gt; PLACE
+(0.063)</td>
+</tr>
+<tr>
+<td style="text-align: left;">independent</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.210</td>
+<td style="text-align: right;">0.209</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: left;">same (0.062)</td>
+</tr>
+</tbody>
+</table>
+<p>(Reference split, 200,000 rows per setting.)</p>
+<ul>
+<li><strong>F-core is task-driven.</strong> The goal is usually to the
+right of and above the object, so the first action is PUSH (0.669) or
+GRASP (0.239). Once the object is at the goal, the last action is mostly
+REACH (0.565). One plan, push, grasp, place, then reposition, makes up a
+quarter of the rows.</li>
+<li><strong>Coupling spreads the plans.</strong> As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+grows, the prepared arm takes a larger say. Choices follow the arm as
+well as the task: more PULL, less GRASP/PLACE, and a flatter plan
+distribution
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>98</mn><mo>→</mo><mn>111</mn><mo>→</mo><mn>130</mn><mo>→</mo><mn>142</mn></mrow><annotation encoding="application/x-tex">98 \to 111 \to 130 \to 142</annotation></semantics></math>
+plans above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>).
+In J-strong no plan exceeds 1.3%.</li>
+<li><strong>J-no-anticipation differs in its action mix, not only in its
+anticipation.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+the arm waits at the neutral pose, which is not equally close to every
+action&#39;s pre-pose. Its proximity cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mtext mathvariant="normal">neutral</mtext><mo>−</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>W</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\lVert \text{neutral} - m_k \rVert_W^2</annotation></semantics></math>
+is 8.1 for REACH, 10 for GRASP, 14 for PUSH and 19 for PULL (hand
+arithmetic from the configured poses and scales). So REACH is favoured
+(0.366) and PULL nearly vanishes (0.032). Comparisons between J-core and
+J-no-anticipation must condition on the plan (§9).</li>
+<li><strong>Open-loop and independent:</strong> each free choice is
+uniform over the four allowed actions. Plans with two free decisions
+(GRASP &gt; PLACE &gt; GRASP &gt; PLACE) therefore get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.0625</mn></mrow><annotation encoding="application/x-tex">(1/4)^2 = 0.0625</annotation></semantics></math>,
+as observed.</li>
+</ul>
+<p><strong>Choice sharpness.</strong> The share of free choices whose
+largest factor probability is below 0.9 (target T2 for F-core: 40–60%)
+is:</p>
+<ul>
+<li>0.526 in F-core;</li>
+<li>0.293 in J-core;</li>
+<li>0.082 in J-sharp (τ = 0.045);</li>
+<li>0.580 in J-soft (τ = 0.3);</li>
+<li>0.038 in J-strong.</li>
+</ul>
+<p>Under J this readout uses the stored factors, which condition on the
+prepared arm. The arm has already moved towards the chosen action, so
+the factors look sharper than the law&#39;s conditional given the past. That
+is why T2 is reported, not required, for J (user decision 2026-11-23).
+The law&#39;s conditionals come from the Phase-2 oracle.</p>
+<hr />
+<h2 id="5-how-the-arm-anticipates-the-next-action">5. How the arm
+anticipates the next action</h2>
+<p><img role="img" aria-label="Prepared arm by next action" src="img/87679381c26356b539ff.png" alt="Prepared arm by next action" /></p>
+<p><strong>Figure E5. The prepared arm just before each free decision,
+coloured by the action that follows (val).</strong> Top: position
+relative to the object. Bottom: x position against opening.</p>
+<ul>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>:</strong>
+four clusters, one per next action:
+<ul>
+<li>REACH at the hover point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.8</mn><mo>,</mo><mn>0.6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.8, 0.6)</annotation></semantics></math>,
+open;</li>
+<li>PUSH at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.3</mn></mrow><annotation encoding="application/x-tex">-0.3</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">w \approx 0.6</annotation></semantics></math>;</li>
+<li>PULL at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.3</mn></mrow><annotation encoding="application/x-tex">+0.3</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">w \approx 0.4</annotation></semantics></math>;</li>
+<li>GRASP at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">w \approx 1.2</annotation></semantics></math>.</li>
+</ul></li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+(J-no-anticipation, independent):</strong> one cluster at the neutral
+pose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0.9)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w \approx 1</annotation></semantics></math>,
+whatever comes next.</li>
+</ul>
+<p>PUSH, PULL and GRASP sit only 0.3 apart in position. GRASP lies at
+their midpoint, so only the opening separates a PUSH/PULL blend from a
+GRASP.</p>
+<p><img role="img" aria-label="Transitions by next action" src="img/0b7a8f748c94552bc6fd.png" alt="Transitions by next action" /></p>
+<p><strong>Figure E6. Transition phases coloured by the next action
+(F-core, J-core).</strong> Opening (top) and gripper-to-object distance
+(bottom). Within six steps the paths split by next action.</p>
+<p><strong>How separated the next-action modes are (target T3: closest
+pair 4–8 Mahalanobis SD at step 16).</strong> For every λ = 1 setting,
+the closest pair is REACH–PUSH:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Readout</th>
+<th style="text-align: left;">Closest-pair separation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Conditional on a fixed past (the
+calibrated readout)</td>
+<td style="text-align: left;">7.53–7.61 SD</td>
+</tr>
+<tr>
+<td style="text-align: left;">Marginal over the data</td>
+<td style="text-align: left;">7.48–7.76 SD</td>
+</tr>
+<tr>
+<td style="text-align: left;">λ = 0 settings</td>
+<td style="text-align: left;">0.00–0.01 SD (no anticipation)</td>
+</tr>
+</tbody>
+</table>
+<p>The modes are distinct but not trivially so. When a diffusion model
+generates a noisy transition, the next action is ambiguous at high noise
+and becomes clear as the noise falls; the Phase-3 analysis turns this
+separation into the step count N* at which mean-step samplers stop
+blending.</p>
+<hr />
+<h2 id="6-amounts">6. Amounts</h2>
+<p><img role="img" aria-label="Amounts" src="img/c6f4bae8987b4964e1be.png" alt="Amounts" /></p>
+<p><strong>Figure E7. Amounts per setting (val).</strong> Left:
+PUSH/PULL distance against the goal offset Δ at the decision. Middle:
+GRASP force. Right: PLACE location minus goal.</p>
+<ul>
+<li><p><strong>State-dependent settings:</strong> distances are linear
+in the state:</p>
+<ul>
+<li>PUSH d = 0.2 + 0.8 Δ + noise;</li>
+<li>PULL d = 0.2 − 0.8 Δ + noise.</li>
+</ul>
+<p>In F-core the PUSH distance has mean 0.706 and SD 0.404; PULL has
+0.408 and 0.173.</p></li>
+<li><p><strong>Open-loop and independent:</strong> distances ignore the
+state and are drawn from N(0.706, 0.405²), F-core&#39;s PUSH mean and SD
+from the calibration stream. That gives 4.0–4.1% negative distances (T6
+reported only; user decision 2026-11-23).</p></li>
+<li><p><strong>J-strong: 7.55% negative PUSH/PULL distances</strong>
+(1st percentiles −0.14 on val), above T6&#39;s 2%. Under strong coupling
+PUSH is chosen whenever the arm is at the PUSH pre-pose, even when the
+goal is behind the object (Δ &lt; 0). The state-dependent distance is
+then negative: the blue points below zero in the J-strong panel. This is
+a property of the law at strong coupling, not a generator error. T6 is
+reported, not required, for J-strong (user decision
+2026-11-24).</p></li>
+<li><p><strong>Other state-dependent settings:</strong> 0.05–0.78%
+negatives (F-core 0.11%, J-core 0.41%, J-soft 0.78%).</p></li>
+<li><p><strong>Contact matches the commanded amount:</strong> the
+act-phase object displacement minus d has mean −0.002 and SD 0.036 for
+both PUSH and PULL. Without contact the object&#39;s increments have SD
+0.0050, the configured object noise.</p></li>
+</ul>
+<hr />
+<h2 id="7-calibration-how-the-values-were-fixed">7. Calibration: how the
+values were fixed</h2>
+<p>All &quot;(cal)&quot; values were set on the cluster, on three separate
+calibration seed streams, before any split was written. Each step
+searched a grid declared in <code>configs/dataset_e_config.py</code>.
+Among the grid points meeting every target, it took the one closest to
+the spec&#39;s v1 values. If no point met every target, the run stopped with
+status &quot;fail&quot; and wrote no data.</p>
+<p><img role="img" aria-label="Calibration" src="img/5f2ff1f20f6e0c483d2f.png" alt="Calibration" /></p>
+<p><strong>Figure E8. Calibration readouts.</strong></p>
+<ul>
+<li><strong>Left:</strong> step response, T4.</li>
+<li><strong>Middle:</strong> closest-pair separation over the noise
+grid, T3 (the circle is the choice).</li>
+<li><strong>Right:</strong> flip share and acceptance against β under J,
+with the three flip-share bands and the chosen β values.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Chosen values</th>
+<th style="text-align: left;">Targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. Dynamics (deterministic)</td>
+<td style="text-align: left;">double pole
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\rho = 0.3</annotation></semantics></math>:
+spring gain 0.49, damping 0.91; opening gain 0.35</td>
+<td style="text-align: left;">T4: align 96.9% in 4 steps, act and
+transition 99.6% in 6, approach 99.96% in 8, no overshoot, free and
+holding alike</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. Noise</td>
+<td style="text-align: left;">force 0.02, opening 0.08, object
+0.005</td>
+<td style="text-align: left;">T3: closest pair REACH–PUSH 7.53 SD</td>
+</tr>
+<tr>
+<td style="text-align: left;">3. Choice (law F)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">\tau_0 = 0.15</annotation></semantics></math>,
+PULL intercept
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.45</mn></mrow><annotation encoding="application/x-tex">-0.45</annotation></semantics></math>,
+GRASP intercept
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">-0.8</annotation></semantics></math></td>
+<td style="text-align: left;">T1: min share 0.085 (PULL); T2: 0.522; T6:
+0.09%</td>
+</tr>
+<tr>
+<td style="text-align: left;">3b. Open law</td>
+<td style="text-align: left;">state-free distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0.706</mn><mo>,</mo><msup><mn>0.405</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0.706, 0.405^2)</annotation></semantics></math></td>
+<td style="text-align: left;">T6 reported only</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. Coupling (law J;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>p</mi></msub><mo>=</mo><mn>0.3</mn><mo>,</mo><msub><mi>s</mi><mi>w</mi></msub><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">s_p = 0.3, s_w = 0.2</annotation></semantics></math>)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mtext mathvariant="normal">weak</mtext></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\beta_{\text{weak}} = 0.01</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mtext mathvariant="normal">core</mtext></msub><mo>=</mo><mn>0.056</mn></mrow><annotation encoding="application/x-tex">\beta_{\text{core}} = 0.056</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mtext mathvariant="normal">strong</mtext></msub><mo>=</mo><mn>0.562</mn></mrow><annotation encoding="application/x-tex">\beta_{\text{strong}} = 0.562</annotation></semantics></math></td>
+<td style="text-align: left;">T7 flip share 0.132 (band 10–20%), 0.419
+(30–50%), 0.704 (60–80%); J-core T1 min share 0.119; T6 required for
+J-weak and J-core, reported for J-strong</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flip share</strong> (T7) is the share of accepted free
+decisions whose argmax changes when the proximity term is removed, with
+the same utility noise. It measures how much of the choice the prepared
+arm decides. It rises with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+to a plateau of 0.772
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≥</mo><mn>5.6</mn></mrow><annotation encoding="application/x-tex">\beta \ge 5.6</annotation></semantics></math>),
+so the strong band sits near the top of what this mechanism can reach.
+J-sharp and J-soft reuse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mtext mathvariant="normal">core</mtext></msub><annotation encoding="application/x-tex">\beta_{\text{core}}</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">0.3 \tau_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2 \tau_0</annotation></semantics></math>.</p>
+<p><strong>Four targets were relaxed by user decision.</strong> None was
+loosened by the code itself:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Target relaxed</th>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">T2 (choice sharpness)</td>
+<td style="text-align: left;">τ grid extended downwards, target
+kept</td>
+<td style="text-align: left;">it was met at no point of the first
+grid</td>
+</tr>
+<tr>
+<td style="text-align: left;">T6 (negative distances), open-loop and
+independent</td>
+<td style="text-align: left;">reported only</td>
+<td style="text-align: left;">their state-free distances give 4%
+negatives</td>
+</tr>
+<tr>
+<td style="text-align: left;">T2 for J-core</td>
+<td style="text-align: left;">reported only</td>
+<td style="text-align: left;">the J factors condition on the prepared
+arm</td>
+</tr>
+<tr>
+<td style="text-align: left;">T6 for J-strong</td>
+<td style="text-align: left;">reported only</td>
+<td style="text-align: left;">see §6</td>
+</tr>
+</tbody>
+</table>
+<p>The research log entries are <code>FIX-20261123-E-CAL-TAU</code>,
+<code>-OPEN</code>, <code>-JT2</code> and
+<code>FIX-20261124-E-CAL-STRONG-T6</code>.</p>
+<p><strong>Generation.</strong> Law F and J-no-anticipation (J at λ = 0
+is a forward process) are sampled forward. Law J is sampled by exact
+rejection from a uniform plan prior. Its acceptance (reference split)
+rises with β:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: right;">Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J-weak</td>
+<td style="text-align: right;">0.0113</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core</td>
+<td style="text-align: right;">0.0451</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-strong</td>
+<td style="text-align: right;">0.513</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-sharp</td>
+<td style="text-align: right;">0.0511</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-soft</td>
+<td style="text-align: right;">0.0355</td>
+</tr>
+</tbody>
+</table>
+<p>Under F, rejection would accept exactly 1/142 ≈ 0.0070.</p>
+<p>Splits per setting:</p>
+<ul>
+<li>val: 5,000 rows;</li>
+<li>test: 10,000 rows;</li>
+<li>reference: 200,000 rows;</li>
+<li>holdout: 200,000 rows.</li>
+</ul>
+<p>All were generated on CPU in float64 (motion stored as float32),
+torch 2.15.0. The reference and holdout splits (346.8 MB each per
+setting, about 6.2 GB in total) stay on the cluster.</p>
+<hr />
+<h2 id="8-checks-that-the-data-follow-their-law">8. Checks that the data
+follow their law</h2>
+<p>Expectations were written in the research log before any data
+(<code>IMPL-20261123-E-PHASE1</code>,
+<code>FIX-20261124-E-AUDIT-NULL</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-core: plan probabilities sum to 1
+(Rao–Blackwell,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">4 \times 10^6</annotation></semantics></math>
+proposals) within 3 SE</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9930</mn><mo>±</mo><mn>0.0035</mn></mrow><annotation encoding="application/x-tex">0.9930 \pm 0.0035</annotation></semantics></math></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-core: forward sampling equals rejection
+from the uniform prior (plan TV
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>
+null q95; max mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>≤</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">\lvert z \rvert \le 4.5</annotation></semantics></math>)</td>
+<td style="text-align: left;">TV
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.022</mn><mo>≤</mo><mn>0.032</mn></mrow><annotation encoding="application/x-tex">0.022 \le 0.032</annotation></semantics></math>;
+max
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>2.31</mn></mrow><annotation encoding="application/x-tex">\lvert z \rvert = 2.31</annotation></semantics></math></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-core: rejection acceptance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>142</mn></mrow><annotation encoding="application/x-tex">= 1/142</annotation></semantics></math></td>
+<td style="text-align: left;">0.007085 vs 0.007042,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.86</mn></mrow><annotation encoding="application/x-tex">z = 0.86</annotation></semantics></math></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation: the same three</td>
+<td style="text-align: left;">sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9969</mn><mo>±</mo><mn>0.0038</mn></mrow><annotation encoding="application/x-tex">0.9969 \pm 0.0038</annotation></semantics></math>;
+TV
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.019</mn><mo>≤</mo><mn>0.027</mn></mrow><annotation encoding="application/x-tex">0.019 \le 0.027</annotation></semantics></math>;
+max
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>2.15</mn></mrow><annotation encoding="application/x-tex">\lvert z \rvert = 2.15</annotation></semantics></math>;
+acceptance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.14</mn></mrow><annotation encoding="application/x-tex">z = 0.14</annotation></semantics></math></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">J: generation acceptance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>∑</mo><msub><mi>Z</mi><mi>a</mi></msub><mi>/</mi><mn>142</mn></mrow><annotation encoding="application/x-tex">= \sum Z_a / 142</annotation></semantics></math>
+implied by the plan probabilities</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mn>0.44</mn></mrow><annotation encoding="application/x-tex">z = -0.44</annotation></semantics></math>
+(core),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.86</mn></mrow><annotation encoding="application/x-tex">+0.86</annotation></semantics></math>
+(weak),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.80</mn></mrow><annotation encoding="application/x-tex">-0.80</annotation></semantics></math>
+(strong),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.19</mn></mrow><annotation encoding="application/x-tex">-0.19</annotation></semantics></math>
+(sharp),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.46</mn></mrow><annotation encoding="application/x-tex">+0.46</annotation></semantics></math>
+(soft)</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">J: acceptance above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>142</mn></mrow><annotation encoding="application/x-tex">1/142</annotation></semantics></math>
+and rising with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0113</mn><mo>&lt;</mo><mn>0.0451</mn><mo>&lt;</mo><mn>0.513</mn></mrow><annotation encoding="application/x-tex">0.0113 &lt; 0.0451 &lt; 0.513</annotation></semantics></math></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recovered step noises standard normal</td>
+<td style="text-align: left;">variance 0.9967–1.0022 in every
+setting</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recovered scene and amount noises standard
+normal</td>
+<td style="text-align: left;">met under F, the open law and
+J-no-anticipation; under J the scene mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.02</mn></mrow><annotation encoding="application/x-tex">-0.02</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.065</mn></mrow><annotation encoding="application/x-tex">-0.065</annotation></semantics></math></td>
+<td style="text-align: left;"><strong>expectation wrong</strong> (see
+below)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Contact: displacement within 10% of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>;
+no-contact SD = object noise</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.002</mn><mo>±</mo><mn>0.036</mn></mrow><annotation encoding="application/x-tex">-0.002 \pm 0.036</annotation></semantics></math>;
+0.0050</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plan frequencies against plan
+probabilities, every setting (reference split, null including the
+reference&#39;s error)</td>
+<td style="text-align: left;">8 of 9; <strong>F-core
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0119</mn><mo>&gt;</mo><mn>0.0117</mn></mrow><annotation encoding="application/x-tex">0.0119 &gt; 0.0117</annotation></semantics></math></strong></td>
+<td style="text-align: left;"><strong>not met for F-core</strong> (see
+below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scene noises under J.</strong> Under J, whether a proposal is
+accepted depends on its scene and amounts, so their marginals are tilted
+away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0, 1)</annotation></semantics></math>
+by construction. Only forward laws keep them standard normal. The
+expectation should have been stated for proposals, not for accepted
+rows. The check&#39;s purpose, exact recovery of the noises, is met by the
+forward settings and by the round-trip and Jacobian unit tests.</p>
+<p><strong>Plan frequencies.</strong> The plan probabilities under F and
+J have no closed form. They are estimated by Rao–Blackwellisation:
+weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>h</mi></msub><mo>∣</mo><mi>⋅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\prod P(a_h \mid \cdot)</annotation></semantics></math>
+averaged over proposals from a uniform plan prior.</p>
+<ul>
+<li><strong>The original null was too strict.</strong> It treated that
+estimate as exact. On the preview, three test-split checks failed that
+null and passed once the estimate&#39;s own error was included
+(<code>AUDIT-20261124-E-PREVIEW2</code>). The audit now reports both
+nulls.</li>
+<li><strong>F-core&#39;s remaining miss</strong> comes from a few rare plans
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>200</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">n = 200{,}000</annotation></semantics></math>
+rows; per-plan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>
+with the reference SE included):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>,
+all plans
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">df</mtext><mo>≈</mo><mn>141</mn></mrow><annotation encoding="application/x-tex">\text{df} \approx 141</annotation></semantics></math>)</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>,
+plans with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p \ge 10^{-4}</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">rare plans, observed / expected rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-core</td>
+<td style="text-align: right;">204.1</td>
+<td style="text-align: right;">0.0004</td>
+<td style="text-align: right;">122.0 (df 100)</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">224 / 210.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core</td>
+<td style="text-align: right;">146.6</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">116.5 (129)</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">85 / 71.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-weak</td>
+<td style="text-align: right;">103.1</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">78.9 (108)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">230 / 228.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-strong</td>
+<td style="text-align: right;">152.8</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">same</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-sharp</td>
+<td style="text-align: right;">164.6</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">116.1 (129)</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">69 / 52.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-soft</td>
+<td style="text-align: right;">157.2</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">142.2 (131)</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">89 / 94.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation</td>
+<td style="text-align: right;">163.2</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">110.1 (85)</td>
+<td style="text-align: right;">0.035</td>
+<td style="text-align: right;">193 / 178.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">open-loop (exact probabilities)</td>
+<td style="text-align: right;">136.9</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">same</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">independent (exact probabilities)</td>
+<td style="text-align: right;">151.0</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">same</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>The excess comes from plans whose estimated probability and standard
+error are both about 0, yet which occur in the data. In F-core, one plan
+occurs twice (z = 6.7) and another four times (z = 3.3). Such plans get
+their mass from rare regions of the scene and noise that the uniform
+proposals can miss. The estimate is then too low and its SE too small.
+Rare plans appear more often than estimated in 5 of the 6 settings that
+use the estimate, mostly by 1–2σ, the direction this explains. The
+settings with exact probabilities show no excess. For F-core, the checks
+that do not use the estimate all pass.</p>
+<p><strong>Conclusion.</strong> There is no evidence of a generator
+error. At 200,000 rows, the plan-frequency check is limited by the
+precision of the estimated reference for rare plans, not by the
+samplers.</p>
+<hr />
+<h2 id="9-what-this-means-for-the-next-phases">9. What this means for
+the next phases</h2>
+<ul>
+<li><strong>The data are ready for the oracle phase.</strong>
+<ul>
+<li>Every setting is generated, audited and frozen: calibration status
+&quot;pass&quot;, seeds per split in the metadata.</li>
+<li>val/test are reproducible: the data-stage rerun gave the preview&#39;s
+val acceptances to every stored digit.</li>
+</ul></li>
+<li><strong>The J oracles stay exact.</strong> The proximity term is
+quadratic in the arm position, but its quadratic part is common to all
+actions and cancels in the argmax comparisons. So J&#39;s choice constraints
+are linear in the continuous variables (spec §3.5), and the
+Gaussian-times-probit machinery covers both laws. Within one decision
+the constraint noises are correlated, so E needs its own tilt module
+(spec §6).</li>
+<li><strong>Stored plan probabilities.</strong> The Rao–Blackwell plan
+probabilities are not reliable for plans below 10⁻⁴. An oracle or metric
+that needs them should integrate each plan directly or use plan-specific
+importance sampling.</li>
+<li><strong>Under J, the stored factors are not conditionals.</strong>
+Choice calibration and next-action consistency under J must be scored
+against the law&#39;s conditionals from the oracle (spec §8).</li>
+<li><strong>The J-core vs J-no-anticipation contrast is confounded by
+the action mix</strong> (PULL 0.156 vs 0.032). Use plan-conditional or
+reweighted comparisons.</li>
+<li><strong>J-strong&#39;s amounts include 7.6% negative distances.</strong>
+Metrics on amounts compare against the law&#39;s own conditional, so this
+does not bias them. It should be stated wherever J-strong&#39;s &quot;push&quot; is
+read as a physical push.</li>
+<li><strong>The coupling sweep has its full range.</strong> Flip shares
+0, 0.13, 0.42 and 0.70 run from forward to strongly joint, near the 0.77
+ceiling of this mechanism.</li>
+</ul>
+<hr />
+<h2 id="reproduce">Reproduce</h2>
+<p>All compute runs on the cluster (CPU, partition <code>long</code>).
+The Dataset E tests run first in every job.</p>
+<pre><code>scripts/soc_push_dataset_e.sh
+# preview: tests, calibration, val/test, audit, figures (about 30 min)
+ssh xlogin &#39;cd /mnt/scratch/p/&lt;user&gt;/hybrid_diffusion_research &amp;&amp; STAGE=preview sbatch --partition=long scripts/submit_e_phase1.sh&#39;
+# data: adds reference/holdout, audit on reference (about 47 min)
+ssh xlogin &#39;cd /mnt/scratch/p/&lt;user&gt;/hybrid_diffusion_research &amp;&amp; STAGE=data RB_PROPOSALS=4000000 RB_SEED_OFFSET=11 sbatch --partition=long scripts/submit_e_phase1.sh&#39;
+scripts/soc_pull_dataset_e.sh</code></pre>
+<p>Jobs behind this report:</p>
+<ul>
+<li>1189963 (preview, calibration of record);</li>
+<li>1190138 (data stage).</li>
+</ul>
+<p>Code:</p>
+<ul>
+<li><code>configs/dataset_e_config.py</code></li>
+<li><code>datasets/dataset_e.py</code></li>
+<li><code>scripts/calibrate_dataset_e.py</code></li>
+<li><code>scripts/generate_dataset_e_splits.py</code></li>
+<li><code>scripts/audit_dataset_e.py</code></li>
+<li><code>visualization/plot_dataset_e.py</code></li>
+<li><code>tests/test_dataset_e.py</code> (24 cases)</li>
+</ul>
+</body>
+</html>

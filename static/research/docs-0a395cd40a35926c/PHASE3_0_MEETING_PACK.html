@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GO 0 for the 16 Dec meeting: digest, three figures, and two
+checks</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="go-0-for-the-16-dec-meeting-digest-three-figures-and-two-checks">GO
+0 for the 16 Dec meeting: digest, three figures, and two checks</h1>
+<p>Everything here comes from saved Phase 3.0 outputs. No new run used a
+GPU or trained anything. The full story, with methods and limits, is <a href="PHASE3_0_REPORT.html"><code>docs/PHASE3_0_REPORT.md</code></a>.
+The Phase 3.1 budget request is on its own page, <a href="PHASE3_1_BUDGET_REQUEST.html"><code>docs/PHASE3_1_BUDGET_REQUEST.md</code></a>.</p>
+<h2 id="digest">Digest</h2>
+<ol type="1">
+<li><p><strong>Verdicts.</strong> 7 of the 8 binding verdicts are
+GO:</p>
+<ul>
+<li>Can: DP-DDIM-lead and FM-Euler-u, in both abs and native.</li>
+<li>Square: both arms in abs, and FM-Euler-u in native.</li>
+<li>Square native DP-DDIM-lead is UNCLEAR.</li>
+</ul>
+<p>This puts us in branch (b): a capped Phase 3.1 on Can with Diffusion
+Policy. A GO can be trusted; a NO-GO would have been weak, because the
+estimator&#39;s gate was waived.</p></li>
+<li><p><strong>What GO 0 measures, and what it doesn&#39;t.</strong> GO 0 is
+a closed-form prediction that assumes a perfect network: the exact
+posterior mean of a Gaussian conditional law. It gives the share of the
+demonstrations&#39; fine step-to-step variance a sampler keeps, compared
+with structure-free motion at the data&#39;s own scale. It is a predicted
+loss, not a measured cost. Trained policies and downstream effects are
+what 3.1 tests.</p></li>
+<li><p><strong>In abs, most of the loss is the schedule&#39;s noise
+floor.</strong></p>
+<ul>
+<li>Even at 100 calls, DP-DDIM-lead keeps only 0.48 (Can) and 0.52
+(Square). The cause is DP&#39;s smallest noise level, about 0.025 in model
+units, which is larger than the tiny step-to-step changes of absolute
+targets.</li>
+<li>Running 8–16 calls instead of 100 costs a further factor of
+0.62–0.74.</li>
+<li>Lowering the floor alone makes 8–16 calls worse, not better
+(exploratory, below).</li>
+</ul></li>
+<li><p><strong>In native, the excess loss comes from the time
+grid.</strong></p>
+<ul>
+<li>DP&#39;s native loss is near the line: pooled E 0.86–0.93 at 8–16
+calls.</li>
+<li>The native GOs rest on phase-0 position cells: E 0.74–0.77 for DDIM,
+and 0.55–0.77 for flow Euler.</li>
+<li>Quadratic and Karras grids remove the excess (E 0.92–1.06; binding
+warnings), so they must be competitors in 3.1.</li>
+</ul></li>
+<li><p><strong>What the anticipation analysis (report §8)
+means.</strong></p>
+<ul>
+<li>Before contact, the demos&#39; actions already shift with
+time-to-contact.</li>
+<li>But &quot;soon&quot; and &quot;not yet&quot; leave a gap in at most 5.1% of queries at
+any lead with at least 30 queries, and in 0–1.2% pooled over leads.</li>
+<li>So anticipation here is a timing shift within one mode. Dataset E&#39;s
+bridging failure has little room to appear on Can and Square.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="figure-1-excess-ratio-against-calls-abs-and-native-side-by-side">Figure
+1. Excess ratio against calls, abs and native side by side</h2>
+<p><img role="img" aria-label="E_N of DP-DDIM-lead and FM-Euler-u against network calls" src="img/dbde177f556fc36c14c9.png" alt="E_N of DP-DDIM-lead and FM-Euler-u against network calls" /></p>
+<p><strong>How to read it.</strong></p>
+<ul>
+<li>E_N = 1 means the sampler loses the fine detail no faster than
+structure-free motion at the data&#39;s scale. Below 1 it loses more.</li>
+<li>A verdict cell is UNDER when the simultaneous upper bounds of both E
+and R are below 0.8 (the grey line). An arm is GO if any verdict cell at
+one of its deployed N is UNDER.</li>
+<li>Filled markers are UNDER cells; hollow markers are deployed N whose
+cell is not UNDER.</li>
+<li>Solid lines pool both phases; dashed lines are phase 0 only.
+Rotation cells are not drawn.</li>
+<li>The shaded band is the pooled cell&#39;s pointwise 95% half-sample
+interval. It is not the UNDER test: that uses the simultaneous upper
+bounds, which are wider, so a band below 0.8 does not by itself make a
+cell UNDER.</li>
+</ul>
+<p><strong>What it shows.</strong></p>
+<ul>
+<li><strong>abs:</strong> both arms sit far below the line at every
+deployed N, in both phases.
+<ul>
+<li>DP-DDIM-lead: E 0.40–0.45 pooled, 0.34–0.44 in phase 0.</li>
+<li>FM-Euler-u: E 0.07–0.17 pooled, 0.03–0.14 in phase 0.</li>
+</ul></li>
+<li><strong>native:</strong> DP-DDIM-lead&#39;s pooled line sits above 0.8
+at every deployed N (E 0.86–0.93). Flow Euler&#39;s pooled line starts below
+it on Can (E 0.76 at 4 calls) but is not UNDER there, and it is above
+0.8 on Square (0.81–0.89).
+<ul>
+<li>The native GOs come from the phase-0 position cells: on Can at 8 and
+10 calls for DDIM (E 0.745, 0.771), and at 4 and 10 calls for flow Euler
+(E 0.55, 0.77); on Square, at 4 calls for flow Euler (E 0.58).</li>
+<li>On Square, DDIM&#39;s phase-0 cell at 8 calls has E 0.77 and
+simultaneous upper bounds just under the line (E 0.7999, R 0.56). It is
+still UNCLEAR, because one sensitivity member (the doubled bandwidth) is
+not UNDER and the stability guard fails. At 10 calls its upper bound
+crosses the line (0.82). Hence the arm is UNCLEAR.</li>
+</ul></li>
+</ul>
+<p><strong>Numbers:</strong></p>
+<ul>
+<li>every plotted value, with each verdict cell&#39;s class:
+<code>excess_tier_a.csv</code> and <code>.npz</code>;</li>
+<li>drawn by <code>excess_figure</code>.</li>
+</ul>
+<hr />
+<h2 id="figure-2-where-the-abs-loss-comes-from-noise-floor-against-few-steps">Figure
+2. Where the abs loss comes from: noise floor against few steps</h2>
+<p><img role="img" aria-label="R_100 and F_N at the verdict N, by action space and normaliser" src="img/0511595d9bdefef0d3bc.png" alt="R_100 and F_N at the verdict N, by action space and normaliser" /></p>
+<p><strong>How to read it.</strong></p>
+<ul>
+<li>Blue: <strong>R_100</strong>, the share kept at 100 calls. For
+DP-DDIM-lead that is the most its schedule allows.</li>
+<li>Orange: <strong>F_N = R_N / R_100</strong>, the further share kept
+when running N calls instead of 100.</li>
+<li>The total share kept is R_N = R_100 × F_N. The z-score bars are
+report-only.</li>
+</ul>
+<p><strong>Primary cell</strong> (position, first differences, executed
+steps, pooled phases):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arm, task</th>
+<th style="text-align: left;">abs (DP normaliser)</th>
+<th style="text-align: left;">native (DP normaliser)</th>
+<th style="text-align: left;">abs (z-scores)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DP-DDIM-lead, Can</td>
+<td style="text-align: left;">R_100 0.48; F 0.62 / 0.63 / 0.74</td>
+<td style="text-align: left;">R_100 0.94; F 0.67 / 0.70 / 0.82</td>
+<td style="text-align: left;">R_100 0.72; F 0.54 / 0.58 / 0.71</td>
+</tr>
+<tr>
+<td style="text-align: left;">DP-DDIM-lead, Square</td>
+<td style="text-align: left;">R_100 0.52; F 0.62 / 0.63 / 0.73</td>
+<td style="text-align: left;">R_100 0.94; F 0.66 / 0.69 / 0.82</td>
+<td style="text-align: left;">R_100 0.76; F 0.51 / 0.54 / 0.69</td>
+</tr>
+<tr>
+<td style="text-align: left;">FM-Euler-u, Can</td>
+<td style="text-align: left;">R_100 0.69; F 0.05 / 0.18</td>
+<td style="text-align: left;">R_100 0.95; F 0.36 / 0.67</td>
+<td style="text-align: left;">R_100 0.84; F 0.12 / 0.35</td>
+</tr>
+<tr>
+<td style="text-align: left;">FM-Euler-u, Square</td>
+<td style="text-align: left;">R_100 0.74; F 0.04 / 0.16</td>
+<td style="text-align: left;">R_100 0.95; F 0.35 / 0.67</td>
+<td style="text-align: left;">R_100 0.86; F 0.10 / 0.34</td>
+</tr>
+</tbody>
+</table>
+<p>F is listed at N = 8 / 10 / 16 for DDIM and N = 4 / 10 for flow
+Euler.</p>
+<p><strong>What it shows.</strong></p>
+<ul>
+<li><strong>DP&#39;s few-step factor is about the same in abs and
+native</strong> (0.62–0.74 against 0.66–0.82). The gap between the two
+action spaces is almost all in R_100 (0.48–0.52 against 0.94). That is
+the noise floor at work: absolute targets change by less per step than
+DP&#39;s smallest noise level.</li>
+<li><strong>Under z-scores</strong> the floor bites less (R_100
+0.72–0.76), but the few-step factor is lower (0.51–0.71). Either way,
+the total loss at 8–16 calls stays an excess (E 0.49–0.59).</li>
+<li><strong>FM-Euler-u&#39;s loss is mostly few-step</strong> (F 0.04–0.18
+in abs). Its R_100 is still rising at 100 calls, so it is not a
+floor.</li>
+</ul>
+<p><strong>Numbers:</strong></p>
+<ul>
+<li><code>loss_decomposition.csv</code>, which also has native under
+z-scores, R_N, E_N and E_100;</li>
+<li>drawn by <code>decomposition_figure</code>.</li>
+</ul>
+<h3 id="exploratory-report-only-what-a-lower-floor-would-do">Exploratory,
+report-only: what a lower floor would do</h3>
+<p>Same per-phase covariances as the verdicts, DP-DDIM-lead, abs,
+primary cell. The deployed schedule reproduces all 48 stored values to
+within 3 × 10⁻⁸. Code: <code>run_floor_retention.py</code>; outputs:
+<code>outputs/realdata/floor_retention/floor_retention.{json,csv}</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Schedule</th>
+<th style="text-align: left;">Smallest noise level</th>
+<th style="text-align: left;">Can R_8 / R_16 / R_100</th>
+<th style="text-align: left;">Square R_8 / R_16 / R_100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DP&#39;s (100 training steps)</td>
+<td style="text-align: left;">0.025</td>
+<td style="text-align: left;">0.29 / 0.35 / 0.48</td>
+<td style="text-align: left;">0.32 / 0.38 / 0.52</td>
+</tr>
+<tr>
+<td style="text-align: left;">first level halved</td>
+<td style="text-align: left;">0.013</td>
+<td style="text-align: left;">0.27 / 0.35 / 0.57</td>
+<td style="text-align: left;">0.27 / 0.35 / 0.60</td>
+</tr>
+<tr>
+<td style="text-align: left;">first level quartered</td>
+<td style="text-align: left;">0.006</td>
+<td style="text-align: left;">0.19 / 0.27 / 0.53</td>
+<td style="text-align: left;">0.17 / 0.24 / 0.54</td>
+</tr>
+<tr>
+<td style="text-align: left;">same cosine, 400 training steps</td>
+<td style="text-align: left;">0.011</td>
+<td style="text-align: left;">0.25 / 0.34 / 0.63 (0.74 at 400
+calls)</td>
+<td style="text-align: left;">0.24 / 0.33 / 0.67 (0.79 at 400)</td>
+</tr>
+<tr>
+<td style="text-align: left;">same cosine, 1000 training steps</td>
+<td style="text-align: left;">0.006</td>
+<td style="text-align: left;">0.20 / 0.28 / 0.63 (0.85 at 1000
+calls)</td>
+<td style="text-align: left;">0.17 / 0.26 / 0.66 (0.89 at 1000)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading.</strong></p>
+<ul>
+<li>A longer schedule raises what the full schedule keeps: up to
+0.85–0.89 with 1000 training steps.</li>
+<li>Lowering only the first level helps less and not monotonically:
+R_100 is 0.57–0.60 when halved but 0.53–0.54 when quartered. The last
+step, from the second-smallest level (0.042) down to the new floor, gets
+coarser.</li>
+<li>At the deployed 8–16 calls with DP&#39;s leading spacing, every lower
+floor <em>lowers</em> retention, for the same reason.</li>
+<li>So, at deployed budgets, the floor loss and the few-step loss trade
+off. <strong>A smaller σ_min alone is not a cheap fix.</strong></li>
+<li>Untested here: a lower floor combined with a grid that places calls
+near it. On DP&#39;s own schedule (floor 0.025), the quadratic and Karras
+grids do not remove the abs excess (report §7.2).</li>
+</ul>
+<hr />
+<h2 id="figure-3-switch-timing-and-anticipation-in-the-demonstrations">Figure
+3. Switch timing and anticipation in the demonstrations</h2>
+<p><img role="img" aria-label="Switch rate and pre-switch separation by lead" src="img/e62a0347c0012e7590f3.png" alt="Switch rate and pre-switch separation by lead" /></p>
+<p><strong>How to read it.</strong></p>
+<ul>
+<li><strong>Left (c1):</strong> for a query 1–16 steps before a demo&#39;s
+own switch, the median share of its 16 nearest demos whose switch
+follows within 8 steps.</li>
+<li><strong>Right (c2):</strong> how far apart the next chunk&#39;s
+pre-switch actions are (position, chunk steps 1–4) between neighbours
+switching &quot;soon&quot; (in 5–8 steps) and &quot;not yet&quot;. This is the
+bias-corrected separation ρ²_c: 0 means no difference, and 1 means the
+means differ by one within-group standard deviation.</li>
+<li><strong>Caption (c4):</strong> the share of queries where the two
+groups leave a gap between them, projected on the line between their
+means.
+<ul>
+<li>Position: at most 5.1% per lead at leads with at least 30 queries.
+The 11% figure in the report comes from one Square-contact lead with 9
+queries.</li>
+<li>Rotation: at most 3.7% per lead.</li>
+<li>Pooled over leads: 0–1.2% (position) and 0–0.6% (rotation).</li>
+</ul></li>
+</ul>
+<p><strong>What it shows.</strong></p>
+<ul>
+<li>Close and release timing is uncertain right up to the switch: median
+c1 0.25–0.38 at leads 1–8.</li>
+<li>Contact becomes predictable in its last 2–5 steps.</li>
+<li>Actions before contact differ with time-to-contact (ρ²_c 0.33–0.72
+on Can, 0.63–1.10 on Square). Can&#39;s close shows none.</li>
+<li>Gaps are rare, so this is a shift within one mode.</li>
+</ul>
+<p><strong>Numbers:</strong></p>
+<ul>
+<li><code>switch_gap_shares.csv</code> (c4) and
+<code>switch_anticipation_gaps.npz</code> (c1, c2);</li>
+<li>drawn by <code>switch_summary</code>.</li>
+</ul>
+<hr />
+<h2 id="check-hybrid-diffusion-planner-code-and-tasks-høeg-et-al-arxiv-250921983">Check:
+Hybrid Diffusion Planner code and tasks (Høeg et al., arXiv
+2509.21983)</h2>
+<p><strong>Paper.</strong></p>
+<ul>
+<li>&quot;Hybrid Diffusion for Simultaneous Symbolic and Continuous
+Planning&quot;, IEEE RA-L 11(4), 2026.</li>
+<li>Project page: sigmundhh.com/hybrid_diffusion.</li>
+<li>The paper text names no code repository.</li>
+</ul>
+<p><strong>Code.</strong> <a href="https://github.com/sigmundhh/hybrid_diffusion">github.com/sigmundhh/hybrid_diffusion</a>
+is public.</p>
+<ul>
+<li><strong>Licence: MIT.</strong> The copyright line is &quot;Columbia
+Artificial Intelligence and Robotics Lab&quot; (2023): Diffusion Policy&#39;s
+licence carried over, since the code is built on Diffusion Policy.</li>
+<li><strong>One commit,</strong> <code>e7706b9</code> (19 Sep 2025,
+&quot;initial commit&quot;). This is the commit we already pin and archive
+(<code>outputs/realdata/external/</code>).</li>
+<li>No GitHub releases.</li>
+</ul>
+<p><strong>What is released:</strong></p>
+<ul>
+<li>training and evaluation code for HDP and the Diffuser
+baselines;</li>
+<li>MuJoCo (xArm) and 2D environments;</li>
+<li>scripted-expert demo collectors.</li>
+</ul>
+<p><strong>What is not released:</strong> pretrained checkpoints and
+pre-collected datasets. Neither is found in the README, the paper or the
+repository.</p>
+<p><strong>Simulated tasks</strong> (paper, demo counts from its tables;
+all on an xArm, with scripted experts):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Demos</th>
+<th style="text-align: left;">Collector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">xArm Sorting</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;"><code>collect_xarm_sorting_demos.py</code>
+(cycle-sort planner)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arrange Blocks</td>
+<td style="text-align: left;">4,000</td>
+<td style="text-align: left;"><code>collect_xarm_arrange_demos.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tool-Use (hook)</td>
+<td style="text-align: left;">4,000</td>
+<td style="text-align: left;"><code>collect_hook_demos.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">2D Sorting, 2/3/4 blocks</td>
+<td style="text-align: left;">200 each</td>
+<td style="text-align: left;"><code>collect_sorting_demos.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">image-conditioned xArm Sorting</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>There are also two real-robot tasks on a Franka: Sorting and
+Tool-Use.</p>
+<p><strong>Relevance:</strong></p>
+<ul>
+<li>The demos are deterministic waypoint functions of the initial state
+and the discrete plan; no noise call appears in the env or dataset code
+(our earlier desk check). Every task would therefore need regenerated
+data with a known noise law before any within-mode study.</li>
+<li>The environment is Python 3.9, PyTorch 1.12, free-mujoco-py 2.1.6,
+pybullet, dm-control 1.0.9 and mujoco 3.3.2.</li>
+</ul>
+<p>Sources: the arXiv page and HTML, the GitHub repository front page,
+commits, LICENSE and releases (read 9 Dec), and our pinned archive.</p>
+<hr />
+<h2 id="optional-flowmol3-smoke-test-prepared-not-run">Optional:
+FlowMol3 smoke test (prepared, not run)</h2>
+<p><code>submit_flowmol_smoke.sh</code> is one CPU job. It:</p>
+<ul>
+<li>clones FlowMol at <code>v3.1.0</code> (commit checked);</li>
+<li>builds the repository&#39;s own <code>environment.yml</code> into a
+scratch prefix (CUDA 12.1 builds, solved with
+<code>CONDA_OVERRIDE_CUDA</code>, run on the CPU);</li>
+<li>fetches the default <code>flowmol3</code> weights (size
+checked);</li>
+<li>samples 20 molecules with the repository&#39;s <code>test.py</code> at
+250 and 21 grid points (249 and 20 calls).</li>
+</ul>
+<p>It records only the wall time, the exit status and the SDF record
+count, with no analysis. It has not been submitted. The authors document
+no CPU-only install, so the environment build is the main risk.</p>
+</body>
+</html>

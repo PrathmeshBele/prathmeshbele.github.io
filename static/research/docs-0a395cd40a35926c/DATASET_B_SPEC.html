@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset B Specification: Nonlinear Mixed Tables with Controlled
+Dependence and Invertible Coupling</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+  <script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({startOnLoad: true});
+  </script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-b-specification-nonlinear-mixed-tables-with-controlled-dependence-and-invertible-coupling" id="toc-dataset-b-specification-nonlinear-mixed-tables-with-controlled-dependence-and-invertible-coupling">Dataset
+B Specification: Nonlinear Mixed Tables with Controlled Dependence and
+Invertible Coupling</a>
+<ul>
+<li><a href="#1-scientific-bridge-from-dataset-a-to-dataset-b" id="toc-1-scientific-bridge-from-dataset-a-to-dataset-b">1. Scientific
+Bridge: From Dataset A to Dataset B</a>
+<ul>
+<li><a href="#what-we-learned-from-dataset-a" id="toc-what-we-learned-from-dataset-a">What We Learned from Dataset
+A</a></li>
+<li><a href="#the-scientific-imperative-for-dataset-b" id="toc-the-scientific-imperative-for-dataset-b">The Scientific
+Imperative for Dataset B</a></li>
+</ul></li>
+<li><a href="#2-mathematical-formulation--ground-truth-law" id="toc-2-mathematical-formulation--ground-truth-law">2. Mathematical
+Formulation &amp; Ground Truth Law</a>
+<ul>
+<li><a href="#a-discrete-latents" id="toc-a-discrete-latents">A.
+Discrete Latents</a></li>
+<li><a href="#b-group-conditioned-continuous-gaussians" id="toc-b-group-conditioned-continuous-gaussians">B. Group-Conditioned
+Continuous Gaussians</a></li>
+<li><a href="#c-invertible-nonlinear-coupling-transform-f_beta" id="toc-c-invertible-nonlinear-coupling-transform-f_beta">C. Invertible
+Nonlinear Coupling Transform
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>)</a></li>
+<li><a href="#d-dependence-parameter-control-rho" id="toc-d-dependence-parameter-control-rho">D. Dependence Parameter
+Control
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>)</a></li>
+</ul></li>
+<li><a href="#3-experimental-factorial-design" id="toc-3-experimental-factorial-design">3. Experimental Factorial
+Design</a>
+<ul>
+<li><a href="#diagnostic-questions" id="toc-diagnostic-questions">Diagnostic Questions:</a></li>
+</ul></li>
+<li><a href="#4-models-architectures-and-baselines" id="toc-4-models-architectures-and-baselines">4. Models, Architectures,
+and Baselines</a>
+<ul>
+<li><a href="#a-architectural-principles--scientific-inductive-biases" id="toc-a-architectural-principles--scientific-inductive-biases">A.
+Architectural Principles &amp; Scientific Inductive Biases</a></li>
+<li><a href="#b-formal-mathematical-formulation-the-40-token-feature-identity-transformer" id="toc-b-formal-mathematical-formulation-the-40-token-feature-identity-transformer">B.
+Formal Mathematical Formulation: The 40-Token Feature-Identity
+Transformer</a></li>
+<li><a href="#c-permutation-equivariance-property--mathematical-verification" id="toc-c-permutation-equivariance-property--mathematical-verification">C.
+Permutation Equivariance Property &amp; Mathematical
+Verification</a></li>
+<li><a href="#d-modular-architecture--experimental-ablation-matrix" id="toc-d-modular-architecture--experimental-ablation-matrix">D. Modular
+Architecture &amp; Experimental Ablation Matrix</a></li>
+<li><a href="#e-baseline-algorithmic-samplers-for-comparison" id="toc-e-baseline-algorithmic-samplers-for-comparison">E. Baseline
+Algorithmic Samplers for Comparison</a></li>
+</ul></li>
+<li><a href="#5-evaluation-metrics--diagnostic-protocols" id="toc-5-evaluation-metrics--diagnostic-protocols">5. Evaluation
+Metrics &amp; Diagnostic Protocols</a>
+<ul>
+<li><a href="#1-marginal--continuous-manifold-fidelity-metrics" id="toc-1-marginal--continuous-manifold-fidelity-metrics">1. Marginal
+&amp; Continuous Manifold Fidelity Metrics</a></li>
+<li><a href="#2-joint-cross-modality-fidelity-metrics" id="toc-2-joint-cross-modality-fidelity-metrics">2. Joint Cross-Modality
+Fidelity Metrics</a></li>
+<li><a href="#3-downstream-machine-learning-utility-tstr" id="toc-3-downstream-machine-learning-utility-tstr">3. Downstream
+Machine Learning Utility (TSTR)</a></li>
+<li><a href="#4-computational-efficiency--budget-scaling" id="toc-4-computational-efficiency--budget-scaling">4. Computational
+Efficiency &amp; Budget Scaling</a></li>
+</ul></li>
+<li><a href="#6-implementation-sequence--instructions-for-agents" id="toc-6-implementation-sequence--instructions-for-agents">6.
+Implementation Sequence &amp; Instructions for Agents</a>
+<ul>
+<li><a href="#phase-1-ground-truth-dataset--verification-tests" id="toc-phase-1-ground-truth-dataset--verification-tests">Phase 1:
+Ground Truth Dataset &amp; Verification Tests</a></li>
+<li><a href="#phase-2-neural-model-architecture--overfit-smoke-test" id="toc-phase-2-neural-model-architecture--overfit-smoke-test">Phase 2:
+Neural Model Architecture &amp; Overfit Smoke Test</a></li>
+<li><a href="#phase-3-hardware-benchmarking--colab-training" id="toc-phase-3-hardware-benchmarking--colab-training">Phase 3: Hardware
+Benchmarking &amp; Colab Training</a></li>
+<li><a href="#phase-4-comparative-diagnostics--milestone-report" id="toc-phase-4-comparative-diagnostics--milestone-report">Phase 4:
+Comparative Diagnostics &amp; Milestone Report</a></li>
+</ul></li>
+<li><a href="#7-non-negotiable-scientific-guardrails-for-dataset-b" id="toc-7-non-negotiable-scientific-guardrails-for-dataset-b">7.
+Non-Negotiable Scientific Guardrails for Dataset B</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-b-specification-nonlinear-mixed-tables-with-controlled-dependence-and-invertible-coupling">Dataset
+B Specification: Nonlinear Mixed Tables with Controlled Dependence and
+Invertible Coupling</h1>
+<p><strong>Dataset Identifier:</strong> Dataset B (Nonlinear Mixed
+Tabular Benchmark)<br />
+<strong>Status:</strong> <strong>ACTIVE / READY FOR
+IMPLEMENTATION</strong><br />
+<strong>Preceding Milestone:</strong> Dataset A (<a href="DATASET_A_MILESTONE_REPORT.html"><code>docs/DATASET_A_MILESTONE_REPORT.md</code></a>
+— 100% Completed &amp; Archived)<br />
+<strong>Hardware Target:</strong> Google Colab Tesla T4 / A100 GPU<br />
+<strong>Date:</strong> October 30, 2026</p>
+<hr />
+<h2 id="1-scientific-bridge-from-dataset-a-to-dataset-b">1. Scientific
+Bridge: From Dataset A to Dataset B</h2>
+<h3 id="what-we-learned-from-dataset-a">What We Learned from Dataset
+A</h3>
+<p>In Dataset A (the 2D parity Gaussian mixture), we established the
+foundational diagnostic baseline by decoupling algorithmic sampling
+errors from neural denoiser approximation errors:</p>
+<ol type="1">
+<li><strong>The Single-Step Factorization Collapse
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>):</strong>
+When sampling in a single reverse step
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1.0</mn><mo>→</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">t=1.0 \to 0.0</annotation></semantics></math>),
+factorizing the reverse transition into independent marginal draws
+collapses category-geometry agreement to <strong>49.9% (pure
+chance)</strong> and inflates Joint TV to <strong>0.501</strong>, even
+with <em>mathematically exact marginal posteriors</em> (Oracle B).</li>
+<li><strong>The Marginal Fidelity Illusion:</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>,
+both continuous coordinates and discrete tokens exhibit near-zero
+marginal error (Mean Coordinate-wise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">coord</mtext></mrow></msub><mo>≈</mo><mn>0.0298</mn></mrow><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{coord}} \approx 0.0298</annotation></semantics></math>,
+Sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">sliced</mtext></mrow></msub><mo>≈</mo><mn>0.0392</mn></mrow><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{sliced}} \approx 0.0392</annotation></semantics></math>,
+Categorical TV
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.012</mn></mrow><annotation encoding="application/x-tex">\le 0.012</annotation></semantics></math>),
+matching the empirical two-sample Monte Carlo reference noise floor.
+Standard 1D marginal metrics completely conceal catastrophic failure in
+joint cross-modality coupling.</li>
+<li><strong>Recovery via Multi-Step Sampling and Sequential
+Conditioning:</strong>
+<ul>
+<li>Multi-step reverse sampling
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">N \ge 16</annotation></semantics></math>)
+closes the factorization lag, achieving <strong>100.00% ± 0.00%
+validation agreement</strong> and <strong>Joint Contingency TV = 0.0213
+± 0.0010</strong> across three independent random seeds.</li>
+<li>Exact sequential conditioning (Oracle C) restores <strong>100.0%
+agreement and Joint TV = 0.016 in a single step
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>)</strong>
+by applying the exact probability chain rule
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C) \cdot p(X \mid C)</annotation></semantics></math>
+to condition continuous updates on newly realized discrete states.</li>
+</ul></li>
+<li><strong>Limits of Scaling on Toy Geometry:</strong> Network capacity
+scaling and hyperparameter tuning cannot overcome the mathematical
+conditional independence assumption at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>
+within factorized models. However, because Dataset A is low-dimensional
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=2, K=2</annotation></semantics></math>)
+with wide cluster separation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">4\sigma</annotation></semantics></math>),
+parallel factorized sampling recovers parity alignment in just
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">N=4</annotation></semantics></math>
+steps. Dataset A is asymptotically solved.</li>
+</ol>
+<h3 id="the-scientific-imperative-for-dataset-b">The Scientific
+Imperative for Dataset B</h3>
+<p>Dataset A investigated a single binary parity bit coupled to 2D
+continuous coordinates. In contrast, real-world mixed-type tabular data
+(e.g. medical records, financial transactions, industrial telemetry)
+features:</p>
+<ul>
+<li><strong>High-dimensional combinatorial discrete spaces:</strong>
+Multiple categorical columns with multiple levels
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>G</mi></msup><mo>≫</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K^G \gg 2</annotation></semantics></math>).</li>
+<li><strong>Nonlinear continuous manifold geometry:</strong> Continuous
+variables are not simple isotropic Gaussians, but complex nonlinearly
+coupled manifolds.</li>
+<li><strong>Asymmetric cross-modality dependencies:</strong> Categorical
+states govern continuous subgroup distributions, while continuous
+coordinates carry signals about discrete classes.</li>
+</ul>
+<p><strong>Primary Research Question for Dataset B:</strong><br />
+<em>Does the single-step factorization collapse and discretization lag
+discovered in Dataset A amplify in high-dimensional mixed tables? When
+continuous coordinates undergo nonlinear transformations, can standard
+parallel diffusion models faithfully capture joint cross-modality
+dependencies, or do sequential conditional cascades
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C) p(X \mid C)</annotation></semantics></math>)
+and cross-attention architectures become mandatory?</em></p>
+<hr />
+<h2 id="2-mathematical-formulation--ground-truth-law">2. Mathematical
+Formulation &amp; Ground Truth Law</h2>
+<p>Dataset B defines a high-dimensional tabular distribution over 8
+categorical columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">C \in \{0, 1, 2, 3\}^8</annotation></semantics></math>
+and 32 continuous dimensions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">X \in \mathbb{R}^{32}</annotation></semantics></math>.</p>
+<pre class="mermaid">flowchart LR
+    subgraph S1[&quot;1. Discrete Latents&quot;]
+        C1[&quot;C_1 ~ Cat(pi_1)&quot;]
+        Cdots[&quot;C_2 ... C_7&quot;]
+        C8[&quot;C_8 ~ Cat(pi_8)&quot;]
+    end
+
+    subgraph S2[&quot;2. Group Continuous Draws&quot;]
+        Z1[&quot;Z_1 ~ N(mu_1, Sigma_1) in R^4&quot;]
+        Zdots[&quot;Z_2 ... Z_7&quot;]
+        Z8[&quot;Z_8 ~ N(mu_8, Sigma_8) in R^4&quot;]
+    end
+
+    subgraph S3[&quot;3. Concatenation and Invertible Coupling&quot;]
+        Z[&quot;Z = (Z_1, ..., Z_8) in R^32&quot;]
+        Transform[&quot;Nonlinear Coupling F_beta(Z)&quot;]
+        X[&quot;X in R^32&quot;]
+    end
+
+    subgraph S4[&quot;4. Controlled Dependence&quot;]
+        Pair[&quot;(C, X) with prob rho&quot;]
+        Uncouple[&quot;(C_indep, X) with prob 1 - rho&quot;]
+    end
+
+    C1 --&gt; Z1
+    Cdots --&gt; Zdots
+    C8 --&gt; Z8
+    Z1 --&gt; Z
+    Zdots --&gt; Z
+    Z8 --&gt; Z
+    Z --&gt; Transform
+    Transform --&gt; X
+    X --&gt; Pair
+    X --&gt; Uncouple</pre>
+<h3 id="a-discrete-latents">A. Discrete Latents</h3>
+<p>For group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">g \in \{1, \dots, 8\}</annotation></semantics></math>,
+the discrete variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>g</mi></msub><annotation encoding="application/x-tex">C_g</annotation></semantics></math>
+is drawn independently from a uniform categorical distribution over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K=4</annotation></semantics></math>
+levels:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>∼</mo><mtext mathvariant="normal">Categorical</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>π</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>π</mi><mi>g</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_g \sim \text{Categorical}(\pi_g), \quad \pi_g = [0.25, 0.25, 0.25, 0.25]</annotation></semantics></math>
+The full discrete configuration vector is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">C = (C_1, \dots, C_8) \in \{0, 1, 2, 3\}^8</annotation></semantics></math>,
+representing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>8</mn></msup><mo>=</mo><mn>65</mn><mo>,</mo><mn>536</mn></mrow><annotation encoding="application/x-tex">4^8 = 65,536</annotation></semantics></math>
+unique categorical states.</p>
+<h3 id="b-group-conditioned-continuous-gaussians">B. Group-Conditioned
+Continuous Gaussians</h3>
+<p>Conditional on category
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C_g = k \in \{0, 1, 2, 3\}</annotation></semantics></math>,
+the 4-dimensional continuous latent vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>g</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">Z_g \in \mathbb{R}^4</annotation></semantics></math>
+is sampled from a group-specific multivariate Gaussian:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>g</mi></msub><mo>∣</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>Z</mi><mi>g</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">Z_g \mid (C_g = k) \sim \mathcal{N}(\mu_{g,k}, \Sigma_{g,k}), \quad Z_g \in \mathbb{R}^4</annotation></semantics></math></p>
+<ul>
+<li><strong>Fixed Parameter Initialization:</strong><br />
+The cluster means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">\mu_{g,k} \in \mathbb{R}^4</annotation></semantics></math>
+and covariance matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\Sigma_{g,k} \in \mathbb{R}^{4 \times 4}</annotation></semantics></math>
+are generated <strong>once</strong> using a dedicated parameter seed
+(<code>param_seed = 42</code>) and saved to
+<code>data/dataset_B/parameters.npz</code>.</li>
+<li><strong>Positive-Definiteness &amp; Trace Regularization
+Guarantee:</strong><br />
+Each covariance matrix is constructed via regularized Wishart-style
+blocks with trace normalization:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><msubsup><mi>A</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow><mi>T</mi></msubsup><mo>+</mo><mi>δ</mi><msub><mi>I</mi><mn>4</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mn>4</mn><mo>⋅</mo><mfrac><msub><mi>S</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">S_{g,k} = A_{g,k} A_{g,k}^T + \delta I_4, \quad \Sigma_{g,k} = 4 \cdot \frac{S_{g,k}}{\operatorname{tr}(S_{g,k})}</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_{g,k} \sim \mathcal{N}(0, 0.5^2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\delta = 0.25</annotation></semantics></math>,
+ensuring strict positive definiteness
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\lambda_{\min}(S) \ge 0.25</annotation></semantics></math>)
+while preserving isotropic average group variance
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\Sigma_{g,k}) = 4</annotation></semantics></math>).</li>
+</ul>
+<p>The latent continuous vector is formed by concatenation:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>Z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>Z</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>Z</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">Z = [Z_1, Z_2, \dots, Z_8] \in \mathbb{R}^{32}</annotation></semantics></math></p>
+<h3 id="c-invertible-nonlinear-coupling-transform-f_beta">C. Invertible
+Nonlinear Coupling Transform
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>)</h3>
+<p>To create complex, non-Gaussian continuous geometries with
+closed-form density evaluation and exact reconstruction,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+is transformed via an <strong>invertible affine coupling map</strong>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">X = F_\beta(Z), \quad X \in \mathbb{R}^{32}</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\beta \in [0.0, 1.0]</annotation></semantics></math>
+is the nonlinearity control parameter:</p>
+<ul>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\beta = 0.0</annotation></semantics></math>
+(Linear Baseline):</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">F_{\beta=0}(Z) = Z</annotation></semantics></math>
+(Identity transform).</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\beta &gt; 0.0</annotation></semantics></math>
+(Nonlinear Manifold):</strong> Composition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L = 4</annotation></semantics></math>
+alternating affine coupling layers
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>β</mi></msub><mo>=</mo><msub><mi>f</mi><mn>4</mn></msub><mo>∘</mo><msub><mi>f</mi><mn>3</mn></msub><mo>∘</mo><msub><mi>f</mi><mn>2</mn></msub><mo>∘</mo><msub><mi>f</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">F_\beta = f_4 \circ f_3 \circ f_2 \circ f_1</annotation></semantics></math>).
+For each layer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">l \in \{1, \dots, 4\}</annotation></semantics></math>
+with fixed pseudo-random channel permutation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>l</mi></msub><annotation encoding="application/x-tex">\pi_l</annotation></semantics></math>:
+Permute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Z</mi><mo accent="true">̃</mo></mover><mo>=</mo><msub><mi>π</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{Z} = \pi_l(Z^{(l-1)})</annotation></semantics></math>
+and split into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo>,</mo><mi>𝐯</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mathbf{u}, \mathbf{v})</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐮</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>16</mn></msup><mo>,</mo><mi>𝐯</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">\mathbf{u} \in \mathbb{R}^{16}, \mathbf{v} \in \mathbb{R}^{16}</annotation></semantics></math>.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐮</mi><mo>′</mo></msup><mo>=</mo><mi>𝐮</mi></mrow><annotation encoding="application/x-tex">\mathbf{u}&#39; = \mathbf{u}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐯</mi><mo>′</mo></msup><mo>=</mo><mi>𝐯</mi><mo>⊙</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo>⋅</mo><msub><mi>s</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>β</mi><mo>⋅</mo><msub><mi>t</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{v}&#39; = \mathbf{v} \odot \exp(\beta \cdot s_l(\mathbf{u})) + \beta \cdot t_l(\mathbf{u})</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>l</mi></msub><mo>,</mo><msub><mi>t</mi><mi>l</mi></msub><mo>:</mo><msup><mi>ℝ</mi><mn>16</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">s_l, t_l: \mathbb{R}^{16} \to \mathbb{R}^{16}</annotation></semantics></math>
+are fixed, deterministic 2-layer MLPs (hidden dimension 64, tanh
+activations). The layer output is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><msubsup><mi>π</mi><mi>l</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>𝐮</mi><mo>′</mo></msup><mo>,</mo><msup><mi>𝐯</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z^{(l)} = \pi_l^{-1}([\mathbf{u}&#39;, \mathbf{v}&#39;])</annotation></semantics></math>.</li>
+<li><strong>Exact Analytical Inverse
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>=</mo><msubsup><mi>f</mi><mn>1</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>∘</mo><msubsup><mi>f</mi><mn>2</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>∘</mo><msubsup><mi>f</mi><mn>3</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>∘</mo><msubsup><mi>f</mi><mn>4</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">F_\beta^{-1} = f_1^{-1} \circ f_2^{-1} \circ f_3^{-1} \circ f_4^{-1}</annotation></semantics></math>):</strong>
+Each layer inverse in reverse order:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐮</mi><mo>=</mo><msup><mi>𝐮</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\mathbf{u} = \mathbf{u}&#39;</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐯</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐯</mi><mo>′</mo></msup><mo>−</mo><mi>β</mi><mo>⋅</mo><msub><mi>t</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>β</mi><mo>⋅</mo><msub><mi>s</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{v} = (\mathbf{v}&#39; - \beta \cdot t_l(\mathbf{u})) \odot \exp(-\beta \cdot s_l(\mathbf{u}))</annotation></semantics></math></li>
+<li><strong>Invertibility Verification Requirement:</strong> Automated
+tests must strictly assert:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Z</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>&lt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><mspace width="1.0em"></mspace><mo>∀</mo><mi>Z</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">\|F_\beta^{-1}(F_\beta(Z)) - Z\|_\infty &lt; 10^{-6} \quad \forall Z \in \mathbb{R}^{32}</annotation></semantics></math></li>
+</ul>
+<h3 id="d-dependence-parameter-control-rho">D. Dependence Parameter
+Control
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>)</h3>
+<p>To study model failure modes as a function of discrete-continuous
+coupling strength, we introduce correlation control parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\rho \in [0.0, 1.0]</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><mo>⋅</mo><msub><mi>p</mi><mtext mathvariant="normal">paired</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\rho(C, X) = \rho \cdot p_{\text{paired}}(C, X) + (1 - \rho) \cdot p(C) \cdot p(X)</annotation></semantics></math></p>
+<ul>
+<li><strong>Implementation Mechanism:</strong><br />
+For each observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C_0, X_0)</annotation></semantics></math>,
+sample a Bernoulli indicator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∼</mo><mtext mathvariant="normal">Bernoulli</mtext><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B \sim \text{Bernoulli}(\rho)</annotation></semantics></math>:
+<ul>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B = 1</annotation></semantics></math>:
+retain the paired configuration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C, X = F_\beta(Z))</annotation></semantics></math>.</li>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B = 0</annotation></semantics></math>:
+replace the entire categorical vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+with an independently drawn configuration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>′</mo></msup><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C&#39; \sim p(C)</annotation></semantics></math>,
+while preserving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</li>
+</ul></li>
+<li><strong>Strict Invariance Invariant:</strong><br />
+For all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\rho \in [0.0, 1.0]</annotation></semantics></math>:
+<ol type="1">
+<li>The marginal continuous law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X)</annotation></semantics></math>
+is <strong>strictly identical</strong>.</li>
+<li>The marginal categorical law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C)</annotation></semantics></math>
+is <strong>strictly identical</strong> (each column uniform over 4
+levels).</li>
+<li>Only the joint mutual information
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>;</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C; X)</annotation></semantics></math>
+sweeps from zero
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\rho = 0.0</annotation></semantics></math>)
+to maximal dependence
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho = 1.0</annotation></semantics></math>).</li>
+</ol></li>
+</ul>
+<hr />
+<h2 id="3-experimental-factorial-design">3. Experimental Factorial
+Design</h2>
+<p>The primary benchmark evaluates a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 \times 3</annotation></semantics></math>
+factorial sweep:</p>
+<ol type="1">
+<li><strong>Coupling Nonlinearity:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (Linear)</mtext></mrow><mo>,</mo><mn>0.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (Moderate Nonlinearity)</mtext></mrow><mo>,</mo><mn>1.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (High Nonlinearity)</mtext></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\beta \in \{0.0 \text{ (Linear)}, 0.5 \text{ (Moderate Nonlinearity)}, 1.0 \text{ (High Nonlinearity)}\}</annotation></semantics></math></li>
+<li><strong>Joint Dependence:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (Independent)</mtext></mrow><mo>,</mo><mn>0.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (Partial Coupling)</mtext></mrow><mo>,</mo><mn>1.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (Deterministic Coupling)</mtext></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\rho \in \{0.0 \text{ (Independent)}, 0.5 \text{ (Partial Coupling)}, 1.0 \text{ (Deterministic Coupling)}\}</annotation></semantics></math></li>
+</ol>
+<pre><code>Factorial Sweep Grid (9 Benchmark Conditions):
+                rho = 0.0 (Uncoupled)   rho = 0.5 (Intermediate)   rho = 1.0 (Full Coupling)
+beta = 0.0      [Linear, Indep]         [Linear, Partial]          [Linear, Full]
+beta = 0.5      [Moderate, Indep]       [Moderate, Partial]        [Moderate, Full]
+beta = 1.0      [Nonlinear, Indep]      [Nonlinear, Partial]       [Nonlinear, Full]</code></pre>
+<h3 id="diagnostic-questions">Diagnostic Questions:</h3>
+<ol type="1">
+<li>Does joint error rise systematically with dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+when continuous geometry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+is held constant?</li>
+<li>Does increasing continuous nonlinearity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+degrade categorical recovery even when the discrete noise process is
+identical?</li>
+<li>What is the minimum reverse step budget
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+needed to resolve joint dependencies in 32 dimensions compared to 2
+dimensions?</li>
+</ol>
+<hr />
+<h2 id="4-models-architectures-and-baselines">4. Models, Architectures,
+and Baselines</h2>
+<p>Dataset A used a 1.26M-parameter Residual MLP with a single input
+projection. In Dataset B, there are 8 categorical columns and 32
+continuous dimensions. This tabular structure demands a dedicated
+representation strategy that reflects the set-like,
+permutation-symmetric nature of tabular features.</p>
+<hr />
+<h3 id="a-architectural-principles--scientific-inductive-biases">A.
+Architectural Principles &amp; Scientific Inductive Biases</h3>
+<h4 id="1-why-1d-sequence-positional-encodings-are-excluded-no-rope-no-1d-sinusoidal">1.
+Why 1D Sequence Positional Encodings Are Excluded (No RoPE, No 1D
+Sinusoidal)</h4>
+<p>In sequence modalities (NLP, audio, 1D trajectories), token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is temporally or linguistically contiguous with token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math>.
+Standard 1D positional encodings (sinusoidal, learned 1D, or RoPE)
+impose a metric decay bias where attention is penalized for larger index
+differences
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|i - j|</annotation></semantics></math>.<br />
+In tabular data, the ordering of columns in memory or CSV format is
+<strong>entirely arbitrary</strong>. Continuous variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+is not &quot;closer&quot; to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>1</mn></msub><annotation encoding="application/x-tex">X_1</annotation></semantics></math>
+than to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>31</mn></msub><annotation encoding="application/x-tex">X_{31}</annotation></semantics></math>.
+Applying 1D sequence position embeddings injects a spurious,
+non-physical inductive bias that degrades tabular modeling. Therefore,
+<strong>the main baseline strictly avoids sequence positional encodings
+(RoPE or 1D sinusoidal)</strong>.</p>
+<h4 id="2-why-ground-truth-group-structure-must-not-be-leaked-into-the-baseline">2.
+Why Ground-Truth Group Structure Must NOT Be Leaked into the
+Baseline</h4>
+<p>In the synthetic Dataset B generator, variables are generated in 8
+groups of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>,</mo><msub><mi>Z</mi><mi>g</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C_g, Z_g \in \mathbb{R}^4)</annotation></semantics></math>.
+However, in real-world tabular data (e.g., patient EHR, census tables,
+financial telemetry), continuous and discrete columns do not arrive with
+pre-labeled clustering tags indicating which continuous features depend
+on which categorical column.</p>
+<ul>
+<li>If our baseline model grouped
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mn>4</mn><mi>g</mi><mi>…</mi><mn>4</mn><mi>g</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X_{4g \dots 4g+3}, C_g)</annotation></semantics></math>
+into pre-fused tokens or applied block-diagonal attention masks, the
+model would receive the exact synthetic data-generating partition for
+free, trivializing the benchmark.</li>
+<li><strong>Scientific Goal:</strong> The baseline model must discover
+the cross-modality couplings dynamically through all-to-all
+bidirectional self-attention across an unstructured set of
+features.</li>
+<li>Group-aware embeddings are relegated strictly to an <strong>optional
+ablation</strong> to quantify the marginal value of knowing true feature
+groups.</li>
+</ul>
+<h4 id="3-separate-40-token-set-representation">3. Separate 40-Token Set
+Representation</h4>
+<p>Each of the 32 continuous scalars and 8 categorical variables is
+treated as an <strong>individual token</strong>, yielding a sequence
+length of:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>32</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (continuous)</mtext></mrow><mo>+</mo><mn>8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (categorical)</mtext></mrow><mo>=</mo><mn>40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> tokens</mtext></mrow></mrow><annotation encoding="application/x-tex">L = 32 \text{ (continuous)} + 8 \text{ (categorical)} = 40 \text{ tokens}</annotation></semantics></math>
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">L = 40</annotation></semantics></math>,
+the bidirectional self-attention matrix requires only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>×</mo><mn>40</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">40 \times 40 = 1,600</annotation></semantics></math>
+entries per head, executing in microseconds on GPU while providing an
+unconstrained receptive field between all feature pairs.</p>
+<hr />
+<h3 id="b-formal-mathematical-formulation-the-40-token-feature-identity-transformer">B.
+Formal Mathematical Formulation: The 40-Token Feature-Identity
+Transformer</h3>
+<p>Let the noisy input state at diffusion time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mtext mathvariant="normal">cont</mtext></msub><mo>,</mo><msub><mi>t</mi><mtext mathvariant="normal">cat</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_{\text{cont}}, t_{\text{cat}})</annotation></semantics></math>
+be:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mn>31</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">X = [x_0, x_1, \dots, x_{31}] \in \mathbb{R}^{32}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mn>0</mn></msub><mo>,</mo><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mn>7</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mtext mathvariant="normal">MASK</mtext><msup><mo stretchy="false" form="postfix">}</mo><mn>8</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">MASK</mtext><mo>=</mo><mi>−</mi><mn>1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> (remapped to index 4)</mtext></mrow></mrow><annotation encoding="application/x-tex">C = [c_0, c_1, \dots, c_7] \in \{0, 1, 2, 3, \text{MASK}\}^8, \quad \text{MASK} = -1 \text{ (remapped to index 4)}</annotation></semantics></math>
+and model hidden dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>384</mn></mrow><annotation encoding="application/x-tex">D = 384</annotation></semantics></math>.</p>
+<pre class="mermaid">flowchart TD
+    subgraph Inputs[&quot;1. Raw Observations (40 Channels)&quot;]
+        x0[&quot;x_0 (scalar)&quot;]
+        x31[&quot;x_31 (scalar)&quot;]
+        c0[&quot;c_0 (category)&quot;]
+        c7[&quot;c_7 (category)&quot;]
+    end
+
+    subgraph FeatureTokenization[&quot;2. Feature-Specific Projections&quot;]
+        p0[&quot;w_0 * x_0 + b_0&quot;]
+        p31[&quot;w_31 * x_31 + b_31&quot;]
+        e0[&quot;E_0(c_0)&quot;]
+        e7[&quot;E_7(c_7)&quot;]
+    end
+
+    subgraph Identities[&quot;3. Additive Inductive Biases&quot;]
+        u_cont[&quot;Feature IDs: u_0 ... u_31&quot;]
+        u_cat[&quot;Feature IDs: u_32 ... u_39&quot;]
+        m_cont[&quot;Modality: m_cont&quot;]
+        m_cat[&quot;Modality: m_cat&quot;]
+    end
+
+    subgraph Tokens[&quot;4. Initial Token Sequence (L = 40)&quot;]
+        z0[&quot;z_0 in R^D&quot;]
+        z31[&quot;z_31 in R^D&quot;]
+        z32[&quot;z_32 in R^D&quot;]
+        z39[&quot;z_39 in R^D&quot;]
+    end
+
+    subgraph Backbone[&quot;5. Bidirectional Transformer Encoder (6 Blocks, AdaLN-Zero)&quot;]
+        Blocks[&quot;Full 40 x 40 Self-Attention + MLP&lt;br/&gt;Conditioned on t_cont, t_cat via AdaLN&quot;]
+    end
+
+    subgraph Heads[&quot;6. Feature-Specific Dual Prediction Heads&quot;]
+        out_cont[&quot;32 Linear Heads to x0_hat in R^32&quot;]
+        out_cat[&quot;8 Linear Heads to logits_c0 in R^(8 x 4)&quot;]
+    end
+
+    x0 --&gt; p0
+    x31 --&gt; p31
+    c0 --&gt; e0
+    c7 --&gt; e7
+
+    p0 --&gt; z0
+    u_cont --&gt; z0
+    m_cont --&gt; z0
+
+    p31 --&gt; z31
+    u_cont --&gt; z31
+    m_cont --&gt; z31
+
+    e0 --&gt; z32
+    u_cat --&gt; z32
+    m_cat --&gt; z32
+
+    e7 --&gt; z39
+    u_cat --&gt; z39
+    m_cat --&gt; z39
+
+    z0 --&gt; Blocks
+    z31 --&gt; Blocks
+    z32 --&gt; Blocks
+    z39 --&gt; Blocks
+    Blocks --&gt; out_cont
+    Blocks --&gt; out_cat</pre>
+<h4 id="1-continuous-scalar-tokenization-i-in-0-dots-31">1. Continuous
+Scalar Tokenization
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>31</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i \in \{0, \dots, 31\}</annotation></semantics></math>)</h4>
+<p>Each continuous variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">x_i \in \mathbb{R}</annotation></semantics></math>
+possesses its own feature-specific linear projection:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐡</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><msubsup><mi>𝐰</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>+</mo><msubsup><mi>𝐛</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{h}_i^{\text{cont}} = x_i \cdot \mathbf{w}_i^{\text{cont}} + \mathbf{b}_i^{\text{cont}} \quad \in \mathbb{R}^D</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐰</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>,</mo><msubsup><mi>𝐛</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{w}_i^{\text{cont}}, \mathbf{b}_i^{\text{cont}} \in \mathbb{R}^D</annotation></semantics></math>
+are dedicated learnable parameters for feature
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.<br />
+Each token then receives its unique learnable feature identity and
+continuous modality indicator:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐳</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>𝐡</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>+</mo><msubsup><mi>𝐮</mi><mi>i</mi><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cont</mtext></msub><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{z}_i^{(0)} = \mathbf{h}_i^{\text{cont}} + \mathbf{u}_i^{\text{feat}} + \mathbf{m}_{\text{cont}} \quad \in \mathbb{R}^D</annotation></semantics></math>
+where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐮</mi><mi>i</mi><mtext mathvariant="normal">feat</mtext></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{u}_i^{\text{feat}} \in \mathbb{R}^D</annotation></semantics></math>
+is the learnable feature-identity vector for continuous channel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>31</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i \in \{0, \dots, 31\}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐦</mi><mtext mathvariant="normal">cont</mtext></msub><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{m}_{\text{cont}} \in \mathbb{R}^D</annotation></semantics></math>
+is the global continuous modality embedding.</li>
+</ul>
+<h4 id="2-categorical-value-tokenization-j-in-0-dots-7">2. Categorical
+Value Tokenization
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">j \in \{0, \dots, 7\}</annotation></semantics></math>)</h4>
+<p>Each categorical variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">c_j \in \{0, 1, 2, 3, 4\}</annotation></semantics></math>
+(with index 4 representing the absorbing MASK token) indexes into its
+dedicated categorical embedding dictionary:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐡</mi><mi>j</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo>=</mo><msubsup><mi>𝐄</mi><mi>j</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi>𝐄</mi><mi>j</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>5</mn><mo>×</mo><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf{h}_j^{\text{cat}} = \mathbf{E}_j^{\text{cat}}[c_j] \quad \in \mathbb{R}^D, \quad \mathbf{E}_j^{\text{cat}} \in \mathbb{R}^{5 \times D}</annotation></semantics></math>
+Each categorical token receives its unique learnable feature identity
+and discrete modality indicator:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐳</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>𝐡</mi><mi>j</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo>+</mo><msubsup><mi>𝐮</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cat</mtext></msub><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{z}_{32 + j}^{(0)} = \mathbf{h}_j^{\text{cat}} + \mathbf{u}_{32 + j}^{\text{feat}} + \mathbf{m}_{\text{cat}} \quad \in \mathbb{R}^D</annotation></semantics></math>
+where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐮</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mtext mathvariant="normal">feat</mtext></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{u}_{32 + j}^{\text{feat}} \in \mathbb{R}^D</annotation></semantics></math>
+is the learnable feature-identity vector for categorical channel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">j \in \{0, \dots, 7\}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐦</mi><mtext mathvariant="normal">cat</mtext></msub><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{m}_{\text{cat}} \in \mathbb{R}^D</annotation></semantics></math>
+is the global categorical modality embedding.</li>
+</ul>
+<h4 id="3-diffusion-time-conditioning-adaln-zero">3. Diffusion Time
+Conditioning (AdaLN-Zero)</h4>
+<p>Continuous and discrete noise levels are embedded independently via
+sinusoidal encoders and fused:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐞</mi><mtext mathvariant="normal">time</mtext></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">MLP</mi><mo>⁡</mo></mrow><mtext mathvariant="normal">time</mtext></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">Sinusoidal</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mtext mathvariant="normal">cont</mtext></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">Sinusoidal</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mtext mathvariant="normal">cat</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{e}_{\text{time}} = \operatorname{MLP}_{\text{time}}\big([\operatorname{Sinusoidal}(t_{\text{cont}}) \,\|\, \operatorname{Sinusoidal}(t_{\text{cat}})]\big) \quad \in \mathbb{R}^D</annotation></semantics></math>
+Inside each Transformer encoder block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>N</mi><mtext mathvariant="normal">blocks</mtext></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">l \in \{1, \dots, N_{\text{blocks}}\}</annotation></semantics></math>,
+condition vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mtext mathvariant="normal">time</mtext></msub><annotation encoding="application/x-tex">\mathbf{e}_{\text{time}}</annotation></semantics></math>
+predicts 6 dimension-wise modulation parameters via a linear projection
+with zero-initialized final layer (AdaLN-Zero):
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>𝛄</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝛃</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝛂</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝛄</mi><mn>2</mn></msub><mo>,</mo><msub><mi>𝛃</mi><mn>2</mn></msub><mo>,</mo><msub><mi>𝛂</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Linear</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>𝐞</mi><mtext mathvariant="normal">time</mtext></msub><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>6</mn><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(\boldsymbol{\gamma}_1, \boldsymbol{\beta}_1, \boldsymbol{\alpha}_1, \boldsymbol{\gamma}_2, \boldsymbol{\beta}_2, \boldsymbol{\alpha}_2) = \operatorname{Linear}(\mathbf{e}_{\text{time}}) \quad \in \mathbb{R}^{6D}</annotation></semantics></math>
+The block updates representations across all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">L=40</annotation></semantics></math>
+tokens via:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐳</mi><mo accent="true">̃</mo></mover><mi>k</mi></msub><mo>=</mo><msubsup><mi>𝐳</mi><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>+</mo><msub><mi>𝛂</mi><mn>1</mn></msub><mo>⊙</mo><mrow><mi mathvariant="normal">Attention</mi><mo>⁡</mo></mrow><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>𝛄</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><mrow><mi mathvariant="normal">LayerNorm</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>𝐳</mi><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>𝛃</mi><mn>1</mn></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{\mathbf{z}}_k = \mathbf{z}_k^{(l-1)} + \boldsymbol{\alpha}_1 \odot \operatorname{Attention}\Big((1 + \boldsymbol{\gamma}_1) \odot \operatorname{LayerNorm}(\mathbf{z}_k^{(l-1)}) + \boldsymbol{\beta}_1\Big)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐳</mi><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mover><mi>𝐳</mi><mo accent="true">̃</mo></mover><mi>k</mi></msub><mo>+</mo><msub><mi>𝛂</mi><mn>2</mn></msub><mo>⊙</mo><mrow><mi mathvariant="normal">MLP</mi><mo>⁡</mo></mrow><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>𝛄</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><mrow><mi mathvariant="normal">LayerNorm</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>𝐳</mi><mo accent="true">̃</mo></mover><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>𝛃</mi><mn>2</mn></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{z}_k^{(l)} = \widetilde{\mathbf{z}}_k + \boldsymbol{\alpha}_2 \odot \operatorname{MLP}\Big((1 + \boldsymbol{\gamma}_2) \odot \operatorname{LayerNorm}(\widetilde{\mathbf{z}}_k) + \boldsymbol{\beta}_2\Big)</annotation></semantics></math></p>
+<h4 id="4-dual-prediction-heads">4. Dual Prediction Heads</h4>
+<p>From the final layer representations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐙</mi><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mtext mathvariant="normal">blocks</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>B</mi><mo>×</mo><mn>40</mn><mo>×</mo><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf{Z}^{(N_{\text{blocks}})} \in \mathbb{R}^{B \times 40 \times D}</annotation></semantics></math>:</p>
+<ul>
+<li><strong>Clean Continuous Coordinate Prediction
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">\hat{X}_0 \in \mathbb{R}^{32}</annotation></semantics></math>):</strong><br />
+Each continuous token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>31</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i \in \{0, \dots, 31\}</annotation></semantics></math>
+is projected to a scalar via its own linear head:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>𝐰</mi><mi>i</mi><mtext mathvariant="normal">out</mtext></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><msubsup><mi>𝐳</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mtext mathvariant="normal">blocks</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>i</mi><mtext mathvariant="normal">out</mtext></msubsup><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">\hat{x}_{0, i} = (\mathbf{w}_i^{\text{out}})^T \mathbf{z}_i^{(N_{\text{blocks}})} + b_i^{\text{out}} \in \mathbb{R}</annotation></semantics></math></li>
+<li><strong>Clean Categorical Logit Prediction
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐋</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>8</mn><mo>×</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\hat{\mathbf{L}}_0 \in \mathbb{R}^{8 \times 4}</annotation></semantics></math>):</strong><br />
+Each categorical token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>32</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>39</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">32 + j \in \{32, \dots, 39\}</annotation></semantics></math>
+is projected to 4-class logits:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐥</mi><mo accent="true">̂</mo></mover><mrow><mn>0</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mi>𝐖</mi><mi>j</mi><mtext mathvariant="normal">logits</mtext></msubsup><msubsup><mi>𝐳</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mtext mathvariant="normal">blocks</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>+</mo><msubsup><mi>𝐛</mi><mi>j</mi><mtext mathvariant="normal">logits</mtext></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">\hat{\mathbf{l}}_{0, j} = \mathbf{W}_j^{\text{logits}} \mathbf{z}_{32 + j}^{(N_{\text{blocks}})} + \mathbf{b}_j^{\text{logits}} \in \mathbb{R}^4</annotation></semantics></math></li>
+</ul>
+<hr />
+<h3 id="c-permutation-equivariance-property--mathematical-verification">C.
+Permutation Equivariance Property &amp; Mathematical Verification</h3>
+<p>Because the architecture utilizes full bidirectional self-attention
+and index-free feature-identity vectors (without 1D sequence positional
+embeddings), it satisfies exact <strong>channel-wise permutation
+equivariance</strong>.</p>
+<h4 id="mathematical-statement">Mathematical Statement:</h4>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+be an arbitrary permutation of the 40 feature channels acting on the
+inputs, feature identities, and per-feature projection weights:</p>
+<ol type="1">
+<li>Permute continuous inputs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>π</mi></msub><mo>=</mo><msub><mi>π</mi><mtext mathvariant="normal">cont</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_\pi = \pi_{\text{cont}}(X)</annotation></semantics></math></li>
+<li>Permute categorical inputs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>π</mi></msub><mo>=</mo><msub><mi>π</mi><mtext mathvariant="normal">cat</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_\pi = \pi_{\text{cat}}(C)</annotation></semantics></math></li>
+<li>Permute feature identities:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐮</mi><mi>π</mi><mtext mathvariant="normal">feat</mtext></msubsup><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐮</mi><mtext mathvariant="normal">feat</mtext></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{u}_{\pi}^{\text{feat}} = \pi(\mathbf{u}^{\text{feat}})</annotation></semantics></math></li>
+<li>Permute tokenizers and heads accordingly:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐰</mi><mi>π</mi><mtext mathvariant="normal">cont</mtext></msubsup><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐰</mi><mtext mathvariant="normal">cont</mtext></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{w}_\pi^{\text{cont}} = \pi(\mathbf{w}^{\text{cont}})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐄</mi><mi>π</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐄</mi><mtext mathvariant="normal">cat</mtext></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{E}_\pi^{\text{cat}} = \pi(\mathbf{E}^{\text{cat}})</annotation></semantics></math>.</li>
+</ol>
+<p>Then, the output predictions satisfy:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐮</mi><mtext mathvariant="normal">feat</mtext></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>π</mi><mtext mathvariant="normal">cont</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo>,</mo><msup><mi>𝐮</mi><mtext mathvariant="normal">feat</mtext></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{X}_0(\pi(X), \pi(C), \pi(\mathbf{u}^{\text{feat}})) = \pi_{\text{cont}}(\hat{X}_0(X, C, \mathbf{u}^{\text{feat}}))</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐋</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐮</mi><mtext mathvariant="normal">feat</mtext></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>π</mi><mtext mathvariant="normal">cat</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>𝐋</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo>,</mo><msup><mi>𝐮</mi><mtext mathvariant="normal">feat</mtext></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{\mathbf{L}}_0(\pi(X), \pi(C), \pi(\mathbf{u}^{\text{feat}})) = \pi_{\text{cat}}(\hat{\mathbf{L}}_0(X, C, \mathbf{u}^{\text{feat}}))</annotation></semantics></math></p>
+<p><strong>Invariance Verification Requirement for Implementing
+Agents:</strong><br />
+In <code>tests/test_model_and_overfit.py</code>, incoming agents must
+assert that permuting the channel order together with the feature
+identity indices produces identical numerical predictions within float32
+tolerance:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">∥</mo><msup><mi>π</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mi mathvariant="normal">Model</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Model</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>𝐮</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">∥</mo></mrow><mi>∞</mi></msub><mo>&lt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\left\| \pi^{-1}\Big(\operatorname{Model}\big(\pi(X), \pi(C), \pi(\mathbf{u})\big)\Big) - \operatorname{Model}(X, C, \mathbf{u}) \right\|_\infty &lt; 10^{-6}</annotation></semantics></math></p>
+<hr />
+<h3 id="d-modular-architecture--experimental-ablation-matrix">D. Modular
+Architecture &amp; Experimental Ablation Matrix</h3>
+<p>The architecture must decouple the <strong>Tokenization/Embedding
+Layer</strong>, the <strong>Backbone</strong>, and the
+<strong>Diffusion/Sampling Processes</strong> so representation choices
+can be swapped via configuration flags without changing reverse
+diffusion algorithms.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: center;">Token Count</th>
+<th style="text-align: left;">Continuous Encoding</th>
+<th style="text-align: left;">Categorical Encoding</th>
+<th style="text-align: left;">Inductive Bias / Hypothesis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Baseline (Proposed)</strong></td>
+<td style="text-align: center;"><strong>40</strong></td>
+<td style="text-align: left;">Scalar projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐰</mi><mi>i</mi><mtext mathvariant="normal">cont</mtext></msubsup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>𝐮</mi><mi>i</mi><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cont</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{w}_i^{\text{cont}} x_i + \mathbf{u}_i^{\text{feat}} + \mathbf{m}_{\text{cont}}</annotation></semantics></math></td>
+<td style="text-align: left;">Embedding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐄</mi><mi>j</mi><mtext mathvariant="normal">cat</mtext></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msubsup><mi>𝐮</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cat</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{E}_j^{\text{cat}}[c_j] + \mathbf{u}_{32+j}^{\text{feat}} + \mathbf{m}_{\text{cat}}</annotation></semantics></math></td>
+<td style="text-align: left;"><strong>Permutation-symmetric tabular
+baseline.</strong> Column identities learned; zero spatial/group
+leakage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ablation 1: Sequence Positional
+Encoding</strong></td>
+<td style="text-align: center;">40</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐰</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mrow><mi mathvariant="normal">PE</mi><mo>⁡</mo></mrow><mtext mathvariant="normal">1D</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cont</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{w}_i x_i + \operatorname{PE}_{\text{1D}}(i) + \mathbf{m}_{\text{cont}}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐄</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mrow><mi mathvariant="normal">PE</mi><mo>⁡</mo></mrow><mtext mathvariant="normal">1D</mtext></msub><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo>+</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cat</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{E}_j[c_j] + \operatorname{PE}_{\text{1D}}(32+j) + \mathbf{m}_{\text{cat}}</annotation></semantics></math></td>
+<td style="text-align: left;">Tests whether 1D sequence distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert i-j \rvert</annotation></semantics></math>
+harms tabular generation quality.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ablation 2: Group-Aware
+Embeddings</strong></td>
+<td style="text-align: center;">40</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐰</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>𝐮</mi><mi>i</mi><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐠</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>i</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msub><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cont</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{w}_i x_i + \mathbf{u}_i^{\text{feat}} + \mathbf{g}_{\lfloor i/4 \rfloor} + \mathbf{m}_{\text{cont}}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐄</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msubsup><mi>𝐮</mi><mrow><mn>32</mn><mo>+</mo><mi>j</mi></mrow><mtext mathvariant="normal">feat</mtext></msubsup><mo>+</mo><msub><mi>𝐠</mi><mi>j</mi></msub><mo>+</mo><msub><mi>𝐦</mi><mtext mathvariant="normal">cat</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{E}_j[c_j] + \mathbf{u}_{32+j}^{\text{feat}} + \mathbf{g}_j + \mathbf{m}_{\text{cat}}</annotation></semantics></math></td>
+<td style="text-align: left;">Quantifies the performance gain if the
+model is artificially given true synthetic group IDs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ablation 3: Group-Fused
+Tokenization</strong></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Linear projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mn>4</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">\mathbb{R}^4 \to \mathbb{R}^D</annotation></semantics></math></td>
+<td style="text-align: left;">Added to continuous group embedding</td>
+<td style="text-align: left;">Forces continuous block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>g</mi></msub><annotation encoding="application/x-tex">Z_g</annotation></semantics></math>
+and discrete
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>g</mi></msub><annotation encoding="application/x-tex">C_g</annotation></semantics></math>
+into a single fused token prior to self-attention.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="e-baseline-algorithmic-samplers-for-comparison">E. Baseline
+Algorithmic Samplers for Comparison</h3>
+<ol type="1">
+<li><strong>Parallel Factorized Sampler (Standard Diffusion):</strong>
+Predicts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat{X}_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>C</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat{C}_0</annotation></semantics></math>
+in parallel at each step, sampling continuous and discrete reverse
+updates independently:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mover><mi>C</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(X_s \mid X_t, \hat{X}_0) \cdot q(C_s \mid C_t, \hat{C}_0)</annotation></semantics></math></li>
+<li><strong>Sequential Conditional Cascade Sampler
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C) \to p(X \mid C)</annotation></semantics></math>):</strong>
+Inspired by Oracle C from Dataset A:
+<ul>
+<li>Denoise categorical tokens
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+across diffusion steps first (or unmask early).</li>
+<li>Feed realized discrete categories
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>C</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat{C}_0</annotation></semantics></math>
+as hard conditioning tokens into the continuous denoiser to guide
+continuous particle trajectories.</li>
+</ul></li>
+<li><strong>Continuous Latent Baseline (All-Continuous
+Embedding):</strong> Embeds discrete categories into continuous latent
+simplexes with Gaussian diffusion, comparing discrete absorbing
+diffusion against continuous relaxation.</li>
+</ol>
+<hr />
+<h2 id="5-evaluation-metrics--diagnostic-protocols">5. Evaluation
+Metrics &amp; Diagnostic Protocols</h2>
+<p>In high-dimensional tabular data, simple 2D quadrant scatter plots
+are insufficient. Evaluation requires a rigorous multi-tier diagnostic
+protocol implemented across marginal, joint cross-modality,
+information-theoretic, and downstream utility dimensions:</p>
+<h3 id="1-marginal--continuous-manifold-fidelity-metrics">1. Marginal
+&amp; Continuous Manifold Fidelity Metrics</h3>
+<h4 id="a-continuous-mean-coordinate-wise-wasserstein-1-distance-overlinemathcalw_1-textcoord">A.
+Continuous Mean Coordinate-wise Wasserstein-1 Distance
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>𝒲</mi><mo accent="true">¯</mo></mover><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">coord</mtext></mrow></msub><annotation encoding="application/x-tex">\overline{\mathcal{W}}_{1, \text{coord}}</annotation></semantics></math>)</h4>
+<p>Evaluates the marginal distribution shape and scale across all 32
+continuous dimensions against the immutable reference test set:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝒲</mi><mo accent="true">¯</mo></mover><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">coord</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>32</mn></mfrac><munderover><mo>∑</mo><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><mn>32</mn></munderover><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>F</mi><mrow><mtext mathvariant="normal">gen</mtext><mo>,</mo><mi>d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>F</mi><mrow><mtext mathvariant="normal">ref</mtext><mo>,</mo><mi>d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\overline{\mathcal{W}}_{1, \text{coord}} = \frac{1}{32} \sum_{d=1}^{32} \int_{-\infty}^\infty \left| F_{\text{gen}, d}(x) - F_{\text{ref}, d}(x) \right| dx</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mtext mathvariant="normal">gen</mtext><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">F_{\text{gen}, d}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mtext mathvariant="normal">ref</mtext><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">F_{\text{ref}, d}</annotation></semantics></math>
+are 1D empirical cumulative distribution functions (CDFs) for dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>32</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">d \in \{1, \dots, 32\}</annotation></semantics></math>.</p>
+<ul>
+<li><strong>Role:</strong> Measures whether continuous marginals match
+ground truth along independent coordinate axes.</li>
+<li><strong>Bounding Target:</strong> Near empirical two-sample Monte
+Carlo standard error
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\le 0.05</annotation></semantics></math>).</li>
+</ul>
+<h4 id="b-continuous-32d-sliced-wasserstein-1-distance-mathcalw_1-textsliced">B.
+Continuous 32D Sliced Wasserstein-1 Distance
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">sliced</mtext></mrow></msub><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{sliced}}</annotation></semantics></math>)</h4>
+<p>As established during the Dataset A peer review, coordinate-wise 1D
+marginals can be identical between two distributions even when spatial
+orientation, cross-coordinate correlations, or multi-dimensional
+manifold geometries differ fundamentally. Sliced Wasserstein evaluates
+the expectation of 1D Wasserstein distances projected across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">P=100</annotation></semantics></math>
+random uniformly distributed unit directions on the unit hypersphere
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝕊</mi><mn>31</mn></msup><annotation encoding="application/x-tex">\mathbb{S}^{31}</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">sliced</mtext></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>X</mi></msub><mo>,</mo><msub><mi>Q</mi><mi>X</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>P</mi></mfrac><munderover><mo>∑</mo><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><mi>P</mi></munderover><msub><mi>𝒲</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>θ</mi><mi>p</mi><mi>T</mi></msubsup><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo>,</mo><mspace width="0.167em"></mspace><msubsup><mi>θ</mi><mi>p</mi><mi>T</mi></msubsup><msub><mi>X</mi><mtext mathvariant="normal">ref</mtext></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>θ</mi><mi>p</mi></msub><mo>∼</mo><mtext mathvariant="normal">Uniform</mtext><mo stretchy="false" form="prefix">(</mo><msup><mi>𝕊</mi><mn>31</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{sliced}}(P_X, Q_X) = \frac{1}{P} \sum_{p=1}^P \mathcal{W}_1\left(\theta_p^T X_{\text{gen}},\, \theta_p^T X_{\text{ref}}\right), \quad \theta_p \sim \text{Uniform}(\mathbb{S}^{31})</annotation></semantics></math></p>
+<ul>
+<li><strong>Role:</strong> Directly assesses full 32-dimensional spatial
+joint geometry beyond independent coordinate axes.</li>
+<li><strong>Bounding Target:</strong> Tracks empirical two-sample
+reference baseline
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">\le 0.08</annotation></semantics></math>).</li>
+</ul>
+<h4 id="c-exact-continuous-log-likelihood-diagnostic-via-invertible-latent-pullback">C.
+Exact Continuous Log-Likelihood Diagnostic via Invertible Latent
+Pullback</h4>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>
+is an invertible affine coupling map, any generated continuous
+observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">X_{\text{gen}} \in \mathbb{R}^{32}</annotation></semantics></math>
+can be pulled back to the latent space via
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z = F_\beta^{-1}(X_{\text{gen}})</annotation></semantics></math>.
+By the change-of-variables theorem, the exact clean continuous
+log-density is tractable:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>Z</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi mathvariant="normal">det</mi><msub><mi>J</mi><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>Z</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>β</mi><munderover><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>16</mn></munderover><msub><mi>s</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>𝐮</mi><mi>l</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\log p_X(X) = \log p_Z(F_\beta^{-1}(X)) + \log \left| \det J_{F_\beta^{-1}}(X) \right| = \log p_Z(F_\beta^{-1}(X)) - \beta \sum_{l=1}^4 \sum_{i=1}^{16} s_l(\mathbf{u}_l)_i</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐮</mi><mi>l</mi></msub><annotation encoding="application/x-tex">\mathbf{u}_l</annotation></semantics></math>
+represents the passive half-vector at coupling layer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>Z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></msubsup><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>g</mi></msub><mo>;</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_Z(Z) = \prod_{g=1}^8 \left( \frac{1}{4} \sum_{k=0}^3 \mathcal{N}(Z_g; \mu_{g,k}, \Sigma_{g,k}) \right)</annotation></semantics></math>
+is the exact 8-group Gaussian mixture prior.</p>
+<ul>
+<li><strong>Role:</strong> Provides an analytical clean continuous
+likelihood diagnostic, directly verifying whether generated continuous
+particles lie on the true nonlinear manifold support.</li>
+<li><strong>Diagnostic Behavior:</strong> Mode collapse or off-manifold
+generation yields sharp negative log-likelihood penalties
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>≫</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mtext mathvariant="normal">ref</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[-\log p_X(X_{\text{gen}})] \gg \mathbb{E}[-\log p_X(X_{\text{ref}})]</annotation></semantics></math>).</li>
+</ul>
+<h4 id="d-categorical-column-total-variation-overlinetexttv_textcat">D.
+Categorical Column Total Variation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mtext mathvariant="normal">TV</mtext><mo accent="true">¯</mo></mover><mtext mathvariant="normal">cat</mtext></msub><annotation encoding="application/x-tex">\overline{\text{TV}}_{\text{cat}}</annotation></semantics></math>)</h4>
+<p>Evaluates the marginal frequency balance across all 8 categorical
+columns:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mtext mathvariant="normal">TV</mtext><mo accent="true">¯</mo></mover><mtext mathvariant="normal">cat</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>p</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>p</mi><mtext mathvariant="normal">ref</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{\text{TV}}_{\text{cat}} = \frac{1}{8} \sum_{g=1}^8 \frac{1}{2} \sum_{k=0}^3 \left| p_{\text{gen}}(C_g = k) - p_{\text{ref}}(C_g = k) \right|</annotation></semantics></math></p>
+<ul>
+<li><strong>Role:</strong> Measures whether individual discrete columns
+remain uniform
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">p(C_g) = [0.25, 0.25, 0.25, 0.25]</annotation></semantics></math>).</li>
+<li><strong>Bounding Target:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.015</mn></mrow><annotation encoding="application/x-tex">\le 0.015</annotation></semantics></math>
+(near-zero across all valid models).</li>
+</ul>
+<hr />
+<h3 id="2-joint-cross-modality-fidelity-metrics">2. Joint Cross-Modality
+Fidelity Metrics</h3>
+<h4 id="a-continuous-correlation-matrix-frobenius-discrepancy-delta-r_textcont">A.
+Continuous Correlation Matrix Frobenius Discrepancy
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>R</mi><mtext mathvariant="normal">cont</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta R_{\text{cont}}</annotation></semantics></math>)</h4>
+<p>Quantifies whether the model captures linear and monotonic continuous
+feature interactions across all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>32</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>496</mn></mrow><annotation encoding="application/x-tex">\binom{32}{2} = 496</annotation></semantics></math>
+continuous pairs:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>R</mi><mtext mathvariant="normal">cont</mtext></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mtext mathvariant="normal">gen</mtext></msub><mo>−</mo><msub><mi>R</mi><mtext mathvariant="normal">ref</mtext></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub><mo>=</mo><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>32</mn></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>32</mn></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mrow><mtext mathvariant="normal">gen</mtext><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mtext mathvariant="normal">ref</mtext><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\Delta R_{\text{cont}} = \|R_{\text{gen}} - R_{\text{ref}}\|_F = \sqrt{\sum_{i=1}^{32} \sum_{j=1}^{32} (R_{\text{gen}, ij} - R_{\text{ref}, ij})^2}</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R \in \mathbb{R}^{32 \times 32}</annotation></semantics></math>
+is the empirical Pearson correlation matrix.</p>
+<ul>
+<li><strong>Role:</strong> Evaluates whether nonlinear coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>
+and cross-group interactions are preserved.</li>
+<li><strong>Diagnostic Behavior:</strong> Under factorized collapse at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>,
+correlations between continuous dimensions belonging to different groups
+drop significantly toward zero.</li>
+</ul>
+<h4 id="b-pairwise-categorical-contingency-total-variation-overlinetexttv_textcat-pair">B.
+Pairwise Categorical Contingency Total Variation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mtext mathvariant="normal">TV</mtext><mo accent="true">¯</mo></mover><mtext mathvariant="normal">cat-pair</mtext></msub><annotation encoding="application/x-tex">\overline{\text{TV}}_{\text{cat-pair}}</annotation></semantics></math>)</h4>
+<p>Measures the joint distribution fidelity across all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>8</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">\binom{8}{2} = 28</annotation></semantics></math>
+pairwise discrete interactions:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mtext mathvariant="normal">TV</mtext><mo accent="true">¯</mo></mover><mtext mathvariant="normal">cat-pair</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>28</mn></mfrac><munder><mo>∑</mo><mrow><mn>1</mn><mo>≤</mo><msub><mi>g</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>g</mi><mn>2</mn></msub><mo>≤</mo><mn>8</mn></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><munderover><mo>∑</mo><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>T</mi><mtext mathvariant="normal">gen</mtext><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><msub><mi>g</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mn>1</mn></msub><mo>,</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mi>T</mi><mtext mathvariant="normal">ref</mtext><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><msub><mi>g</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mn>1</mn></msub><mo>,</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{\text{TV}}_{\text{cat-pair}} = \frac{1}{28} \sum_{1 \le g_1 &lt; g_2 \le 8} \frac{1}{2} \sum_{k_1=0}^3 \sum_{k_2=0}^3 \left| T_{\text{gen}}^{(g_1, g_2)}(k_1, k_2) - T_{\text{ref}}^{(g_1, g_2)}(k_1, k_2) \right|</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><msub><mi>g</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mn>1</mn></msub><mo>,</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><mi>𝕀</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>C</mi><msub><mi>g</mi><mn>1</mn></msub><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><msubsup><mi>C</mi><msub><mi>g</mi><mn>2</mn></msub><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T^{(g_1, g_2)}(k_1, k_2) = \frac{1}{N} \sum_{i=1}^N \mathbb{I}(C_{g_1}^{(i)} = k_1 \text{ and } C_{g_2}^{(i)} = k_2)</annotation></semantics></math>
+is the normalized
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4 \times 4</annotation></semantics></math>
+pairwise contingency table.</p>
+<ul>
+<li><strong>Role:</strong> Guards against intra-categorical independence
+collapse.</li>
+</ul>
+<h4 id="c-category-conditioned-continuous-subgroup-mean-discrepancy-delta_mu">C.
+Category-Conditioned Continuous Subgroup Mean Discrepancy
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mi>μ</mi></msub><annotation encoding="application/x-tex">\Delta_\mu</annotation></semantics></math>)</h4>
+<p>Directly assesses whether continuous features cluster into the
+correct conditional sub-manifolds for each discrete category:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>μ</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>8</mn><mo>×</mo><mn>4</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><msub><mrow><mo stretchy="true" form="prefix">∥</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><msub><mo stretchy="false" form="postfix">]</mo><mtext mathvariant="normal">gen</mtext></msub><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><msub><mo stretchy="false" form="postfix">]</mo><mtext mathvariant="normal">ref</mtext></msub><mo stretchy="true" form="postfix">∥</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Delta_\mu = \frac{1}{8 \times 4} \sum_{g=1}^8 \sum_{k=0}^3 \left\| \mathbb{E}[X_g \mid C_g = k]_{\text{gen}} - \mathbb{E}[X_g \mid C_g = k]_{\text{ref}} \right\|_2</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>g</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">X_g \in \mathbb{R}^4</annotation></semantics></math>
+is the 4D continuous subvector corresponding to group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>.</p>
+<ul>
+<li><strong>Role:</strong> Primary analog to Dataset A&#39;s
+Category-Geometry Agreement in high dimensions. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+decouple,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mi>μ</mi></msub><annotation encoding="application/x-tex">\Delta_\mu</annotation></semantics></math>
+spikes because conditional means revert to unconditional marginal
+means.</li>
+</ul>
+<h4 id="d-mutual-information-preservation-gap-delta-textmi">D. Mutual
+Information Preservation Gap
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mtext mathvariant="normal">MI</mtext></mrow><annotation encoding="application/x-tex">\Delta \text{MI}</annotation></semantics></math>)</h4>
+<p>Measures whether the statistical dependency
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>;</mo><msub><mi>X</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_g; X_g)</annotation></semantics></math>
+between each discrete column and its corresponding continuous block is
+preserved:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mtext mathvariant="normal">MI</mtext><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mrow><mo stretchy="true" form="prefix">|</mo><msub><mover><mi>I</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>;</mo><msub><mi>X</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mover><mi>I</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">ref</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>;</mo><msub><mi>X</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta \text{MI} = \frac{1}{8} \sum_{g=1}^8 \left| \widehat{I}_{\text{gen}}(C_g; X_g) - \widehat{I}_{\text{ref}}(C_g; X_g) \right|</annotation></semantics></math>
+computed using Gaussian block covariance entropy proxies or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-nearest-neighbor
+estimators.</p>
+<h4 id="e-category-geometry-bayes-agreement-rate-and-theoretical-baselines">E.
+Category-Geometry Bayes Agreement Rate and Theoretical Baselines</h4>
+<p>Measures whether generated pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C, X)</annotation></semantics></math>
+preserve the correct cross-modality classification correspondence:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Agreement</mtext><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>8</mn><mi>N</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mi>𝕀</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{Agreement}(C, X) = \frac{1}{8 N} \sum_{i=1}^N \sum_{g=1}^8 \mathbb{I}\left( C_{i, g} = k_g^*(X_i) \right)</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k_g^*(X)</annotation></semantics></math>
+is the exact Bayes-optimal decision rule for group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">)</mo><mi>g</mi></msub><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k_g^*(X) = \arg\max_{k \in \{0, 1, 2, 3\}} p(C_g = k \mid X) = \arg\max_{k \in \{0, 1, 2, 3\}} \mathcal{N}\left((F_\beta^{-1}(X))_g;\, \mu_{g,k},\, \Sigma_{g,k}\right)</annotation></semantics></math></p>
+<h5 id="mathematical-derivation-of-theoretical-baselines-8492-5485-2500">Mathematical
+Derivation of Theoretical Baselines
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>84.92</mn><mi>%</mi><mo>,</mo><mn>54.85</mn><mi>%</mi><mo>,</mo><mn>25.00</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">84.92\%, 54.85\%, 25.00\%</annotation></semantics></math>):</h5>
+<ol type="1">
+<li><strong>Intrinsic Gaussian Overlap Error in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^4</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>84.92</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">A(1.0) \approx 84.92\%</annotation></semantics></math>):</strong><br />
+Conditional on category
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">C_g = k</annotation></semantics></math>,
+continuous coordinates are drawn from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu_{g,k}, \Sigma_{g,k})</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^4</annotation></semantics></math>.
+Because cluster means have separation scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>μ</mi></msub><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">s_\mu = 1.0</annotation></semantics></math>
+and covariances have trace 4 (average variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\approx 1.0</annotation></semantics></math>
+per dimension), the four Gaussian ellipsoids possess overlapping tails.
+Even on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">100\%</annotation></semantics></math>
+genuine ground-truth data, approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15.08</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">15.08\%</annotation></semantics></math>
+of samples naturally fall closer to or have higher density under an
+adjacent cluster center than their true generating center. The expected
+clean Bayes accuracy at full coupling
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho = 1.0</annotation></semantics></math>)
+is therefore:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.00</mn><mo>−</mo><mtext mathvariant="normal">Bayes Error</mtext><mo>=</mo><mn>1.00</mn><mo>−</mo><mn>0.1508</mn><mo>=</mo><mrow><mn mathvariant="bold">84.92</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">A(1.0) = 1.00 - \text{Bayes Error} = 1.00 - 0.1508 = \mathbf{84.92\%}</annotation></semantics></math></li>
+<li><strong>Linear Interpolation Across Dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>:</strong><br />
+Because dependence is governed by the row-level switch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∼</mo><mrow><mi mathvariant="normal">Bernoulli</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B \sim \operatorname{Bernoulli}(\rho)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>
+replaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+with uniform independent categories (chance accuracy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>25.00</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1/4 = 25.00\%</annotation></semantics></math>),
+the expected Bayes agreement scales linearly:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mi>ρ</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(\rho) = \frac{1}{4} + \rho \cdot \left( A(1.0) - \frac{1}{4} \right)</annotation></semantics></math>
+<ul>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho = 1.0</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>1.0</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8492</mn><mo>−</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mn mathvariant="bold">84.92</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 1.0 \times (0.8492 - 0.25) = \mathbf{84.92\%}</annotation></semantics></math>
+(empirical 5k reference:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>84.9175</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">84.9175\%</annotation></semantics></math>)</li>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\rho = 0.5</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8492</mn><mo>−</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mn mathvariant="bold">54.85</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 0.5 \times (0.8492 - 0.25) = \mathbf{54.85\%}</annotation></semantics></math>
+(empirical 5k reference:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>54.845</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">54.845\%</annotation></semantics></math>)</li>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\rho = 0.0</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>+</mo><mn>0.0</mn><mo>=</mo><mrow><mn mathvariant="bold">25.00</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">0.25 + 0.0 = \mathbf{25.00\%}</annotation></semantics></math>
+(empirical 5k reference:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25.240</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">25.240\%</annotation></semantics></math>)</li>
+</ul></li>
+<li><strong>The &quot;Agreement Illusion&quot; Diagnostic
+Principle:</strong><br />
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(\rho)</annotation></semantics></math>
+is a two-sided distribution match target, <strong>not</strong> a score
+to be maximized. If a generator achieves agreement significantly
+<em>higher</em> than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>84.92</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">84.92\%</annotation></semantics></math>
+(e.g. single-step cascade reaching
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96.75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">96.75\%</annotation></semantics></math>),
+it indicates <strong>severe conditional underdispersion / variance
+collapse</strong>: the reverse process artificially concentrates points
+near cluster centroids deep inside the decision region while failing to
+generate the true distribution tails.</li>
+</ol>
+<ul>
+<li><strong>Diagnostic Behavior:</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\rho = 1.0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mtext mathvariant="normal">MI</mtext></mrow><annotation encoding="application/x-tex">\Delta \text{MI}</annotation></semantics></math>
+is maximized under factorized collapse
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>)
+and contracts to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\approx 0</annotation></semantics></math>
+as reverse step count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+reaches convergence.</li>
+</ul>
+<hr />
+<h3 id="3-downstream-machine-learning-utility-tstr">3. Downstream
+Machine Learning Utility (TSTR)</h3>
+<p>To evaluate whether generated synthetic tables can substitute for
+real data in downstream tasks:</p>
+<ul>
+<li><strong>Protocol:</strong> Train a predictive model (LightGBM / MLP)
+to predict discrete column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>g</mi></msub><annotation encoding="application/x-tex">C_g</annotation></semantics></math>
+from continuous features
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>:
+<ol type="1">
+<li><strong>TRTR (Train Real, Test Real):</strong> Train on real
+reference split (50,000 points), test on held-out reference test set.
+Sets the empirical upper bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">Acc</mtext><mtext mathvariant="normal">TRTR</mtext></msub><annotation encoding="application/x-tex">\text{Acc}_{\text{TRTR}}</annotation></semantics></math>.</li>
+<li><strong>TSTR (Train Synthetic, Test Real):</strong> Train on 50,000
+generated synthetic points from the diffusion model, test on the
+identical held-out reference test set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">Acc</mtext><mtext mathvariant="normal">TSTR</mtext></msub><annotation encoding="application/x-tex">\text{Acc}_{\text{TSTR}}</annotation></semantics></math>.</li>
+<li><strong>Utility Retention Gap:</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mtext mathvariant="normal">Utility</mtext><mo>=</mo><msub><mtext mathvariant="normal">Acc</mtext><mtext mathvariant="normal">TRTR</mtext></msub><mo>−</mo><msub><mtext mathvariant="normal">Acc</mtext><mtext mathvariant="normal">TSTR</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta \text{Utility} = \text{Acc}_{\text{TRTR}} - \text{Acc}_{\text{TSTR}}</annotation></semantics></math></li>
+</ol></li>
+<li><strong>Significance:</strong> A generator that matches marginal
+distributions but suffers from joint factorization collapse will
+experience catastrophic drops in TSTR performance
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mtext mathvariant="normal">Utility</mtext><mo>≫</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta \text{Utility} \gg 0</annotation></semantics></math>).</li>
+</ul>
+<hr />
+<h3 id="4-computational-efficiency--budget-scaling">4. Computational
+Efficiency &amp; Budget Scaling</h3>
+<ul>
+<li><strong>Latency per Sample (ms):</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Latency</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Wall-clock inference time (seconds)</mtext><msub><mi>N</mi><mtext mathvariant="normal">samples</mtext></msub></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">\text{Latency} = \frac{\text{Wall-clock inference time (seconds)}}{N_{\text{samples}}} \times 1000</annotation></semantics></math>.</li>
+<li><strong>Training Throughput (samples/sec):</strong> Measured via
+<code>scripts/benchmark_hardware.py</code> across batch sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>128</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>512</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{128, 256, 512\}</annotation></semantics></math>.</li>
+<li><strong>Number of Function Evaluations (NFE):</strong> Reverse step
+budgets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">N \in [1, 2, 4, 8, 16, 32, 64]</annotation></semantics></math>.</li>
+<li><strong>Peak GPU VRAM:</strong> Measured on Colab Tesla T4 and A100
+GPU environments.</li>
+</ul>
+<hr />
+<h2 id="6-implementation-sequence--instructions-for-agents">6.
+Implementation Sequence &amp; Instructions for Agents</h2>
+<p>Any incoming coding agent executing Dataset B must adhere strictly to
+the following step-by-step checklist:</p>
+<h3 id="phase-1-ground-truth-dataset--verification-tests">Phase 1:
+Ground Truth Dataset &amp; Verification Tests</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Create
+<code>configs/dataset_b_config.py</code> defining
+<code>DatasetBConfig</code> with parameters:</label>
+<ul>
+<li><code>num_groups = 8</code>, <code>group_continuous_dim = 4</code>,
+<code>num_categories = 4</code>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>32</mn><mo>,</mo><mi>G</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">d=32, G=8</annotation></semantics></math>).</li>
+<li><code>beta</code> in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0.0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0.0, 0.5, 1.0\}</annotation></semantics></math>,
+<code>rho</code> in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0.0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0.0, 0.5, 1.0\}</annotation></semantics></math>.</li>
+<li>Decoupled seeds: <code>param_seed=42</code>,
+<code>train_seed=1001</code>, <code>val_seed=2002</code>,
+<code>test_seed=3003</code>, <code>ref_seed=4004</code>,
+<code>val_corruption_seed=5005</code>.</li>
+</ul></li>
+<li><label><input type="checkbox"></input>Create
+<code>datasets/dataset_b.py</code> implementing
+<code>DatasetBGenerator</code>:</label>
+<ul>
+<li>Sampling of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{g,k}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\Sigma_{g,k}</annotation></semantics></math>
+saved once to <code>data/dataset_B/parameters.npz</code>.</li>
+<li>Invertible affine coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><annotation encoding="application/x-tex">F_\beta^{-1}</annotation></semantics></math>.</li>
+<li>Bernoulli dependence branch for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>.</li>
+</ul></li>
+<li><label><input type="checkbox"></input>Create
+<code>tests/test_dataset_b.py</code>:</label>
+<ul>
+<li>Assert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Z</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>&lt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\|F_\beta^{-1}(F_\beta(Z)) - Z\|_\infty &lt; 10^{-6}</annotation></semantics></math>.</li>
+<li>Assert covariance matrices are strictly positive definite
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><mo>&gt;</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\lambda_{\min} &gt; 0.1</annotation></semantics></math>).</li>
+<li>Assert two-sample KS test on continuous marginals and Chi-squared
+test on categorical marginals yield
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p &gt; 0.05</annotation></semantics></math>
+across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.0</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\rho \in \{0.0, 1.0\}</annotation></semantics></math>
+(proving marginal invariance).</li>
+<li>Assert analytical log-likelihood pullback
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log p_X(X)</annotation></semantics></math>
+matches numerical mixture calculations.</li>
+</ul></li>
+<li><label><input type="checkbox"></input>Create
+<code>scripts/generate_dataset_b_splits.py</code>:</label>
+<ul>
+<li>Generate and save immutable splits in <code>data/dataset_B/</code>:
+<code>val.npz</code> (20,000 observations), <code>test.npz</code>
+(50,000 observations), <code>ref.npz</code> (50,000 observations).</li>
+</ul></li>
+<li><label><input type="checkbox"></input>Create
+<code>visualization/plot_dataset_b.py</code> to produce Figures 11–13
+(clean distributions, correlation heatmaps, coupling
+transforms).</label></li>
+</ul>
+<h3 id="phase-2-neural-model-architecture--overfit-smoke-test">Phase 2:
+Neural Model Architecture &amp; Overfit Smoke Test</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Create
+<code>models/hybrid_transformer.py</code> implementing the
+16.6M-parameter (6 blocks, width 384)
+<code>HybridTransformer</code>.</label></li>
+<li><label><input type="checkbox"></input>Update
+<code>losses/hybrid_loss.py</code> or create tabular loss tracking
+continuous MSE
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>32</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^{32}</annotation></semantics></math>
+Euclidean squared error) and multi-column cross-entropy (nats) as
+distinct dimensional quantities.</label></li>
+<li><label><input type="checkbox"></input>Create test in
+<code>tests/test_model_and_overfit.py</code> verifying small-batch
+overfit on 16 Dataset B samples in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">\le 300</annotation></semantics></math>
+steps (loss
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">&lt; 0.01</annotation></semantics></math>).</label></li>
+</ul>
+<h3 id="phase-3-hardware-benchmarking--colab-training">Phase 3: Hardware
+Benchmarking &amp; Colab Training</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Profile throughput on Colab GPU via
+<code>scripts/benchmark_hardware.py</code> on Dataset B.</label></li>
+<li><label><input type="checkbox"></input>Create
+<code>scripts/train_dataset_b.py</code> supporting multi-seed runs, EMA,
+and checkpoint persistence.</label></li>
+<li><label><input type="checkbox"></input>Create
+<code>notebooks/colab_runner_dataset_b.ipynb</code> for remote
+execution.</label></li>
+<li><label><input type="checkbox"></input>Train across factorial conditions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>×</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\beta \times \rho</annotation></semantics></math>).</label></li>
+</ul>
+<h3 id="phase-4-comparative-diagnostics--milestone-report">Phase 4:
+Comparative Diagnostics &amp; Milestone Report</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Create
+<code>scripts/evaluate_dataset_b.py</code> measuring coordinate-wise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">coord</mtext></mrow></msub><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{coord}}</annotation></semantics></math>,
+32D sliced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mrow><mn>1</mn><mo>,</mo><mtext mathvariant="normal">sliced</mtext></mrow></msub><annotation encoding="application/x-tex">\mathcal{W}_{1, \text{sliced}}</annotation></semantics></math>,
+analytical pullback log-likelihood, correlation Frobenius error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>R</mi><mtext mathvariant="normal">cont</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta R_{\text{cont}}</annotation></semantics></math>,
+and TSTR classifier accuracy across step budgets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">N \in [1, 64]</annotation></semantics></math>.</label></li>
+<li><label><input type="checkbox"></input>Generate comparative figures
+(Parallel vs Cascade sampling).</label></li>
+<li><label><input type="checkbox"></input>Log experiment entries in
+<code>RESEARCH_LOG.md</code>.</label></li>
+<li><label><input type="checkbox"></input>Author final milestone report:
+<code>docs/DATASET_B_MILESTONE_REPORT.md</code>.</label></li>
+</ul>
+<hr />
+<h2 id="7-non-negotiable-scientific-guardrails-for-dataset-b">7.
+Non-Negotiable Scientific Guardrails for Dataset B</h2>
+<ol type="1">
+<li><strong>Do NOT Claim Exact Noisy Reverse Transitions:</strong> While
+Dataset A permitted exact analytical noisy mixture posteriors, the
+nonlinear coupling transform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X = F_\beta(Z)</annotation></semantics></math>
+renders noisy-time continuous mixture convolutions analytically
+intractable for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta &gt; 0</annotation></semantics></math>.
+<strong>Do not fabricate or claim exact noisy-time analytical oracles
+for Dataset B.</strong></li>
+<li><strong>Preserve Immutability of Dataset A:</strong> Do
+<strong>NOT</strong> alter any file in <code>data/dataset_A/</code>,
+<code>tests/test_dataset_a.py</code>,
+<code>samplers/oracle_samplers.py</code>, or
+<code>docs/DATASET_A_MILESTONE_REPORT.md</code>.</li>
+<li><strong>Decouple Configurations &amp; Scripts:</strong> All Dataset
+B code must live in its own files (<code>dataset_b_config.py</code>,
+<code>dataset_b.py</code>, <code>train_dataset_b.py</code>). Never
+introduce conditional branching inside Dataset A scripts to accommodate
+Dataset B.</li>
+<li><strong>Pre-Flight Test Gate:</strong> Before writing any training
+code for Dataset B, ensure all 18 existing tests pass cleanly
+(<code>pytest tests/ -v</code>).</li>
+</ol>
+</body>
+</html>

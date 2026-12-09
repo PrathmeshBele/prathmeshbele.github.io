@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset D Specification: Alternating Sequential
+Continuous-Discrete Generation</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+  <script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({startOnLoad: true});
+  </script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-d-specification-alternating-sequential-continuous-discrete-generation" id="toc-dataset-d-specification-alternating-sequential-continuous-discrete-generation">Dataset
+D Specification: Alternating Sequential Continuous-Discrete
+Generation</a>
+<ul>
+<li><a href="#1-scientific-bridge-from-relational-graphs-c-to-causal-horizons-d" id="toc-1-scientific-bridge-from-relational-graphs-c-to-causal-horizons-d">1.
+Scientific Bridge: From Relational Graphs (C) to Causal Horizons
+(D)</a></li>
+<li><a href="#2-refinement-original-switching-dynamics-vs-proposed-alternating-sequence" id="toc-2-refinement-original-switching-dynamics-vs-proposed-alternating-sequence">2.
+Refinement: Original Switching Dynamics vs. Proposed Alternating
+Sequence</a>
+<ul>
+<li><a href="#21-the-original-formulation-instantaneous-switching-linear-dynamical-system" id="toc-21-the-original-formulation-instantaneous-switching-linear-dynamical-system">2.1
+The Original Formulation: Instantaneous Switching Linear Dynamical
+System</a></li>
+<li><a href="#22-the-refined-formulation-alternating-continuousdiscrete-blocks-ccc-d-ccc-d" id="toc-22-the-refined-formulation-alternating-continuousdiscrete-blocks-ccc-d-ccc-d">2.2
+The Refined Formulation: Alternating Continuous–Discrete Blocks
+(<code>CCC-D-CCC-D</code>)</a></li>
+<li><a href="#23-comparison-original-vs-refined-dataset-d" id="toc-23-comparison-original-vs-refined-dataset-d">2.3 Comparison:
+Original vs. Refined Dataset D</a></li>
+</ul></li>
+<li><a href="#3-physical-grounding-the-robotic-manipulation-scenario" id="toc-3-physical-grounding-the-robotic-manipulation-scenario">3.
+Physical Grounding: The Robotic Manipulation Scenario</a>
+<ul>
+<li><a href="#stage-1-continuous-approach--grasp-decision" id="toc-stage-1-continuous-approach--grasp-decision">Stage 1: Continuous
+Approach &amp; Grasp Decision</a></li>
+<li><a href="#stage-2-causal-feedback--downstream-motion" id="toc-stage-2-causal-feedback--downstream-motion">Stage 2: Causal
+Feedback &amp; Downstream Motion</a></li>
+<li><a href="#stage-3-multi-stage-extension" id="toc-stage-3-multi-stage-extension">Stage 3: Multi-Stage
+Extension</a></li>
+</ul></li>
+<li><a href="#4-the-two-fundamental-cross-modal-consistency-failures" id="toc-4-the-two-fundamental-cross-modal-consistency-failures">4. The
+Two Fundamental Cross-Modal Consistency Failures</a>
+<ul>
+<li><a href="#error-compounding-across-horizons" id="toc-error-compounding-across-horizons">Error Compounding Across
+Horizons</a></li>
+</ul></li>
+<li><a href="#5-experimental-control-parameters" id="toc-5-experimental-control-parameters">5. Experimental Control
+Parameters</a></li>
+<li><a href="#6-algorithmic-comparison-joint-diffusion-vs-autoregressive-causal-models" id="toc-6-algorithmic-comparison-joint-diffusion-vs-autoregressive-causal-models">6.
+Algorithmic Comparison: Joint Diffusion vs. Autoregressive Causal
+Models</a>
+<ul>
+<li><a href="#the-three-benchmark-paradigms" id="toc-the-three-benchmark-paradigms">The Three Benchmark
+Paradigms:</a></li>
+</ul></li>
+<li><a href="#7-diagnostic-metric-suite-for-dataset-d" id="toc-7-diagnostic-metric-suite-for-dataset-d">7. Diagnostic Metric
+Suite for Dataset D</a></li>
+<li><a href="#8-summary-of-research-program-structure-datasets-a-b-c-d" id="toc-8-summary-of-research-program-structure-datasets-a-b-c-d">8.
+Summary of Research Program Structure (Datasets A, B, C, D)</a></li>
+<li><a href="#9-revised-plan-after-dataset-c-2026-11-20-binding-before-implementation" id="toc-9-revised-plan-after-dataset-c-2026-11-20-binding-before-implementation">9.
+Revised plan after Dataset C (2026-11-20; binding before
+implementation)</a>
+<ul>
+<li><a href="#91-what-c-established-that-matters-for-d" id="toc-91-what-c-established-that-matters-for-d">9.1 What C established
+that matters for D</a></li>
+<li><a href="#92-design-decisions-binding-for-all-d-experiments" id="toc-92-design-decisions-binding-for-all-d-experiments">9.2 Design
+decisions (binding for all D experiments)</a></li>
+<li><a href="#93-oracles-and-gate" id="toc-93-oracles-and-gate">9.3
+Oracles and gate</a></li>
+<li><a href="#94-metric-revisions-supersede-7-where-they-conflict" id="toc-94-metric-revisions-supersede-7-where-they-conflict">9.4 Metric
+revisions (supersede §7 where they conflict)</a></li>
+<li><a href="#95-draft-experiments-predictions-to-be-fixed-in-the-log-before-data" id="toc-95-draft-experiments-predictions-to-be-fixed-in-the-log-before-data">9.5
+Draft experiments (predictions to be fixed in the log before
+data)</a></li>
+<li><a href="#96-statements-in-18-superseded-by-this-section" id="toc-96-statements-in-18-superseded-by-this-section">9.6 Statements
+in §§1–8 superseded by this section</a></li>
+<li><a href="#97-amendments-2026-11-22-second-plan-revision" id="toc-97-amendments-2026-11-22-second-plan-revision">9.7 Amendments
+(2026-11-22, second plan revision)</a></li>
+<li><a href="#98-amendments-2026-11-23-after-the-phase-0-implementation" id="toc-98-amendments-2026-11-23-after-the-phase-0-implementation">9.8
+Amendments (2026-11-23, after the Phase 0 implementation)</a></li>
+</ul></li>
+<li><a href="#10-implemented-generator-law-revised-2026-11-22" id="toc-10-implemented-generator-law-revised-2026-11-22">10. Implemented
+generator law (revised 2026-11-22)</a></li>
+<li><a href="#11-next-steps-execution-plan-2026-11-22" id="toc-11-next-steps-execution-plan-2026-11-22">11. Next steps:
+execution plan (2026-11-22)</a>
+<ul>
+<li><a href="#111-decisions-needed-from-you-before-any-code" id="toc-111-decisions-needed-from-you-before-any-code">11.1 Decisions
+needed from you before any code</a></li>
+<li><a href="#112-steps" id="toc-112-steps">11.2 Steps</a></li>
+<li><a href="#113-what-to-do-first-this-week" id="toc-113-what-to-do-first-this-week">11.3 What to do first (this
+week)</a></li>
+<li><a href="#114-rules-that-apply-at-every-step" id="toc-114-rules-that-apply-at-every-step">11.4 Rules that apply at
+every step</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-d-specification-alternating-sequential-continuous-discrete-generation">Dataset
+D Specification: Alternating Sequential Continuous-Discrete
+Generation</h1>
+<p><strong>Dataset Identifier:</strong> Dataset D (Alternating
+Trajectory &amp; Sequential Decision Benchmark)<br />
+<strong>Status:</strong> <strong>CLOSED 2026-11-23 after the oracle
+phase (no model trained).</strong> Conclusion: <a href="DATASET_D_MILESTONE_REPORT.html"><code>DATASET_D_MILESTONE_REPORT.md</code></a>;
+log <code>WRAPUP-20261123-D</code>. The rest of this document is kept
+unchanged as the record of what was planned. The successor dataset
+(action plans with amounts and anticipatory motion) is drafted in <a href="DATASET_E_SPEC.html"><code>DATASET_E_SPEC.md</code></a>. Original
+status: <strong>PROPOSED SPECIFICATION &amp; RESEARCH
+FORMULATION.</strong> Revised 2026-11-20 after Dataset C: §9 is binding
+and supersedes conflicting statements in §§1–8. Generator implemented
+(§10). Plan completed 2026-11-22 (§9.7). <strong>Next steps:
+§11.</strong><br />
+<strong>Preceding Milestones:</strong></p>
+<ul>
+<li>Dataset A: Parity Gaussian Mixture (<a href="DATASET_A_MILESTONE_REPORT.html"><code>docs/DATASET_A_MILESTONE_REPORT.md</code></a>
+— Completed &amp; Archived)</li>
+<li>Dataset B: Nonlinear Mixed Tables (<a href="DATASET_B_MILESTONE_REPORT.html"><code>docs/DATASET_B_MILESTONE_REPORT.md</code></a>
+— Completed &amp; Audited)</li>
+<li>Dataset C: Graph Topology &amp; Geometry (<a href="DATASET_C_MILESTONE_REPORT.html"><code>docs/DATASET_C_MILESTONE_REPORT.md</code></a>
+— Completed &amp; independently verified; spec <a href="DATASET_C_SPEC.html"><code>docs/DATASET_C_SPEC.md</code></a>)<br />
+<strong>Hardware Environment:</strong> NUS SoC cluster (A100 / H100, see
+<code>docs/NUS_SOC_CLUSTER_GUIDE.md</code>); local CPU/MPS for pilots
+(<code>gnn_course_project</code> conda environment)<br />
+<strong>Date:</strong> November 12, 2026</li>
+</ul>
+<hr />
+<h2 id="1-scientific-bridge-from-relational-graphs-c-to-causal-horizons-d">1.
+Scientific Bridge: From Relational Graphs (C) to Causal Horizons
+(D)</h2>
+<p>Datasets C and D occupy fundamentally distinct, complementary
+positions in the hybrid diffusion research program:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Dataset C (Relational / Spatial)</th>
+<th style="text-align: left;">Dataset D (Sequential / Temporal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Domain</strong></td>
+<td style="text-align: left;">Labeled graphs and Euclidean node
+coordinates</td>
+<td style="text-align: left;">Trajectory rollouts and discrete decision
+events</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Structure</strong></td>
+<td style="text-align: left;">Static, all-at-once relational
+constraints</td>
+<td style="text-align: left;">Multi-horizon alternating blocks:
+<code>CCC-D-CCC-D</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Discrete State</strong></td>
+<td style="text-align: left;">Graph topology
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">C \in \{0, 1\}^{\binom{N}{2}}</annotation></semantics></math>
+(pairwise edges)</td>
+<td style="text-align: left;">Categorical decisions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>h</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D_h \in \{0, \dots, K-1\}</annotation></semantics></math>
+at event stages</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Continuous State</strong></td>
+<td style="text-align: left;">Node spatial positions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo>×</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">X \in \mathbb{R}^{N \times 2}</annotation></semantics></math></td>
+<td style="text-align: left;">Kinematic trajectory segments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>L</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">X_{(h)} \in \mathbb{R}^{L \times d}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Constraint Nature</strong></td>
+<td style="text-align: left;">Bidirectional Euclidean distance
+bounds</td>
+<td style="text-align: left;">Causal, time-directed state-decision
+feedback loops</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Failure
+Tested</strong></td>
+<td style="text-align: left;">Spatial inconsistency, phantom bonds,
+steric clashes</td>
+<td style="text-align: left;">Incorrect decisions (Error A), uncoupled
+downstream motion (Error B), and long-range error accumulation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Comparison</strong></td>
+<td style="text-align: left;">Parallel factorized vs. Sequential
+modality cascade</td>
+<td style="text-align: left;">Joint diffusion vs. Autoregressive causal
+generation vs. Interleaved generation</td>
+</tr>
+</tbody>
+</table>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p><strong>Experimental Separation:</strong><br />
+While Dataset C asks <em>&quot;Can discrete and continuous variables agree
+under non-linear spatial and structural constraints?&quot;</em>, Dataset D
+asks <em>&quot;Can joint generative models preserve causal, directional
+dependencies across mixed sequences without accumulating autoregressive
+error or violating local state-decision consistency?&quot;</em></p>
+</div>
+<hr />
+<h2 id="2-refinement-original-switching-dynamics-vs-proposed-alternating-sequence">2.
+Refinement: Original Switching Dynamics vs. Proposed Alternating
+Sequence</h2>
+<h3 id="21-the-original-formulation-instantaneous-switching-linear-dynamical-system">2.1
+The Original Formulation: Instantaneous Switching Linear Dynamical
+System</h3>
+<p>Originally, Dataset D was formulated as a classical Switching Linear
+Dynamical System (SLDS):
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><msub><mi>D</mi><mi>t</mi></msub></msub><msub><mi>X</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><msub><mi>D</mi><mi>t</mi></msub></msub><mo>+</mo><msub><mi>ϵ</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_{t+1} = A_{D_t} X_t + b_{D_t} + \epsilon_t, \qquad D_{t+1} \sim p(D_{t+1} \mid X_{t+1}, D_t)</annotation></semantics></math>
+where at <em>every single timestep</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t=1, \dots, T</annotation></semantics></math>,
+a discrete movement mode
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>t</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D_t \in \{0, 1, 2\}</annotation></semantics></math>
+governed instantaneous velocity.</p>
+<p>While this allowed two-way coupling, it treated discrete modes as
+continuous background indicators rather than discrete transition events,
+making it difficult to isolate decision consistency from continuous
+trajectory smoothing.</p>
+<h3 id="22-the-refined-formulation-alternating-continuousdiscrete-blocks-ccc-d-ccc-d">2.2
+The Refined Formulation: Alternating Continuous–Discrete Blocks
+(<code>CCC-D-CCC-D</code>)</h3>
+<p>The refined Dataset D introduces an explicit multi-horizon
+alternating structure:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msub><mi>D</mi><mn>1</mn></msub><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msub><mi>D</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><mi>…</mi><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msub><mi>D</mi><mi>H</mi></msub><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">X_{1:L}^{(1)} \;\longrightarrow\; D_1 \;\longrightarrow\; X_{1:L}^{(2)} \;\longrightarrow\; D_2 \;\longrightarrow\; \dots \;\longrightarrow\; D_H \;\longrightarrow\; X_{1:L}^{(H+1)}</annotation></semantics></math>
+where continuous motion unfolds over segments of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+punctuated by discrete decisions or events
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>.</p>
+<pre class="mermaid">flowchart LR
+    subgraph H1[&quot;Horizon 1&quot;]
+        X1[&quot;Approach Trajectory X_1:L^(1)&quot;] --&gt; D1{&quot;Decision D_1\n(e.g., Grasp Outcome)&quot;}
+    end
+    subgraph H2[&quot;Horizon 2&quot;]
+        D1 --&gt; X2[&quot;Subsequent Motion X_1:L^(2)\n(Payload Dynamics)&quot;]
+        X2 --&gt; D2{&quot;Decision D_2\n(e.g., Placement)&quot;}
+    end
+    subgraph H3[&quot;Horizon 3&quot;]
+        D2 --&gt; X3[&quot;Final Rollout X_1:L^(3)&quot;]
+    end</pre>
+<h3 id="23-comparison-original-vs-refined-dataset-d">2.3 Comparison:
+Original vs. Refined Dataset D</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Original Dataset D (SLDS)</th>
+<th style="text-align: left;">Refined Dataset D (Alternating
+Sequence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Primary Focus</strong></td>
+<td style="text-align: left;">Continuous switching motion dynamics</td>
+<td style="text-align: left;">Sequential cross-modal generation &amp;
+causal feedback</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Discrete Variables</strong></td>
+<td style="text-align: left;">Movement modes active at every step</td>
+<td style="text-align: left;">Discrete decisions, events, and mode
+switches</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Continuous Variables</strong></td>
+<td style="text-align: left;">Positions and velocities</td>
+<td style="text-align: left;">Extended trajectory segments
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+timesteps per block)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dependencies</strong></td>
+<td style="text-align: left;">Instantaneous Markov transitions</td>
+<td style="text-align: left;">Explicit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext mathvariant="normal">segment</mtext></msub><mo>→</mo><mi>D</mi><mo>→</mo><msub><mi>X</mi><mtext mathvariant="normal">next</mtext></msub></mrow><annotation encoding="application/x-tex">X_{\text{segment}} \to D \to X_{\text{next}}</annotation></semantics></math>
+causal feedback</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sequence Topology</strong></td>
+<td style="text-align: left;">Dense
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>D</mi><mi>t</mi></msub><msubsup><mo stretchy="false" form="postfix">)</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></msubsup></mrow><annotation encoding="application/x-tex">(X_t, D_t)_{t=1}^T</annotation></semantics></math>
+pair sequence</td>
+<td style="text-align: left;">Alternating block structure
+<code>CCC-D-CCC-D</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diagnostic Target</strong></td>
+<td style="text-align: left;">Mode transition timing &amp; dwell
+times</td>
+<td style="text-align: left;">Decision validity (Error A) vs. Downstream
+fidelity (Error B)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Algorithmic Question</strong></td>
+<td style="text-align: left;">Trajectory diffusion vs. SLDS filters</td>
+<td style="text-align: left;">Joint trajectory diffusion vs.
+Autoregressive rollouts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-physical-grounding-the-robotic-manipulation-scenario">3.
+Physical Grounding: The Robotic Manipulation Scenario</h2>
+<p>To provide unambiguous physical intuition, Dataset D is grounded in a
+canonical 2D robotic manipulation task across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+sequential stages:</p>
+<h3 id="stage-1-continuous-approach--grasp-decision">Stage 1: Continuous
+Approach &amp; Grasp Decision</h3>
+<ol type="1">
+<li><strong>Approach Motion:</strong> The robot arm starts at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+and executes a continuous approach trajectory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>L</mi><mo>×</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">X_{1:L}^{(1)} \in \mathbb{R}^{L \times 2}</annotation></semantics></math>
+toward a target object located at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext mathvariant="normal">obj</mtext></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">X_{\text{obj}} \in \mathbb{R}^2</annotation></semantics></math>.</li>
+<li><strong>Discrete Grasp Decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D_1 \in \{0, 1\}</annotation></semantics></math>:</strong><br />
+At the end of the approach trajectory, a grasp attempt occurs. The grasp
+outcome is physically conditioned on the terminal position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>X</mi><mi>L</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">X_L^{(1)}</annotation></semantics></math>
+and velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>V</mi><mi>L</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">V_L^{(1)}</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>∣</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>r</mi><mtext mathvariant="normal">grasp</mtext></msub><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>X</mi><mi>L</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>−</mo><msub><mi>X</mi><mtext mathvariant="normal">obj</mtext></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><msub><mi>τ</mi><mtext mathvariant="normal">dec</mtext></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(D_1 = 1 \mid X_{1:L}^{(1)}) = \sigma\left( \frac{r_{\text{grasp}} - \|X_L^{(1)} - X_{\text{obj}}\|_2}{\tau_{\text{dec}}} \right)</annotation></semantics></math>
+<ul>
+<li>If the gripper arrives within grasp tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mtext mathvariant="normal">grasp</mtext></msub><annotation encoding="application/x-tex">r_{\text{grasp}}</annotation></semantics></math>
+with low impact velocity, the grasp <strong>succeeds</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D_1 = 1</annotation></semantics></math>).</li>
+<li>If the gripper is too distant or overshoots, the grasp
+<strong>fails</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_1 = 0</annotation></semantics></math>).</li>
+</ul></li>
+</ol>
+<h3 id="stage-2-causal-feedback--downstream-motion">Stage 2: Causal
+Feedback &amp; Downstream Motion</h3>
+<ol start="3" type="1">
+<li><strong>Subsequent Trajectory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>∣</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_{1:L}^{(2)} \sim p(X_{1:L}^{(2)} \mid X_{1:L}^{(1)}, D_1)</annotation></semantics></math>:</strong><br />
+The discrete decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>1</mn></msub><annotation encoding="application/x-tex">D_1</annotation></semantics></math>
+fundamentally changes the physical equations of motion:
+<ul>
+<li><strong>Successful Grasp
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D_1 = 1</annotation></semantics></math>):</strong>
+The object mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mtext mathvariant="normal">obj</mtext></msub><annotation encoding="application/x-tex">m_{\text{obj}}</annotation></semantics></math>
+is coupled to the gripper. Trajectory dynamics exhibit increased
+inertia, reduced maximum acceleration, and transport the payload toward
+a deposit target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mtext mathvariant="normal">target</mtext></msub><annotation encoding="application/x-tex">X_{\text{target}}</annotation></semantics></math>.</li>
+<li><strong>Failed Grasp
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_1 = 0</annotation></semantics></math>):</strong>
+The gripper remains unencumbered
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mtext mathvariant="normal">obj</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_{\text{obj}} = 0</annotation></semantics></math>).
+Trajectory dynamics exhibit rapid unladen recoil, overshoot, or an
+evasive retreat motion.</li>
+</ul></li>
+</ol>
+<h3 id="stage-3-multi-stage-extension">Stage 3: Multi-Stage
+Extension</h3>
+<p>This alternating process recurs across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H \in \{2, 4, 8\}</annotation></semantics></math>
+horizons, modeling complex multi-phase tasks (e.g. approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+grasp
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+transport
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+place
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+release).</p>
+<hr />
+<h2 id="4-the-two-fundamental-cross-modal-consistency-failures">4. The
+Two Fundamental Cross-Modal Consistency Failures</h2>
+<p>The alternating structure isolates two distinct failure modes that
+standard marginal evaluation metrics completely overlook:</p>
+<pre><code>                  ┌─────────────────────────────────────────────────────────┐
+                  │ Approach Trajectory X_1:L                               │
+                  │ (Robot stops 1.5m away from object: grasp impossible)   │
+                  └───────────────────────────┬─────────────────────────────┘
+                                              │
+                     ┌────────────────────────┴────────────────────────┐
+                     ▼                                                 ▼
+        [Error A: Decision Failure]                       [Consistent Generation]
+        Model outputs D_1 = 1 (Grasp Success)             Model outputs D_1 = 0 (Grasp Failure)
+        (Violates X -&gt; D causal constraint)               (Respects X -&gt; D constraint)
+                     │                                                 │
+                     ▼                                                 ▼
+        ┌───────────────────────────────┐                 ┌───────────────────────────────┐
+        │ Downstream Motion X_L+1:2L    │                 │ Downstream Motion X_L+1:2L    │
+        │ Does it behave as grasped?    │                 │ Does it behave as unladen?    │
+        └──────────────┬────────────────┘                 └──────────────┬────────────────┘
+                       │                                                 │
+            ┌──────────┴──────────┐                           ┌──────────┴──────────┐
+            ▼                     ▼                           ▼                     ▼
+      [Consistent]       [Error B: Motion]              [Consistent]       [Error B: Motion]
+      Slow loaded        Fast unladen recoil            Fast retreat       Slow loaded motion
+      transport          (Ignores D_1 = 1)                                 (Hallucinates mass)</code></pre>
+<ol type="1">
+<li><strong>Error A — Incorrect Decision
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">X \to D</annotation></semantics></math>
+Consistency Failure):</strong><br />
+The continuous approach trajectory fails to reach the target
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><msub><mi>r</mi><mtext mathvariant="normal">grasp</mtext></msub></mrow><annotation encoding="application/x-tex">d &gt; r_{\text{grasp}}</annotation></semantics></math>),
+but the model generates a successful grasp decision
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D_1 = 1</annotation></semantics></math>).
+The discrete variable is inconsistent with its preceding continuous
+trajectory.</li>
+<li><strong>Error B — Incorrect Subsequent Motion
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">D \to X</annotation></semantics></math>
+Consistency Failure):</strong><br />
+The model generates a successful grasp decision
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D_1 = 1</annotation></semantics></math>),
+but the subsequent trajectory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>L</mi><mo>+</mo><mn>1</mn><mo>:</mo><mn>2</mn><mi>L</mi></mrow></msub><annotation encoding="application/x-tex">X_{L+1:2L}</annotation></semantics></math>
+accelerates and moves as if the object was never acquired, completely
+ignoring the dynamical feedback implied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>1</mn></msub><annotation encoding="application/x-tex">D_1</annotation></semantics></math>.</li>
+</ol>
+<h3 id="error-compounding-across-horizons">Error Compounding Across
+Horizons</h3>
+<p>In a multi-horizon sequence
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">H \ge 3</annotation></semantics></math>),
+an early Error A corrupts the initial conditions for subsequent
+decisions, triggering compounding cascade divergence. Tracking error
+accumulation across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">h=1, \dots, H</annotation></semantics></math>
+exposes the fundamental trade-off between joint global diffusion and
+autoregressive stepping.</p>
+<hr />
+<h2 id="5-experimental-control-parameters">5. Experimental Control
+Parameters</h2>
+<p>To systematically diagnose generative models, Dataset D specifies six
+orthogonal control knobs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Mathematical Symbol</th>
+<th style="text-align: left;">What We Change</th>
+<th style="text-align: left;">Scientific Diagnostic Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Dependency Strength</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">dep</mtext></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>τ</mi><mtext mathvariant="normal">dec</mtext></msub></mrow><annotation encoding="application/x-tex">\kappa_{\text{dep}} = 1/\tau_{\text{dec}}</annotation></semantics></math></td>
+<td style="text-align: left;">Sharpness of the decision sigmoid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>κ</mi><mtext mathvariant="normal">dep</mtext></msub><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(\kappa_{\text{dep}} \cdot (r - d))</annotation></semantics></math></td>
+<td style="text-align: left;">Evaluates cross-modal conditioning
+precision
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">X \to D</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Feedback Strength</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\kappa_{\text{feed}} = |A(1) - A(0)|</annotation></semantics></math></td>
+<td style="text-align: left;">Difference in dynamical matrices between
+discrete modes</td>
+<td style="text-align: left;">Diagnoses whether downstream continuous
+motion respects decisions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">D \to X</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sequence Horizon</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H \in \{2, 4, 8\}</annotation></semantics></math>,
+total steps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>H</mi><mo>×</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">T = H \times L</annotation></semantics></math></td>
+<td style="text-align: left;">Number of alternating continuous-discrete
+blocks</td>
+<td style="text-align: left;">Quantifies multi-horizon error compounding
+and long-range drift</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Ambiguity</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mi>ℋ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>∣</mo><msub><mi>X</mi><mtext mathvariant="normal">crit</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta = \mathcal{H}(p(D \mid X_{\text{crit}}))</annotation></semantics></math></td>
+<td style="text-align: left;">Entropy of the decision distribution at
+the boundary zone</td>
+<td style="text-align: left;">Tests whether models capture multimodal
+branching or collapse to mode averages</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Discrete Mode
+Cardinality</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">K \in \{2, 4, 8\}</annotation></semantics></math></td>
+<td style="text-align: left;">Number of discrete choices per event
+stage</td>
+<td style="text-align: left;">Stress-tests categorical unmasking
+complexity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Temporal Dependency
+Range</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo>,</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R \in \{1, L, 2L\}</annotation></semantics></math></td>
+<td style="text-align: left;">Memory depth (Markovian vs. Path-Integral
+dependence)</td>
+<td style="text-align: left;">Tests whether models require long-range
+attention across distant blocks</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-algorithmic-comparison-joint-diffusion-vs-autoregressive-causal-models">6.
+Algorithmic Comparison: Joint Diffusion vs. Autoregressive Causal
+Models</h2>
+<p>Dataset D directly addresses an open question in generative
+modeling:<br />
+<em>Can a joint diffusion model preserve causal dependencies across a
+long mixed sequence without explicit autoregressive
+factorization?</em></p>
+<pre class="mermaid">flowchart TD
+    subgraph JointDiff[&quot;Paradigm 1: Joint Full-Sequence Diffusion&quot;]
+        JD_Noise[&quot;Noise entire sequence simultaneously: (X_1:T, D_1:H)&quot;] --&gt; JD_Rev[&quot;Reverse diffusion contracts all variables concurrently&quot;]
+        JD_Rev --&gt; JD_Pros[&quot;(+) Coordinates global sequence trajectory\n(+) Zero exposure bias / non-accumulating drift&quot;]
+        JD_Rev --&gt; JD_Cons[&quot;(-) Potential acausal leakage (future guides past)\n(-) Weak local conditional consistency (Errors A &amp; B)&quot;]
+    end
+
+    subgraph AutoReg[&quot;Paradigm 2: Block-Autoregressive Diffusion&quot;]
+        AR_Step1[&quot;Denoise X_1:L^(1)&quot;] --&gt; AR_Dec[&quot;Predict D_1 | X_1:L^(1)&quot;]
+        AR_Dec --&gt; AR_Step2[&quot;Denoise X_1:L^(2) | X_1:L^(1), D_1&quot;]
+        AR_Step2 --&gt; AR_Pros[&quot;(+) Strict causal directionality enforced\n(+) Strong local step consistency&quot;]
+        AR_Step2 --&gt; AR_Cons[&quot;(-) Compounding error accumulation over horizons H\n(-) Slow sequential inference (H * NFE)&quot;]
+    end</pre>
+<h3 id="the-three-benchmark-paradigms">The Three Benchmark
+Paradigms:</h3>
+<ol type="1">
+<li><strong>Joint Full-Trajectory Diffusion:</strong> Evaluates the
+entire sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>,</mo><msub><mi>D</mi><mrow><mn>1</mn><mo>:</mo><mi>H</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X_{1:T}, D_{1:H})</annotation></semantics></math>
+simultaneously under joint discrete-continuous reverse diffusion.</li>
+<li><strong>Block-Autoregressive Diffusion:</strong> Factorizes
+generation causally:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>,</mo><msub><mi>D</mi><mrow><mn>1</mn><mo>:</mo><mi>H</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>∣</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mo>&lt;</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>,</mo><msub><mi>D</mi><mrow><mo>&lt;</mo><mi>h</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>∣</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mo>≤</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>,</mo><msub><mi>D</mi><mrow><mo>&lt;</mo><mi>h</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X_{1:T}, D_{1:H}) = \prod_{h=1}^H p(X^{(h)} \mid X^{(&lt;h)}, D_{&lt;h}) \cdot p(D_h \mid X^{(\le h)}, D_{&lt;h})</annotation></semantics></math></li>
+<li><strong>Causal Masked / Interleaved Diffusion:</strong> Uses a
+causal attention mask during joint diffusion, or sequentially unmasks
+blocks from past to future while allowing bidirectional continuous
+refinement.</li>
+</ol>
+<hr />
+<h2 id="7-diagnostic-metric-suite-for-dataset-d">7. Diagnostic Metric
+Suite for Dataset D</h2>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p>§9.4 revises this suite. DCS as an argmax agreement is replaced by
+calibration against the known p(D | past); CAR is exploratory only;
+branch averaging, conditional dispersion and finite-sample floors are
+added.</p>
+</div>
+<ol type="1">
+<li><strong>Decision Consistency Score (DCS — Evaluates Error
+A):</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">DCS</mtext><mo>=</mo><mfrac><mn>1</mn><mi>H</mi></mfrac><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mn>𝟏</mn><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mo>=</mo><mi mathvariant="normal">arg</mi><munder><mi mathvariant="normal">max</mi><mi>d</mi></munder><msub><mi>p</mi><mtext mathvariant="normal">true</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>∣</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mo>≤</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\text{DCS} = \frac{1}{H} \sum_{h=1}^H \mathbf{1}\left[ D_h == \arg\max_d p_{\text{true}}(d \mid X^{(\le h)}) \right]</annotation></semantics></math></li>
+<li><strong>Downstream Dynamical Fidelity (DDF — Evaluates Error
+B):</strong><br />
+Wasserstein distance between generated subsequent velocity distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>V</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>∣</mo><msub><mi>D</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_{\text{gen}}(V^{(h+1)} \mid D_h)</annotation></semantics></math>
+and ground truth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mtext mathvariant="normal">true</mtext></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>V</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>∣</mo><msub><mi>D</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_{\text{true}}(V^{(h+1)} \mid D_h)</annotation></semantics></math>.</li>
+<li><strong>Horizon Error Drift
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\Delta_H</annotation></semantics></math>):</strong><br />
+Divergence of trajectory distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X^{(h)})</annotation></semantics></math>
+from ground truth as a function of horizon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>H</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">h \in \{1, \dots, H\}</annotation></semantics></math>.</li>
+<li><strong>Causal Alignment Ratio (CAR):</strong><br />
+Mutual information ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">past</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>;</mo><msub><mi>D</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">future</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>;</mo><msub><mi>D</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><annotation encoding="application/x-tex">\frac{I(X^{(\text{past})}; D_h)}{I(X^{(\text{future})}; D_h)}</annotation></semantics></math>
+testing whether decisions are properly determined by past states rather
+than retrocausally guided by future states.</li>
+<li><strong>Continuous Trajectory Fréchet Distance (FD):</strong><br />
+Evaluates realism of continuous trajectory curves.</li>
+<li><strong>Discrete Mode Sequence Total Variation:</strong><br />
+TV distance between generated discrete sequence distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>D</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(D_1, \dots, D_H)</annotation></semantics></math>
+and reference Markov law.</li>
+</ol>
+<hr />
+<h2 id="8-summary-of-research-program-structure-datasets-a-b-c-d">8.
+Summary of Research Program Structure (Datasets A, B, C, D)</h2>
+<p>With this refinement, the four datasets form a clean, non-redundant
+experimental funnel across the PhD thesis:</p>
+<pre class="mermaid">flowchart TD
+    A[&quot;Dataset A: Parity Mixture\n(Low-D Mixed State)\nCore Question: Can factorized sampling lose dependence even with correct marginals?&quot;]
+    B[&quot;Dataset B: Nonlinear Mixed Tables\n(High-D Tabular Features)\nCore Question: How do nonlinear geometry and sampling order affect joint fidelity?&quot;]
+    C[&quot;Dataset C: Graph Topology &amp; Geometry\n(Relational / Spatial Constraints)\nCore Question: Can models satisfy hard physical constraints while preserving structural &amp; geometric diversity?&quot;]
+    D[&quot;Dataset D: Alternating Sequences\n(Causal / Multi-Horizon Rollouts)\nCore Question: Can joint diffusion preserve causal dependencies over long horizons without autoregressive error accumulation?&quot;]
+
+    A --&gt; B --&gt; C --&gt; D</pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dataset</th>
+<th style="text-align: left;">Modality Pair</th>
+<th style="text-align: left;">Geometric / Relational Challenge</th>
+<th style="text-align: left;">Primary Experimental Variable</th>
+<th style="text-align: left;">Key Failure Diagnosed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;">2D Continuous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+1 Binary Bit</td>
+<td style="text-align: left;">4-Quadrant parity cluster mixture</td>
+<td style="text-align: left;">Dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\rho \in [0, 1]</annotation></semantics></math></td>
+<td style="text-align: left;">Single-step reverse factorization
+collapse</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;">32 Tabular Cont
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+8 Discrete Blocks</td>
+<td style="text-align: left;">Nonlinear copula-Gaussian geometry</td>
+<td style="text-align: left;">Nonlinearity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>,
+Dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>,
+Sampling Strategy</td>
+<td style="text-align: left;">Conditional variance shrinkage &amp;
+agreement overshoot</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">10 Binary Edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+10 Node Coords</td>
+<td style="text-align: left;">Static graph topology &amp; 2D Euclidean
+distances</td>
+<td style="text-align: left;">Sampler order, loss weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mtext mathvariant="normal">edge</mtext></msub><annotation encoding="application/x-tex">\lambda_{\text{edge}}</annotation></semantics></math>,
+time mixture,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></td>
+<td style="text-align: left;">Posterior-mean chord collapse at few steps
+(W4); learned near-miss clearance clashes; topology errors from
+conditioning on generated geometry as if exact</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D</strong></td>
+<td style="text-align: left;">Continuous Trajectories
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+Event Decisions</td>
+<td style="text-align: left;">Alternating sequential blocks
+<code>CCC-D-CCC-D</code></td>
+<td style="text-align: left;">Horizon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+Feedback
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><annotation encoding="application/x-tex">\kappa_{\text{feed}}</annotation></semantics></math>,
+Ambiguity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></td>
+<td style="text-align: left;">Incompatible decisions (Error A),
+uncoupled motion (Error B), horizon drift</td>
+</tr>
+</tbody>
+</table>
+<p>This cleanly separates spatial/structural constraints (Dataset C)
+from temporal/causal coordination (Dataset D), providing a complete,
+publishable benchmark suite.</p>
+<hr />
+<h2 id="9-revised-plan-after-dataset-c-2026-11-20-binding-before-implementation">9.
+Revised plan after Dataset C (2026-11-20; binding before
+implementation)</h2>
+<p>This section turns the Dataset C results (<a href="DATASET_C_MILESTONE_REPORT.html">report</a>, independent review)
+into rules for D. It supersedes conflicting statements in §§1–8. The
+weak links W1–W8 and candidate problems P1–P4 are defined in the <a href="DATASET_B_MILESTONE_REPORT.html">Dataset B report</a> §13; P5 and
+P6 come from the C report §11.2. The experiment list in §9.5 is a draft:
+its predictions and verdict rules are to be finalised in
+<code>RESEARCH_LOG.md</code> before any D <em>model</em> data are
+generated. (Amended 2026-11-22: the original wording said before any D
+data; generator data and audits were produced first, which is allowed
+because no prediction concerns the generator itself. Recorded in the
+log.)</p>
+<h3 id="91-what-c-established-that-matters-for-d">9.1 What C established
+that matters for D</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">C result</th>
+<th style="text-align: left;">What it means for D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>W4 carries over to multimodal
+posteriors.</strong> With an exact mean denoiser, few-step sampling
+collapses multimodal geometry; recovery is slow (validity 7–64% at N =
+4, ≈ 100% by 16). A posterior-<em>sampling</em> oracle removes the
+failure.</td>
+<td style="text-align: left;">D&#39;s decision boundaries create two-branch
+posteriors (loaded vs unladen motion). Expect the mean kernel to average
+the branches. Measure that directly (§9.4), not only through
+dispersion.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>At N = 1 the collapse is forced by
+symmetry,</strong> so it carries no information.</td>
+<td style="text-align: left;">Read W4 from the recovery over N = 4–16
+and the sampling-oracle contrast, not from N = 1–2.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>No W5-sized extra learned
+under-dispersion</strong> with raw weights and EMA warm-up (18/20 cells
+within ±0.1 of the mean oracle); a 1–7% shortfall remains in finer
+measures.</td>
+<td style="text-align: left;">Keep raw weights primary. Use a dispersion
+ratio with a finer band than ±0.1 as a secondary reading, judged with
+seed SEs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>The learned model&#39;s own error is
+small geometric inaccuracy near hard constraints</strong> (near-miss
+clearance clashes, about 0.01 inside the limit; bonds less precise than
+the data&#39;s 0.005 fingerprint). Standard W1 metrics, with floors near
+0.01, did not see it.</td>
+<td style="text-align: left;">Before training, measure how finely the
+discrete state is encoded in the continuous one in D&#39;s generator, and
+include a metric at that scale (§9.2 DD3).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Conditioning on a generated value
+as if it were exact causes most of the X-first cascade&#39;s topology
+error.</strong> Telling the network the geometry&#39;s actual noise level
+(t_X ≈ 0.02 instead of 0) cut struct TV from 0.21 to 0.06 and read
+jittered geometry at the true-graph level.</td>
+<td style="text-align: left;">Block-autoregressive D samplers condition
+every block on <em>generated</em> past blocks. The noise level reported
+for the past is a first-class design choice, tested in E3-D (§9.5).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Training support matters (W2), and
+costs a little (W3):</strong> off-support cascades break; supporting all
+conditionals costs near-diagonal samplers about one point of validity
+and topology error (3 seeds). Regime density also matters (X-first&#39;s
+stage had 3% of draws).</td>
+<td style="text-align: left;">Declare every sampler&#39;s (per-block)
+noise-time queries before training and give each regime enough mass.
+Measure the support cost with seeds.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sampler rankings depend on
+cost.</strong> Per step, two-evaluation samplers looked better; at
+matched NFE parallel was best up to 32 NFE and C-first best at 128.</td>
+<td style="text-align: left;">Block-AR costs about H × the NFE of joint
+diffusion. Compare at matched NFE and wall-clock, across budgets.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>The loss weight (W6) did not trade
+sharpness for dispersion;</strong> it moved fine geometric precision.
+The verdict was inconclusive partly because &quot;does not respond&quot; was never
+defined.</td>
+<td style="text-align: left;">Define every verdict threshold numerically
+before data, including &quot;no response&quot; (§9.2 DD9).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Process failures found by
+verification:</strong> a verdict judged against the wrong floors (ρ =
+0.5 floors for ρ = 1 runs); a trigger whose statistical form was fixed
+after seeing data; key numbers computed ad hoc without committed code;
+diagnostic samples not kept locally.</td>
+<td style="text-align: left;">DD9–DD12 below.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-design-decisions-binding-for-all-d-experiments">9.2 Design
+decisions (binding for all D experiments)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">Reason (C lesson)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DD1</td>
+<td style="text-align: left;"><strong>Oracles before training.</strong>
+A posterior-sampling oracle is the gate (G0-D); a posterior-mean oracle
+is the W4 baseline. Prefer a generator for which the posterior is
+tractable (see §9.3); otherwise an empirical-bank oracle with ESS
+reported for every noise level.</td>
+<td style="text-align: left;">C&#39;s oracles separated sampler cost from
+learned error and validated the code.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD2</td>
+<td style="text-align: left;"><strong>Explicit, closed-form
+generator.</strong> Sample trajectories and decisions directly from
+declared laws; no iterative optimisation or rejection loops whose
+stopping rule shapes the data. Record the exact p(D_h | past) for every
+row.</td>
+<td style="text-align: left;">C&#39;s fixed 120-step relaxation left an
+undeclared 0.005 bond fingerprint that carried the topology.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD3</td>
+<td style="text-align: left;"><strong>Encoding-precision audit before
+training.</strong> For each decision, measure how well D_h can be
+recovered from the continuous data (Bayes accuracy from the generator)
+and at what noise scale that recovery degrades. Add a metric at that
+scale.</td>
+<td style="text-align: left;">In C the topology was written into detail
+far below the metrics&#39; floors; nobody measured it until the end.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD4</td>
+<td style="text-align: left;"><strong>Raw and EMA weights both scored,
+raw primary;</strong> EMA decay 0.999 with warm-up.</td>
+<td style="text-align: left;">B&#39;s apparent W5 was an EMA artefact; C
+confirmed it does not appear with raw weights and warm-up.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD5</td>
+<td style="text-align: left;"><strong>Declared training support per
+sampler,</strong> including per-block noise times for
+block-autoregressive and causal samplers (clean or partly noised past,
+noisy current block, masked or noised future). Each regime gets explicit
+mass, recorded with the training run.</td>
+<td style="text-align: left;">W2 confirmed in C; regime density affected
+the X-first cascade.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD6</td>
+<td style="text-align: left;"><strong>Matched-NFE and wall-clock
+comparisons</strong> across a budget sweep, alongside matched step
+counts.</td>
+<td style="text-align: left;">C&#39;s sampler ranking reversed under cost
+accounting and changed with budget.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD7</td>
+<td style="text-align: left;"><strong>Three training seeds and three
+evaluation seeds</strong> for every headline result, including the
+oracles. Single-seed runs are labelled exploratory.</td>
+<td style="text-align: left;">C&#39;s single-seed readings were revised by
+replication (E2 CDR, E3 cost, ρ &lt; 1 gate).</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD8</td>
+<td style="text-align: left;"><strong>Finite-sample floors for every
+task and metric at the matched n,</strong> from ≥ 200 independent draws
+of the data law, computed per setting (per H, K, κ). Differences between
+multi-seed means are judged with seed SEs, not floors.</td>
+<td style="text-align: left;">C used the ρ = 0.5 floors for ρ = 1 runs
+once, and floors overstate the noise in differences of means.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD9</td>
+<td style="text-align: left;"><strong>Pre-registration with
+numbers.</strong> Every prediction states its metric, cells, threshold
+and the meaning of &quot;no effect&quot;, and is written in the log before the
+data exist. Rare-event triggers fix their statistical test (and its
+power) before data; multiple cells get a stated correction or are
+labelled exploratory.</td>
+<td style="text-align: left;">C&#39;s W6 rule left &quot;does not respond&quot;
+undefined; its E5 test form was fixed after one seed.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD10</td>
+<td style="text-align: left;"><strong>Tuning never touches the reported
+reference.</strong> Any tuned setting (for example the conditioning
+noise level in E3-D) is chosen on a disjoint holdout split, then
+reported once on the reference.</td>
+<td style="text-align: left;">Implemented in C as
+<code>--ref_split holdout</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD11</td>
+<td style="text-align: left;"><strong>Committed code for every reported
+number;</strong> keep the generated samples that diagnostics need, and
+pull them.</td>
+<td style="text-align: left;">C&#39;s precision and top6 numbers were first
+computed ad hoc, and its Task-1 samples stayed on the cluster.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DD12</td>
+<td style="text-align: left;"><strong>Independent verification before
+the report is final:</strong> a read-only review of the report against
+code and result files, using
+<code>docs/DATASET_C_VERIFICATION_PROMPT.md</code> adapted to D.</td>
+<td style="text-align: left;">C&#39;s review found a verdict-changing floor
+error and several overstated claims.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-oracles-and-gate">9.3 Oracles and gate</h3>
+<ul>
+<li><strong>Preferred: a tractable target.</strong> If segment dynamics
+are linear-Gaussian given the decisions, p(X | do(D)) is Gaussian (with
+decisions set, not observed). If each decision depends on the past
+through a probit of a <em>linear</em> statistic of the past segment, the
+joint posterior over clean data given a noisy state is a finite mixture
+(over decision sequences) of Gaussians truncated by probit terms. That
+makes the posterior mean and posterior sampling computable exactly, or
+to numerical precision, for small H and K (for example H = 2, K = 2
+needs bivariate normal probabilities). The Euclidean-distance sigmoid in
+§3 is not linear; replacing it with a signed-distance probit along the
+approach direction keeps the physical story and the tractability.
+<strong>Decided 2026-11-20 and implemented (§10).</strong> Only the
+<em>interventional</em> law X | do(d) is Gaussian; the observed
+conditional X | d is tilted by the probit factors, which the exact
+oracle includes.</li>
+<li><strong>Fallback: an empirical-bank oracle,</strong> exact for the
+bank&#39;s law, as in C. Its limitation is worse in D: the continuous state
+has L × 2 × (H + 1) dimensions, far more than C&#39;s 10, so the bank
+posterior collapses onto single items at much higher noise. Report ESS
+on a (noise level × block) grid, and treat oracle results below the
+noise level where ESS ≈ 1 as bank lookups.</li>
+<li><strong>Gate G0-D (before training).</strong> The sampling oracle
+through the unchanged sampler code reproduces the reference within
+floors for every sampler and N, on decision frequencies, decision
+calibration, downstream dispersion and the encoding-scale metric (DD3).
+Pass rule as in C: no value above 1.5 × q95 and at most 10% of tests
+above q95, on three evaluation seeds.</li>
+</ul>
+<h3 id="94-metric-revisions-supersede-7-where-they-conflict">9.4 Metric
+revisions (supersede §7 where they conflict)</h3>
+<p>All metrics are two-sided against the reference, with floors
+(DD8).</p>
+<ul>
+<li><strong>Decision calibration replaces argmax DCS.</strong> The
+generator gives p(D_h | past) for every row. Report the log score and a
+reliability table of generated decision frequencies against the true
+probability, by probability bin; report frequency TV within the
+ambiguous band separately. Forcing the most likely decision is an error
+near the boundary (B&#39;s agreement illusion).</li>
+<li><strong>Branch averaging (the D analogue of chord
+collapse).</strong> For each decision event, the fraction of downstream
+segments whose kinematic summary (for example peak acceleration or
+displacement) lies between the two branch-conditional distributions,
+outside both of their central 99% ranges. Primary readout for W4 in D,
+with a dispersion ratio as secondary (C: CDR alone can miss
+collapse).</li>
+<li><strong>Conditional dispersion ratio.</strong> tr Cov of downstream
+segment features given (past summary, D_h), generated over reference.
+This is the D analogue of B&#39;s VR and C&#39;s CDR, judged with seed SEs and
+against the mean oracle.</li>
+<li><strong>Encoding-scale metric (DD3).</strong> The fine-scale
+statistic through which the data encode D, at the scale the audit
+identifies.</li>
+<li><strong>Error A and Error B</strong> as in §4, measured as
+calibration (A) and as decision-conditional downstream W1 and dispersion
+(B), each against both oracles.</li>
+<li><strong>Horizon drift:</strong> every metric by event index h, to
+separate local error from accumulation.</li>
+<li><strong>CAR is exploratory only.</strong> A decision legitimately
+informs future motion, so information about the future is not a causal
+violation. The interventional test (fix the past, set D_h, compare the
+downstream response with the simulator) is the causal check.</li>
+</ul>
+<h3 id="95-draft-experiments-predictions-to-be-fixed-in-the-log-before-data">9.5
+Draft experiments (predictions to be fixed in the log before data)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Question → candidate problem</th>
+<th style="text-align: left;">Design (one variable changed)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>E0-D</strong></td>
+<td style="text-align: left;">Is the infrastructure sound?</td>
+<td style="text-align: left;">Generator audit (DD2, DD3); oracle
+construction (§9.3); floors; Gate G0-D; a warmed GPU profile to set the
+training budget. A short learning-curve pilot sets the step budget,
+judged on sample metrics, not loss.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E1-D (core)</strong></td>
+<td style="text-align: left;">Does W4 appear as branch averaging, and
+does the learned model add error beyond the mean oracle? → P1</td>
+<td style="text-align: left;">Core setting H = 2, K = 2, one backbone, 3
+training seeds. Samplers: joint diffusion (parallel),
+block-autoregressive, and causal/interleaved, over an NFE sweep. Learned
+results against both oracles, raw and EMA.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2-D</strong></td>
+<td style="text-align: left;">Does joint diffusion accumulate less error
+than block-AR, at matched cost? → P6</td>
+<td style="text-align: left;">H ∈ {2, 4, 8} on the E1-D configuration
+(and, if the oracle allows, both oracles per H). Error by event index;
+matched NFE and wall-clock.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E3-D</strong></td>
+<td style="text-align: left;">What noise level should a sampler report
+for generated context, and does it depend on decision sharpness? →
+P6</td>
+<td style="text-align: left;">Block-AR and causal samplers with the past
+reported as exact (t = 0) against a matched noise level (tuned on the
+holdout split), crossed with τ ∈ {0.05, 0.1, 0.25} (amended 2026-11-22;
+plan §7). Directly tests the C finding in a sequential setting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E4-D</strong></td>
+<td style="text-align: left;">What does supporting causal/AR
+conditionals cost? → P2</td>
+<td style="text-align: left;">Diagonal (joint-only) time distribution
+against the full per-block mixture, 3 seeds each.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E5-D</strong></td>
+<td style="text-align: left;">Do models keep the right decision
+uncertainty? → P1, W8</td>
+<td style="text-align: left;">Decision ambiguity Δ (τ_dec sweep) on the
+E1-D configuration: calibration and branch averaging as the boundary
+sharpens.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deliberately not run at first:</strong> the full H × K × R ×
+κ grid (depth over breadth, as in C); K &gt; 2 until K = 2 is
+understood; architecture comparisons (one backbone, as C&#39;s D8). A
+loss-weight sweep (W6) is optional: in C it moved precision, not
+dispersion.</p>
+<h3 id="96-statements-in-18-superseded-by-this-section">9.6 Statements
+in §§1–8 superseded by this section</h3>
+<ul>
+<li>§6, joint diffusion &quot;(+) Zero exposure bias&quot;: joint samplers that
+unmask or denoise blocks in stages also condition on generated values;
+the noise level they report for them is tested in E3-D, not
+assumed.</li>
+<li>§7 item 1, DCS (argmax agreement): replaced by decision calibration
+(§9.4).</li>
+<li>§7 item 4, CAR: exploratory only (§9.4).</li>
+<li>§3 decision law (Euclidean-distance sigmoid): replaced by the
+linear-statistic probit of §10.</li>
+<li>§5 parameter ranges: experiments start at H = 2, K = 2, R = 1 and
+expand only as §9.5 requires.</li>
+</ul>
+<h3 id="97-amendments-2026-11-22-second-plan-revision">9.7 Amendments
+(2026-11-22, second plan revision)</h3>
+<p>These amend §9.2–§9.5 after the literature reviews. Details and
+reasons are in <a href="DATASET_D_PLAN.html">the plan</a> (status note
+at the top) and the research log entry
+<code>PLAN-20261122-D-REV2</code>.</p>
+<ul>
+<li><strong>§9.4, decision calibration.</strong> Split into two metrics:
+<ul>
+<li><em>consistency given the full generated past</em> (per-row, the
+analogue of C&#39;s validity);</li>
+<li><em>calibration given the generated past before the block</em>
+(whole-dataset). Scoring against the full generated past rewards reading
+that past as exact, so it cannot judge E3-D. E3-D&#39;s primary metric is
+the second. Metrics are reported in three groups: per-row consistency,
+whole-dataset fidelity and interface diagnostics (plan §6).</li>
+</ul></li>
+<li><strong>§9.4, branch averaging.</strong> The primary form is the
+share of generated rows whose exact motion-only posterior is ambiguous
+(0.2–0.8). The kinematic-summary form above is secondary.</li>
+<li><strong>§9.3, oracles.</strong> Oracles must accept a separate noise
+level for every block and decision token. The gate adds four exactness
+checks for the oracle ladder and the closed-form noisy-context readout
+(plan §5.5).</li>
+<li><strong>DD5, support.</strong> The context noise level in the
+block-AR regimes is drawn log-uniformly on [0.005, 0.2] (half of the
+draws; the other half clean). The decisions-first stage gets 8% of
+draws, not 3%.</li>
+<li><strong>§9.5, E3-D.</strong> Run first on the exact oracles (E3a),
+then on learned models with all context arms (E3b). The prediction is
+mechanistic (plan §8.2): reporting a level helps whole-dataset decision
+fidelity only when the generated history is under-dispersed along the
+decision axis, by the closed-form amount, at the level given by a
+no-tuning rule.</li>
+<li><strong>New oracle-only experiments:</strong> E0-S (interface
+sensitivity), E1a (2×2 oracle ladder), E2a (sampler-order map).
+<strong>New sampling experiments:</strong> E6-D (final-step refinement);
+E2d, exploratory decision remasking in the joint and causal samplers
+(FlowMol3 reports remasking helps a joint molecule generator).
+<strong>Contingent or optional:</strong> E7-D (process noise σ_f =
+0.025), A5 (noise-unconditional model), E8-D (decision loss
+weight).</li>
+<li><strong>Pre-registration (DD9).</strong> Four primary hypotheses
+H1–H4 with Holm correction; everything else secondary (logged
+prediction, no confirmatory claim) or exploratory (plan §8.1).</li>
+</ul>
+<h3 id="98-amendments-2026-11-23-after-the-phase-0-implementation">9.8
+Amendments (2026-11-23, after the Phase 0 implementation)</h3>
+<p>Decided by the user after the oracles, metrics and samplers were
+built and tested (research log <code>IMPL-20261122-D-INFRA</code>,
+<code>AMEND-20261123-D-PHASE0</code>; plan status note).</p>
+<ul>
+<li><strong>§9.4, branch averaging.</strong> G3 out-of-support (whole
+row) and a new per-event form (excess Mahalanobis of the block after the
+decision above the reference&#39;s 99.9% quantile) are the primary readout.
+The posterior-ambiguity form (§9.7) is reported without a verdict: it
+calls even the midpoint of two branch means decisively because the
+branch covariances differ.</li>
+<li><strong>§9.3, gate.</strong> Soft rule unchanged (at most 10% of
+tests above q95). The hard rule applies to seed-averaged deviations,
+with a multiplier c calibrated on 200 null gates of exact law draws (95%
+quantile of the largest ratio), fixed before the gate is read.</li>
+<li><strong>DD5, support.</strong> The context range is widened to
+[0.005, 0.3], and the causal regime lets finished blocks carry a context
+level.</li>
+<li><strong>§9.5, E3-D.</strong> E3a adds one H = 4, τ = 0.05 cell;
+otherwise τ is varied at H = 2 and H at τ = 0.25.</li>
+<li><strong>Compute.</strong> Oracle experiments are CPU jobs (about 42
+local CPU-hours, an upper bound), run on the cluster only.</li>
+</ul>
+<hr />
+<h2 id="10-implemented-generator-law-revised-2026-11-22">10. Implemented
+generator law (revised 2026-11-22)</h2>
+<p>Implemented in <code>datasets/dataset_d.py</code> with parameters in
+<code>configs/dataset_d_config.py</code>; tested in
+<code>tests/test_dataset_d.py</code> (21 tests); audited by
+<code>scripts/audit_dataset_d_generator.py</code>. The model, metric and
+experiment plan is <a href="DATASET_D_PLAN.html"><code>docs/DATASET_D_PLAN.md</code></a>; a
+data report with figures is <a href="DATASET_D_DATA_REPORT.html"><code>docs/DATASET_D_DATA_REPORT.md</code></a>.</p>
+<p><strong>Revision.</strong> The 2026-11-20 version was revised after
+an independent review: the feedback now follows a pick-and-place task,
+the exactness statement was corrected, interventions were added, scaling
+became per axis, settings got separate random streams, and the decision
+window was restricted. The earlier splits
+(<code>data/dataset_D/v1</code>) were deleted. See the research log,
+<code>FIX-20261122-D-DATA</code>.</p>
+<p><strong>State.</strong> H binary decisions and H + 1 blocks of L = 16
+positions in ℝ² (gripper), with K = 2. Larger K is deferred (ordered
+probit planned).</p>
+<p><strong>Task logic.</strong> The object is at (4, 0) and the deposit
+at (4, 2.5).</p>
+<ul>
+<li><strong>Block 0</strong> heads to the object, not holding
+anything.</li>
+<li><strong>Success at the object (grasp):</strong> the object is now
+held, and the next block heads to the deposit.</li>
+<li><strong>Success at the deposit (place):</strong> the object is
+released, and the next block heads back to the object.</li>
+<li><strong>Failure:</strong> the holding state is unchanged, and the
+next block retries the same waypoint.</li>
+<li><strong>Approach axis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>h</mi></msub><annotation encoding="application/x-tex">e_h</annotation></semantics></math>:</strong>
+the unit vector from the previous waypoint (home for block 0) to the
+current one; a retry keeps the previous axis.</li>
+<li><strong>Fixed-waypoint mode</strong>
+(<code>goal_feedback = False</code>): the waypoint alternates by block
+index whatever the decisions.</li>
+</ul>
+<p><strong>Motion in block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></strong>,
+towards waypoint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>h</mi></msub><annotation encoding="application/x-tex">g_h</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>t</mi></msub><mo>+</mo><mfrac><mrow><mi>k</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mi>h</mi></msub><mo>−</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>σ</mi><mi>f</mi></msub><mspace width="0.167em"></mspace><msub><mi>ε</mi><mi>t</mi></msub></mrow><msub><mi>m</mi><mi>h</mi></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>v</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ε</mi><mi>t</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">v_{t+1} = (1-\gamma)\,v_t + \frac{k\,(g_h - x_t) + \sigma_f\,\varepsilon_t}{m_h},\qquad x_{t+1} = x_t + v_{t+1},\qquad \varepsilon_t \sim \mathcal N(0, I_2),</annotation></semantics></math></p>
+<p>with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">k = 0.03</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\gamma = 0.35</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\sigma_f = 0.05</annotation></semantics></math>.
+The start is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">home</mtext><mo>,</mo><msup><mn>0.15</mn><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_0 \sim \mathcal{N}(\text{home}, 0.15^2 I)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">home</mtext><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{home} = (0, 0)</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.05</mn><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_0 \sim \mathcal{N}(0, 0.05^2 I)</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+is not recorded. Position and velocity carry over between blocks.</p>
+<p><strong>Mass and kick.</strong></p>
+<ul>
+<li>The mass is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><mo>⋅</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">m_h = 1 + \kappa_{\text{feed}} \cdot 0.6</annotation></semantics></math>
+while holding, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+otherwise.</li>
+<li>After a failure, the next block starts with a velocity kick of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><mo>⋅</mo><mn>0.5</mn><mo>⋅</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">-\kappa_{\text{feed}} \cdot 0.5 \cdot e</annotation></semantics></math>
+(backwards along the failed approach).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa_{\text{feed}} = 1</annotation></semantics></math>
+is physical.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">feed</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa_{\text{feed}} = 0</annotation></semantics></math>
+gives unladen mass and no kick everywhere, so block 0 is identical in
+every setting.</li>
+</ul>
+<p><strong>Decision at the end of block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>h</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>e</mi><mi>h</mi></msub><mo>⋅</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>h</mi></msub><mo>−</mo><msub><mi>c</mi><mi>h</mi></msub></mrow><mi>τ</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>h</mi></msub><mo>=</mo><msub><mi>e</mi><mi>h</mi></msub><mo>⋅</mo><msub><mi>g</mi><mi>h</mi></msub><mo>−</mo><mn>1.0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>τ</mi><mo>=</mo><mn>0.25</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">z_h = \frac{e_h\cdot \bar x_h - c_h}{\tau},\qquad P(D = 1 \mid \text{past}) = \Phi(z_h),\qquad c_h = e_h\cdot g_h - 1.0,\quad \tau = 0.25,</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>h</mi></msub><annotation encoding="application/x-tex">\bar{x}_h</annotation></semantics></math>
+is the mean of the block&#39;s last
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+positions.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R = 1</annotation></semantics></math>
+by default, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>R</mi><mo>≤</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1 \le R \le L/2</annotation></semantics></math>
+is enforced because the threshold is not adjusted for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.</p>
+<p><strong>Exactness.</strong></p>
+<ul>
+<li><strong>Under an intervention</strong>, with the decisions
+<em>set</em>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∣</mo><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>d</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \mid \operatorname{do}(d) \sim \mathcal{N}(\mu_d, \Sigma_d)</annotation></semantics></math>
+exactly (<code>trajectory_moments</code>).</li>
+<li><strong>Joint law:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><msub><mi>μ</mi><mi>d</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mo>∏</mo><mi>h</mi></msub><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>±</mi><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x, d) = \mathcal{N}(x; \mu_d, \Sigma_d) \prod_h \Phi(\pm z_h(x, d))</annotation></semantics></math>,
+and <code>decision_posterior</code> gives the exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(d \mid x)</annotation></semantics></math>.</li>
+<li><strong>Observed decisions:</strong> the conditional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x \mid d)</annotation></semantics></math>
+is the Gaussian <em>tilted</em> by the probit factors, not Gaussian. The
+audit confirms this. Rows with observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d = (1, 1)</annotation></semantics></math>
+are 0.03 SD from reweighted
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{do}(d)</annotation></semantics></math>
+samples, but 0.70 SD from the plain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{do}(d)</annotation></semantics></math>
+mean.</li>
+</ul>
+<p><strong>Interventions and continuation.</strong>
+<code>sample(…, forced_decisions=…)</code> sets any subset of decisions
+(−1 means drawn). <code>sample(…, past={X, D})</code> continues from
+given blocks; the velocity is recovered from the last two positions.</p>
+<p><strong>Stored per row:</strong> positions X; decisions D; probit
+arguments Z (float64; use log Φ(±Z) for scoring, because float32 P
+rounds to exactly 1 in the tails); P; S; the waypoint index W of each
+block; and the mass M of each block.</p>
+<p><strong>Splits</strong>
+(<code>data/dataset_D/v2/&lt;tag&gt;/</code>):</p>
+<ul>
+<li><strong>Always written:</strong> val (5k) and test (10k).</li>
+<li><strong>With <code>--large</code> (cluster):</strong> reference
+(200k; the metric reference for every reported number) and holdout
+(200k; for tuning only).</li>
+<li><strong>Seeds:</strong> each split&#39;s seed is derived from a base
+seed and the setting tag, so no two settings share a random stream.</li>
+<li><strong>Settings:</strong> core (H = 2); h4; h8; and null (fixed
+waypoints, κ_feed = 0). In the null, motion does not depend on past
+decisions, but decisions still depend on the motion before them.</li>
+<li><strong>Model scaling:</strong> per-axis mean and SD, computed on a
+separate stream, are stored in <code>metadata.json</code>. Core: mean
+(2.98, 0.46), SD (1.10, 0.62).</li>
+</ul>
+<p><strong>Audit results</strong> are in the plan (§2.1) and the data
+report. In brief:</p>
+<ul>
+<li>forced-decision moments match within 2.8–3.3 SE;</li>
+<li>calibration is within 0.009, about 2 SE;</li>
+<li>P(D₁ = 1) = 0.60, and at least 54% of decisions are ambiguous at
+every event;</li>
+<li>decisions are visible in the subsequent motion at the coarse scale:
+motion-only accuracy is 100% up to noise SD 0.1, and 87–95% at SD
+1.</li>
+</ul>
+<hr />
+<h2 id="11-next-steps-execution-plan-2026-11-22">11. Next steps:
+execution plan (2026-11-22)</h2>
+<p><strong>Where we are.</strong></p>
+<ul>
+<li><strong>Done:</strong> the data phase (generator, splits, audit,
+figures, 21 tests); the plan, revised after both literature reviews (<a href="DATASET_D_PLAN.html">plan</a>, §9.7 above, research log
+<code>PLAN-20261122-D-REV2</code>); and the discussion brief.</li>
+<li><strong>Not built yet:</strong> oracles, samplers, metrics,
+model.</li>
+<li><strong>What this section is:</strong> the order of work from here
+to the D report. Each step says what it delivers, when it counts as
+done, what it costs, who does it, and when to stop and rethink.
+Experiment designs, metrics and predictions are in the plan (§5–§8);
+this section only sequences them.</li>
+<li><strong>Who does what:</strong> I write and test code locally
+(CPU/MPS, <code>gnn_course_project</code> environment). You submit
+cluster jobs, because SSH needs your password, and paste the output
+back. The pattern is the same as C&#39;s push / submit / pull scripts.</li>
+</ul>
+<h3 id="111-decisions-needed-from-you-before-any-code">11.1 Decisions
+needed from you before any code</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">Default if you do not change it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><strong>Approve the E0-D budget (plan
+O4):</strong> about 1.5–2.5 GPU-hours on the cluster, covering floors,
+the oracle-only experiments, the GPU profile and the 30k-step pilot</td>
+<td style="text-align: left;">— (needs a yes)</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Core size H = 2, L = 16; K = 2 only (plan
+O2, O3)</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">The four primary hypotheses H1–H4 as
+worded in plan §8.1</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Contingent runs (E7-D, A5) start
+automatically when their triggers fire; optional E8-D only on request
+(plan O5)</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">E3 reports one shared context level as
+primary, separate levels as secondary (plan O6)</td>
+<td style="text-align: left;">yes</td>
+</tr>
+</tbody>
+</table>
+<p>The full D programme (core about 13.5–14.5 GPU-hours, plan §7.3) is
+approved separately at step 9, after the profile gives real numbers.</p>
+<h3 id="112-steps">11.2 Steps</h3>
+<p><strong>Phase 0: infrastructure and oracle-only science (no
+training)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Done when</th>
+<th style="text-align: left;">Compute / who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>0. Housekeeping</strong></td>
+<td style="text-align: left;">Add the τ = 0.05, 0.1, 0.5 settings to
+<code>SETTINGS</code> in
+<code>scripts/generate_dataset_d_splits.py</code> (σ_f = 0.025 prepared
+but not generated). Generate the small splits; re-run the audit per new
+setting (ambiguity share, calibration, encoding audit). Write
+<code>scripts/soc_push_dataset_d.sh</code>,
+<code>soc_pull_dataset_d.sh</code> and a <code>submit_d_*.sh</code>
+skeleton, following C&#39;s</td>
+<td style="text-align: left;">Full test suite passes; audit JSON for
+every setting; research log entry</td>
+<td style="text-align: left;">Local, minutes / me</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1. Exact oracles</strong></td>
+<td style="text-align: left;"><code>samplers/oracle_samplers_d.py</code>:
+the posterior with a separate noise level per block and decision; the
+probit tilt; mean oracle; sampling oracle; the closed-form noisy-context
+readout; ladder rungs B0, B1, B2, B2c, B2c-f, B3 (plan §5)</td>
+<td style="text-align: left;">The four gate checks of plan §5.5 pass as
+unit tests: B1 exact under do(d) at every N; B0 matches the closed-form
+recursion; the readout matches Monte Carlo; the per-token posterior
+reduces to single-t. Plus shape, dtype and seed tests</td>
+<td style="text-align: left;">Local CPU / me</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Metrics and
+floors</strong></td>
+<td style="text-align: left;"><code>evaluation/trajectory_metrics_d.py</code>:
+groups L, G and I, plus horizon drift and cost (plan §6). Floors from
+200 × 5,000-row draws for every setting</td>
+<td style="text-align: left;">Tests show the metrics separate reference
+samples from mean-collapsed, branch-blended, shuffled-decision and
+over-dispersed samples (required by AGENTS.md); floor files written per
+setting</td>
+<td style="text-align: left;">Tests local; floors on the cluster or
+local CPU / me (+ you to submit)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Samplers</strong></td>
+<td style="text-align: left;"><code>samplers/sequence_samplers_d.py</code>:
+joint, block-AR (decision in one call), causal, decisions-first; context
+arms A0–A9; mixed-source; final projection; decision remasking (E2d); an
+NFE counter on every call</td>
+<td style="text-align: left;">Smoke tests with both oracles at small N;
+NFE counts match plan §4</td>
+<td style="text-align: left;">Local / me</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Gate G0-D</strong></td>
+<td style="text-align: left;">Sampling oracle through every sampler × N
+∈ {1…64} × 3 evaluation seeds, on the primary metrics of both
+groups</td>
+<td style="text-align: left;">Pass rule: no value above 1.5 × q95 and at
+most 10% of tests above q95. Logged as <code>EXP-…-D-G0</code></td>
+<td style="text-align: left;">Under 0.3 GPU-h / you submit. <strong>Stop
+rule:</strong> a failure is a code bug. Fix and re-run; read nothing
+else until it passes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. E0-S sensitivity</strong></td>
+<td style="text-align: left;"><code>scripts/dataset_d_interface_sensitivity.py</code>:
+exact gains of the next decision and next motion with respect to history
+errors; DR_s and DR_v of the mean oracle at N = 4, 8, 16, 32; the levels
+the no-tuning rule asks for, per τ</td>
+<td style="text-align: left;">A table in
+<code>outputs/dataset_d/e0s/</code>. The rule levels sit inside [0.005,
+0.2]; if not, widen the training range (plan §3.1) before step 8</td>
+<td style="text-align: left;">Local CPU / me</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Pre-register the oracle
+predictions</strong></td>
+<td style="text-align: left;">Write P-a to P-d (plan §8.2) and the E1a,
+E2a, E3a and H1 predictions in the research log, with numbers from step
+5</td>
+<td style="text-align: left;">Log entry <code>PLAN-…-D-ORACLE</code>
+exists before step 7 is run</td>
+<td style="text-align: left;">— / me, you review</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Oracle
+experiments</strong></td>
+<td style="text-align: left;">E1a (ladder), E2a (order map), E3a
+(context arms under exact denoisers)</td>
+<td style="text-align: left;">Results logged against the step-6
+predictions. <strong>Stop rule:</strong> if E3a contradicts the
+derivation, find out why before any E3b design is fixed</td>
+<td style="text-align: left;">Under 1 GPU-h / you submit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 0c: model, pilot and budget</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Done when</th>
+<th style="text-align: left;">Compute / who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>8. Model and training
+code</strong></td>
+<td style="text-align: left;"><code>models/sequence_transformer_d.py</code>,
+<code>processes/time_mixture_d.py</code> (plan §3.1 shares and context
+range), <code>scripts/train_dataset_d.py</code>, reusing C&#39;s EMA with
+warm-up, the checkpoint manager and health telemetry</td>
+<td style="text-align: left;">Overfit test on 16 rows; save and resume
+restore optimizer, scheduler, EMA and RNG exactly; every sampler&#39;s
+queries fall in a declared regime (support test)</td>
+<td style="text-align: left;">Local / me</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9. Profile, pilot,
+budget</strong></td>
+<td style="text-align: left;">1,000 warmed steps on the cluster GPU
+(fp32, bf16, compile); a 30k-step pilot with sample metrics every 5k
+steps. Fix the step budget by a rule written beforehand (for example,
+the step after which G1 and G3 change by less than 1 seed SE per 10k
+steps)</td>
+<td style="text-align: left;">Real per-run cost; updated plan §7.3;
+<strong>your approval of the full D budget</strong></td>
+<td style="text-align: left;">About 1 GPU-h / you submit and
+approve</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phases 1–3: learned experiments (each preceded by its log
+entry)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Log first</th>
+<th style="text-align: left;">Compute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>10. Core models</strong></td>
+<td style="text-align: left;">E1-D (core, 3 seeds, raw and EMA), null
+control (1 seed); evaluate E1-D and E6-D</td>
+<td style="text-align: left;">H2, E6-D and null predictions</td>
+<td style="text-align: left;">~2.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>11. Sharpness and
+context</strong></td>
+<td style="text-align: left;">Train τ = 0.1 and 0.5 (E5-D) and τ = 0.05
+(E3), 3 seeds each; tune A1, A2, A6 and A9 on the holdout; compute the
+A7 rule on the holdout; evaluate E3b and E5-D on the reference</td>
+<td style="text-align: left;">H3, with numbers from steps 5 and 7</td>
+<td style="text-align: left;">~4.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>12. Horizon, order and
+support</strong></td>
+<td style="text-align: left;">Train h4 and h8 (E2-D) and joint-only
+(E4-D); evaluate at matched NFE and wall-clock; exploratory E2c (rollout
+beyond the trained length) and E2d (decision remasking)</td>
+<td style="text-align: left;">H4, with numbers from E2a</td>
+<td style="text-align: left;">~4.5 GPU-h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>13. Contingent and
+optional</strong></td>
+<td style="text-align: left;">Check the E7-D and A5 triggers (plan §7.2)
+and run if they fire; E8-D only if requested</td>
+<td style="text-align: left;">Their predictions</td>
+<td style="text-align: left;">up to 3 GPU-h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 5: report</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>14. Report and
+review</strong></td>
+<td style="text-align: left;"><code>docs/DATASET_D_MILESTONE_REPORT.md</code>
+with every number from committed code (DD11); a refreshed short
+literature search (most relevant work is under 12 months old);
+independent read-only verification (DD12, adapted from
+<code>docs/DATASET_C_VERIFICATION_PROMPT.md</code>); fixes applied;
+brief and AGENTS.md updated; D archived</td>
+<td style="text-align: left;">The verification finds no verdict-changing
+error, or its fixes are applied and logged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-what-to-do-first-this-week">11.3 What to do first (this
+week)</h3>
+<ol type="1">
+<li><strong>Approve the E0-D budget</strong> (11.1, decision 1), or
+change the defaults.</li>
+<li><strong>Steps 0–3 locally:</strong> settings, oracles with their
+four exactness tests, metrics, samplers. No cluster time. A
+self-contained prompt for an agent doing this is in <a href="DATASET_D_IMPLEMENTATION_PROMPT.html"><code>DATASET_D_IMPLEMENTATION_PROMPT.md</code></a>.</li>
+<li><strong>Steps 4–7 on the cluster</strong> as one small batch:
+floors, gate, oracle experiments. After that we know whether D shows the
+effects at all, and with what numbers, before any model is trained.</li>
+</ol>
+<h3 id="114-rules-that-apply-at-every-step">11.4 Rules that apply at
+every step</h3>
+<ul>
+<li>No prediction concerning model data is read before its log entry
+exists (DD9). Oracle results may inform later learned predictions.</li>
+<li>Tuning touches only the holdout split (DD10).</li>
+<li>Raw weights are primary, and EMA is always also scored (DD4).</li>
+<li>Every headline result uses 3 training × 3 evaluation seeds
+(DD7).</li>
+<li>Failed or inconclusive results stay in the log.</li>
+<li>Any surprise triggers an audit of generator, oracle, sampler, metric
+and seeds before interpretation.</li>
+</ul>
+</body>
+</html>

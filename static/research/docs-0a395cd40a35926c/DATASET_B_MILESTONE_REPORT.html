@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset B: Nonlinear Mixed Tables</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-b-nonlinear-mixed-tables" id="toc-dataset-b-nonlinear-mixed-tables">Dataset B: Nonlinear Mixed
+Tables</a>
+<ul>
+<li><a href="#0-the-short-version" id="toc-0-the-short-version">0. The
+short version</a>
+<ul>
+<li><a href="#why-this-dataset-exists" id="toc-why-this-dataset-exists">Why this dataset exists</a></li>
+<li><a href="#quick-reference" id="toc-quick-reference">Quick
+reference</a></li>
+<li><a href="#what-we-found" id="toc-what-we-found">What we
+found</a></li>
+</ul></li>
+<li><a href="#1-the-data-building-a-table-we-fully-understand" id="toc-1-the-data-building-a-table-we-fully-understand">1. The data:
+building a table we fully understand</a>
+<ul>
+<li><a href="#11-eight-categories-and-32-numbers" id="toc-11-eight-categories-and-32-numbers">1.1 Eight categories and 32
+numbers</a></li>
+<li><a href="#12-the-warp-β-harder-geometry-same-information" id="toc-12-the-warp-β-harder-geometry-same-information">1.2 The warp β:
+harder geometry, same information</a></li>
+<li><a href="#13-the-dependence-dial-ρ" id="toc-13-the-dependence-dial-ρ">1.3 The dependence dial ρ</a></li>
+<li><a href="#14-what-we-can-compute-exactly-and-what-we-cannot" id="toc-14-what-we-can-compute-exactly-and-what-we-cannot">1.4 What we
+can compute exactly, and what we cannot</a></li>
+</ul></li>
+<li><a href="#2-how-noise-is-added-and-how-a-row-is-generated" id="toc-2-how-noise-is-added-and-how-a-row-is-generated">2. How noise is
+added, and how a row is generated</a>
+<ul>
+<li><a href="#21-adding-noise-the-forward-process" id="toc-21-adding-noise-the-forward-process">2.1 Adding noise (the
+forward process)</a></li>
+<li><a href="#22-the-network" id="toc-22-the-network">2.2 The
+network</a></li>
+<li><a href="#23-three-ways-to-generate-a-row" id="toc-23-three-ways-to-generate-a-row">2.3 Three ways to generate a
+row</a></li>
+<li><a href="#24-the-training-support-problem" id="toc-24-the-training-support-problem">2.4 The training-support
+problem</a></li>
+<li><a href="#25-training-recipe-and-the-ema-setting" id="toc-25-training-recipe-and-the-ema-setting">2.5 Training recipe, and
+the EMA setting</a></li>
+</ul></li>
+<li><a href="#3-how-we-measure-and-how-metrics-can-fool-you" id="toc-3-how-we-measure-and-how-metrics-can-fool-you">3. How we
+measure: and how metrics can fool you</a></li>
+<li><a href="#4-the-main-experiment-the-central-setting" id="toc-4-the-main-experiment-the-central-setting">4. The main
+experiment: the central setting</a></li>
+<li><a href="#5-the-spread-mystery-and-how-it-was-solved" id="toc-5-the-spread-mystery-and-how-it-was-solved">5. The spread
+mystery, and how it was solved</a>
+<ul>
+<li><a href="#51-step-one-what-would-a-perfect-network-do" id="toc-51-step-one-what-would-a-perfect-network-do">5.1 Step one: what
+would a <em>perfect</em> network do?</a></li>
+<li><a href="#52-step-two-the-weights" id="toc-52-step-two-the-weights">5.2 Step two: the weights</a></li>
+<li><a href="#53-step-three-re-scoring-everything-with-raw-weights" id="toc-53-step-three-re-scoring-everything-with-raw-weights">5.3 Step
+three: re-scoring everything with raw weights</a></li>
+<li><a href="#54-what-is-left-and-how-sure-we-are" id="toc-54-what-is-left-and-how-sure-we-are">5.4 What is left, and how
+sure we are</a></li>
+</ul></li>
+<li><a href="#6-across-all-nine-settings" id="toc-6-across-all-nine-settings">6. Across all nine settings</a></li>
+<li><a href="#7-side-experiments" id="toc-7-side-experiments">7. Side
+experiments</a>
+<ul>
+<li><a href="#71-which-order-is-better-categories-first-or-numbers-first" id="toc-71-which-order-is-better-categories-first-or-numbers-first">7.1
+Which order is better: categories first or numbers first?</a></li>
+<li><a href="#72-picking-the-best-of-m-candidates" id="toc-72-picking-the-best-of-m-candidates">7.2 Picking the best of M
+candidates</a></li>
+<li><a href="#73-standardising-the-inputs-retrain-c6" id="toc-73-standardising-the-inputs-retrain-c6">7.3 Standardising the
+inputs (retrain C6)</a></li>
+<li><a href="#74-the-old-synchronous-models-across-training-seeds" id="toc-74-the-old-synchronous-models-across-training-seeds">7.4 The old
+synchronous models across training seeds</a></li>
+</ul></li>
+<li><a href="#8-what-b-taught-us" id="toc-8-what-b-taught-us">8. What B
+taught us</a>
+<ul>
+<li><a href="#81-the-weak-links-as-they-stand-now" id="toc-81-the-weak-links-as-they-stand-now">8.1 The weak links, as they
+stand now</a></li>
+<li><a href="#82-the-main-lessons" id="toc-82-the-main-lessons">8.2 The
+main lessons</a></li>
+<li><a href="#83-what-b-handed-to-dataset-c" id="toc-83-what-b-handed-to-dataset-c">8.3 What B handed to Dataset
+C</a></li>
+</ul></li>
+<li><a href="#9-limits-and-loose-ends" id="toc-9-limits-and-loose-ends">9. Limits and loose ends</a></li>
+<li><a href="#appendix-a-reproducing-and-checking" id="toc-appendix-a-reproducing-and-checking">Appendix A. Reproducing and
+checking</a></li>
+<li><a href="#appendix-b-code-map" id="toc-appendix-b-code-map">Appendix
+B. Code map</a></li>
+<li><a href="#appendix-c-figures" id="toc-appendix-c-figures">Appendix
+C. Figures</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-b-nonlinear-mixed-tables">Dataset B: Nonlinear Mixed
+Tables</h1>
+<p><strong>What this document is.</strong> The story of Dataset B: what
+we built, why we built it, how each experiment worked, and what we
+learned. It is written to be read from start to end. Every number comes
+from the result files, and the code that produced it is linked where you
+would want to look.</p>
+<p><strong>Status:</strong> completed and closed (November 2026). The
+main experiments were audited on 3 November 2026, and the follow-up
+controls ran on 14–15 November. A check of raw against averaged weights
+(17 November) changed the main conclusion. On 29 November all 11
+asymmetric and standardised checkpoints were re-scored with both weight
+sets (§5.3), which changed several more. Both checks are part of the
+story here. <strong>Earlier version:</strong> the previous technical
+report, with every table and audit detail, is kept at <a href="DATASET_B_MILESTONE_REPORT_TECHNICAL_2026-11-20.html">archive/DATASET_B_MILESTONE_REPORT_TECHNICAL_2026-11-20.md</a>.
+Older documents that cite &quot;B report §N&quot; refer to that version.
+<strong>Related:</strong> <a href="DATASET_B_SPEC.html">Dataset B
+specification</a> · <a href="DATASET_A_MILESTONE_REPORT.html">Dataset A
+report</a> · <a href="DATASET_C_MILESTONE_REPORT.html">Dataset C
+report</a> · research log (entries tagged <code>-B-</code>).</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p><strong>Which weights the numbers describe.</strong> A trained
+network keeps two sets of weights: the <strong>raw</strong> weights the
+optimizer produces, and an <strong>EMA</strong> copy (a running average
+of past weights). B&#39;s original tables were scored with the EMA copy, and
+that EMA was set up badly: it had no warm-up and still contained about
+3% of the random starting weights after training. On 29 November all 11
+stored checkpoints were re-scored with both weight sets (§5.3).
+<strong>From §5.3 on, raw-weight numbers are the main results, with EMA
+values in brackets.</strong> §4 keeps the original EMA table because
+that is where the story starts. Still EMA-only: the training-recipe
+comparison in §6, and §7.1, §7.2 and §7.4.</p>
+</div>
+<hr />
+<h2 id="0-the-short-version">0. The short version</h2>
+<h3 id="why-this-dataset-exists">Why this dataset exists</h3>
+<p>Dataset A gave a clean warning on a toy problem: a sampler can match
+each data type on its own and still pair labels with coordinates at
+random. But on A&#39;s four simple clusters, four reverse steps were enough
+to make the problem disappear. That left the practical question open. In
+a realistic, high-dimensional table, where the variables are twisted
+together nonlinearly, does the pairing still recover? And if the labels
+come out right, does that mean the continuous values come out right
+too?</p>
+<p>Dataset B scales the test up: <strong>8 four-way categorical columns
+and 32 continuous numbers per row</strong>, linked by a reversible
+nonlinear warp (strength <strong>β</strong>) and a dial that controls
+how strongly the labels and numbers depend on each other
+(<strong>ρ</strong>). Because the warp can be undone exactly, we can
+still compute the true density of the clean data and the best possible
+label for any row. That lets us score a generator against the truth, not
+only against another sample.</p>
+<p>B asks three questions:</p>
+<ol type="1">
+<li>Does generating the categories first, and then the numbers given the
+categories, pair them better than generating both together at the same
+cost?</li>
+<li>Does a sampler need to be <em>trained</em> for the noise conditions
+it will meet when it generates?</li>
+<li>Do correct-looking labels guarantee that the continuous values have
+the right <strong>spread</strong>?</li>
+</ol>
+<h3 id="quick-reference">Quick reference</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">What it means here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>C</strong> (categories)</td>
+<td style="text-align: left;">8 columns, each taking one of 4 values
+(0–3). Corrupted by <strong>masking</strong>: as noise grows, each entry
+is replaced by an &quot;unknown&quot; token.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>X</strong> (continuous)</td>
+<td style="text-align: left;">32 numbers per row, in 8 blocks of 4.
+Corrupted by adding Gaussian noise.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>β</strong> (warp strength)</td>
+<td style="text-align: left;">0 = no warp (each block is a plain
+Gaussian cluster), 0.5 = moderate, 1 = strong. The warp is reversible,
+so no information is lost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ρ</strong> (dependence dial)</td>
+<td style="text-align: left;">1 = each row&#39;s numbers match its
+categories; 0 = categories redrawn at random; 0.5 = a coin flip per row
+decides. Changing ρ never changes what each data type looks like on its
+own.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>N</strong> (steps)</td>
+<td style="text-align: left;">Number of reverse steps used to generate a
+row, from pure noise to clean data.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NFE</strong></td>
+<td style="text-align: left;">Number of network calls per row. The fair
+way to compare samplers: some make one call per step, some two.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Agreement</strong></td>
+<td style="text-align: left;">Share of category entries that match the
+best label for the generated numbers. The target is the clean data&#39;s
+value (84.92% on the 5,000-row reference split used throughout; about
+85.1% with very many rows), <strong>not</strong> 100%: going above it is
+also an error.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Whole-vector
+agreement</strong></td>
+<td style="text-align: left;">Share of rows where all 8 categories match
+at once. It catches errors that per-column averages hide. Reference at ρ
+= 1: 26.0% on the 5,000-row reference set (a 20,000-row estimate gives
+27.2%).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sliced W1</strong></td>
+<td style="text-align: left;">A distance between the generated and real
+clouds of 32-number rows (lower is better). It is compared with a
+<strong>floor</strong>: the distance between two genuine samples of the
+same size.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VR</strong> (variance ratio)</td>
+<td style="text-align: left;">Generated spread divided by real spread,
+inside each category. 1 = right spread; 0.5 = half the spread is
+missing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Oracle</strong></td>
+<td style="text-align: left;">A &quot;perfect network&quot; built from the exact
+math of the data, used in place of the trained network to separate
+sampler faults from learning faults.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Raw / EMA weights</strong></td>
+<td style="text-align: left;">The optimizer&#39;s weights, or a running
+average of them. See the box above.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-we-found">What we found</h3>
+<p>All numbers below are for raw weights unless EMA is named (see the
+box above).</p>
+<ol type="1">
+<li><strong>Generating the categories first pairs them best; generating
+everything together keeps the numbers best.</strong> At the central
+setting (β = 0.5, ρ = 1, 32 network calls), the categories-first
+<em>cascade</em> reaches 82.91% agreement and 21.80% whole-vector
+agreement, against 79.36% and 15.41% for generating everything together
+(<em>parallel</em>); the reference is 84.92% and 26.02%. But parallel
+has the lower continuous error (sliced W1 0.119 against 0.130). In fact,
+at equal cost parallel has the lowest W1 and the most spread in every
+setting tested, most likely because it gives the numbers twice as many
+steps (an inference, not tested directly) (§5.3, §6).</li>
+<li><strong>A sampler only works if the network was trained for the
+conditions it creates.</strong> Trained only on matched noise levels,
+the cascade reached 63.96% agreement (EMA); trained on a mixture that
+includes the cascade&#39;s conditions, 84.19% (EMA) (§2.4). Several other
+things changed with the training recipe, so this before/after number is
+suggestive, not clean proof.</li>
+<li><strong>Labels can look right while the numbers are squeezed
+together, most of all at few steps.</strong> At β = 0 and one step, the
+cascade reaches 96.77% agreement, far above the 84.92% target, with VR
+0.000: every point sits at a cluster centre, which makes labels
+<em>too</em> easy (§5.3; at β = 0.5 with EMA weights, one step gives
+96.75% and VR 0.10, §4).</li>
+<li><strong>The missing spread had two causes, and only the first is
+real (§5).</strong>
+<ul>
+<li><strong>Predicting an average at each step.</strong> A network
+trained with squared error predicts the <em>average</em> clean row
+consistent with what it sees. Even a perfect average-predictor loses
+spread, most at few steps (VR 0.43 at 4 steps, 0.94 at 64). Drawing a
+clean row instead of averaging (exact posterior sampling) keeps VR at
+1.00–1.01 at every step count.</li>
+<li><strong>The averaged (EMA) weights.</strong> The EMA model stalled
+at VR ≈ 0.54 (central setting; 0.39–0.65 over all settings) and made the
+continuous errors look 7–10 times the floor at β = 0.5 (4–11 times over
+all settings). Re-scored with raw weights, the trained network behaves
+like the perfect average-predictor at β = 0: its VR is within 0.02 of
+the oracle&#39;s and its agreement within 0.15 points, at every step count
+checked (N = 1, 4, 16, 32, 64). At β = 0.5 and 64 network calls it keeps
+82–91% of the spread, and its W1 is 2.3–3.3 times the floor (at 32
+calls: 72–84% and 3.2–5.3 times).</li>
+</ul></li>
+<li><strong>Per-column scores miss whole-row failures.</strong> A wrong
+way of drawing categories can match the per-column agreement (54.99% vs
+55.01%) while destroying the whole-row structure (0.82% vs 13.89%)
+(§3).</li>
+<li><strong>Strong nonlinearity breaks the joint structure, and this is
+a real failure that survives raw weights.</strong> At β = 1,
+whole-vector agreement is about 1% against a 26% reference. At ρ = 1 it
+is <em>worse</em> with raw weights than with EMA, so it is not an EMA
+artefact; whether the network, the averaging step or both cause it is
+unknown. The continuous values also suffer at β = 1 (W1 4.2–6.4 times
+the floor at 64 network calls, against 1.6–2.2 at β = 0). Its cause is
+unknown (§5.3, §6).</li>
+<li><strong>Standardising the inputs (which also changed the loss
+balance) makes almost no difference</strong> once raw weights are
+scored: VR shifts by about −0.01 at β = 0 and about 0 at β = 0.5, on one
+training seed. The earlier &quot;standardising loses spread&quot; failure was the
+EMA (§7.3).</li>
+</ol>
+<hr />
+<h2 id="1-the-data-building-a-table-we-fully-understand">1. The data:
+building a table we fully understand</h2>
+<h3 id="11-eight-categories-and-32-numbers">1.1 Eight categories and 32
+numbers</h3>
+<p>Each row is made in three moves, all in
+<code>DatasetBGenerator.sample</code>:</p>
+<ol type="1">
+<li><strong>Pick a hidden cluster for each of the 8 groups.</strong> For
+group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>g</mi></msub><annotation encoding="application/x-tex">K_g</annotation></semantics></math>
+uniformly from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0, 1, 2, 3\}</annotation></semantics></math>.</li>
+<li><strong>Draw 4 numbers from that cluster.</strong> Each (group,
+cluster) pair has its own Gaussian with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{g,k}</annotation></semantics></math>
+and covariance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\Sigma_{g,k}</annotation></semantics></math>.
+Concatenating the 8 blocks gives a 32-number vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>.</li>
+<li><strong>Warp
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+into the observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></strong>
+with the reversible transform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>β</mi></msub><annotation encoding="application/x-tex">F_\beta</annotation></semantics></math>
+(§1.2). At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = 1</annotation></semantics></math>
+the category vector is the cluster vector,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">C = K</annotation></semantics></math>.</li>
+</ol>
+<p>In symbols, for each group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">g = 1, \dots, 8</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>g</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Z</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>K</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mspace width="0.278em"></mspace><mo>∼</mo><mspace width="0.278em"></mspace><mi>𝒩</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>Z</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">K_g \sim \mathrm{Uniform}\{0,1,2,3\}, \qquad Z_g \mid K_g = k \;\sim\; \mathcal{N}\big(\mu_{g,k},\, \Sigma_{g,k}\big), \qquad Z = (Z_1, \dots, Z_8) \in \mathbb{R}^{32}, \qquad X = F_\beta(Z).</annotation></semantics></math></p>
+<p>The cluster parameters are drawn <strong>once</strong>, from
+parameter seed 42, and saved (<code>save_parameters</code> →
+<code>data/dataset_B/parameters.npz</code>). Means have scale 1. Each
+covariance starts from a random 4 × 4 matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+with independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0, 0.5^2)</annotation></semantics></math>
+entries, and is rescaled to trace 4
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>4</mn></msub><annotation encoding="application/x-tex">I_4</annotation></semantics></math>
+is the 4 × 4 identity matrix):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi><msup><mi>A</mi><mi>⊤</mi></msup><mo>+</mo><mn>0.25</mn><mspace width="0.167em"></mspace><msub><mi>I</mi><mn>4</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mfrac><mi>S</mi><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mi>S</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">S = A A^\top + 0.25\, I_4, \qquad \Sigma_{g,k} = 4\, \frac{S}{\operatorname{tr} S}.</annotation></semantics></math></p>
+<p>Below,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>g</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">X_g \in \mathbb{R}^4</annotation></semantics></math>
+means the 4 observed numbers of block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+(at β = 0,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>g</mi></msub><mo>=</mo><msub><mi>Z</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">X_g = Z_g</annotation></semantics></math>).</p>
+<p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mspace width="0.167em"></mspace><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">0.25\,I_4</annotation></semantics></math>
+term keeps every covariance safely invertible. Trace 4 means every block
+has an average variance of about 1 per number, so the four clusters in a
+group <strong>overlap</strong>. This overlap matters: even on real data,
+some rows sit in another cluster&#39;s territory, so no labeller can be
+right 100% of the time.</p>
+<p>The configuration and every seed (parameters, train, validation,
+test, reference) live in <code>configs/dataset_b_config.py</code>. Fixed
+evaluation splits are written once by
+<code>scripts/generate_dataset_b_splits.py</code>.</p>
+<h3 id="12-the-warp-β-harder-geometry-same-information">1.2 The warp β:
+harder geometry, same information</h3>
+<p>Real tables are not neat Gaussian blobs. To make the geometry harder
+without hiding any information, X = F_β(Z) passes Z through <strong>four
+affine coupling layers</strong> (<code>AffineCouplingTransform</code>).
+A coupling layer splits the vector in two, keeps one half fixed, and
+uses it to shift and scale the other half. Because the fixed half is
+still available, every layer can be undone exactly
+(<code>inverse_torch</code>), and its Jacobian (how much it stretches
+space) has a closed form.</p>
+<p>Concretely (<code>forward_torch</code>), each layer permutes the 32
+coordinates, splits them into halves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u, v)</annotation></semantics></math>
+of 16 each, and computes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>β</mi><mo>⋅</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi></mrow><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mi>β</mi><mo>⋅</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi></mrow><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>v</mi><mo>′</mo></msup><mo>=</mo><mi>v</mi><mo>⊙</mo><msup><mi>e</mi><mi>s</mi></msup><mo>+</mo><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>u</mi><mo>′</mo></msup><mo>=</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">s = \beta \cdot \mathrm{clip}\big(\mathrm{MLP}_s(u),\, -2,\, 2\big), \qquad t = \beta \cdot \mathrm{MLP}_t(u), \qquad v&#39; = v \odot e^{s} + t, \qquad u&#39; = u,</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi></mrow><mi>s</mi></msub><annotation encoding="application/x-tex">\mathrm{MLP}_s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi></mrow><mi>t</mi></msub><annotation encoding="application/x-tex">\mathrm{MLP}_t</annotation></semantics></math>
+are small tanh networks with fixed random weights and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊙</mi><annotation encoding="application/x-tex">\odot</annotation></semantics></math>
+is element-wise multiplication. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+depend only on the unchanged half
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+the layer is undone by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mo>′</mo></msup><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v = (v&#39; - t) \odot e^{-s}</annotation></semantics></math>.
+Its stretch factor is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mi>∂</mi><msup><mi>v</mi><mo>′</mo></msup><mi>/</mi><mi>∂</mi><mi>v</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>16</mn></msubsup><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\log\lvert\det \partial v&#39; / \partial v\rvert = \sum_{j=1}^{16} s_j</annotation></semantics></math>,
+and the four layers&#39; factors add up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mi>∂</mi><mi>X</mi><mi>/</mi><mi>∂</mi><mi>Z</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\log\lvert\det \partial X/\partial Z\rvert</annotation></semantics></math>.</p>
+<ul>
+<li><strong>β = 0</strong> is the identity:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = t = 0</annotation></semantics></math>
+in every layer, so X = Z.</li>
+<li><strong>β = 0.5 and β = 1</strong> bend the clusters into curved,
+stretched shapes (Figure 11).</li>
+</ul>
+<p>Two checks make this trustworthy. The inverse reconstructs Z to
+within about 1.5 × 10⁻¹⁴ (at β = 1) on 256 reference rows. And on four
+probe rows, the largest stretching ratio (condition number) grows from
+1.0 at β = 0 to 11.9 at β = 0.5 and 363 at β = 1. So β = 1 really is
+much harder geometry, even though X still contains exactly the same
+information about the categories as Z.</p>
+<h3 id="13-the-dependence-dial-ρ">1.3 The dependence dial ρ</h3>
+<p>We want to make the categories and numbers more or less related
+<strong>without changing what either looks like on its own</strong>. B
+does it with <strong>one coin flip per row</strong>: with probability ρ,
+keep the row&#39;s matching category vector; otherwise, redraw all 8
+categories at random. The numbers are never touched, so the distribution
+of X is identical for every ρ, and so is the distribution of C. As a
+formula, the joint law is a mixture of the &quot;paired&quot; law and the product
+of the two marginals:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><mspace width="0.167em"></mspace><msub><mi>p</mi><mtext mathvariant="normal">paired</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p_\rho(c, x) = \rho\, p_{\text{paired}}(c, x) + (1 - \rho)\, p_C(c)\, p_X(x).</annotation></semantics></math></p>
+<p>Two consequences shape the rest of the report:</p>
+<ul>
+<li><p><strong>The reference agreement falls in a straight line with
+ρ.</strong> A redrawn row is right by chance 25% of the time, so the
+expected agreement is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>+</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo></mrow><annotation encoding="application/x-tex">A(\rho) = \tfrac14 + \rho \left(A(1) - \tfrac14\right):</annotation></semantics></math></p>
+<p>84.92% at ρ = 1, 54.96% at ρ = 0.5 (54.84% measured on the 5,000-row
+reference), and 25% at ρ = 0 (25.24% measured).</p></li>
+<li><p><strong>At ρ = 0.5 the columns become linked to each
+other.</strong> Because one coin decides for the whole row, if one
+column matches its numbers, the others probably do too. A sampler that
+decides each column separately cannot reproduce that, even if each
+column on its own looks right. §3 shows this happening.</p></li>
+</ul>
+<h3 id="14-what-we-can-compute-exactly-and-what-we-cannot">1.4 What we
+can compute exactly, and what we cannot</h3>
+<p>Because the warp is reversible, the <strong>clean</strong> data are
+fully known:</p>
+<ul>
+<li>The exact density of any row
+(<code>compute_clean_log_density_torch</code>): undo the warp, evaluate
+the Gaussians, multiply by the stretch factor.</li>
+<li>The best possible label for each column given the numbers
+(<code>bayes_optimal_predictions_torch</code>): undo the warp and pick
+the most likely cluster. This is what &quot;agreement&quot; compares against.</li>
+<li>The exact distribution of the whole category vector given the
+numbers, including the row-level coin
+(<code>compute_exact_posterior_c_given_x</code>).</li>
+</ul>
+<p>In formulas: write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msubsup><mi>F</mi><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z = F_\beta^{-1}(x)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\phi_{g,k}</annotation></semantics></math>
+for the Gaussian density of cluster
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+in group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mi>∂</mi><mi>z</mi><mi>/</mi><mi>∂</mi><mi>x</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">J = \lvert\det \partial z/\partial x\rvert</annotation></semantics></math>
+for the stretch factor of the inverse warp. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>J</mi><munderover><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mtext mathvariant="normal">paired</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>J</mi><mspace width="0.167em"></mspace><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><munderover><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p_X(x) = J \prod_{g=1}^{8} \Big[\tfrac14 \sum_{k=0}^{3} \phi_{g,k}(z_g)\Big], \qquad p_{\text{paired}}(c, x) = J\, 4^{-8} \prod_{g=1}^{8} \phi_{g, c_g}(z_g).</annotation></semantics></math></p>
+<p>Dividing the joint by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>X</mi></msub><annotation encoding="application/x-tex">p_X</annotation></semantics></math>
+gives the exact category distribution given the numbers, with per-group
+cluster weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">w_{g,k}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><munderover><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mn>4</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p_\rho(c \mid x) = \rho \prod_{g=1}^{8} w_{g, c_g}(z_g) + (1 - \rho)\, 4^{-8}, \qquad w_{g,k}(z_g) = \frac{\phi_{g,k}(z_g)}{\sum_{j=0}^{3} \phi_{g,j}(z_g)}.</annotation></semantics></math></p>
+<p>The best label for column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>ϕ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k^*_g(x) = \arg\max_k \phi_{g,k}(z_g)</annotation></semantics></math>.
+Note the shape of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\rho(c \mid x)</annotation></semantics></math>:
+the ρ sits <em>outside</em> the product. Multiplying per-column rules
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>g</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mi>ρ</mi><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\prod_g \big[\rho\, w_{g,c_g} + (1-\rho)/4\big]</annotation></semantics></math>
+instead gives a different distribution whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 &lt; \rho &lt; 1</annotation></semantics></math>.
+That is the &quot;wrong rule&quot; that §3 tests.</p>
+<p>What we <strong>cannot</strong> compute is the exact answer for a
+<em>noisy</em> row once the warp is on: the Gaussian noise is added
+after the warp, and the result has no closed form. <strong>Only at β =
+0</strong> (no warp) is the noisy-row answer exact. That is why the
+decisive oracle experiment in §5 is run at β = 0.</p>
+<hr />
+<h2 id="2-how-noise-is-added-and-how-a-row-is-generated">2. How noise is
+added, and how a row is generated</h2>
+<h3 id="21-adding-noise-the-forward-process">2.1 Adding noise (the
+forward process)</h3>
+<p>Diffusion models learn to undo noise, so training needs noisy
+versions of clean rows. B uses the same two noise processes as A
+(<code>DatasetBGenerator.corrupt</code>):</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_0 = X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">C_0 = C</annotation></semantics></math>
+for the clean row, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+for the forward (noise-adding) distribution. Noise times run from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>
+(clean) to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>
+(pure noise).</p>
+<ul>
+<li><p><strong>Numbers</strong> (<code>ContinuousNoiseProcess</code>):
+shrink the clean row and add Gaussian noise
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>32</mn></msub><annotation encoding="application/x-tex">I_{32}</annotation></semantics></math>
+is the 32 × 32 identity),</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mo>=</mo><msub><mi>α</mi><msub><mi>t</mi><mi>X</mi></msub></msub><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><msub><mi>σ</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mspace width="0.167em"></mspace><mi>ε</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mn>32</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>α</mi><mi>t</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>σ</mi><mi>t</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">X_{t_X} = \alpha_{t_X} X_0 + \sigma_{t_X}\, \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I_{32}), \qquad \alpha_t = \cos\!\big(\tfrac{\pi t}{2}\big), \quad \sigma_t = \sin\!\big(\tfrac{\pi t}{2}\big).</annotation></semantics></math></p>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>α</mi><mi>t</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha_t^2 + \sigma_t^2 = 1</annotation></semantics></math>,
+this is &quot;variance-preserving&quot;. At t = 0 the row is clean; at t = 1 it is
+pure noise.</p></li>
+<li><p><strong>Categories</strong> (<code>DiscreteNoiseProcess</code>):
+each of the 8 entries independently keeps its value or becomes the mask
+token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>M</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[M]</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><msub><mi>C</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>M</mi><mo stretchy="false" form="postfix">]</mo><mo>∣</mo><msub><mi>C</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>C</mi><msub><mi>t</mi><mi>C</mi></msub></msub><mo>∣</mo><msub><mi>C</mi><mn>0</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mi>q</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><msub><mi>C</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">q\big(C_{t_C,g} = C_{0,g} \mid C_{0,g}\big) = 1 - t_C, \qquad q\big(C_{t_C,g} = [M] \mid C_{0,g}\big) = t_C, \qquad q\big(C_{t_C} \mid C_0\big) = \prod_{g=1}^{8} q\big(C_{t_C,g} \mid C_{0,g}\big).</annotation></semantics></math></p>
+<p>At t = 1 everything is masked.</p></li>
+</ul>
+<p>The two types can be given <strong>different noise times</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>X</mi></msub><annotation encoding="application/x-tex">t_X</annotation></semantics></math>
+for the numbers and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>C</mi></msub><annotation encoding="application/x-tex">t_C</annotation></semantics></math>
+for the categories. That freedom is what makes the cascade possible, and
+what creates the training-support problem in §2.4.</p>
+<h3 id="22-the-network">2.2 The network</h3>
+<p>One network denoises both types: a <strong>16.6-million-parameter
+Transformer with 40 tokens</strong>, one per column (32 numbers + 8
+categories) (<code>HybridTransformer</code>).</p>
+<ul>
+<li>Each token knows <em>which</em> column it is (its own input and
+output layers), so the network can treat columns differently.</li>
+<li>The two noise times enter every layer through AdaLN-Zero
+conditioning (<code>AdaLNTransformerBlock</code>): the times set a scale
+and shift for each layer&#39;s activations.</li>
+<li><strong>Outputs:</strong> a guess of the clean numbers, and, for
+each category column, a probability for each of the 4 values.</li>
+<li><strong>Loss</strong> (<code>HybridDiffusionLoss</code>): squared
+error on the numbers plus cross-entropy on all 8 category columns
+(masked or not), weighted equally.</li>
+</ul>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat x_0</annotation></semantics></math>
+the network&#39;s guess of the clean numbers and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>g</mi></msub><annotation encoding="application/x-tex">\hat p_g</annotation></semantics></math>
+its predicted probabilities for column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+the training loss per row is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℒ</mi><mo>=</mo><mfrac><mn>1</mn><mn>32</mn></mfrac><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">∥</mo><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mo>,</mo><msub><mi>C</mi><msub><mi>t</mi><mi>C</mi></msub></msub><mo>,</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>X</mi><mn>0</mn></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">∥</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mn>8</mn></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>g</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><msub><mi>X</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mo>,</mo><msub><mi>C</mi><msub><mi>t</mi><mi>C</mi></msub></msub><mo>,</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal{L} = \frac{1}{32}\,\big\lVert \hat x_0(X_{t_X}, C_{t_C}, t_X, t_C) - X_0 \big\rVert^2 \;+\; \frac18 \sum_{g=1}^{8} -\log \hat p_g\big(C_{0,g} \mid X_{t_X}, C_{t_C}, t_X, t_C\big).</annotation></semantics></math></p>
+<p>That loss choice has a consequence that runs through the whole
+report. Among all functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+of the network&#39;s inputs, the one that minimises the expected squared
+error is the conditional average:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><munder><mi mathvariant="normal">min</mi><mi>f</mi></munder><mspace width="0.278em"></mspace><mi>𝔼</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">∥</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mo>,</mo><msub><mi>C</mi><msub><mi>t</mi><mi>C</mi></msub></msub><mo>,</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>X</mi><mn>0</mn></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">∥</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mi>𝔼</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>X</mi><msub><mi>t</mi><mi>X</mi></msub></msub><mo>,</mo><msub><mi>C</mi><msub><mi>t</mi><mi>C</mi></msub></msub><mo>,</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\arg\min_f\; \mathbb{E}\,\big\lVert f(X_{t_X}, C_{t_C}, t_X, t_C) - X_0 \big\rVert^2 \;=\; \mathbb{E}\big[X_0 \mid X_{t_X}, C_{t_C}, t_X, t_C\big].</annotation></semantics></math></p>
+<p>So <strong>a network trained with squared error learns to predict the
+average clean value consistent with the noisy input</strong>, not a
+single plausible one. Remember this for §5.</p>
+<h3 id="23-three-ways-to-generate-a-row">2.3 Three ways to generate a
+row</h3>
+<p>All samplers live in <code>HybridTabularSampler</code>. Each starts
+from pure noise and masks, and takes N steps towards clean data.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">How it works</th>
+<th style="text-align: right;">Network calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Parallel</strong>
+(<code>sample_parallel_factorized</code>)</td>
+<td style="text-align: left;">At every step, update numbers and
+categories together from the same network call.</td>
+<td style="text-align: right;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Categories-first cascade</strong>
+(<code>sample_sequential_cascade</code>)</td>
+<td style="text-align: left;">First generate all categories over N
+steps, with the numbers still pure noise. Then generate the numbers over
+N steps with the finished categories held fixed.</td>
+<td style="text-align: right;">2N</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Interleaved</strong>
+(<code>sample_interleaved</code>)</td>
+<td style="text-align: left;">Within each step, first update the
+categories, then update the numbers given the new categories.</td>
+<td style="text-align: right;">2N</td>
+</tr>
+</tbody>
+</table>
+<p>Because the cascade (N calls per stage) and interleaved (two calls
+per step) samplers use 2N calls in total, the fair comparison is at
+<strong>equal network calls</strong>: parallel at N = 32 against the
+others at N = 16 is &quot;NFE = 32&quot; throughout.</p>
+<p>Each reverse step uses the network&#39;s guess of the clean row to move
+one step back in time, from time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+to an earlier time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>t</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">s = t - 1/N</annotation></semantics></math>.</p>
+<p><strong>Numbers</strong> (<code>reverse_step</code>,
+<code>reverse_posterior_parameters</code>). If the clean row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+were known, the exact distribution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>s</mi></msub><annotation encoding="application/x-tex">X_s</annotation></semantics></math>
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">X_t = x_t</annotation></semantics></math>
+would be Gaussian:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒩</mi><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.278em"></mspace><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><mi>I</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">q(X_s \mid x_t, x_0) = \mathcal{N}\!\big(a_{t,s}\, x_t + b_{t,s}\, x_0,\; v_{t,s}\, I\big),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>α</mi><mi>t</mi></msub><msub><mi>α</mi><mi>s</mi></msub></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi>σ</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>α</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow><mn>2</mn></msubsup><msubsup><mi>σ</mi><mi>s</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>α</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msubsup><mi>σ</mi><mi>s</mi><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>b</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>α</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>σ</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>σ</mi><mrow><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>s</mi></mrow><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msubsup><mi>σ</mi><mi>s</mi><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_{t|s} = \frac{\alpha_t}{\alpha_s}, \quad \sigma_{t|s}^2 = \sigma_t^2 - \alpha_{t|s}^2 \sigma_s^2, \quad a_{t,s} = \frac{\alpha_{t|s}\, \sigma_s^2}{\sigma_t^2}, \quad b_{t,s} = \frac{\alpha_s\, \sigma_{t|s}^2}{\sigma_t^2}, \quad v_{t,s} = \frac{\sigma_{t|s}^2\, \sigma_s^2}{\sigma_t^2}.</annotation></semantics></math></p>
+<p>The sampler plugs in the network&#39;s guess
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat x_0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+and draws
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>s</mi></msub><annotation encoding="application/x-tex">X_s</annotation></semantics></math>
+from this Gaussian. At the last step,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = 0</annotation></semantics></math>,
+the variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mn>0</mn></mrow></msub><annotation encoding="application/x-tex">v_{t,0}</annotation></semantics></math>
+is zero and the step returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat x_0</annotation></semantics></math>
+itself. Keep this in mind for §5.1: the step&#39;s randomness comes only
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">v_{t,s}</annotation></semantics></math>,
+never from uncertainty about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>.</p>
+<p><strong>Categories</strong> (computed inline in each sampler, e.g.
+the <code>p_unmask</code> lines of
+<code>sample_parallel_factorized</code>; the same formula as
+<code>reverse_posterior_transition</code>). An already revealed entry
+stays as it is. A masked entry is revealed with probability</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">reveal between </mtext><mspace width="0.333em"></mspace></mrow><mi>t</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mi>s</mi></mrow><mi>t</mi></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">P(\text{reveal between } t \text{ and } s) = \frac{(1 - s) - (1 - t)}{1 - (1 - t)} = \frac{t - s}{t},</annotation></semantics></math></p>
+<p>and, when revealed, takes a value drawn from the network&#39;s predicted
+probabilities. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = 0</annotation></semantics></math>
+every remaining mask is revealed.</p>
+<h3 id="24-the-training-support-problem">2.4 The training-support
+problem</h3>
+<p>A network can only be trusted on inputs like those it saw in
+training. The first B models were trained
+<strong>synchronously</strong>: both types always at the same noise
+time,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t, t)</annotation></semantics></math>.
+But the cascade asks for very different inputs:</p>
+<ul>
+<li>while generating categories: numbers at full noise, categories
+partly masked, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_X, t_C) = (1, t)</annotation></semantics></math>;</li>
+<li>while generating numbers: categories clean, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t, 0)</annotation></semantics></math>.</li>
+</ul>
+<p>A synchronously trained network never saw either. So the training
+recipe was changed to an <strong>asymmetric mixture</strong> of noise
+times (<code>OnlineDatasetBStream.sample_times</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Share</th>
+<th style="text-align: left;">Noise times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>X</mi></msub><mo>,</mo><msub><mi>t</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_X, t_C)</annotation></semantics></math></th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">40%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u, u)</annotation></semantics></math></td>
+<td style="text-align: left;">the matched case, used by parallel
+sampling</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u, v)</annotation></semantics></math>,
+independent</td>
+<td style="text-align: left;">general coverage</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1, u)</annotation></semantics></math></td>
+<td style="text-align: left;">the cascade&#39;s category stage</td>
+</tr>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: left;">(u, 0)</td>
+<td style="text-align: left;">the cascade&#39;s number stage</td>
+</tr>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: left;">(1, 0) exactly</td>
+<td style="text-align: left;">the hand-over between the two stages</td>
+</tr>
+</tbody>
+</table>
+<p>Here u and v are uniform on [0, 1). The exact endpoints need their
+own share because a uniform draw almost never lands exactly on 0 or
+1.</p>
+<p><strong>The result</strong> (central setting, same training seed):
+the synchronous cascade reached 63.96% agreement, the asymmetric one
+84.19%. That fits the idea that the cascade had been running on inputs
+it was never trained for. But the new recipe also changed how random
+streams, validation data and checkpoints were handled. The before/after
+comparison therefore bundles several changes. <strong>The clean sampler
+comparisons in this report always use one set of trained
+weights.</strong></p>
+<h3 id="25-training-recipe-and-the-ema-setting">2.5 Training recipe, and
+the EMA setting</h3>
+<p>Every scientific model (<code>scripts/train_dataset_b.py</code>) used
+AdamW (peak learning rate 2.5 × 10⁻⁴, 1,000 warm-up steps, cosine decay
+to 5% of the peak, weight decay 10⁻⁴, gradient-norm clipping at 1.0),
+batch 512, <strong>35,000 steps</strong>, and fresh data drawn at every
+step.</p>
+<p>It also kept an <strong>EMA</strong> copy of the weights with decay
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.9999</mn></mrow><annotation encoding="application/x-tex">d = 0.9999</annotation></semantics></math>
+and <strong>no warm-up</strong> (<code>ModelEMA</code>,
+<code>warmup=False</code>). After every optimizer step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\theta_n</annotation></semantics></math>
+the current raw weights,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>n</mi><mtext mathvariant="normal">EMA</mtext></msubsup><mo>=</mo><mi>d</mi><mspace width="0.167em"></mspace><msubsup><mi>θ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mtext mathvariant="normal">EMA</mtext></msubsup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>θ</mi><mi>n</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>θ</mi><mn>0</mn><mtext mathvariant="normal">EMA</mtext></msubsup><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">random start</mtext><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\theta^{\text{EMA}}_{n} = d\, \theta^{\text{EMA}}_{n-1} + (1 - d)\, \theta_n, \qquad \theta^{\text{EMA}}_0 = \theta_0 \ (\text{random start}).</annotation></semantics></math></p>
+<p>Unrolling this, the random start keeps weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mrow><mspace width="0.167em"></mspace><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">d^{\,n}</annotation></semantics></math>,
+and step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>&#39;s
+weights get weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>d</mi><mrow><mspace width="0.167em"></mspace><mi>n</mi><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(1-d)\,d^{\,n-m}</annotation></semantics></math>.
+After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>35</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">n = 35{,}000</annotation></semantics></math>
+steps the random start still has weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.9999</mn><mn>35000</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>35000</mn><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mn>0.9999</mn></mrow></msup><mo>≈</mo><mn>0.030</mn></mrow><annotation encoding="application/x-tex">0.9999^{35000} = e^{35000 \ln 0.9999} \approx 0.030</annotation></semantics></math>,
+about 3%, and a heavy share goes to early, half-trained weights: the
+most recent 10,000 steps carry only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.9999</mn><mn>10000</mn></msup><mo>≈</mo><mn>63</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1 - 0.9999^{10000} \approx 63\%</annotation></semantics></math>
+of the total. The evaluation script loaded these EMA weights
+(<code>load_ema_model</code>). Nobody noticed the cost until §5. The
+warm-up option was added to <code>ModelEMA</code> afterwards and used
+from Dataset C on. It replaces the fixed decay with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mspace width="0.222em"></mspace><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn><mo>+</mo><mi>m</mi></mrow><mrow><mn>10</mn><mo>+</mo><mi>m</mi></mrow></mfrac></mstyle><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min\big(d,\ \tfrac{1+m}{10+m}\big)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">m = 0, 1, 2, \dots</annotation></semantics></math>
+counts the updates already made (so the first update uses 0.1). The
+decay is small at first, so the average forgets the random start within
+the first few hundred steps.</p>
+<p>Two more caveats: some training curves were still improving at step
+35,000, so this is not proof of convergence; and the main 3 × 3 grid has
+<strong>one training seed per setting</strong>.</p>
+<hr />
+<h2 id="3-how-we-measure-and-how-metrics-can-fool-you">3. How we
+measure: and how metrics can fool you</h2>
+<p>All metric code is in <code>evaluation/tabular_metrics.py</code>. The
+per-run evaluation that calls it is
+<code>scripts/evaluate_dataset_b.py</code> (function
+<code>fidelity</code>).</p>
+<p><strong>Agreement is a target, not a score to maximise.</strong> For
+each generated row we compute the best label for its numbers
+(<code>compute_bayes_classifier_agreement</code>) and count how often
+the generated category matches. Real data reach 84.92% at ρ = 1 (the
+5,000-row reference; about 85.1% with very many rows), because the
+clusters overlap. A generator that scores <em>higher</em> than that is
+not better: it usually means its numbers are bunched at cluster centres,
+far from any boundary, which makes labelling too easy. So agreement is
+read <strong>two-sided</strong>: distance from 84.92%, in either
+direction. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+generated rows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c_i, x_i)</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>𝟏</mn><mo stretchy="false" form="prefix">[</mo><mi>⋅</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbf{1}[\cdot]</annotation></semantics></math>
+equal to 1 when the condition holds and 0 otherwise:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Agreement</mtext><mo>=</mo><mfrac><mn>1</mn><mrow><mn>8</mn><mi>n</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mn>𝟏</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">Whole-vector agreement</mtext><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∏</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><mn>𝟏</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><msubsup><mi>k</mi><mi>g</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{Agreement} = \frac{1}{8n} \sum_{i=1}^{n} \sum_{g=1}^{8} \mathbf{1}\big[c_{i,g} = k^*_g(x_i)\big], \qquad \text{Whole-vector agreement} = \frac{1}{n} \sum_{i=1}^{n} \prod_{g=1}^{8} \mathbf{1}\big[c_{i,g} = k^*_g(x_i)\big].</annotation></semantics></math></p>
+<p><strong>Whole-vector agreement catches what averages hide.</strong>
+It asks whether all 8 categories in a row match at once (chance level
+4⁻⁸, essentially zero). This matters at ρ = 0.5. Recall the single coin
+per row (§1.3). Each column, viewed alone, looks the same whether the
+columns share one coin or flip independently, so per-column agreement
+cannot tell them apart. Whole-vector agreement can. With the numbers
+held at their clean values (20,000 rows, β = 0.5, ρ = 0.5;
+<code>scripts/diagnostics/branch_vector_agreement.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">How categories are drawn, given clean
+numbers</th>
+<th style="text-align: right;">Per-column agreement</th>
+<th style="text-align: right;">Whole-vector agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Real data</td>
+<td style="text-align: right;">55.21%</td>
+<td style="text-align: right;">13.53%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct row-level rule (one coin per
+row)</td>
+<td style="text-align: right;">55.01%</td>
+<td style="text-align: right;">13.89%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wrong rule (each column on its own)</td>
+<td style="text-align: right;">54.99%</td>
+<td style="text-align: right;"><strong>0.82%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The wrong rule matches on the per-column score and is off by a factor
+of about 17 on the whole-row one. This is B&#39;s version of A&#39;s lesson:
+good marginal scores do not mean a good joint distribution.</p>
+<p><strong>Sliced W1 measures the continuous cloud.</strong> It projects
+the 32-number rows onto 100 fixed random directions, measures how far
+apart the generated and real values are along each, and averages
+(<code>compute_continuous_sliced_wasserstein</code>). With unit
+directions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>θ</mi><mn>100</mn></msub></mrow><annotation encoding="application/x-tex">\theta_1, \dots, \theta_{100}</annotation></semantics></math>
+fixed by seed 42:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">W</mi></mrow><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>100</mn></munderover><msub><mi>W</mi><mn>1</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><msubsup><mi>θ</mi><mi>j</mi><mi>⊤</mi></msubsup><msubsup><mi>x</mi><mi>i</mi><mtext mathvariant="normal">gen</mtext></msubsup><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><msubsup><mi>θ</mi><mi>j</mi><mi>⊤</mi></msubsup><msubsup><mi>x</mi><mi>i</mi><mtext mathvariant="normal">ref</mtext></msubsup><mo stretchy="false" form="postfix">}</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathrm{SW}_1 = \frac{1}{100} \sum_{j=1}^{100} W_1\big(\{\theta_j^\top x^{\text{gen}}_i\},\ \{\theta_j^\top x^{\text{ref}}_i\}\big),</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>1</mn></msub><annotation encoding="application/x-tex">W_1</annotation></semantics></math>
+between two sets of numbers is the area between their cumulative
+distribution curves (the average distance points must move to turn one
+set into the other). Two genuine samples of 5,000 rows are not identical
+either, so each value is compared with a <strong>floor</strong>: the
+distance between two real samples of that size, 0.033 / 0.037 / 0.086 at
+β = 0 / 0.5 / 1.</p>
+<p><strong>VR measures spread inside each category.</strong> For each
+block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+and category value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+VR is the total variance of the generated block given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">C_g = k</annotation></semantics></math>,
+divided by the same for real data:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><msup><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mtext mathvariant="normal">gen</mtext></msup><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><msup><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mtext mathvariant="normal">ref</mtext></msup><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><msub><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{VR}_{g,k} = \frac{\operatorname{tr} \operatorname{Cov}^{\text{gen}}\!\big(X_g \mid C_g = k\big)}{\operatorname{tr} \operatorname{Cov}^{\text{ref}}\!\big(X_g \mid C_g = k\big)}, \qquad \mathrm{VR} = \operatorname{median}_{g,k}\, \mathrm{VR}_{g,k}.</annotation></semantics></math></p>
+<p>The median runs over the 32 (block, value) pairs (code: the
+<code>trace_ratio</code> in <code>fidelity</code>). 1 means the right
+spread. At β &gt; 0 the warp mixes blocks, so this is a partial check:
+it detects missing spread, not every error in shape. VR also groups rows
+by their <em>generated</em> label. When many labels are wrong (as at β =
+1, where agreement is about 57% against 85%), each group mixes rows from
+different clusters, and VR then overstates the true within-cluster
+spread. (A bookkeeping note: §4 and §5.1 report the median pooled over
+all 3 × 32 repeat ratios, while §5.3 onward averages the three
+per-repeat medians; this moves a few EMA values by 0.001–0.002.)</p>
+<p><strong>What the ± values mean.</strong> Unless a training-seed
+spread is named, ± is the standard deviation over <strong>three
+evaluation repeats of one trained model</strong> (seeds 11001 / 22002 /
+33003, 5,000 rows each). It says how much the sampling randomness moves
+the number, not how much a different training run would.</p>
+<hr />
+<h2 id="4-the-main-experiment-the-central-setting">4. The main
+experiment: the central setting</h2>
+<p>This section shows the central result <strong>as it was first
+measured, with the EMA weights</strong>, because the puzzle it raised
+drives the rest of the story. §5.3 gives the same table with raw
+weights.</p>
+<p><strong>Setup.</strong> β = 0.5, ρ = 1, one asymmetric-trained
+network, EMA weights, 32 network calls per row. Reference agreement
+84.92% (5,000-row reference; 85.23% on 20,000 rows), whole-vector 27.22%
+(20,000-row estimate; 26.02% on the 5,000-row reference), sliced W1
+floor 0.037.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Whole-vector (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+<th style="text-align: right;">VR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.31 ± 0.28</td>
+<td style="text-align: right;">16.85 ± 0.74</td>
+<td style="text-align: right;">0.339 ± 0.003</td>
+<td style="text-align: right;">0.528</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Categories-first
+cascade</strong></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>84.19 ± 0.18</strong></td>
+<td style="text-align: right;"><strong>24.65 ± 0.83</strong></td>
+<td style="text-align: right;"><strong>0.283 ± 0.004</strong></td>
+<td style="text-align: right;">0.541</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interleaved</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">81.46 ± 0.08</td>
+<td style="text-align: right;">18.77 ± 0.34</td>
+<td style="text-align: right;">0.333 ± 0.001</td>
+<td style="text-align: right;">0.523</td>
+</tr>
+<tr>
+<td style="text-align: left;">Real data</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">27.22</td>
+<td style="text-align: right;">floor 0.037</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading it (as it looked then).</strong> At equal cost the
+cascade is closest to the real data on both agreement scores and has the
+lowest W1, and its wall time is the same as parallel&#39;s (about 9.4 ms per
+row on a T4 GPU). It looked like a clear improvement. With raw weights
+(§5.3), the cascade still pairs best and is still closest to the
+reference on agreement, but it sits 2–4 points below it rather than
+within one point (as with EMA at 32 calls, 0.7 below), and it no longer
+has the lowest W1.</p>
+<p><strong>But the numbers are squeezed.</strong> Every sampler keeps
+only about 53% of the real spread, and every W1 is 7–9 times the floor.
+Matching the labels did not mean matching the numbers. The extreme case
+makes the point: the cascade at <strong>one</strong> step reaches 96.75%
+agreement (far <em>above</em> the target) with VR 0.10. With almost no
+spread left, every point sits at a cluster centre and is easy to
+label.</p>
+<p><strong>A check that the metrics can see this kind of error.</strong>
+Two exact &quot;clean&quot; controls use no network at all:</p>
+<ul>
+<li>drawing C, then X given C, from the true distribution gives 85.02%
+agreement and W1 0.041 (agreement at the reference; W1 about 1.1 times
+the 0.037 floor);</li>
+<li>drawing C and X <em>independently</em> from their true marginals
+gives 24.97% agreement but still W1 0.042.</li>
+</ul>
+<p>So W1 alone would call the independent version perfect. Joint metrics
+are essential.</p>
+<p><img role="img" aria-label="Figure 19: agreement, continuous error and spread against network calls at the central setting" src="img/f37b6fffeb109ba9843c.png" alt="Figure 19: agreement, continuous error and spread against network calls at the central setting" /></p>
+<p><em>Figure 19. Central setting, one training seed, EMA weights.
+Horizontal axis: network calls (NFE). Dashed curves: the old synchronous
+model; solid: the asymmetric one. The filename&#39;s &quot;three_seed&quot; means
+three evaluation seeds, not three training seeds.</em></p>
+<p>That left a puzzle: why would a model that gets the labels right
+squeeze the numbers so tightly? (Short answer, worked out in §5: partly
+the averaging step, mostly the EMA weights.)</p>
+<hr />
+<h2 id="5-the-spread-mystery-and-how-it-was-solved">5. The spread
+mystery, and how it was solved</h2>
+<h3 id="51-step-one-what-would-a-perfect-network-do">5.1 Step one: what
+would a <em>perfect</em> network do?</h3>
+<p>To separate the sampler&#39;s faults from the network&#39;s, we need a
+perfect network to compare against. At <strong>β = 0</strong> we can
+build one. With no warp, each block is a plain Gaussian, so for any
+noisy row and known categories, the exact distribution of the clean row
+is also Gaussian, with a formula. We built two exact &quot;oracle&quot; denoisers
+from that formula (<code>ExactBeta0Oracle</code>) and passed each
+through the <strong>unchanged</strong> cascade code:</p>
+<ul>
+<li><strong>Mean oracle:</strong> returns the exact <em>average</em>
+clean row given the noisy one. This is exactly what a squared-error
+network is trying to learn, done perfectly.</li>
+<li><strong>Sampling oracle:</strong> returns one clean row
+<em>drawn</em> from the exact distribution, instead of its average.</li>
+</ul>
+<p><strong>The formula.</strong> At ρ = 1 with the categories
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+known, block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+of the clean row is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_{0,g} \sim \mathcal{N}(\mu, \Sigma)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><msub><mi>c</mi><mi>g</mi></msub></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mu, \Sigma) = (\mu_{g,c_g}, \Sigma_{g,c_g})</annotation></semantics></math>.
+The noisy block is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>X</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>+</mo><mi>σ</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">X_{t,g} = \alpha X_{0,g} + \sigma \varepsilon</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><msub><mi>α</mi><msub><mi>t</mi><mi>X</mi></msub></msub></mrow><annotation encoding="application/x-tex">\alpha = \alpha_{t_X}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msub><mi>σ</mi><msub><mi>t</mi><mi>X</mi></msub></msub></mrow><annotation encoding="application/x-tex">\sigma = \sigma_{t_X}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math>
+(block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">x_{t,g}</annotation></semantics></math>)
+is the observed noisy row. Both are jointly Gaussian, so standard
+Gaussian conditioning gives the exact answer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><mi>c</mi><mspace width="0.278em"></mspace><mo>∼</mo><mspace width="0.278em"></mspace><mi>𝒩</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>α</mi><mi>μ</mi><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>α</mi><mn>2</mn></msup><mi mathvariant="normal">Σ</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>I</mi><mn>4</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">X_{t,g} \mid c \;\sim\; \mathcal{N}\big(\alpha\mu,\ \alpha^2\Sigma + \sigma^2 I_4\big),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>,</mo><mi>c</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>=</mo><mi>μ</mi><mo>+</mo><mi>α</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Σ</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>α</mi><mn>2</mn></msup><mi mathvariant="normal">Σ</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>I</mi><mn>4</mn></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>−</mo><mi>α</mi><mi>μ</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}\big[X_{0,g} \mid x_{t,g}, c\big] = \mu + \alpha\, \Sigma\, \big(\alpha^2 \Sigma + \sigma^2 I_4\big)^{-1} \big(x_{t,g} - \alpha \mu\big),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mrow><mn>0</mn><mo>,</mo><mi>g</mi></mrow></msub><mo>∣</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>,</mo><mi>c</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>=</mo><mi mathvariant="normal">Σ</mi><mo>−</mo><msup><mi>α</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">Σ</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>α</mi><mn>2</mn></msup><mi mathvariant="normal">Σ</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>I</mi><mn>4</mn></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="normal">Σ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}\big[X_{0,g} \mid x_{t,g}, c\big] = \Sigma - \alpha^2\, \Sigma\, \big(\alpha^2\Sigma + \sigma^2 I_4\big)^{-1} \Sigma.</annotation></semantics></math></p>
+<p>The mean oracle returns the first; the sampling oracle draws from a
+Gaussian with both. (At ρ = 0.5, the oracle also weighs the &quot;paired&quot; and
+&quot;redrawn&quot; branches by their likelihoods; same file.)</p>
+<p>Results at β = 0, ρ = 1 (oracles: 3 seeds × 5,000 rows; learned: EMA
+weights; script
+<code>scripts/diagnostics/beta0_oracle_variance_test.py</code>, VR
+computed by <code>median_variance_ratio</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Steps N</th>
+<th style="text-align: right;">Mean oracle VR</th>
+<th style="text-align: right;">Learned cascade VR (EMA)</th>
+<th style="text-align: right;">Sampling oracle VR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.007</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.430</td>
+<td style="text-align: right;">0.369</td>
+<td style="text-align: right;">1.004</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.542</td>
+<td style="text-align: right;">1.010</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">0.543</td>
+<td style="text-align: right;">1.009</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.940</td>
+<td style="text-align: right;">0.510*</td>
+<td style="text-align: right;">1.011</td>
+</tr>
+</tbody>
+</table>
+<p><em>*From a later control run (mean of 0.509 / 0.507 / 0.514); the
+original sweep capped the cascade at 64 network calls.</em></p>
+<p>Three things follow.</p>
+<ol type="1">
+<li><p><strong>The plumbing is sound for the cascade at β = 0, ρ =
+1.</strong> The sampling oracle keeps VR at 1.004–1.011 at every N
+tested (1, 4, 16, 32, 64), with agreement at the reference. The cascade
+sampler, the noise process and the metric code reproduce the true data
+when given a perfect <em>sampling</em> denoiser (the test used uniform
+category logits; the parallel and interleaved samplers were not run with
+an oracle).</p></li>
+<li><p><strong>Predicting an average loses spread by itself.</strong>
+The mean oracle, a flawless version of what the network learns, has zero
+spread at one step and recovers only slowly with more steps. Here is
+why. At each reverse step, the true next state is uncertain for two
+reasons: the noise the step adds, and our uncertainty about which clean
+row we came from. A step built on the <em>average</em> clean row keeps
+the first and throws away the second. At one step the second part is
+everything, so all spread is lost. More, smaller steps lose less, but
+never none.</p>
+<p>The formal version is the <strong>law of total covariance</strong>.
+Using the Gaussian step of §2.3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>s</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><msqrt><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub></msqrt><mspace width="0.167em"></mspace><mi>ε</mi></mrow><annotation encoding="application/x-tex">X_s = a_{t,s}\, x_t + b_{t,s}\, X_0 + \sqrt{v_{t,s}}\, \varepsilon</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><munder><munder><mrow><mi>𝔼</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo></mrow><mo accent="true">⏟</mo></munder><mrow><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mn>32</mn></msub><mspace width="0.222em"></mspace><mtext mathvariant="normal">(step noise)</mtext></mrow></munder><mo>+</mo><munder><munder><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mrow><msubsup><mi>b</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow><mn>2</mn></msubsup><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">(uncertainty about </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}\big(X_s \mid x_t, c\big) = \underbrace{\mathbb{E}\big[\operatorname{Cov}(X_s \mid x_t, c, X_0) \,\big|\, x_t, c\big]}_{v_{t,s}\, I_{32} \ \text{(step noise)}} + \underbrace{\operatorname{Cov}\big(\mathbb{E}[X_s \mid x_t, c, X_0] \,\big|\, x_t, c\big)}_{b_{t,s}^2\, \operatorname{Cov}(X_0 \mid x_t, c)\ \text{(uncertainty about } X_0)}.</annotation></semantics></math></p>
+<p>A step that plugs in the average
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\hat x_0 = \mathbb{E}[X_0 \mid x_t, c]</annotation></semantics></math>
+keeps the first term and sets the second to zero. At N = 1 the only step
+goes to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = 0</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_{t,0} = 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>t</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_{t,0} = 1</annotation></semantics></math>:
+the true spread is entirely the second term, and the averaging step
+returns a single point. With more steps the dropped term per step is
+smaller, so the loss shrinks, but it never vanishes.</p>
+<p>The same mechanism explains the agreement overshoot: the mean oracle
+scores 88.69% at N = 16 against the learned model&#39;s 88.58%, both above
+the 85.03% reference (the seed-3003 reference the oracle script uses;
+the learned grid below uses 84.92%), while the sampling oracle sits on
+the reference.</p></li>
+<li><p><strong>But the learned model was much worse than the perfect
+averager at large N.</strong> The mean oracle climbed to 0.94; the
+learned cascade stalled near 0.54 and even dropped at N = 64. Something
+in the trained model was removing more spread.</p></li>
+</ol>
+<p><img role="img" aria-label="B oracle decomposition: exact mean, learned cascade and exact sampling" src="img/30788a878aa07d8fe0c6.png" alt="B oracle decomposition: exact mean, learned cascade and exact sampling" /></p>
+<p><em>The EMA weights (blue) do not approach the perfect mean oracle as
+N grows; the raw weights of the same checkpoint (purple, from the
+re-scoring in §5.3) do. Both learned curves come from the 29 November
+re-scoring (3 seeds × 5,000 rows each).</em></p>
+<p>That second gap was first read as a property of the learned network,
+called <strong>W5</strong> below: &quot;the network under-disperses, and it
+gets worse with more steps&quot;. A retrain with standardised inputs (§7.3)
+was even run to try to fix it. It did not help.</p>
+<h3 id="52-step-two-the-weights">5.2 Step two: the weights</h3>
+<p>The answer turned out to be the weights we were evaluating. The same
+final checkpoint holds both the raw and the EMA weights. We scored both,
+with nothing retrained, at β = 0, ρ = 1, cascade N = 32. Same sampling
+seed (11001), 1,024 generated rows, 5,000-row reference
+(<code>scripts/diagnostics/dataset_b_raw_ema_check.py</code>; log entry
+<code>EXP-20261117-B-RAWEMA</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What generated the rows</th>
+<th style="text-align: right;">VR</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Whole-vector (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Trained model, EMA weights</td>
+<td style="text-align: right;">0.531</td>
+<td style="text-align: right;">87.32</td>
+<td style="text-align: right;">31.45</td>
+<td style="text-align: right;">0.230</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trained model, <strong>raw
+weights</strong></td>
+<td style="text-align: right;"><strong>0.838</strong></td>
+<td style="text-align: right;">87.29</td>
+<td style="text-align: right;">33.01</td>
+<td style="text-align: right;"><strong>0.068</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean oracle</td>
+<td style="text-align: right;">0.867</td>
+<td style="text-align: right;">87.61</td>
+<td style="text-align: right;">34.08</td>
+<td style="text-align: right;">0.066</td>
+</tr>
+<tr>
+<td style="text-align: left;">Real data, same sizes</td>
+<td style="text-align: right;">1.020</td>
+<td style="text-align: right;">84.85</td>
+<td style="text-align: right;">24.41</td>
+<td style="text-align: right;">0.055</td>
+</tr>
+</tbody>
+</table>
+<p>The raw weights nearly match the perfect averager on every measure,
+and their W1 is a third of the EMA&#39;s. <strong>Almost all of the &quot;learned
+under-dispersion&quot; was the EMA setting</strong>: an average that still
+contained 3% random weights and many early, half-trained ones (§2.5).
+The EMA row agrees with the earlier sweep (0.531 against 0.543), so
+nothing else changed.</p>
+<h3 id="53-step-three-re-scoring-everything-with-raw-weights">5.3 Step
+three: re-scoring everything with raw weights</h3>
+<p>One setting, one seed and 1,024 rows are not enough to rewrite a
+report. So on 29 November all 11 asymmetric and standardised checkpoints
+were scored again with <strong>both</strong> weight sets: the 9
+asymmetric settings and the 2 standardised models of §7.3, with nothing
+retrained (log entries <code>PLAN-20261129-B-RAWEMA</code> and
+<code>EXP-20261129-B-RAWEMA</code>). The 7 older synchronous checkpoints
+were not re-scored.</p>
+<p><strong>How it was done.</strong> The job
+(<code>scripts/dataset_b_raw_vs_ema.py</code>, one cluster task per
+checkpoint via <code>scripts/submit_b_raw_vs_ema.sh</code>) reuses the
+original evaluator&#39;s loader, references, sampler and metrics, with the
+same seeds: 3 evaluation seeds × 5,000 rows per condition. Each sampler
+ran at 32 and 64 network calls. At β = 0 / ρ = 1 the cascade also ran at
+N = 1, 2, 4, 8, 16, 32 and 64, to compare with the exact mean oracle of
+§5.1. The only change between the two runs of a condition is which
+weights are loaded: <code>ema_state_dict</code> or
+<code>model_state_dict</code> from the same file.</p>
+<p><strong>A built-in check.</strong> Because the seeds are the same,
+the EMA run repeats the original evaluation exactly. It did: in all 11
+checkpoints, every repeated condition matches the stored result to 4
+decimals. So the two weight sets are compared under an identical
+protocol. The verdicts below come from a script written before the data
+(<code>scripts/dataset_b_raw_vs_ema_verdicts.py</code>).</p>
+<p><strong>Four predictions were written down first; three
+held.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Prediction</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P1</td>
+<td style="text-align: left;">At β = 0 / ρ = 1, raw cascade VR is within
+0.05 of the exact mean oracle at N = 4, 16, 32, 64 (the oracle&#39;s step
+counts; N = 1 is trivially 0), and does not fall by more than 0.01
+between successive N from 4 to 64</td>
+<td style="text-align: left;"><strong>Holds</strong> (gaps 0.006–0.019;
+VR rises steadily)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">Raw beats EMA on spread and on sliced W1
+in all 54 grid conditions</td>
+<td style="text-align: left;"><strong>Fails narrowly</strong>: more
+spread in 54 of 54, lower W1 in 52 of 54 (the two exceptions are at β =
+1, ρ = 0)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P3</td>
+<td style="text-align: left;">The β = 1 whole-row failure survives raw
+weights</td>
+<td style="text-align: left;"><strong>Survives</strong>: raw
+whole-vector agreement is 1.21% against a 26.02% reference (EMA
+2.11%)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P4</td>
+<td style="text-align: left;">Standardising the inputs does not change
+the network&#39;s spread</td>
+<td style="text-align: left;"><strong>No change</strong> (VR differences
+−0.008 to −0.012; §7.3)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The network is the perfect averager at β = 0.</strong> The
+cascade at β = 0 / ρ = 1, every step count:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Steps N</th>
+<th style="text-align: right;">Mean oracle VR</th>
+<th style="text-align: right;">Network VR, raw</th>
+<th style="text-align: right;">Network VR, EMA</th>
+<th style="text-align: right;">Mean oracle agreement %</th>
+<th style="text-align: right;">Network agreement %, raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">96.81</td>
+<td style="text-align: right;">96.77</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.217</td>
+<td style="text-align: right;">0.204</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">96.63</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.430</td>
+<td style="text-align: right;">0.424</td>
+<td style="text-align: right;">0.369</td>
+<td style="text-align: right;">93.95</td>
+<td style="text-align: right;">93.87</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">0.489</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">90.97</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.761</td>
+<td style="text-align: right;">0.542</td>
+<td style="text-align: right;">88.69</td>
+<td style="text-align: right;">88.56</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">0.861</td>
+<td style="text-align: right;">0.545</td>
+<td style="text-align: right;">87.09</td>
+<td style="text-align: right;">87.13</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.940</td>
+<td style="text-align: right;">0.922</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">86.29</td>
+<td style="text-align: right;">86.34</td>
+</tr>
+</tbody>
+</table>
+<p>With raw weights, the network&#39;s spread follows the oracle&#39;s at every
+step count checked (N = 1, 4, 16, 32, 64), 1–2% below it, and its
+agreement matches the oracle&#39;s (overshoot included) to within 0.15
+points. The EMA&#39;s stall at 0.54 and its decline at N = 64 are gone. So
+<strong>W5, &quot;the network loses extra spread&quot;, was almost entirely the
+EMA setting</strong>, as far as β = 0 can show. What remains is a 1–2%
+shortfall, the same small residual Dataset C found with raw weights.</p>
+<p><strong>The central setting, again</strong> (β = 0.5, ρ = 1; raw,
+with EMA in brackets; reference 84.92% agreement, 26.02% whole-vector,
+W1 floor 0.037):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Network calls</th>
+<th style="text-align: left;">Sampler (N)</th>
+<th style="text-align: right;">Agreement %</th>
+<th style="text-align: right;">Whole-vector %</th>
+<th style="text-align: right;">Sliced W1</th>
+<th style="text-align: right;">W1 / floor</th>
+<th style="text-align: right;">VR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">Parallel (32)</td>
+<td style="text-align: right;">79.36 (80.31)</td>
+<td style="text-align: right;">15.41 (16.85)</td>
+<td style="text-align: right;"><strong>0.119</strong> (0.339)</td>
+<td style="text-align: right;">3.2 (9.1)</td>
+<td style="text-align: right;"><strong>0.832</strong> (0.529)</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">Cascade (16)</td>
+<td style="text-align: right;"><strong>82.91</strong> (84.19)</td>
+<td style="text-align: right;"><strong>21.80</strong> (24.65)</td>
+<td style="text-align: right;">0.130 (0.283)</td>
+<td style="text-align: right;">3.5 (7.6)</td>
+<td style="text-align: right;">0.739 (0.541)</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">Interleaved (16)</td>
+<td style="text-align: right;">81.18 (81.46)</td>
+<td style="text-align: right;">18.49 (18.77)</td>
+<td style="text-align: right;">0.170 (0.333)</td>
+<td style="text-align: right;">4.5 (8.9)</td>
+<td style="text-align: right;">0.734 (0.522)</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: left;">Parallel (64)</td>
+<td style="text-align: right;">79.75 (81.19)</td>
+<td style="text-align: right;">15.73 (18.20)</td>
+<td style="text-align: right;"><strong>0.084</strong> (0.356)</td>
+<td style="text-align: right;">2.3 (9.5)</td>
+<td style="text-align: right;"><strong>0.889</strong> (0.505)</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: left;">Cascade (32)</td>
+<td style="text-align: right;"><strong>81.10</strong> (83.14)</td>
+<td style="text-align: right;"><strong>18.13</strong> (22.17)</td>
+<td style="text-align: right;">0.091 (0.294)</td>
+<td style="text-align: right;">2.4 (7.9)</td>
+<td style="text-align: right;">0.840 (0.544)</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: left;">Interleaved (32)</td>
+<td style="text-align: right;">80.18 (81.08)</td>
+<td style="text-align: right;">16.61 (17.95)</td>
+<td style="text-align: right;">0.110 (0.330)</td>
+<td style="text-align: right;">2.9 (8.8)</td>
+<td style="text-align: right;">0.830 (0.530)</td>
+</tr>
+</tbody>
+</table>
+<p>Three readings change:</p>
+<ul>
+<li><strong>The &quot;W1 7.6 times the floor, 54% of the spread&quot; headline was
+the EMA.</strong> With raw weights, W1 is 2.3–4.5 times the floor and
+the network keeps 73–89% of the spread.</li>
+<li><strong>The cascade still pairs best, but it no longer looks
+right.</strong> Its agreement is 2–4 points <em>below</em> the reference
+with raw weights, not within one point as with EMA at 32 calls (0.7
+below; at 64 calls the EMA was already 1.8 below). The EMA&#39;s squeezing
+had pushed agreement up: points bunched at cluster centres are easier to
+label.</li>
+<li><strong>Parallel now has the lowest W1 and the most spread.</strong>
+At equal network calls it takes twice as many steps for the numbers as
+the cascade does, and by §5.1 more steps means a smaller averaging cost.
+The cascade&#39;s advantage was never in the numbers, only in the
+pairing.</li>
+</ul>
+<h3 id="54-what-is-left-and-how-sure-we-are">5.4 What is left, and how
+sure we are</h3>
+<p>What remains is the first cause: <strong>the cost of predicting an
+average at each step.</strong> It is a property of the reverse step, not
+of this network, and it shrinks only slowly with more steps. It matches
+known theory. Analytic-DPM (2022) works out how much extra randomness a
+reverse step must add, on top of the average, to keep the data&#39;s
+variance; with B&#39;s noise schedule, a unit Gaussian keeps 0.436 / 0.774 /
+0.872 / 0.931 of its variance at N = 4 / 16 / 32 / 64 under a perfect
+averaging step, against the mean oracle&#39;s 0.430 / 0.774 / 0.880 / 0.940
+here. Beyond that, the network itself adds a 1–2% spread shortfall at β
+= 0, and a larger error at β = 1 (§6); at β &gt; 0 there is no exact
+oracle, so we cannot say how much of that error is the averaging step
+and how much is the network.</p>
+<p><strong>How sure:</strong> the re-scoring covers all 11 asymmetric
+and standardised checkpoints, with three evaluation seeds each and an
+exact match to the original evaluation. It still rests on <strong>one
+training seed per setting</strong>, and the older synchronous models
+remain EMA-only. And at β &gt; 0 there is no exact oracle, so there the
+averaging cost and the network&#39;s own error cannot be separated.</p>
+<hr />
+<h2 id="6-across-all-nine-settings">6. Across all nine settings</h2>
+<p><strong>Setup.</strong> The same experiment, repeated at every
+combination of β ∈ {0, 0.5, 1} and ρ ∈ {0, 0.5, 1}, one training seed
+per setting. The tables show <strong>64 network calls</strong>, raw
+weights first and EMA in brackets. P = parallel (N = 64), C = cascade (N
+= 32), I = interleaved (N = 32). References are from the 5,000-row
+reference sets. The 32-call results tell the same story and are in the
+result files (<code>outputs/dataset_b/raw_vs_ema_grid/</code>).</p>
+<p><strong>Per-column agreement (%)</strong>, reference in the first
+numeric column:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">Real data</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.90 (24.88)</td>
+<td style="text-align: right;">24.98 (25.01)</td>
+<td style="text-align: right;">25.15 (25.00)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">53.72 (54.59)</td>
+<td style="text-align: right;">56.94 (58.45)</td>
+<td style="text-align: right;">55.81 (56.43)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">85.36 (84.33)</td>
+<td style="text-align: right;">87.13 (87.39)</td>
+<td style="text-align: right;">86.23 (85.40)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.93 (24.91)</td>
+<td style="text-align: right;">24.92 (25.01)</td>
+<td style="text-align: right;">25.17 (24.98)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">51.00 (53.26)</td>
+<td style="text-align: right;">53.78 (56.41)</td>
+<td style="text-align: right;">52.14 (53.97)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">79.75 (81.19)</td>
+<td style="text-align: right;">81.10 (83.14)</td>
+<td style="text-align: right;">80.18 (81.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">25.01 (24.86)</td>
+<td style="text-align: right;">24.99 (24.78)</td>
+<td style="text-align: right;">25.00 (25.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">37.90 (35.87)</td>
+<td style="text-align: right;">38.89 (41.13)</td>
+<td style="text-align: right;">38.49 (36.21)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">55.58 (58.30)</td>
+<td style="text-align: right;">56.85 (60.81)</td>
+<td style="text-align: right;">56.55 (58.17)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Whole-vector agreement (%)</strong> in the dependent
+settings:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">Real data</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">12.61 (11.19)</td>
+<td style="text-align: right;">14.91 (15.98)</td>
+<td style="text-align: right;">14.07 (12.47)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">27.19 (24.95)</td>
+<td style="text-align: right;">32.68 (33.76)</td>
+<td style="text-align: right;">30.60 (28.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">6.26 (6.57)</td>
+<td style="text-align: right;">7.02 (8.12)</td>
+<td style="text-align: right;">6.53 (6.33)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">15.73 (18.20)</td>
+<td style="text-align: right;">18.13 (22.17)</td>
+<td style="text-align: right;">16.61 (17.95)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">0.17 (0.05)</td>
+<td style="text-align: right;">0.13 (0.12)</td>
+<td style="text-align: right;">0.16 (0.03)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">0.95 (1.40)</td>
+<td style="text-align: right;">1.21 (2.11)</td>
+<td style="text-align: right;">0.91 (1.25)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Continuous fidelity:</strong> sliced W1 divided by its floor
+(0.033 / 0.037 / 0.086 at β = 0 / 0.5 / 1), and VR:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">W1 / floor: P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+<th style="text-align: right;">VR: P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.8 (9.5)</td>
+<td style="text-align: right;">2.2 (8.7)</td>
+<td style="text-align: right;">2.2 (8.8)</td>
+<td style="text-align: right;">0.94 (0.49)</td>
+<td style="text-align: right;">0.88 (0.52)</td>
+<td style="text-align: right;">0.88 (0.53)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.6 (10.1)</td>
+<td style="text-align: right;">2.0 (8.9)</td>
+<td style="text-align: right;">2.1 (9.2)</td>
+<td style="text-align: right;">0.94 (0.46)</td>
+<td style="text-align: right;">0.88 (0.48)</td>
+<td style="text-align: right;">0.88 (0.49)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6 (8.3)</td>
+<td style="text-align: right;">1.8 (6.9)</td>
+<td style="text-align: right;">2.0 (7.5)</td>
+<td style="text-align: right;">0.93 (0.52)</td>
+<td style="text-align: right;">0.86 (0.54)</td>
+<td style="text-align: right;">0.87 (0.55)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.3 (10.0)</td>
+<td style="text-align: right;">3.3 (9.6)</td>
+<td style="text-align: right;">3.3 (9.6)</td>
+<td style="text-align: right;">0.91 (0.50)</td>
+<td style="text-align: right;">0.84 (0.52)</td>
+<td style="text-align: right;">0.84 (0.52)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.3 (9.8)</td>
+<td style="text-align: right;">3.1 (9.2)</td>
+<td style="text-align: right;">3.2 (9.4)</td>
+<td style="text-align: right;">0.91 (0.51)</td>
+<td style="text-align: right;">0.82 (0.52)</td>
+<td style="text-align: right;">0.83 (0.52)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.3 (9.5)</td>
+<td style="text-align: right;">2.4 (7.9)</td>
+<td style="text-align: right;">2.9 (8.8)</td>
+<td style="text-align: right;">0.89 (0.50)</td>
+<td style="text-align: right;">0.84 (0.54)</td>
+<td style="text-align: right;">0.83 (0.53)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.2 (4.0)</td>
+<td style="text-align: right;">6.4 (6.4)</td>
+<td style="text-align: right;">6.3 (6.4)</td>
+<td style="text-align: right;">0.81 (0.65)</td>
+<td style="text-align: right;">0.68 (0.57)</td>
+<td style="text-align: right;">0.69 (0.57)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4.2 (6.4)</td>
+<td style="text-align: right;">6.1 (7.6)</td>
+<td style="text-align: right;">6.3 (8.3)</td>
+<td style="text-align: right;">0.80 (0.56)</td>
+<td style="text-align: right;">0.67 (0.48)</td>
+<td style="text-align: right;">0.67 (0.48)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.3 (7.1)</td>
+<td style="text-align: right;">4.7 (6.0)</td>
+<td style="text-align: right;">6.2 (8.5)</td>
+<td style="text-align: right;">0.80 (0.53)</td>
+<td style="text-align: right;">0.72 (0.54)</td>
+<td style="text-align: right;">0.68 (0.47)</td>
+</tr>
+</tbody>
+</table>
+<p><img role="img" aria-label="Figure 20: signed agreement error and continuous error over the nine settings" src="img/8582242372fd3a66d3a4.png" alt="Figure 20: signed agreement error and continuous error over the nine settings" /></p>
+<p><em>Figure 20 (original, EMA weights, 32 network calls). Top:
+agreement minus the real-data value (zero is ideal; positive means too
+sharp). Bottom: sliced W1 divided by its floor. The raw-weight version
+is the tables above.</em></p>
+<p>What the grid says:</p>
+<ul>
+<li><strong>Parallel keeps the numbers best, the cascade pairs
+best.</strong> With raw weights, parallel has the lowest W1 and the
+highest VR in all 18 (setting, cost) comparisons, at 32 and at 64 calls;
+it gets twice the steps for the numbers. Where there is dependence to
+reproduce, the cascade has the highest agreement in every setting and at
+both costs. That is the right direction at β = 0.5 and β = 1, where
+every sampler falls short of the reference. At β = 0 it means the
+cascade overshoots most (next point). At β = 1 / ρ = 0.5 the three
+samplers are within 1 point of each other at 64 calls, all far below the
+reference.</li>
+<li><strong>The cascade overshoots when there is no warp, exactly like
+the perfect averager.</strong> At β = 0 / ρ = 1 it scores 87.13% against
+84.92%, and 32.68% whole-vector against 26.02%. §5.3 showed the mean
+oracle doing the same at every step count, so the overshoot comes from
+the averaging step. (At β = 0 / ρ = 0.5 the raw cascade, at 58.56% with
+32 calls, sits 1.3 points <em>below</em> the mean oracle&#39;s 59.83%. The
+EMA&#39;s 60.01% matched the oracle more closely, but with a VR of about 0.5
+its numbers were squeezed, and it sat farther above the 54.84%
+reference.)</li>
+<li><strong>At β = 0.5 every sampler falls short of the reference on
+pairing</strong> with raw weights (cascade 81.10% against 84.92%;
+whole-vector 18.13% against 26.02%). The EMA had hidden up to about 2.6
+points of this (1.3–2.6 for the cascade) by over-concentrating the
+numbers.</li>
+<li><strong>At ρ = 0, nobody invents dependence.</strong> All agreements
+sit at about 25%, as they should.</li>
+<li><strong>The spread loss grows with the warp.</strong> Parallel&#39;s W1
+is 1.6–1.8 times the floor at β = 0, 2.3 at β = 0.5 and 4.2–4.3 at β =
+1, and its VR falls from 0.93–0.94 to 0.89–0.91 to 0.80–0.81. The
+original report said the spread loss did not depend on β; that was an
+artefact of the EMA, which flattened the settings to 0.46–0.55 (0.65 for
+parallel at β = 1, ρ = 0). At β = 1 the generated rows also become much
+less likely under the true density: parallel at ρ = 1 gives −97.6 nats
+per row with raw weights (EMA −74.2), far below real rows&#39; −46.6. At β =
+0, by contrast, raw gives −46.1 against −47.3, slightly <em>above</em>
+real rows because of the mild contraction of the averaging step. Without
+the EMA&#39;s squeezing, the β = 1 samples leave the thin, warped shape of
+the data. (At β = 1 VR is also inflated by wrong labels; see §3.)</li>
+<li><strong>At β = 1 the joint structure collapses, and it is not the
+EMA.</strong> At ρ = 1 whole-vector agreement is about 1% against 26%,
+and raw weights are slightly <em>worse</em> than EMA there; at ρ = 0.5
+it is 0.13–0.17% against 12.8%. It also happened under the old
+synchronous training (EMA, 1.13% for parallel at 64 calls), so the
+training-recipe change did not cause it. <strong>What drives it remains
+unknown.</strong> One idea is that the warp stretches some directions up
+to 363 times more than others (the largest of four probe rows; the
+others are 128–175), and a squared-error loss in X units neglects the
+squeezed directions. Another is that the average of a curved shape lies
+off the shape. Neither was tested.</li>
+<li><strong>The asymmetric recipe may have a cost (EMA evidence
+only).</strong> Synchronous models exist for only five of the nine
+settings. In four of those five, parallel sampling&#39;s EMA W1 at 64 calls
+got worse under the new recipe: by 1.11×, 1.16×, 1.19× and 1.71× (the
+last at β = 1 / ρ = 1), with one improvement (0.94×)
+(<code>scripts/diagnostics/sync_vs_asym_w1.py</code>). The synchronous
+models were not re-scored with raw weights, and the recipe change
+bundled several things, so this is weak evidence.</li>
+</ul>
+<p>The original EMA tables at 32 network calls are in the archived
+technical report (§6 there).</p>
+<hr />
+<h2 id="7-side-experiments">7. Side experiments</h2>
+<h3 id="71-which-order-is-better-categories-first-or-numbers-first">7.1
+Which order is better: categories first or numbers first?</h3>
+<p><strong>Question.</strong> Is generating categories first inherently
+better, or does it depend on the setup? (14–15 November; central model,
+EMA weights, 3 evaluation seeds;
+<code>scripts/evaluate_directional_and_candidates.py</code>.) Both
+orders are exact ways to write the same joint law,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="2.0em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p(X, C) = p(C)\, p(X \mid C) \qquad \text{or} \qquad p(X, C) = p(X)\, p(C \mid X),</annotation></semantics></math></p>
+<p>so with a perfect network either order would be exact. Any difference
+comes from how well the network handles each order&#39;s conditions.</p>
+<p>We added a <strong>numbers-first</strong> cascade
+(<code>sample_continuous_first_cascade</code>): generate all 32 numbers,
+then the categories given the finished numbers. We also added an oracle
+version that, given the generated numbers, draws the categories from the
+<strong>exact</strong> distribution
+(<code>sample_continuous_first_exact_oracle</code>).</p>
+<p>At 32 network calls (reference 85.03% / 26.58%; these side
+experiments ran on a different device and with different seeds and
+reference from §4, so the same central model gives slightly different
+values here, for example 84.36% for the cascade against 84.19% in
+§4):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Whole-vector (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Parallel (N = 32)</td>
+<td style="text-align: right;">80.55</td>
+<td style="text-align: right;">17.34</td>
+<td style="text-align: right;">0.339</td>
+</tr>
+<tr>
+<td style="text-align: left;">Categories first (N = 16)</td>
+<td style="text-align: right;"><strong>84.36</strong></td>
+<td style="text-align: right;"><strong>25.22</strong></td>
+<td style="text-align: right;"><strong>0.281</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Interleaved (N = 16)</td>
+<td style="text-align: right;">81.50</td>
+<td style="text-align: right;">18.74</td>
+<td style="text-align: right;">0.336</td>
+</tr>
+<tr>
+<td style="text-align: left;">Numbers first, learned (N = 16)</td>
+<td style="text-align: right;">69.72</td>
+<td style="text-align: right;">5.57</td>
+<td style="text-align: right;">0.370</td>
+</tr>
+<tr>
+<td style="text-align: left;">Numbers first (N = 16), then exact
+categories by formula</td>
+<td style="text-align: right;">77.23</td>
+<td style="text-align: right;">12.01</td>
+<td style="text-align: right;">0.370</td>
+</tr>
+</tbody>
+</table>
+<p>(The last row reuses the learned numbers-first sampler&#39;s 16-call
+numbers and replaces its 16-call category stage with the exact formula,
+so it costs only 16 network calls.)</p>
+<p><strong>Numbers-first is worst, and we can split its error into two
+parts.</strong> If column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>&#39;s
+category is drawn from its exact distribution given the numbers, its
+chance of matching the best label is the largest cluster weight, so the
+expected agreement is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle><munder><mo>∑</mo><mi>g</mi></munder><munder><mi mathvariant="normal">max</mi><mi>k</mi></munder><msub><mi>w</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}\Big[\tfrac18 \textstyle\sum_g \max_k w_{g,k}(Z_g)\Big],</annotation></semantics></math></p>
+<p>which depends only on how the numbers are distributed. Given
+<em>real</em> numbers it equals the reference, 85.03%. Given the
+<em>generated</em> numbers, it scores 77.23%: about 7.8 points are lost
+because the generated numbers are distorted. The learned category stage
+loses another 7.5 points (69.72%).</p>
+<p><strong>But this does not show that numbers-first is inherently
+worse.</strong> The training mixture gave numbers-first&#39;s conditions
+almost no exact coverage: only about 1.7% of training rows had all
+categories masked with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t_X &lt; 0.5</annotation></semantics></math>.
+A follow-up test checked whether the category network simply fails on
+generated numbers
+(<code>scripts/diagnostics/masked_token_test.py</code>). It does not.
+Against labels drawn from the exact distribution, it reaches about 74%
+accuracy where the best possible is 77% (cross-entropy 0.60). Against
+the single best label it reaches about 88%, with cross-entropy 0.42, the
+same as on clean data (0.43). The remaining 7.5-point gap was not
+explained.</p>
+<h3 id="72-picking-the-best-of-m-candidates">7.2 Picking the best of M
+candidates</h3>
+<p><strong>Question.</strong> If we generate M candidate rows for each
+category vector and draw one with probability proportional to the true
+density, do samples improve?
+(<code>sample_with_candidate_resampling</code>; central model, EMA
+weights, one seed, 5,000 rows.)</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates M</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Whole-vector (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.43</td>
+<td style="text-align: right;">24.62</td>
+<td style="text-align: right;">0.282</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">86.42</td>
+<td style="text-align: right;">30.30</td>
+<td style="text-align: right;">0.320</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">88.23</td>
+<td style="text-align: right;">35.18</td>
+<td style="text-align: right;">0.339</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">89.42</td>
+<td style="text-align: right;">39.26</td>
+<td style="text-align: right;">0.362</td>
+</tr>
+</tbody>
+</table>
+<p>Agreement rises and the continuous error gets <strong>worse</strong>.
+The math explains it. Draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+candidates independently from a proposal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x)</annotation></semantics></math>
+and keep candidate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+with probability proportional to a weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(x_i)</annotation></semantics></math>.
+The kept row then has density</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mspace width="0.167em"></mspace><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><msub><mi>𝔼</mi><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>M</mi></msub><mo>∼</mo><mi>q</mi></mrow></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>M</mi></munderover><mi>w</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.278em"></mspace><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>M</mi><mo>→</mo><mi>∞</mi><mspace width="0.278em"></mspace></mrow></mover><mspace width="0.278em"></mspace><mfrac><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo>∫</mo><mi>q</mi><mspace width="0.167em"></mspace><mi>w</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p_M(x) = M\, q(x)\; \mathbb{E}_{X_2, \dots, X_M \sim q}\!\left[\frac{w(x)}{w(x) + \sum_{j=2}^{M} w(X_j)}\right] \;\xrightarrow{\;M \to \infty\;}\; \frac{q(x)\, w(x)}{\int q\, w}.</annotation></semantics></math></p>
+<p>Here the candidates were already drawn from (an approximation of) the
+right conditional,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x) \approx p(x \mid c)</annotation></semantics></math>,
+and the weight was the true clean density, which with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+fixed and ρ = 1 is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(x) \propto p(x \mid c)</annotation></semantics></math>.
+So with many candidates the kept row follows</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>∞</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>∝</mo><mspace width="0.278em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p_\infty(x) \;\propto\; p(x \mid c)^2,</annotation></semantics></math></p>
+<p>a distribution squeezed towards cluster centres. At β = 0, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x \mid c)</annotation></semantics></math>
+is a Gaussian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu, \Sigma)</annotation></semantics></math>
+per block, its square is proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi mathvariant="normal">Σ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu, \Sigma/2)</annotation></semantics></math>:
+every variance is exactly halved. Higher agreement here is the overshoot
+of §3, bought by cutting off the tails. A correct resampling scheme
+weights by <em>target divided by proposal</em>, which for these
+candidates is a constant: no selection at all. This experiment is a
+useful warning for &quot;best-of-M&quot; tricks in mixed generators.</p>
+<h3 id="73-standardising-the-inputs-retrain-c6">7.3 Standardising the
+inputs (retrain C6)</h3>
+<p><strong>Question, at the time.</strong> Before §5.2 was known, the
+stalled VR was blamed on the network. A leading suspect was scale: B&#39;s
+numbers have standard deviations 0.93–2.27 and non-zero means, yet the
+noise process assumes unit variance. So one model per setting was
+retrained on standardised numbers, with everything else held bitwise
+identical (15 November; <code>ContinuousStandardizer</code>;
+<code>scripts/submit_c6_standardized.sh</code>; about 10–11 T4
+GPU-hours, estimated from throughput).</p>
+<p><strong>Pre-registered rule:</strong> at β = 0, cascade N = 32, VR ≥
+0.80 is success and ≤ 0.60 is failure.</p>
+<p><strong>Result at the time (EMA weights): failure.</strong> VR fell
+from 0.545 to 0.47, and fell in every sampler. The categories became
+sharper instead (agreement +1.4 to +2.1 points, further above the
+target).</p>
+<p><strong>How to read it now.</strong> Two things limit this
+result:</p>
+<ol type="1">
+<li><p><strong>Standardising also re-weights the loss.</strong> The
+model now works with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\tilde x_j = (x_j - m_j)/s_j</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">m_j, s_j</annotation></semantics></math>
+are each number&#39;s mean and standard deviation. An error of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\Delta_j</annotation></semantics></math>
+in data units costs</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>32</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>32</mn></munderover><mfrac><msubsup><mi mathvariant="normal">Δ</mi><mi>j</mi><mn>2</mn></msubsup><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></mfrac><mspace width="1.0em"></mspace><mtext mathvariant="normal">instead of</mtext><mspace width="1.0em"></mspace><mfrac><mn>1</mn><mn>32</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>32</mn></munderover><msubsup><mi mathvariant="normal">Δ</mi><mi>j</mi><mn>2</mn></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{1}{32} \sum_{j=1}^{32} \frac{\Delta_j^2}{s_j^2} \quad\text{instead of}\quad \frac{1}{32}\sum_{j=1}^{32} \Delta_j^2,</annotation></semantics></math></p>
+<p>while the category loss is unchanged. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>j</mi></msub><annotation encoding="application/x-tex">s_j</annotation></semantics></math>
+range from 0.93 to 1.64 at β = 0 and from 1.07 to 2.27 at β = 0.5, which
+shrinks the numbers&#39; loss weight by about 1.6× at β = 0 and about 2.3×
+at β = 0.5 relative to the category loss. So &quot;standardise&quot; also meant
+&quot;care less about the numbers&quot;, which fits the sharper categories and
+lower spread. A run restoring the original balance was never
+done.</p></li>
+<li><p><strong>Both models were scored with the same bad EMA
+weights.</strong> §5.2 later showed that the EMA, not the network,
+caused most of the stalled VR. So the original C6 result could not tell
+us whether standardising changes the <em>network&#39;s</em> spread.</p></li>
+</ol>
+<p><strong>Re-scored with raw weights (§5.3, prediction P4): no
+change.</strong> Cascade at β = 0, raw weights first, EMA in
+brackets:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cascade N</th>
+<th style="text-align: right;">Unstandardised: VR</th>
+<th style="text-align: right;">Standardised: VR</th>
+<th style="text-align: right;">Unstandardised: agreement %</th>
+<th style="text-align: right;">Standardised: agreement %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.761 (0.542)</td>
+<td style="text-align: right;">0.750 (0.491)</td>
+<td style="text-align: right;">88.56 (88.58)</td>
+<td style="text-align: right;">88.92 (89.94)</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.861 (0.545)</td>
+<td style="text-align: right;">0.849 (0.471)</td>
+<td style="text-align: right;">87.13 (87.39)</td>
+<td style="text-align: right;">87.46 (88.94)</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.922 (0.510)</td>
+<td style="text-align: right;">0.913 (0.427)</td>
+<td style="text-align: right;">86.34 (86.44)</td>
+<td style="text-align: right;">86.40 (88.02)</td>
+</tr>
+</tbody>
+</table>
+<p>With raw weights, standardising lowers VR by only 0.008–0.012 and
+moves agreement by 0.06–0.36 points. At β = 0.5 the VR changes are as
+small (and some go the other way), but agreement moves up by 0.2–1.1
+points. The EMA had magnified a tiny difference into a &quot;failure&quot;. A
+plausible explanation (not tested): the standardised model&#39;s continuous
+loss was weighted less, so it learned the numbers a little more slowly,
+and an average still full of early weights exaggerated that.</p>
+<p><strong>So B gives no real evidence that the loss balance trades
+sharpness in one type against spread in the other</strong> (W6 below).
+Dataset C, which varied the loss weight directly, also found it
+inconclusive.</p>
+<h3 id="74-the-old-synchronous-models-across-training-seeds">7.4 The old
+synchronous models across training seeds</h3>
+<p>The original synchronous models are the only B models with several
+training seeds (42, 10 and 99 at the central setting; <strong>EMA
+weights only</strong>, never re-scored with raw weights). Averaging each
+model&#39;s repeats first, training-seed variation is small for parallel
+sampling (agreement 81.21% ± 0.33 points and W1 0.295 ± 0.009 at N = 64)
+and larger for the unsupported cascade (62.10% ± 2.02 at N = 64). The
+asymmetric grid has no training-seed replication, so its robustness to
+retraining is unknown.</p>
+<hr />
+<h2 id="8-what-b-taught-us">8. What B taught us</h2>
+<h3 id="81-the-weak-links-as-they-stand-now">8.1 The weak links, as they
+stand now</h3>
+<p>B&#39;s synthesis named eight candidate weak links, W1–W8. Later
+documents (C, D, E and the discussion brief) refer to them by number.
+Here they are with their current status:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Weak link, in plain words</th>
+<th style="text-align: left;">Evidence</th>
+<th style="text-align: left;">Status now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">W1</td>
+<td style="text-align: left;">Updating the two types independently
+within a step loses their pairing at few steps.</td>
+<td style="text-align: left;">A (the exact independent-update oracle at
+50% agreement at N = 1); B&#39;s clean independent control (24.97% agreement
+at reference-level W1, §4).</td>
+<td style="text-align: left;">Known; fades with N. Motivation for
+ordered samplers.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W2</td>
+<td style="text-align: left;">A sampler needs training on the noise
+conditions it creates.</td>
+<td style="text-align: left;">§2.4 (EMA: 63.96% → 84.19%); numbers-first
+(§7.1, EMA).</td>
+<td style="text-align: left;">Supported in B (with a bundled recipe
+change); confirmed descriptively in C.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W3</td>
+<td style="text-align: left;">Covering more conditions costs accuracy on
+the common case.</td>
+<td style="text-align: left;">§6 (EMA only: parallel W1 worse in 4 of 5
+settings).</td>
+<td style="text-align: left;">Real but small when isolated (C, about one
+point); B&#39;s evidence is EMA-only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W4</td>
+<td style="text-align: left;">A reverse step built on the
+<em>average</em> clean value loses spread.</td>
+<td style="text-align: left;">§5.1, §5.3 (exact mean oracle; the raw
+network matches it).</td>
+<td style="text-align: left;"><strong>Established</strong>, matches
+known theory; confirmed with exact oracles in A–E. At equal cost it
+favours samplers that give the numbers more steps (§5.3).</td>
+</tr>
+<tr>
+<td style="text-align: left;">W5</td>
+<td style="text-align: left;">The trained network loses extra spread
+beyond W4.</td>
+<td style="text-align: left;">§5.1 (EMA VR 0.54 vs 0.94); §5.3 (raw VR
+within 0.02 of the oracle).</td>
+<td style="text-align: left;"><strong>An EMA artefact.</strong> At β = 0
+the raw network matches the exact averaging step (1–2% residual, as in
+C); raw weights keep far more spread than EMA on every checkpoint
+(§5.3).</td>
+</tr>
+<tr>
+<td style="text-align: left;">W6</td>
+<td style="text-align: left;">The loss balance trades category sharpness
+against numeric spread.</td>
+<td style="text-align: left;">§7.3 (C6; vanishes with raw weights).</td>
+<td style="text-align: left;"><strong>Not supported</strong> by B;
+inconclusive in C&#39;s direct test.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W7</td>
+<td style="text-align: left;">Strong nonlinearity destroys whole-row
+structure.</td>
+<td style="text-align: left;">§6 (about 1% vs 26% at β = 1, raw and
+EMA).</td>
+<td style="text-align: left;"><strong>A real failure that survives raw
+weights</strong> (network, averaging step, or both); β = 1 also degrades
+the numbers. Cause unknown.</td>
+</tr>
+<tr>
+<td style="text-align: left;">W8</td>
+<td style="text-align: left;">Standard metrics hide joint failures.</td>
+<td style="text-align: left;">§3, §4.</td>
+<td style="text-align: left;">A method lesson: use whole-row metrics and
+oracles.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-the-main-lessons">8.2 The main lessons</h3>
+<ul>
+<li><strong>The sampler math is not the bottleneck; the reverse step&#39;s
+design is.</strong> Given a perfect sampling denoiser, the cascade code
+reproduces the data (VR 1.00–1.01) at β = 0 and ρ = 1. The averaging
+step itself is what loses spread.</li>
+<li><strong>Evaluate the right weights.</strong> An unwarmed EMA can
+quietly ruin continuous fidelity while the labels still look fine, and
+even flatter the labels. In B it multiplied the continuous error by 2–6
+at β ≤ 0.5, hid the β-dependence of the spread loss, created a fake
+loss-balance effect, and made the cascade look closer to the reference
+than it is. Score raw and EMA weights both, and give the EMA a
+warm-up.</li>
+<li><strong>Label accuracy and continuous fidelity can move in opposite
+directions.</strong> Always read agreement two-sided, next to a spread
+measure and a whole-row measure.</li>
+<li><strong>Order is a trade-off, and only when it is trained
+for.</strong> At equal cost, deciding the categories first gives the
+best pairing, while updating everything together gives the numbers more
+steps and so the best continuous fidelity.</li>
+</ul>
+<h3 id="83-what-b-handed-to-dataset-c">8.3 What B handed to Dataset
+C</h3>
+<p>B&#39;s report proposed testing the spread question first in C, with an
+exact or near-exact oracle from the start. Three questions went
+forward:</p>
+<ol type="1">
+<li>With raw weights and a warmed-up EMA, does any real network
+under-dispersion remain? (C&#39;s answer: no B-sized gap; a 1–7%
+shortfall.)</li>
+<li>Does the averaging step&#39;s spread loss become <em>geometric
+collapse</em> when the data have several valid shapes? (C&#39;s answer: yes,
+at few steps.)</li>
+<li>Does the loss-balance trade-off reproduce when the loss weight is
+swept directly? (C&#39;s answer: inconclusive.)</li>
+</ol>
+<p>C also adopted B&#39;s process lessons: standardised inputs, oracles
+before training, floors at matched sample sizes, several seeds, both
+weight sets, and one change at a time.</p>
+<hr />
+<h2 id="9-limits-and-loose-ends">9. Limits and loose ends</h2>
+<ul>
+<li><strong>One training seed per setting</strong> in the main grid; the
+± values are sampling repeats only. This applies to the raw-weight
+re-scoring too.</li>
+<li><strong>Some results are still EMA-only:</strong> the synchronous
+models and the recipe comparison (§6, W3), the order comparison (§7.1),
+candidate selection (§7.2), the training-seed spread (§7.4), the
+one-step cascade at β = 0.5 (§4), every run with N &lt; 16 outside the β
+= 0 / ρ = 1 cascade sweep, and the summary figures (19, 20, 29, 30; the
+§5.1 plot shows both weight sets). Their continuous numbers likely
+overstate the network&#39;s error.</li>
+<li><strong>No warmed-up EMA was tested.</strong> Raw weights were
+compared only with the unwarmed EMA; a properly warmed EMA might do
+slightly better than raw.</li>
+<li><strong>Bundled recipe change.</strong> Synchronous → asymmetric
+changed several things at once, so its effects (W2, W3) are not
+attributed to one cause.</li>
+<li><strong>No convergence study.</strong> 35,000 steps is a fixed
+budget, not proof of convergence.</li>
+<li><strong>Exact noisy-row oracle only at β = 0,</strong> so at β &gt;
+0 the averaging cost and the network&#39;s own error are not separated.</li>
+<li><strong>The cause of the β = 1 failure (W7) was not
+investigated.</strong> At β = 1, VR is also inflated by wrong labels
+(§3).</li>
+<li><strong>No downstream-utility test.</strong> The planned
+train-on-synthetic, test-on-real check (TSTR/TRTR,
+<code>evaluate_tabular_downstream_utility</code>) was not run, so no
+real-world utility claim is made.</li>
+<li><strong>The 3 November audit checked the original numbers from the
+stored result files, not by replaying the weights.</strong> At that time
+most asymmetric checkpoints were still on the cluster; all nine have
+since been copied to <code>outputs/dataset_b/asymmetric/</code>. The 29
+November re-scoring did replay the weights (checkpoint hashes are
+recorded).</li>
+</ul>
+<hr />
+<h2 id="appendix-a-reproducing-and-checking">Appendix A. Reproducing and
+checking</h2>
+<p>The numerical audit re-checks the original 16 stored result files
+(counts, means, SDs, NFE, provenance) without rerunning any model:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># note: this also rewrites figures/fig19, figures/fig20 and the audit JSON</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/audit_dataset_b_results.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests/ <span class="at">-q</span></span></code></pre></div>
+<p>Diagnostics behind the key sections:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Section</th>
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§3 whole-vector table</td>
+<td style="text-align: left;"><code>scripts/diagnostics/branch_vector_agreement.py</code></td>
+<td style="text-align: left;">printed</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5.1 oracle decomposition</td>
+<td style="text-align: left;"><code>scripts/diagnostics/beta0_oracle_variance_test.py</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/report_audit/beta0_oracle_variance_test.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§5.2 raw vs EMA</td>
+<td style="text-align: left;"><code>scripts/diagnostics/dataset_b_raw_ema_check.py</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/report_audit/raw_vs_ema_single_seed_20261117/results.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 whole-vector grid</td>
+<td style="text-align: left;"><code>scripts/diagnostics/vector_agreement_grid.py</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/report_audit/vector_agreement_grid.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 recipe cost</td>
+<td style="text-align: left;"><code>scripts/diagnostics/sync_vs_asym_w1.py</code></td>
+<td style="text-align: left;">printed</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7.1 masked-token test</td>
+<td style="text-align: left;"><code>scripts/diagnostics/masked_token_test.py</code></td>
+<td style="text-align: left;">printed</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7.1–7.2</td>
+<td style="text-align: left;"><code>scripts/evaluate_directional_and_candidates.py</code>,
+<code>scripts/diagnostics/merge_phase1_v2.py</code>,
+<code>scripts/plot_directional_and_candidates.py</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/asymmetric/phase1_directional_benchmark_v2.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§7.3 C6</td>
+<td style="text-align: left;"><code>scripts/submit_c6_standardized.sh</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/asymmetric_standardized/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§5.3, §6, §7.3 raw vs EMA re-scoring</td>
+<td style="text-align: left;"><code>scripts/submit_b_raw_vs_ema.sh</code>
+(cluster; runs <code>python -m scripts.dataset_b_raw_vs_ema</code>),
+then locally
+<code>python3 -m scripts.dataset_b_raw_vs_ema_verdicts</code></td>
+<td style="text-align: left;"><code>outputs/dataset_b/raw_vs_ema_grid/&lt;checkpoint&gt;/results.json</code>,
+<code>summary.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Under <code>scripts/diagnostics/</code>, the scripts above run as
+<code>python scripts/diagnostics/&lt;name&gt;.py</code>.</p>
+<p><strong>Evidence volume.</strong> 18 trained scientific models (9
+asymmetric, 7 synchronous, 2 standardised C6). The 3 November audit
+covered 269 sampler/budget aggregates, 807 learned sampling records and
+96 clean-control records; the 29 November re-scoring added 456 records
+over the 11 asymmetric and standardised checkpoints (228 EMA, 228 raw).
+Every record is 5,000 rows.</p>
+<p><strong>Compute.</strong> Stored sampling intervals sum to about 7
+GPU-hours (training excluded). C6 took about 10–11 T4 GPU-hours
+(estimated from throughput; the measured wall time was not stored).
+Training ran on T4 and Titan RTX GPUs (cluster), and the side
+experiments in §7.1–7.2 on an Apple-silicon laptop (MPS).</p>
+<h2 id="appendix-b-code-map">Appendix B. Code map</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration and seeds</td>
+<td style="text-align: left;"><code>configs/dataset_b_config.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Generator, warp, exact clean density,
+Bayes labels, corruption, training stream</td>
+<td style="text-align: left;"><code>datasets/dataset_b.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Noise processes</td>
+<td style="text-align: left;"><code>processes/continuous_noise.py</code>,
+<code>processes/discrete_noise.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Input standardisation (C6)</td>
+<td style="text-align: left;"><code>processes/continuous_standardization.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Network</td>
+<td style="text-align: left;"><code>models/hybrid_transformer.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">EMA</td>
+<td style="text-align: left;"><code>models/ema.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Loss</td>
+<td style="text-align: left;"><code>losses/hybrid_loss.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Samplers, exact category posterior,
+candidate selection</td>
+<td style="text-align: left;"><code>samplers/conditional_samplers.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Metrics</td>
+<td style="text-align: left;"><code>evaluation/tabular_metrics.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Training</td>
+<td style="text-align: left;"><code>scripts/train_dataset_b.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Evaluation sweep</td>
+<td style="text-align: left;"><code>scripts/evaluate_dataset_b.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;"><code>tests/test_dataset_b.py</code>,
+<code>tests/test_tabular_metrics.py</code>,
+<code>tests/test_conditional_samplers.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c-figures">Appendix C. Figures</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Figure</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">fig11</td>
+<td style="text-align: left;">Clusters before and after the warp, per β
+(separate 2D projections; illustrative only)</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig12</td>
+<td style="text-align: left;">Real-data correlations and category
+tables</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig13</td>
+<td style="text-align: left;">What the dependence dial ρ does</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig19</td>
+<td style="text-align: left;">Central setting against network calls
+(§4)</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig20</td>
+<td style="text-align: left;">Nine-setting grid (§6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">fig29, fig30</td>
+<td style="text-align: left;">Order comparison and candidate selection
+(§7)</td>
+</tr>
+<tr>
+<td style="text-align: left;">b_oracle_variance_decomposition</td>
+<td style="text-align: left;">§5.1 oracle comparison</td>
+</tr>
+</tbody>
+</table>
+<p>Each of the nine run folders under
+<code>outputs/dataset_b/asymmetric/</code> also holds its own
+forward-noise, reverse-trajectory, training-health and step-curve
+figures.</p>
+</body>
+</html>

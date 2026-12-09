@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset F Specification: committed chunked generation with
+misaligned switches and two-ahead anticipation</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-f-specification-committed-chunked-generation-with-misaligned-switches-and-two-ahead-anticipation" id="toc-dataset-f-specification-committed-chunked-generation-with-misaligned-switches-and-two-ahead-anticipation">Dataset
+F Specification: committed chunked generation with misaligned switches
+and two-ahead anticipation</a>
+<ul>
+<li><a href="#1-question" id="toc-1-question">1. Question</a></li>
+<li><a href="#2-what-f-keeps-from-e-and-what-it-changes" id="toc-2-what-f-keeps-from-e-and-what-it-changes">2. What F keeps from
+E, and what it changes</a></li>
+<li><a href="#3-one-row" id="toc-3-one-row">3. One row</a></li>
+<li><a href="#4-the-three-knobs-and-their-controls" id="toc-4-the-three-knobs-and-their-controls">4. The three knobs and
+their controls</a>
+<ul>
+<li><a href="#k1-variable-length-segments-misaligned-with-chunks" id="toc-k1-variable-length-segments-misaligned-with-chunks">K1:
+variable-length segments, misaligned with chunks</a></li>
+<li><a href="#k2-anticipation-two-decisions-ahead" id="toc-k2-anticipation-two-decisions-ahead">K2: anticipation two
+decisions ahead</a></li>
+<li><a href="#k3-committed-receding-horizon-execution" id="toc-k3-committed-receding-horizon-execution">K3: committed
+receding-horizon execution</a></li>
+<li><a href="#settings" id="toc-settings">Settings</a></li>
+</ul></li>
+<li><a href="#5-the-exact-law" id="toc-5-the-exact-law">5. The exact
+law</a></li>
+<li><a href="#6-oracles" id="toc-6-oracles">6. Oracles</a></li>
+<li><a href="#7-arms" id="toc-7-arms">7. Arms</a></li>
+<li><a href="#8-matched-budgets-and-tuning" id="toc-8-matched-budgets-and-tuning">8. Matched budgets and
+tuning</a></li>
+<li><a href="#9-metrics" id="toc-9-metrics">9. Metrics</a></li>
+<li><a href="#10-closed-form-barrier-before-the-grid" id="toc-10-closed-form-barrier-before-the-grid">10. Closed-form barrier
+(before the grid)</a></li>
+<li><a href="#11-predictions-and-the-kill-rule-frozen-before-any-run" id="toc-11-predictions-and-the-kill-rule-frozen-before-any-run">11.
+Predictions and the kill rule (frozen before any run)</a>
+<ul>
+<li><a href="#kill-rule-operational" id="toc-kill-rule-operational">Kill
+rule, operational</a></li>
+<li><a href="#predictions" id="toc-predictions">Predictions</a></li>
+</ul></li>
+<li><a href="#12-tests-run-as-the-first-step-of-every-job" id="toc-12-tests-run-as-the-first-step-of-every-job">12. Tests (run as
+the first step of every job)</a></li>
+<li><a href="#13-learned-arms-specified-not-started" id="toc-13-learned-arms-specified-not-started">13. Learned arms
+(specified; not started)</a></li>
+<li><a href="#14-compute-for-the-oracle-level-gate-cpu-partition-long-8-cpus-and-48-gb-per-task---excludexcng1" id="toc-14-compute-for-the-oracle-level-gate-cpu-partition-long-8-cpus-and-48-gb-per-task---excludexcng1">14.
+Compute for the oracle-level gate (CPU, partition long, 8 CPUs and 48 GB
+per task, <code>--exclude=xcng1</code>)</a></li>
+<li><a href="#15-limits" id="toc-15-limits">15. Limits</a></li>
+<li><a href="#16-open-points-settled-by-the-user-9-dec" id="toc-16-open-points-settled-by-the-user-9-dec">16. Open points
+(settled by the user, 9 Dec)</a></li>
+<li><a href="#17-code-plan-after-approval-new-files-only" id="toc-17-code-plan-after-approval-new-files-only">17. Code plan (after
+approval; new files only)</a></li>
+<li><a href="#18-schedule-the-users-order-of-work" id="toc-18-schedule-the-users-order-of-work">18. Schedule (the user&#39;s
+order of work)</a></li>
+<li><a href="#19-changes-in-v2-gemini-round-1-all-14-findings-accepted" id="toc-19-changes-in-v2-gemini-round-1-all-14-findings-accepted">19.
+Changes in v2 (Gemini round 1, all 14 findings accepted)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-f-specification-committed-chunked-generation-with-misaligned-switches-and-two-ahead-anticipation">Dataset
+F Specification: committed chunked generation with misaligned switches
+and two-ahead anticipation</h1>
+<p><strong>Status (9 Dec 2026): v2.3.</strong></p>
+<ul>
+<li><p><strong>Approved</strong> by the user on 9 Dec (v2.2) with three
+changes, applied here (§19):</p>
+<ul>
+<li>report-only decision metrics with their floors (§9);</li>
+<li>one review of the v2.1 changes before any code;</li>
+<li>the meaning of a SHRINK verdict, fixed before any run (§11).</li>
+</ul>
+<p>The user also settled the three open points (§16).</p></li>
+<li><p><strong>Review:</strong> Gemini debate round 1 gave 14 findings,
+all accepted. The one review before code was done by an independent
+Claude reviewer, because Gemini&#39;s quota was exhausted. It gave 10
+findings, all accepted, in v2.3 (§19). The binding rule and P-F0–P-F11
+are unchanged.</p></li>
+<li><p><strong>Not yet run:</strong> no code exists and nothing has run.
+F is the Blueprint 1 gate (<code>DEC-20261209-STEERING</code> item 3;
+statement in <a href="BLUEPRINT1_STATEMENT.html"><code>BLUEPRINT1_STATEMENT.md</code></a>).
+The user approved F in principle on 9 Dec, up to the oracle-level gate
+before the advisor meeting. Learned arms are specified here (§13) but do
+not start.</p></li>
+</ul>
+<p><strong>User decisions this spec follows (9 Dec):</strong></p>
+<ul>
+<li>three knobs only, each with its control:
+<ul>
+<li>variable-length segments misaligned with chunks (control: E&#39;s
+aligned segments);</li>
+<li>anticipation two decisions ahead (control: E&#39;s one-ahead);</li>
+<li>committed receding-horizon execution (control: open-loop whole-row
+generation, E&#39;s whole-row samplers, where nothing is committed before
+the row is complete; confirmed by the user, §16);</li>
+</ul></li>
+<li>late-arriving information is deferred;</li>
+<li>the predicted oracle numbers and the kill rule are frozen before any
+run;</li>
+<li>hard stop at noon on 14 Dec: report whatever is verified, labelled
+preliminary; if the grid is incomplete, report the spec and the
+predicted numbers only;</li>
+<li>learned arms (1–4 calls per block) are in the spec with a GPU
+estimate, and training does not start.</li>
+</ul>
+<p><strong>Conventions.</strong> Segments and actions are numbered 1–4,
+as in E&#39;s spec. Time steps and chunks are numbered from 0. &quot;Calls&quot; are
+denoiser calls per row.</p>
+<hr />
+<h2 id="1-question">1. Question</h2>
+<blockquote>
+<p>When a sampler must commit its output chunk by chunk, and the motion
+in a chunk prepares for decisions that are not yet fixed, does a step
+that re-opens both the uncommitted motion and the uncommitted decisions
+(cross-modal revision) beat the cheap fixes at matched calls and matched
+commit latency? The cheap fixes are deciding one block ahead
+(block_dec), deciding the whole plan first (plan_seq) and
+receding-horizon replanning.</p>
+</blockquote>
+<p>Kill rule (the user&#39;s): if block_dec, plan_seq or receding-horizon
+replanning matches revision within the floor in every structural
+variant, Blueprint 1 shrinks to a barrier-plus-ordering paper. The
+operational form is in §11.</p>
+<p><strong>What the desk analysis already says</strong> (statement
+§4):</p>
+<ul>
+<li><strong>Deciding first makes one Gaussian step exact.</strong> With
+an exact posterior oracle every order is exact if each call draws
+exactly (B3). With one Gaussian per call (B1), an order that decides,
+before committing a chunk, every discrete variable the chunk depends on
+makes that chunk a single Gaussian, so B1 is exact there. A Gaussian
+revision step can at best match such an order.</li>
+<li><strong>A restart without new information is a time grid.</strong>
+In stochastic DDPM, a reverse step from t = 1 to s draws x_s = α_s x̂₀ +
+σ_s ε (checked in <code>processes/continuous_noise.py</code>: at t = 1
+the x_t coefficient is 0, the x̂₀ coefficient is α_s and the variance is
+σ_s²). So re-noising a clean prediction to t_r and denoising again is,
+in effect, a choice of time grid, unless new information (a decision)
+arrives between the two passes. Information of that kind costs a commit
+delay. The cheap fixes therefore get a tuned grid (§8), and every arm
+reports its commit delay.</li>
+</ul>
+<p>So F&#39;s oracle level can show revision winning only where something
+cannot be decided first. In F that is the segment timing, which is
+latent, not a token. F is designed so this case exists and is measured,
+not assumed away.</p>
+<h2 id="2-what-f-keeps-from-e-and-what-it-changes">2. What F keeps from
+E, and what it changes</h2>
+<p><strong>Kept (imported, never modified):</strong></p>
+<ul>
+<li>E&#39;s <strong>open law</strong> (<code>law = &quot;open&quot;</code>, λ = 1):
+actions are uniform over the allowed actions (4 free actions; PLACE is
+forced while holding); amounts do not read the motion.
+<ul>
+<li>With no choice tilt, the law is an exact Gaussian mixture. B2c is
+then an exact posterior sampler, and no RQMC or rejection is
+needed.</li>
+</ul></li>
+<li>The grammar (142 plans for H = 4), the dynamics, the targets, the
+amounts and every calibrated value
+(<code>data/dataset_E/v1/calibration.json</code> through
+<code>build_config(&quot;open-loop&quot;, calibration)</code>).</li>
+<li>E&#39;s oracle machinery (<code>DatasetEOracle</code>,
+<code>group_law</code>, <code>row_posterior</code>,
+<code>posterior_draws</code>), its sampler primitives
+(<code>SequenceSamplerE</code>) and its metric conventions.</li>
+</ul>
+<p><strong>Why the open law, not F-core or J-core.</strong> A
+state-dependent choice needs a probit tilt per mixture component. With
+up to 1,136 components (§5), RQMC GHK would make every call about 5–10×
+slower (E: J-core against open-loop cells at the same sampler and N).
+E&#39;s barrier under the open law was as large as under J-core at N = 1
+(exact B1 in block_seg: 69% against 70% of rows out of support) and the
+largest of the settings at N = 2 and 4 (46% and 12%). The anticipation
+coupling, which is what the gate tests, is fully present. What is lost
+is the dispersion-to-decision link of
+<code>FINDING-20261209-E-BRIDGE</code>, which needs state-dependent
+choices (§15).</p>
+<p><strong>Changed:</strong> the three knobs (§4), a fixed time grid of
+82 steps, and a chunked, committed execution protocol (§7).</p>
+<h2 id="3-one-row">3. One row</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Shape</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">float [4]</td>
+<td style="text-align: left;">object start q₀, goal g (as E)</td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">int [4]</td>
+<td style="text-align: left;">actions over {REACH, PUSH, PULL, GRASP,
+PLACE} (as E)</td>
+</tr>
+<tr>
+<td style="text-align: left;">U</td>
+<td style="text-align: left;">float [4, 2]</td>
+<td style="text-align: left;">amounts (as E&#39;s open law)</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">float [82, 5]</td>
+<td style="text-align: left;">gripper position, opening, object position
+per step, on a fixed time grid</td>
+</tr>
+<tr>
+<td style="text-align: left;">D (latent)</td>
+<td style="text-align: left;">int [3]</td>
+<td style="text-align: left;">act lengths of segments 1–3; stored for
+scoring, never a token</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Continuous numbers: 4 + 8 + 410 = <strong>422</strong>.</li>
+<li>Continuous tokens: 1 scene token, 4 amount tokens, 82 step tokens,
+<strong>87</strong> in all. There are 4 action tokens.</li>
+<li>Packed order: S | U₁ … U₄ | X₀ … X₈₁.</li>
+</ul>
+<p><strong>Time line.</strong> C₀ (approach) occupies steps 0–7. Segment
+h starts at step s_h, with s₁ = 8 and s_{h+1} = s_h + 4 + a_h + 6. Each
+segment has:</p>
+<ul>
+<li>align: 4 steps;</li>
+<li>act: a_h steps;</li>
+<li>transition: 6 steps.</li>
+</ul>
+<p>Segment 4 has a_4 = 6, so its act ends at step s₄ + 10 = 48 + a₁ + a₂
++ a₃. Its final transition (to neutral) then runs to step 81:</p>
+<ul>
+<li>control (all a_h = 6): the act ends at step 66, and the final
+transition has 16 steps;</li>
+<li>with K1: the act ends at step 60, 64, 68 or 72, and the final
+transition has 22, 18, 14 or 10 steps.</li>
+</ul>
+<p>E&#39;s 6-step final transition would have ended the row at step 72 in
+the control. F extends it so every row has the same 82 steps.</p>
+<p><strong>Chunk grid</strong> (fixed, the same in every setting):
+chunks [0, 18), [18, 34), [34, 50), [50, 66), [66, 82).</p>
+<ul>
+<li>With aligned segments (a_h = 6) the transitions start at steps 18,
+34, 50 and 66, exactly on the chunk boundaries. Chunks 0–3 are E&#39;s
+decision-aligned blocks (block_dec). E&#39;s last block also held segment
+4&#39;s final transition (steps 66–71); in F that transition is extended by
+10 steps and forms chunk 4.</li>
+<li>Chunk c contains the transition that anticipates A_{c+1} (C₀ for c =
+0), then the align and act of segment c + 1 (for c ≤ 3).</li>
+<li>U_h is generated and committed with chunk h − 1, the chunk where
+segment h nominally starts. S is generated and committed with chunk
+0.</li>
+</ul>
+<h2 id="4-the-three-knobs-and-their-controls">4. The three knobs and
+their controls</h2>
+<h3 id="k1-variable-length-segments-misaligned-with-chunks">K1:
+variable-length segments, misaligned with chunks</h3>
+<ul>
+<li><strong>Variable:</strong> a_h ∈ {4, 8} for h = 1, 2, 3, each with
+probability ½, independent of the plan and of everything else. The act
+lengths are latent: they are not tokens, and a sampler sees them only
+through the motion. This is how timing appears in demonstrations and in
+symbolic-plan models such as the Hybrid Diffusion Planner.</li>
+<li><strong>Control:</strong> a_h = 6 (E).</li>
+<li><strong>Effect:</strong> the transition of segment j starts at its
+nominal step plus a drift d_j = Σ_{i ≤ j} (a_i − 6) ∈ {−2j, …, +2j}.
+<ul>
+<li>When d_j &lt; 0, the transition anticipating A_{j+1} starts |d_j|
+steps before its chunk boundary, inside a chunk that block_dec generates
+before deciding A_{j+1}. This happens in ½, ¼ and ½ of rows for j = 1,
+2, 3.</li>
+<li>Every chunk that can contain a switch is also a mixture over timing,
+given the past.</li>
+</ul></li>
+</ul>
+<h3 id="k2-anticipation-two-decisions-ahead">K2: anticipation two
+decisions ahead</h3>
+<ul>
+<li><p><strong>Variable:</strong> the position target of the transition
+before A_{h+1} (C₀ for h = 0, then the transitions of segments 1–2)
+gains an offset that depends on the action after that, A_{h+2}:</p>
+<p>p* = prepose(A_{h+1}, u_{h+1}, q_e) + κ · o(A_{h+2}),</p>
+<p>with o(REACH) = (0, 1), o(PUSH) = (−1, 0), o(PULL) = (1, 0), o(GRASP)
+= (0, 0) and o(PLACE) = (0, 0). The opening target is unchanged. There
+is no offset when A_{h+2} does not exist (the transition before A₄).</p>
+<ul>
+<li>The offsets are deliberately asymmetric. With four symmetric
+offsets, a Gaussian blend over A_{h+2} would sit at the centre,
+equidistant from every mode. The next decision would then stay uniform,
+and plan frequencies would not move. With o(GRASP) = 0 the blend&#39;s mean,
+κ·(0, 0.25), sits nearest GRASP&#39;s mode. A blend then pulls the next
+decision towards GRASP, as E&#39;s geometry did.</li>
+<li>Reading: the approach side depends on what comes after the next
+action.</li>
+<li>The target stays linear given the plan, so the law stays a Gaussian
+per component.</li>
+<li>When A_{h+1} = GRASP, A_{h+2} = PLACE is forced, so the offset adds
+no branching there.</li>
+<li>While holding (A_{h+1} = PLACE), the object moves with the gripper.
+The offset then shifts the gripper and the object together, so it is
+invisible in the relative pose (p − q, w) but present in the absolute
+positions.</li>
+</ul></li>
+<li><p><strong>κ by closed form, before any other run.</strong> For a
+candidate κ and a free A_{h+2}, take the chunk that contains the
+transition before A_{h+1} (all its coordinates, including U_{h+1} and
+absolute positions). Given the clean past before that chunk and A_{h+1},
+the components that differ only in A_{h+2} share one covariance and
+differ in mean. Their closest-pair Mahalanobis distance is exact from
+the affine maps, with no sampling.</p>
+<ul>
+<li><p>κ is the smallest value on {0.05, 0.075, 0.10, 0.125, 0.15,
+0.175, 0.20} at which the median of that distance, over transitions,
+contexts and A_{h+1} values, is at least <strong>7.5</strong> (with a
+relative tolerance of 10⁻⁶).</p>
+<ul>
+<li>It is computed <strong>in F-two</strong> (a_h = 6, float64) and used
+unchanged in F-both.</li>
+<li>The number 7.5 comes from E&#39;s weakest one-ahead pre-pose pair,
+REACH–PUSH. That value is E&#39;s end-state (p − q, w) separation under the
+law&#39;s marginal spread, a different metric. On F&#39;s whole-chunk
+conditional metric, E&#39;s one-ahead pairs are several times farther apart
+(desk: about 47 for REACH–PUSH from the position gap alone). Job 1
+reports E&#39;s pairs on F&#39;s metric. F&#39;s two-ahead modes are therefore
+<strong>closer together than E&#39;s one-ahead modes</strong> (§15).</li>
+</ul></li>
+<li><p><strong>Cap:</strong> κ ≤ 0.20, so an offset pre-pose stays
+clearly apart from every other action&#39;s nominal pre-pose in (p, w). At κ
+= 0.3, PUSH + κ·o(PULL) would equal GRASP&#39;s pre-pose in position. At
+0.20 it is 0.1 away in position and 0.6 away in opening (about 6 opening
+SDs). E switches contact by step index only, so no offset can start a
+contact.</p></li>
+<li><p><strong>Closed form of the distance:</strong> p is observed, so
+the velocity is too. A target shift κ·Δo moves each transition step&#39;s
+conditional mean by k·κ·|Δo| (k = spring_gain), with conditional SD σ_f
+/ m. The distance over n transition steps is √n · k · m · κ |Δo| /
+σ_f:</p>
+<ul>
+<li>60.0κ for a free 6-step transition;</li>
+<li>69.3κ for C₀ (8 steps);</li>
+<li>96.0κ while holding (m = 1.6).</li>
+</ul>
+<p>Later steps carry no information about A_{h+2}: their targets do not
+depend on it, given the observed state. The median is the free 6-step
+value, so <strong>κ* = 0.125</strong> (D = 7.50). The desk estimate of
+42κ in v2.1 was wrong (it was the 3-step value).</p></li>
+<li><p>&quot;7.5 not reached at 0.20&quot; would mean a code error (0.20 gives 12
+SD): the setup job stops.</p></li>
+</ul></li>
+<li><p><strong>Control:</strong> κ = 0 (E&#39;s one-ahead).</p></li>
+</ul>
+<h3 id="k3-committed-receding-horizon-execution">K3: committed
+receding-horizon execution</h3>
+<ul>
+<li><strong>Variable (the protocol of every main arm, §7):</strong>
+chunks are executed in order. An executed chunk is frozen (noise time 0)
+and is never re-noised. The sampler replans at every chunk, given the
+executed history.</li>
+<li><strong>Control:</strong> open-loop generation, meaning E&#39;s
+whole-row samplers (joint, plan_seq), where nothing is committed before
+the row is complete.</li>
+</ul>
+<h3 id="settings">Settings</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">K1 act lengths</th>
+<th style="text-align: left;">K2 κ</th>
+<th style="text-align: left;">Mixture components</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-ctrl</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">142</td>
+<td style="text-align: left;">control: E&#39;s open-loop law plus a longer
+final transition</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-dur</td>
+<td style="text-align: left;">{4, 8}</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">142 × 8 = 1,136</td>
+<td style="text-align: left;">K1 alone</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-two</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">κ*</td>
+<td style="text-align: left;">142</td>
+<td style="text-align: left;">K2 alone</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-both</td>
+<td style="text-align: left;">{4, 8}</td>
+<td style="text-align: left;">κ*</td>
+<td style="text-align: left;">1,136</td>
+<td style="text-align: left;">K1 and K2</td>
+</tr>
+</tbody>
+</table>
+<p>Every setting is run under the committed protocol (K3 on) and, for
+the open-loop control arms, without it. The <strong>structural
+variants</strong> of the kill rule are F-ctrl, F-dur, F-two and F-both
+under committed execution. F-ctrl committed is K3 alone, where block_dec
+is expected to stay exact.</p>
+<h2 id="5-the-exact-law">5. The exact law</h2>
+<p>For plan a and act lengths d:</p>
+<p>p(S, A = a, D = d, U, X) = π(a) · π(d) · N((S, U, X); μ_{a,d},
+Σ_{a,d}),</p>
+<p>where:</p>
+<ul>
+<li>π(a) = 4^−(number of free decisions in a), from the open law. 108
+plans have probability 1/256, 33 have 1/64, and one has 1/16;</li>
+<li>π(d) = 2⁻³ when K1 is on (one component otherwise);</li>
+<li>(S, U, X) given (a, d) is an affine map of 422 standard normal
+draws, as in E (scene, amounts, then 5 per step), so Σ_{a,d} is
+non-singular.</li>
+</ul>
+<p>Consequences:</p>
+<ul>
+<li><strong>Generation</strong> is exact ancestral sampling: draw a, d
+and the noise, then simulate. There is no rejection.</li>
+<li><strong>Scoring a row (x, a)</strong>, with d latent, needs only the
+8 components of the row&#39;s own plan (1 without K1).</li>
+<li><strong>Component count:</strong> 142 (F-ctrl, F-two) or
+<strong>1,136</strong> (F-dur, F-both). The component table holds a mean
+and a factor per component. Each [P, D, D] float64 array is 0.20 GB at
+142 components and <strong>1.62 GB</strong> at 1,136.</li>
+<li><strong>Identity with E:</strong> in F-ctrl, every component
+restricted to E&#39;s 372 coordinates (S, U and steps 0–71) equals E&#39;s
+open-loop <code>PlanLaws</code> exactly after reordering the
+coordinates. This holds because the dynamics are causal, the noise order
+is E&#39;s, and segment 4&#39;s transition is only extended. It is a test
+(§12).</li>
+</ul>
+<h2 id="6-oracles">6. Oracles</h2>
+<ul>
+<li><strong>Component table</strong> in E&#39;s <code>PlanLaws</code>
+format: <code>plans</code> holds each component&#39;s actions (each plan
+repeated once per act-length combination), mean and factor come from F&#39;s
+affine maps, there are no constraints, and <code>log_const</code> = log
+π(a) + log π(d).
+<ul>
+<li>E&#39;s <code>consistent()</code>, action marginals, pruning and B2/B2c
+draws then work unchanged: the act lengths are summed out like any other
+latent.</li>
+<li>When several components give a chunk the same law (for example,
+components that differ only in an action the chunk does not depend on),
+they are merged before counting or projecting (§10).</li>
+</ul></li>
+<li><strong><code>DatasetFOracle</code></strong> subclasses
+<code>DatasetEOracle</code> with:
+<ul>
+<li>F&#39;s token layout (87 continuous tokens);</li>
+<li>a vectorised B1: the mixture&#39;s within-component and
+between-component moments are formed as one matrix product over
+components, and the draw is restricted to the coordinates the sampler
+steps. This gives the same distribution as E&#39;s per-plan loop (tested),
+at a fraction of the cost.</li>
+</ul></li>
+<li><strong>Rungs:</strong>
+<ul>
+<li><strong>B0:</strong> posterior mean; the learned-mean analogue.</li>
+<li><strong>B1:</strong> one moment-matched Gaussian; the best any
+Gaussian head can do; the <strong>primary</strong> kernel.</li>
+<li><strong>B2c:</strong> here an exact posterior draw (no tilt). It is
+the exact reference and the gate. It also stands in for &quot;decide the
+timing first&quot;: it draws the full component, act lengths included, before
+the motion.</li>
+<li>B3 is not needed.</li>
+</ul></li>
+<li><strong>Per-call cost</strong> (estimate; timed in the first job).
+<ul>
+<li>Measured in E&#39;s open-loop setting (142 plans, D = 372): B0 ≈ 1.3 ms,
+B2c ≈ 2.5 ms and B1 ≈ 75 ms per call per row (E&#39;s per-plan loop, chunk
+calls), ≈ 160 ms on whole-row calls.</li>
+<li>Expected for F with 142 components: B0 ≈ 1.5 ms, B2c ≈ 3 ms, B1
+(vectorised) ≈ 3–10 ms.</li>
+<li>Expected for F with 1,136 components: B0 ≈ 10–15 ms, B2c ≈ 20–30 ms,
+B1 ≈ 15–25 ms on chunk calls and 40–80 ms on whole-row calls.</li>
+</ul></li>
+<li><strong>Memory:</strong> about 10–14 GB peak at 1,136 components
+(component arrays, one cached noise pattern, a 256-row chunk). Jobs
+request 48 GB, as E&#39;s did.</li>
+</ul>
+<h2 id="7-arms">7. Arms</h2>
+<p><strong>Committed protocol.</strong> Executed chunks are frozen. A
+decided action is committed when decided, except where an arm says it
+can re-open one.</p>
+<ul>
+<li>&quot;Lookahead&quot; counts the decisions fixed beyond the chunk&#39;s own action
+(A_{c+1} for chunk c).</li>
+<li>&quot;Delay&quot; is how long a generated chunk stays revisable before it is
+executed.</li>
+</ul>
+<p><strong>Grid:</strong> t_i = (1 − i/N)^ρ, i = 0…N, with ρ ∈ {0.5, 1,
+2} tuned per arm (§8). A re-denoising pass from t_r uses t_i = t_r (1 −
+i/M)^ρ. &quot;Re-noising&quot; a clean value x to t_r draws α_{t_r} x + σ_{t_r} ε
+(model units).</p>
+<p><strong>Grammar-masked unmasking</strong> (E&#39;s grammar-masked rule,
+used by every joint step in F): when several masked actions unmask in
+the same step, they are drawn left to right. A value that breaks the
+grammar given the actions already revealed gets probability 0, and the
+rest is renormalised. So no F arm produces grammar violations.</p>
+<p><strong>Receding window</strong> (RH and its corrections): at chunk c
+the window is chunks c and c + 1 (chunk 4 alone at c = 4).</p>
+<ul>
+<li>Its <em>window actions</em> are the uncommitted actions among
+A_{c+1} and A_{c+2}: A₄ alone at c = 3, none at c = 4.</li>
+<li>At the window&#39;s start, the window&#39;s motion and amounts are at t = 1
+and its actions are masked. Later chunks are unobserved, and later
+actions stay masked (the oracle marginalises them).</li>
+<li>After the window&#39;s passes, chunk c&#39;s motion, U_{c+1} and A_{c+1} are
+committed, and chunk c + 1, U_{c+2} and A_{c+2} are discarded.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arm</th>
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;">Per chunk c</th>
+<th style="text-align: left;">Lookahead</th>
+<th style="text-align: left;">Delay</th>
+<th style="text-align: left;">Calls per row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>block_dec</strong></td>
+<td style="text-align: left;">kill set</td>
+<td style="text-align: left;">decide A_{c+1} (1 call; c ≤ 3), then chunk
+c over N steps, commit</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5N + 4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>plan_seq-C</strong></td>
+<td style="text-align: left;">kill set</td>
+<td style="text-align: left;">A₁ … A₄ first (4 calls, motion
+unobserved), then each chunk over N steps, commit</td>
+<td style="text-align: left;">all</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5N + 4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RH</strong> (receding-horizon
+replanning)</td>
+<td style="text-align: left;">kill set</td>
+<td style="text-align: left;">receding window; N joint steps (window
+actions unmask with survival 1 − t, grammar-masked); commit as
+above</td>
+<td style="text-align: left;">window</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5N</td>
+</tr>
+<tr>
+<td style="text-align: left;">block_dec2</td>
+<td style="text-align: left;">diagnostic</td>
+<td style="text-align: left;">as block_dec, but A_{c+2} is also decided
+before chunk c (A₁ and A₂ before chunk 0)</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5N + 4</td>
+</tr>
+<tr>
+<td style="text-align: left;">ReRoll-dec</td>
+<td style="text-align: left;">correction, continuous only</td>
+<td style="text-align: left;">block_dec order; for c ≤ 2, chunk c stays
+uncommitted while A_{c+2} is decided from the clean chunk; then chunk c
+(with U_{c+1}) is re-noised to t_r and re-denoised over M steps given
+the actions, and committed. Chunks 3–4 as block_dec</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">one decision</td>
+<td style="text-align: left;">5N + 4 + 3M</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>revision-dec</strong></td>
+<td style="text-align: left;">correction, cross-modal</td>
+<td style="text-align: left;">block_dec order; for c ≤ 2, chunk c is
+re-noised to t_r, then A_{c+2} is decided in one call from the
+<em>noised</em> chunk c and the past, then chunk c is re-denoised over M
+steps given A_{c+2}; chunk c and A_{c+2} are then committed. Chunks 3–4
+as block_dec</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">one decision</td>
+<td style="text-align: left;">5N + 4 + 3M</td>
+</tr>
+<tr>
+<td style="text-align: left;">ReRoll-RH</td>
+<td style="text-align: left;">correction, continuous only</td>
+<td style="text-align: left;">RH&#39;s N steps; then the window&#39;s motion and
+amounts are re-noised to t_r and re-denoised over M steps with the
+window actions fixed; commit</td>
+<td style="text-align: left;">window</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5(N + M)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>revision-RH</strong></td>
+<td style="text-align: left;">correction, cross-modal</td>
+<td style="text-align: left;">RH&#39;s N steps; then (1) re-noise the
+window&#39;s motion and amounts to t_r; (2) re-mask the window actions and
+re-decide them in order, one call each, given the noised window, the
+past and the actions re-decided before; (3) re-denoise the window&#39;s
+motion over M steps given them; commit</td>
+<td style="text-align: left;">window</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5(N + M) + 7</td>
+</tr>
+<tr>
+<td style="text-align: left;">HFM-RH</td>
+<td style="text-align: left;">correction, discrete only</td>
+<td style="text-align: left;">RH, plus: each revealed window action
+keeps the probability it was drawn with. After every joint step but the
+last, revealed window actions drawn with probability below θ are
+re-masked; the motion is not rewound. This is Hybrid Flow Matching&#39;s
+remasking of the least-confident visible tokens, simplified</td>
+<td style="text-align: left;">window</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">5N</td>
+</tr>
+<tr>
+<td style="text-align: left;">B2c-*</td>
+<td style="text-align: left;">exact reference</td>
+<td style="text-align: left;">B2c through block_dec, plan_seq-C and
+RH</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">as the arm</td>
+</tr>
+<tr>
+<td style="text-align: left;">joint-OL</td>
+<td style="text-align: left;">K3 control</td>
+<td style="text-align: left;">E&#39;s joint (γ = 1), whole row,
+grammar-masked, nothing committed</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">whole row</td>
+<td style="text-align: left;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan_seq-OL</td>
+<td style="text-align: left;">K3 control</td>
+<td style="text-align: left;">E&#39;s plan_seq, whole row</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">whole row</td>
+<td style="text-align: left;">4 + N</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>revision-dec replaces block_dec&#39;s decision of A_{c+2} (made from the
+clean chunk) by one made from the noised chunk, so it costs the same as
+ReRoll-dec. The two differ only in what the decision sees: ReRoll-dec
+decides from a possibly blended clean chunk and then makes the chunk
+agree; revision-dec decides from a noised chunk, which carries less of
+the blend.</li>
+<li>revision-RH&#39;s 7 extra calls are the window actions summed over
+windows (2 + 2 + 2 + 1 + 0).</li>
+<li><strong>Revision</strong> in the kill rule means the better of
+revision-dec and revision-RH in each cell, by point L (§11). revision-RH
+has no configuration at the low budget.</li>
+<li>ReRoll and HFM are the single-modality ablations of revision.</li>
+<li>All arms use the absorbing action kernel, as in E.</li>
+</ul>
+<h2 id="8-matched-budgets-and-tuning">8. Matched budgets and tuning</h2>
+<p>A correction may use at most one call more than the matched kill-set
+arm (low: ≤ 15; high: ≤ 25).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Budget</th>
+<th style="text-align: left;">block_dec, block_dec2, plan_seq-C</th>
+<th style="text-align: left;">RH, HFM-RH</th>
+<th style="text-align: left;">ReRoll-dec, revision-dec (N, M):
+calls</th>
+<th style="text-align: left;">ReRoll-RH (N, M): calls</th>
+<th style="text-align: left;">revision-RH (N, M): calls</th>
+<th style="text-align: left;">joint-OL</th>
+<th style="text-align: left;">plan_seq-OL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">9 (barrier cells)</td>
+<td style="text-align: left;">N = 1</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>low</strong></td>
+<td style="text-align: left;">N = 2: 14</td>
+<td style="text-align: left;">N = 3: 15</td>
+<td style="text-align: left;">(1, 2): 15</td>
+<td style="text-align: left;">(2, 1): 15</td>
+<td style="text-align: left;">none (minimum 17)</td>
+<td style="text-align: left;">N = 14</td>
+<td style="text-align: left;">N = 10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>high</strong></td>
+<td style="text-align: left;">N = 4: 24</td>
+<td style="text-align: left;">N = 5: 25</td>
+<td style="text-align: left;">(1, 5): 24, (2, 3): 23 or (3, 1): 22</td>
+<td style="text-align: left;">(3, 2), (2, 3) or (4, 1): 25</td>
+<td style="text-align: left;">(2, 1) or (1, 2): 22</td>
+<td style="text-align: left;">N = 24</td>
+<td style="text-align: left;">N = 20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tuning pilot</strong> (before the main grid):</p>
+<ul>
+<li>F-both, B1, 1,000 rows per configuration, on its own seed stream,
+scored by L (§9).</li>
+<li><strong>Stage A:</strong> the kill set and block_dec2 each choose ρ
+∈ {0.5, 1, 2} at the low budget (12 configurations). The value is reused
+at the high budget.</li>
+<li><strong>Stage B:</strong> each correction uses its base&#39;s ρ
+(block_dec&#39;s for the dec corrections, RH&#39;s for the RH corrections).
+Then:
+<ul>
+<li>ReRoll-dec, revision-dec and ReRoll-RH choose t_r ∈ {0.25, 0.5,
+0.75} at the low budget (9 configurations);</li>
+<li>revision-RH chooses t_r at the high budget with (2, 1) (3);</li>
+<li>each correction chooses its high-budget (N, M) pair from the table,
+with its t_r (11);</li>
+<li>HFM-RH chooses θ ∈ {0.5, 0.9} at the low budget (2).</li>
+</ul></li>
+<li>That is 37 configurations. Ties go to the simpler value (ρ = 1,
+smaller t_r, larger N).</li>
+<li><strong>As implemented (fixed before the pilot):</strong>
+<ul>
+<li><strong>Ties:</strong> a candidate is tied with the best when its L
+is within d_null of L at 1,000 rows (F-both floors).</li>
+<li><strong>Tie order:</strong> ρ goes 1, then 2, then 0.5; θ goes 0.5,
+then 0.9.</li>
+<li><strong>One round for stage B:</strong> stage B runs the full cross
+of t_r × (N, M) pairs (44 configurations). The selection is the same as
+two sequential sub-rounds: t_r at the low budget (revision-RH: at (2,
+1)), then the high pair with that t_r.</li>
+<li><strong>Complete stages only:</strong> each stage must be complete
+(12 and 44 records) before choosing. The grid reads the frozen choices
+file.</li>
+</ul></li>
+<li>The chosen values are logged before the main grid and used unchanged
+in every setting and for B0.</li>
+<li><strong>Fairness:</strong> each arm tunes one or two scalars on the
+same rows. The cheap fixes&#39; grid exponent is their counterpart of the
+corrections&#39; restart level, because a restart without new information is
+largely a grid choice (§1). The final evaluation uses fresh seeds, so
+tuning noise cannot flatter the reported numbers.</li>
+</ul>
+<h2 id="9-metrics">9. Metrics</h2>
+<p>All scoring is against the exact law. Rows are in data units.</p>
+<ul>
+<li><strong>plan_tv:</strong> ½ Σ_a |f̂(a) − π(a)| over valid rows,
+against the exact plan probabilities π (§5).</li>
+<li><strong>oos_row:</strong> a row is out of support if it is stopped,
+or if its smallest Mahalanobis distance to the components of its own
+plan, min_k (x − μ_k)ᵀ Σ_k⁻¹ (x − μ_k), exceeds the 99.9% quantile of χ²
+with 422 degrees of freedom.
+<ul>
+<li>A law row exceeds that quantile for its own component with
+probability 0.001 exactly, so the null rate is at most 0.1% in every
+context. No reference pool is needed.</li>
+<li>The criterion flags rows that lie between components (blends) and
+rows far from all of them.</li>
+<li>E&#39;s pooled log-density version (below the 0.1% quantile of law rows&#39;
+log densities) is reported too, for continuity with E.</li>
+<li><strong>Power, stated before any data:</strong> a blend between two
+modes Δ SD apart raises a chunk&#39;s Mahalanobis distance by about (Δ/2)².
+<ul>
+<li>The chunk dimensions are d_c = 96, 82, 82, 82 and 80: chunk 0 holds
+S and U₁; chunk 4 has no amount.</li>
+<li>The 99.9% χ² threshold sits 44.8–48.6 above d_c for a chunk and 95.5
+above 422 for the row.</li>
+<li>So a blend is flagged half the time only when Δ ≈ 13 (one chunk) or
+Δ ≈ 20 (whole row). Blends with smaller Δ are rarely flagged on their
+own. Such blends count in L through plan_tv when they move decisions,
+and they appear in the ambiguity metric below. E&#39;s one-ahead modes are
+7.5–22 SD apart, and K1&#39;s timing modes (a 4-step shift of a 0.3–1.25
+move) are far apart, so those blends are flagged.</li>
+</ul></li>
+</ul></li>
+<li><strong>Primary: L = plan_tv + oos_row.</strong></li>
+<li><strong>Reported, not decisive:</strong>
+<ul>
+<li>typ_row: the share of valid rows whose smallest Mahalanobis distance
+is below the 0.1% quantile of χ²₄₂₂ (too typical, as with B0&#39;s missing
+motion noise);</li>
+<li><strong>oos_chunk(c):</strong> take the chunk&#39;s coordinates, with
+the amounts committed with it. Condition on the executed past (S, chunks
+before c, the amounts committed before) and on the row&#39;s actions A₁ …
+A_{c+1}. The chunk&#39;s law is then a mixture over the consistent
+components (later actions × act lengths; weights above 10⁻¹²). The chunk
+is out of support if its smallest conditional Mahalanobis distance to
+those components exceeds χ²_{d_c, 0.999}, where d_c is the chunk&#39;s
+dimension. The null rate is at most 0.1% per chunk. It is reported per
+chunk and as &quot;any chunk&quot;, and §10 uses the same criterion;</li>
+<li><strong>amb(c):</strong> the share of committed chunks whose
+posterior over their <strong>merged</strong> components has its largest
+weight below 0.9. The posterior is taken given the chunk and its past,
+as in oos_chunk. Merged components are the distinct chunk laws:
+components that differ only in actions or act lengths the chunk does not
+depend on are merged, as in §10. Without merging, the prior split over
+irrelevant later actions would make amb = 1 for every row.
+<ul>
+<li><strong>Null:</strong> it is context-matched. One exact draw of the
+chunk from each committed context&#39;s mixture gives the share expected
+with the arm&#39;s own pasts. amb is reported as the arm&#39;s share minus that
+null share, with a binomial SE.</li>
+<li>amb is always shown next to oos_chunk, because a chunk far from
+every mode (for example B0&#39;s blend mean) can still get a confident
+posterior.</li>
+</ul></li>
+<li><strong>maha_excess(c)</strong> (report-only): the mean over
+committed chunks of the smallest conditional Mahalanobis distance, minus
+the same mean for the context-matched exact draws. Its SD is about √(2
+d_c / n) ≈ 0.2 at n = 4,000, so it sees blends whose χ² flag does not
+fire;</li>
+<li>viol (zero by construction with grammar-masked unmasking; reported
+as a check);</li>
+<li><strong>decision metrics</strong> (added at the user&#39;s approval;
+report-only, L stays binding). Both are taken over the cell&#39;s valid rows
+and scored against the exact law&#39;s marginals, which follow from π:
+<ul>
+<li><p><strong>act_tv(h):</strong> for each action position h = 1–4, ½
+Σ_k |f̂_h(k) − π_h(k)| over the 5 action categories. Also reported as
+act_tv max, the largest of the four;</p></li>
+<li><p><strong>pair_tv(h, h+1):</strong> for each adjacent pair h = 1–3,
+½ Σ |f̂ − π| over the 25 ordered pairs (A_h, A_{h+1}). Grammar-impossible
+pairs have π = 0; with grammar-masked unmasking they also have f̂ = 0.
+Also reported as pair_tv max;</p></li>
+<li><p><strong>floors:</strong> the same procedure as L&#39;s, from pool B
+at the cell&#39;s n (L₀ = median, q95, d_null; below). An arm is within
+floor on a decision metric if its excess is at most q95. A fix and a
+revision arm are compared on each decision metric one-sidedly: the fix&#39;s
+gap is fix − revision, against the margin max(d_null of that metric,
+0.01). plan_seq-C draws its plan from the exact prior before any motion,
+so its decision metrics are exact by construction and serve as a bug
+check (within q95). None of this enters the verdict;</p></li>
+<li><p><strong>desk floors under π</strong> (multinomial simulation of
+exact plan frequencies, 4,000 draws). The law&#39;s position marginals are
+(¼, ¼, ¼, ¼, 0) at h = 1, then PLACE 0.25, 0.1875 and 0.2031 at h = 2–4,
+with the other four actions equal. Adjacent pairs have 13, 17 and 17
+possible categories:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Median at n = 2,000</th>
+<th style="text-align: left;">q95</th>
+<th style="text-align: left;">d_null</th>
+<th style="text-align: left;">Median at n = 4,000</th>
+<th style="text-align: left;">q95</th>
+<th style="text-align: left;">d_null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">plan_tv</td>
+<td style="text-align: left;">0.099</td>
+<td style="text-align: left;">0.011</td>
+<td style="text-align: left;">0.018</td>
+<td style="text-align: left;">0.070</td>
+<td style="text-align: left;">0.008</td>
+<td style="text-align: left;">0.013</td>
+</tr>
+<tr>
+<td style="text-align: left;">act_tv(h), h = 1 / 2–4</td>
+<td style="text-align: left;">0.015 / 0.017</td>
+<td style="text-align: left;">0.012</td>
+<td style="text-align: left;">0.018</td>
+<td style="text-align: left;">0.011 / 0.012</td>
+<td style="text-align: left;">0.009</td>
+<td style="text-align: left;">0.013</td>
+</tr>
+<tr>
+<td style="text-align: left;">act_tv max</td>
+<td style="text-align: left;">0.023</td>
+<td style="text-align: left;">0.011</td>
+<td style="text-align: left;">0.016</td>
+<td style="text-align: left;">0.017</td>
+<td style="text-align: left;">0.008</td>
+<td style="text-align: left;">0.012</td>
+</tr>
+<tr>
+<td style="text-align: left;">pair_tv, h = 1 / 2–3</td>
+<td style="text-align: left;">0.030 / 0.035</td>
+<td style="text-align: left;">0.012</td>
+<td style="text-align: left;">0.018</td>
+<td style="text-align: left;">0.021 / 0.024</td>
+<td style="text-align: left;">0.008</td>
+<td style="text-align: left;">0.013</td>
+</tr>
+<tr>
+<td style="text-align: left;">pair_tv max</td>
+<td style="text-align: left;">0.038</td>
+<td style="text-align: left;">0.010</td>
+<td style="text-align: left;">0.016</td>
+<td style="text-align: left;">0.027</td>
+<td style="text-align: left;">0.007</td>
+<td style="text-align: left;">0.012</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Why:</strong> they see plan distortions of a few percent
+that plan_tv&#39;s detection limit of about 0.07 hides (below). A match on L
+with a decision-metric gap is listed in the verdict note.</p></li>
+</ul></li>
+<li>timing TV: TV of the posterior-mode act lengths against π(d);</li>
+<li>calls per row, commit delay and wall clock per row.</li>
+</ul></li>
+<li><strong>Rows per cell:</strong> 4,000 for the decisive cells (the
+kill set and both revision arms, every setting, both budgets); 2,000 for
+the others.</li>
+<li><strong>Pool B</strong> (per setting, F&#39;s own seed stream, never
+shared with E): 100,000 law rows for floors, nulls and checks of the
+null rates. A stats stream of 100,000 rows sets the standardiser.</li>
+<li><strong>Floors at the cell&#39;s n:</strong>
+<ul>
+<li>L₀ = the median of L over 200 subsamples of pool B;</li>
+<li>q95 = the 95th percentile of L − L₀;</li>
+<li>d_null = the 95th percentile of |L(B_i) − L(B_j)| over 200 pairs of
+disjoint subsamples.</li>
+<li>Desk estimate under π: plan_tv of exact rows ≈ 0.099 (SD ≈ 0.007) at
+n = 2,000 and ≈ 0.070 (SD ≈ 0.005) at n = 4,000. So d_null ≈ 0.019 and
+0.013, and δ = 0.02 at both.</li>
+</ul></li>
+<li><strong>Standard error of L for one cell:</strong> SE² = SE_plan² +
+oos_row (1 − oos_row) / n. SE_plan is the delta-method SD of plan_tv on
+the cell&#39;s own frequencies, ½ √((1 − (Σ_a s_a f̂_a)²) / n) with s_a =
+sign(f̂_a − π_a), and is never below pool B&#39;s null SD at the same n. Near
+the law this SD is conservative (about 0.011 at n = 2,000, against the
+true 0.007).
+<ul>
+<li>A row bootstrap is not used: resampling rows adds a second
+multinomial draw to f̂ and inflates plan_tv by about √2 when the arm is
+spread across plans.</li>
+</ul></li>
+<li><strong>Detection limit, stated before any data:</strong> at n =
+4,000, exact rows already have plan_tv ≈ 0.07. A true plan deviation
+below about 0.07 in TV can hide in that noise. This biases the gate
+towards &quot;match&quot;, that is, against the thesis surviving: a SURVIVES
+verdict cannot come from this bias, but a SHRINK verdict can be partly
+caused by it.</li>
+</ul>
+<h2 id="10-closed-form-barrier-before-the-grid">10. Closed-form barrier
+(before the grid)</h2>
+<p>Computed from the closed-form law per setting, for the orders
+lookahead-0 (A_{c+1} decided after chunk c; E&#39;s block_seg analogue and
+the positive control), block_dec, block_dec2 and plan_seq-C:</p>
+<ul>
+<li><p><strong>Contexts:</strong> 2,000 law rows from a barrier stream.
+The context of chunk c is everything the order has fixed before it: S,
+the executed chunks, committed amounts and decided actions, taken from
+the row (prefixes of law rows are exact draws of the context).</p></li>
+<li><p><strong>The chunk&#39;s law given its context</strong> is a Gaussian
+mixture over the <em>unresolved set</em>: the undecided actions it
+depends on and the act lengths that its clean past does not fix. Each
+component is exact, by Gaussian conditioning on the past; the weights
+are π × evidence. Components that give the chunk the same law are
+merged.</p></li>
+<li><p><strong>Quantities per order and chunk:</strong></p>
+<ol type="1">
+<li>the share of contexts with more than one distinct live component
+(weight above 10⁻⁶);</li>
+<li>I_c = I(chunk; component | context) in nats (Monte Carlo, 64 draws
+per context, exact densities). I_c = 0 means one Gaussian per call is
+exact for that chunk;</li>
+<li>one-call B1 (N = 1): the share of 200 draws per context, from the
+moment-matched Gaussian, that fail the oos_chunk criterion (§9);</li>
+<li><strong>a lower bound for any single-Gaussian call</strong>,
+whatever its mean and covariance: TV ≥ max over projections v of min
+over 1-D Gaussians g of TV(v·p, g). The projections are the Fisher
+directions of the component pairs with weight above 1% and distinct
+means. The bound uses 1-D quadrature and a 2-parameter search. It holds
+because a projection cannot increase TV, and a projected Gaussian is a
+1-D Gaussian;</li>
+<li>the closest-pair Mahalanobis separation, and t*: the noise time at
+which a two-mode surrogate&#39;s posterior on the true component reaches 0.9
+(E0-S style). This gives N*(ρ), the smallest N whose second grid point
+lies at or below t*.</li>
+</ol></li>
+<li><p><strong>Output:</strong> a table by setting × order × chunk, with
+the single-Gaussian lower bound (item 4) next to I_c for every order
+(&quot;what one Gaussian cannot do&quot;), and a predicted one-call
+oos_chunk(&quot;any&quot;) per order, 1 − Π_c (1 − p_c), checked against the
+9-call grid cells (P-F4).</p></li>
+<li><p>These are numerical, per-context barriers computed from the exact
+law. An analytic bound in terms of (I_c, separation) is writing work for
+RQ1, not part of the gate.</p></li>
+<li><p><strong>Expected by construction:</strong> I = 0 and bound = 0
+for block_dec, block_dec2 and plan_seq-C in F-ctrl, and for block_dec2
+and plan_seq-C in F-two. In F-dur and F-both no order has I = 0 in every
+chunk, because no order decides the timing first.</p></li>
+<li><p><strong>I_c by source</strong> (report-only): beside the full
+I_c, the table gives:</p>
+<ul>
+<li>the timing part, I(chunk; act lengths | actions), with the actions
+held at the row&#39;s values;</li>
+<li>the action part, I(chunk; actions | act lengths), with the act
+lengths held at the row&#39;s values.</li>
+</ul>
+<p>In F-both, the action part is split further into one-ahead (A_{c+1})
+and offset (A_{c+2}) contributions. Together these say which source the
+remaining barrier of each order comes from.</p></li>
+</ul>
+<h2 id="11-predictions-and-the-kill-rule-frozen-before-any-run">11.
+Predictions and the kill rule (frozen before any run)</h2>
+<h3 id="kill-rule-operational">Kill rule, operational</h3>
+<ul>
+<li><strong>Cells:</strong> setting × budget × kernel, each with its own
+seed derived from (setting, arm, budget, kernel). Cells are independent
+samples.</li>
+<li><strong>δ = max(d_null at the cell&#39;s n, 0.02).</strong> SE_diff =
+√(SE_f² + SE_r²) (§9).</li>
+<li><strong>Within floor</strong> (one arm): L − L₀ ≤ q95.</li>
+<li><strong>Match</strong> (fix f against revision r): L_f − L_r ≤ δ
+(point estimate).</li>
+<li><strong>Revision wins against f:</strong> L_f − L_r − δ &gt; 1.96
+SE_diff.</li>
+<li>Otherwise the pair is <strong>unresolved</strong>.</li>
+<li><strong>Revision worse than f:</strong> L_r − L_f &gt; δ (point
+estimate).</li>
+<li><strong>Per variant and budget:</strong>
+<ul>
+<li><em>matched</em> if some f ∈ {block_dec, plan_seq-C, RH}
+matches;</li>
+<li><em>revision wins</em> if it wins against all three;</li>
+<li>otherwise <em>unresolved</em>.</li>
+</ul></li>
+<li><strong>Verdict, with B1:</strong>
+<ul>
+<li><strong>SHRINK:</strong> matched in every structural variant
+(F-ctrl, F-dur, F-two, F-both, committed) at both budgets.</li>
+<li><strong>SURVIVES (oracle level):</strong> revision wins in at least
+one structural variant at both budgets, and in no variant and budget is
+revision worse than the best kill-set fix.</li>
+<li><strong>PARTIAL:</strong> anything else. It goes to the user with
+the cells.</li>
+</ul></li>
+<li><strong>Reported alongside:</strong>
+<ul>
+<li>the stricter reading &quot;one fix matches in every variant&quot;;</li>
+<li>the per-fix tables;</li>
+<li>B0 cells, scored by the same rules and labelled exploratory.</li>
+</ul></li>
+<li><strong>Reading rule for timing:</strong> if revision wins only in
+F-dur or F-both, the verdict note says that deciding the timing first
+(B2c) is exact, so what survives is &quot;when timing is not a token&quot;.</li>
+<li><strong>The quantifier and plan_seq (settled by the user, 9
+Dec):</strong> the binding reading is &quot;in every variant, at least one
+fix matches&quot;; the stricter &quot;one fix matches in every variant&quot; is
+reported beside it. plan_seq decides the actions only; B2c is the
+timing-first reference.</li>
+<li><strong>What a SHRINK verdict means (fixed by the user before any
+run; copied into the verdict note):</strong> &quot;ordering suffices with
+exact Gaussian kernels; revision remains open for late-arriving
+information and for learned networks&quot;. The follow-up to SHRINK is the
+learned arms (§13) plus a late-information variant. A SHRINK verdict
+does not say that revision is useless.
+<ul>
+<li>What a match shows is narrower than &quot;deciding first is enough&quot;. A
+match needs only L_f − L_r ≤ δ: the matching fix need not be within
+floor, and it may be RH, which does not decide first. No fix decides the
+timing first.</li>
+<li>So the note says &quot;revision does not beat the best cheap fix at
+matched calls&quot;. For each variant and budget it lists which fix matched
+and whether that fix is within q95. The matching fix may differ between
+budgets (P-F6 allows this).</li>
+</ul></li>
+<li><strong>Where the design itself favours the fixes (disclosed before
+any data; review R5):</strong>
+<ul>
+<li><strong>F-two:</strong> plan_seq-C resolves the offset by
+construction, so F-two can only come out &quot;matched&quot;, or veto SURVIVES
+through &quot;revision worse than the best fix&quot;. The asymmetric offsets turn
+revision&#39;s leftover GRASP tilt (decisions taken on blended or re-noised
+chunks) into plan_tv, which plan_seq-C does not pay.</li>
+<li><strong>F-both:</strong> when d_c &lt; 0, the first |d_c| steps of
+the transition before A_{c+1}, which carries the A_{c+2} offset, fall in
+chunk c − 1. That chunk is committed before any arm except plan_seq-C
+has decided A_{c+2}. revision-dec at chunk c − 1 re-decides A_{c+1}, and
+RH&#39;s window then holds A_c and A_{c+1}. These blends are about 4.3 SD (2
+steps) or 6.1 SD (4 steps) at κ* = 0.125, and revision cannot repair
+them.</li>
+<li>The verdict note lists these veto cells separately. §10&#39;s
+I_c-by-source table shows how much of each order&#39;s barrier comes from
+the offset.</li>
+</ul></li>
+<li><strong>Thesis direction, whatever the verdict (the user, 9
+Dec):</strong> the barrier exists because a step uses a mean or a single
+Gaussian; an exact coupled draw (B2c) needs no ordering. The closed-form
+table (§10) and the B2c cells are therefore the motivation for a learned
+joint (distributional) denoiser. The verdict note says so.</li>
+</ul>
+<h3 id="predictions">Predictions</h3>
+<p>Confidence is the probability that the statement holds as written.
+&quot;Excess&quot; means L − L₀.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Id</th>
+<th style="text-align: left;">Prediction</th>
+<th style="text-align: left;">Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P-F0</td>
+<td style="text-align: left;"><strong>Gate:</strong> every B2c cell is
+within floor on L, on oos_chunk(&quot;any&quot;) and on plan_tv, in every setting
+and order; viol = 0 everywhere</td>
+<td style="text-align: left;">90%</td>
+</tr>
+<tr>
+<td style="text-align: left;">(note)</td>
+<td style="text-align: left;">Found in code review, before any data:
+P-F0 as written makes 36 checks, each at its 95th percentile. An exact
+sampler fails at least one about 84% of the time, so the 90% was
+mis-set. P-F0 is scored as written. A family-wise reading (each excess
+below L₀ + 2.99 SD, 5% family-wise, normal approximation) is reported
+beside it, for the user to choose as the trust gate</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F1</td>
+<td style="text-align: left;"><strong>Control:</strong> in F-ctrl
+committed, block_dec, block_dec2 and plan_seq-C (B1) are within floor at
+9, 14 and 24 calls; the closed form gives I = 0 for them</td>
+<td style="text-align: left;">85%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F2</td>
+<td style="text-align: left;"><strong>K2 barrier:</strong> in F-two,
+block_dec (B1) has excess above q95 at 9 and 14 calls; block_dec2 and
+plan_seq-C are within floor at every budget</td>
+<td style="text-align: left;">75%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F2b</td>
+<td style="text-align: left;">Same, block_dec at 24 calls</td>
+<td style="text-align: left;">55%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F3</td>
+<td style="text-align: left;"><strong>K1 barrier:</strong> in F-dur and
+F-both, block_dec (B1) has excess above q95 at 14 calls (late decisions
+when d_j &lt; 0, plus timing)</td>
+<td style="text-align: left;">70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F3b</td>
+<td style="text-align: left;">In F-dur, plan_seq-C (B1) is within floor
+at 14 and 24 calls (timing modes are far apart and resolve by t ≈
+0.25–0.5) and above floor at 9 calls</td>
+<td style="text-align: left;">55%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F4</td>
+<td style="text-align: left;"><strong>Closed form against the
+grid:</strong> at 9 calls, the measured oos_chunk(&quot;any&quot;) of block_dec
+(F-two, F-both) and plan_seq-C (F-dur, F-both) is within ±0.05 absolute,
+or ±30% relative, of the closed-form one-call prediction. The closed
+form uses law contexts, the grid generated ones</td>
+<td style="text-align: left;">60%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F5</td>
+<td style="text-align: left;"><strong>Revision helps an unresolved
+order:</strong> in F-two and F-both at the low budget, the best revision
+arm has L below block_dec&#39;s by more than δ</td>
+<td style="text-align: left;">70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F6</td>
+<td style="text-align: left;"><strong>Ordering matches
+revision:</strong> at least one kill-set fix matches revision at both
+budgets, in F-two</td>
+<td style="text-align: left;">90%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F6b</td>
+<td style="text-align: left;">… in F-dur</td>
+<td style="text-align: left;">75%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F6c</td>
+<td style="text-align: left;">… in F-both</td>
+<td style="text-align: left;">70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F7</td>
+<td style="text-align: left;"><strong>Verdict:</strong> SHRINK / PARTIAL
+/ SURVIVES</td>
+<td style="text-align: left;">65% / 25% / 10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F8</td>
+<td style="text-align: left;"><strong>K3 costs calls:</strong> at 14
+calls, plan_seq-C&#39;s excess is larger than plan_seq-OL&#39;s (N = 10) in
+F-dur and F-both</td>
+<td style="text-align: left;">65%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F9</td>
+<td style="text-align: left;"><strong>Ablations:</strong> in F-dur,
+ReRoll-dec and revision-dec are within δ of each other at both
+budgets</td>
+<td style="text-align: left;">60%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F9b</td>
+<td style="text-align: left;">HFM-RH does not lower oos_row below RH&#39;s
+by more than δ in any setting (the motion is not revised)</td>
+<td style="text-align: left;">80%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F10</td>
+<td style="text-align: left;"><strong>B0 (exploratory):</strong> typ_row
+≥ 0.9 of valid rows in every committed B0 cell</td>
+<td style="text-align: left;">85%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F11</td>
+<td style="text-align: left;"><strong>RH in the control:</strong> in
+F-ctrl committed, RH (B1) has excess above q95 at the low budget (joint
+co-evolution blends the window actions at high noise)</td>
+<td style="text-align: left;">60%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-F12</td>
+<td style="text-align: left;"><strong>Decision metrics (report-only,
+added at approval; restated before any data after review R4):</strong>
+wherever block_dec or RH matches revision on L, that fix&#39;s act_tv max
+and pair_tv max exceed revision&#39;s by no more than the margin (one-sided,
+§9). plan_seq-C is left out: its decision metrics are exact by
+construction</td>
+<td style="text-align: left;">65%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Predicted values.</strong> Desk estimates anchored on E&#39;s
+open-loop cells: excess L, point estimate with a range of about 70%
+confidence.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: left;">Arm</th>
+<th style="text-align: left;">Low budget</th>
+<th style="text-align: left;">High budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-ctrl</td>
+<td style="text-align: left;">block_dec, plan_seq-C</td>
+<td style="text-align: left;">0 (≤ q95)</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-ctrl</td>
+<td style="text-align: left;">RH</td>
+<td style="text-align: left;">0.08 (0.03–0.20)</td>
+<td style="text-align: left;">0.03 (0.01–0.08)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-ctrl</td>
+<td style="text-align: left;">best revision</td>
+<td style="text-align: left;">0.01 (0–0.04)</td>
+<td style="text-align: left;">0 (0–0.02)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-two</td>
+<td style="text-align: left;">block_dec</td>
+<td style="text-align: left;">0.15 (0.06–0.35)</td>
+<td style="text-align: left;">0.04 (0.01–0.10)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-two</td>
+<td style="text-align: left;">plan_seq-C, block_dec2</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-two</td>
+<td style="text-align: left;">RH</td>
+<td style="text-align: left;">0.12 (0.05–0.25)</td>
+<td style="text-align: left;">0.05 (0.02–0.12)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-two</td>
+<td style="text-align: left;">best revision</td>
+<td style="text-align: left;">0.04 (0.01–0.10)</td>
+<td style="text-align: left;">0.01 (0–0.04)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-dur</td>
+<td style="text-align: left;">block_dec</td>
+<td style="text-align: left;">0.10 (0.04–0.25)</td>
+<td style="text-align: left;">0.04 (0.01–0.10)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-dur</td>
+<td style="text-align: left;">plan_seq-C</td>
+<td style="text-align: left;">0.01 (0–0.04)</td>
+<td style="text-align: left;">0 (0–0.02)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-dur</td>
+<td style="text-align: left;">RH</td>
+<td style="text-align: left;">0.12 (0.05–0.25)</td>
+<td style="text-align: left;">0.05 (0.02–0.12)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-dur</td>
+<td style="text-align: left;">best revision</td>
+<td style="text-align: left;">0.03 (0.01–0.08)</td>
+<td style="text-align: left;">0.01 (0–0.03)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-both</td>
+<td style="text-align: left;">block_dec</td>
+<td style="text-align: left;">0.25 (0.10–0.50)</td>
+<td style="text-align: left;">0.08 (0.03–0.20)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-both</td>
+<td style="text-align: left;">plan_seq-C</td>
+<td style="text-align: left;">0.02 (0–0.06)</td>
+<td style="text-align: left;">0.01 (0–0.03)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-both</td>
+<td style="text-align: left;">RH</td>
+<td style="text-align: left;">0.18 (0.08–0.35)</td>
+<td style="text-align: left;">0.07 (0.03–0.15)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F-both</td>
+<td style="text-align: left;">best revision</td>
+<td style="text-align: left;">0.06 (0.02–0.15)</td>
+<td style="text-align: left;">0.02 (0–0.05)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>At 9 calls: block_dec in F-two 0.40 (0.20–0.70); plan_seq-C in F-dur
+0.35 (0.15–0.60).</li>
+<li>Closed form, as frozen in v2.1: in F-two block_dec, I_c ≈ 0.9
+(0.6–1.3) nats in chunks 0–2, averaged over contexts with a free A_{c+2}
+(bounded by log 4 = 1.39); in F-dur plan_seq-C, I_c ≤ log 2 = 0.69 nats
+in the 30–60% of chunks that can hold a switch.
+<ul>
+<li><strong>Corrected before any data</strong> (review R2): at
+separations of 7.5, 10.6 and 15 SD, four equal modes give I = 1.386
+nats, so F-two block_dec has <strong>I_c ≈ 1.386 where A_{c+2} is
+free</strong>.</li>
+<li>In F-dur, plan_seq-C&#39;s I_c is ≤ log 2 except in chunk 2 after a₁ =
+8. That chunk has three distinct timing layouts with weights ½, ¼ and ¼,
+which gives up to 1.04 nats.</li>
+<li>Both the frozen and the corrected values are scored in the
+calibration readout. The frozen 0.9 range is expected to miss.</li>
+</ul></li>
+<li><strong>Calibration readout</strong> (reported, not a verdict): the
+share of these ranges that contain the measured value. Below one half
+means the desk model was wrong.
+<ul>
+<li><p><strong>Known tensions, noted before any data</strong> (review
+R9; the P-Fs and the table stay frozen):</p>
+<ul>
+<li>P-F2b (55%) sits against a table range for F-two block_dec at the
+high budget (0.01–0.10) that lies wholly above q95 ≈ 0.008.</li>
+<li>P-F3b says &quot;within floor at 14 calls&quot;, against a table point
+estimate of 0.01, just above q95.</li>
+<li>P-F11 (60%) sits against a table range (0.03–0.20) that lies wholly
+above q95.</li>
+</ul>
+<p>The readout says which of the two was right.</p></li>
+</ul></li>
+</ul>
+<h2 id="12-tests-run-as-the-first-step-of-every-job">12. Tests (run as
+the first step of every job)</h2>
+<ul>
+<li><strong>Generator:</strong>
+<ul>
+<li>shapes, dtypes and reproducibility;</li>
+<li>the act-length and plan frequencies against π;</li>
+<li>each component&#39;s sample moments against (μ, Σ);</li>
+<li>κ = 0 and a_h = 6 reproduce the control exactly;</li>
+<li>the two-ahead separation per unit κ equals √n · k · m / σ_f for a
+free 6-step transition (60.0), for C₀ (69.3) and while holding
+(96.0);</li>
+<li>the E identity: F-ctrl&#39;s components on E&#39;s coordinates equal E&#39;s
+open-loop <code>PlanLaws</code> (μ and Σ to 10⁻¹²).</li>
+</ul></li>
+<li><strong>Oracle:</strong>
+<ul>
+<li>E&#39;s posterior identities on the component table;</li>
+<li>the vectorised B1 matches E&#39;s loop on small cases (moments to
+10⁻¹⁰);</li>
+<li>B2c draws pass a distribution test against law rows (permutation
+null);</li>
+<li>action marginals sum the act lengths out correctly;</li>
+<li>identical chunk laws are merged.</li>
+</ul></li>
+<li><strong>Samplers:</strong>
+<ul>
+<li>calls per row match §7&#39;s formulas;</li>
+<li>committed coordinates and actions never change after commit
+(asserted);</li>
+<li>receding windows discard their tails;</li>
+<li>re-noising gives the forward marginal at t_r;</li>
+<li>grids end at 0;</li>
+<li>grammar masking leaves no violations.</li>
+</ul></li>
+<li><strong>Metrics:</strong>
+<ul>
+<li>the χ² criteria have null rates at or below 0.1% on law rows (row
+and chunk);</li>
+<li>the Mahalanobis distances match brute force;</li>
+<li>shuffled or mismatched rows are detected;</li>
+<li>the delta-method SE matches the spread of plan_tv over pool-B
+subsamples within a factor of 2;</li>
+<li>floors and nulls are reproducible from their seeds.</li>
+</ul></li>
+</ul>
+<h2 id="13-learned-arms-specified-not-started">13. Learned arms
+(specified; not started)</h2>
+<ul>
+<li><strong>Network:</strong> E&#39;s sequence transformer
+(<code>models/sequence_transformer_e.py</code>, size m, about 10 M
+parameters) with F&#39;s token layout (87 continuous tokens and 4 action
+tokens) and per-token noise times. Outputs are the mean and the action
+logits; E&#39;s optional diagonal-variance head is not used. Loss: MSE plus
+cross-entropy (E&#39;s).</li>
+<li><strong>Training patterns:</strong> the call patterns of every F
+arm:
+<ul>
+<li>committed chunk calls (clean past, noisy chunk, unobserved future,
+actions per the arm&#39;s schedule);</li>
+<li>receding windows;</li>
+<li>re-noised chunks and windows at t ≤ t_r with re-masked actions;</li>
+<li>plan_seq-C decision calls;</li>
+<li>open-loop joint calls. The shares are fixed before training.</li>
+</ul></li>
+<li><strong>Runs:</strong> one network per setting (F-two, F-dur,
+F-both), plus two more seeds in F-both: 5 runs. A short pilot sets the
+step count (E&#39;s rule).</li>
+<li><strong>Arms:</strong> the network through every §7 sampler at N ∈
+{1, 2, 4} calls per chunk, with the corrections at matched calls, scored
+by §9 and §11.</li>
+<li><strong>Predictions</strong> are written after the oracle verdict
+and before any training.</li>
+<li><strong>GPU estimate</strong> (from E&#39;s profile and pilot: 0.103 s
+per step for 81 tokens, fp32, H100 NVL):
+<ul>
+<li>about 0.11–0.12 s per step for F&#39;s 91 tokens;</li>
+<li>100,000 steps ≈ 3.1–3.4 GPU-h per run;</li>
+<li>5 runs ≈ 16–17 GPU-h, plus the pilot (about 1 GPU-h) and evaluation
+sampling (under 1 GPU-h);</li>
+<li><strong>about 18–20 GPU-h in fp32</strong>, or about 4–5 GPU-h with
+bf16 and compilation (a precision choice for later);</li>
+<li>metrics on CPU: about 3–6 task-hours (L needs only 8-component
+Mahalanobis distances).</li>
+</ul></li>
+</ul>
+<h2 id="14-compute-for-the-oracle-level-gate-cpu-partition-long-8-cpus-and-48-gb-per-task---excludexcng1">14.
+Compute for the oracle-level gate (CPU, partition long, 8 CPUs and 48 GB
+per task, <code>--exclude=xcng1</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Task-hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1 setup</td>
+<td style="text-align: left;">tests, κ by closed form, component tables,
+pool B and stats streams for 4 settings, floors and d_null at n = 2,000
+and 4,000, timing of one call per rung</td>
+<td style="text-align: left;">1–2</td>
+</tr>
+<tr>
+<td style="text-align: left;">2 barrier</td>
+<td style="text-align: left;">§10 for 4 settings × 4 orders</td>
+<td style="text-align: left;">1–3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3 pilot</td>
+<td style="text-align: left;">37 configurations × 1,000 rows (F-both),
+stage A then stage B</td>
+<td style="text-align: left;">3–5</td>
+</tr>
+<tr>
+<td style="text-align: left;">4 grid</td>
+<td style="text-align: left;">36 decisive cells at 4,000 rows; 72 other
+B1/B2c cells and 15 B0 cells at 2,000 rows (array; slow whole-row cells
+split into row shards)</td>
+<td style="text-align: left;">20–35</td>
+</tr>
+<tr>
+<td style="text-align: left;">tests in every job</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">about 1–2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>about 26–47</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>With up to 16 concurrent tasks, that is about 3–6 hours of wall
+clock.</li>
+<li><strong>Grid cells per setting:</strong>
+<ul>
+<li>decisive (4,000 rows): block_dec, plan_seq-C, RH and revision-dec at
+both budgets, and revision-RH at the high budget: 9;</li>
+<li>other (2,000 rows): block_dec2, ReRoll-dec, ReRoll-RH and HFM-RH at
+both budgets (8); B2c through block_dec, plan_seq-C and RH at the low
+budget (3); joint-OL and plan_seq-OL at both budgets (4); block_dec,
+block_dec2 and plan_seq-C at 9 calls (3); and, added by the user on 9
+Dec, B2c through block_dec at 9 calls (1). That is 19.</li>
+<li>Over four settings: 36 decisive and 76 other cells, plus 15 B0
+cells: 127 in all.</li>
+</ul></li>
+<li><strong>B0 cells:</strong> block_dec, plan_seq-C, RH, revision-dec
+and revision-RH, all at the high budget (so the exploratory B0 kill rule
+has every arm at one budget), in F-dur, F-two and F-both, at 2,000 rows
+(15).</li>
+<li><strong>If time runs short,</strong> the order of priority is:
+<ol type="1">
+<li>F-two and F-both decisive cells;</li>
+<li>F-dur decisive cells;</li>
+<li>F-ctrl decisive cells;</li>
+<li>B2c and 9-call cells;</li>
+<li>ablations and open-loop controls;</li>
+<li>B0.</li>
+</ol></li>
+</ul>
+<h2 id="15-limits">15. Limits</h2>
+<ul>
+<li><strong>Open law only.</strong> There is no state-dependent choice
+and no law-J tilt, so the dispersion-to-decision drift
+(<code>FINDING-20261209-E-BRIDGE</code>) cannot appear at the oracle
+level here. It belongs to the learned arms or to a later F-J variant
+(GHK across 1,136 components; about 5–10× the cost per call).</li>
+<li><strong>Timing is stylised:</strong> two act lengths per segment,
+independent of the plan. A continuum of timings would make the timing
+mixture closer to unimodal.</li>
+<li><strong>The two-ahead coupling is one mechanism:</strong> an
+additive, asymmetric approach-side offset, with κ* = 0.125 by the
+closed-form rule and capped at 0.20.
+<ul>
+<li>Its closest pair of modes is 7.5 SD apart on the whole-chunk
+conditional metric. E&#39;s one-ahead pairs measure several times that on
+the same metric (about 47 for REACH–PUSH). So F&#39;s two-ahead anticipation
+is milder than E&#39;s one-ahead.</li>
+<li>Its blends sit below the χ² flags&#39; power (Δ ≈ 13 per chunk). They
+show in plan_tv, the decision metrics, amb and maha_excess, not in oos
+(§9).</li>
+<li>The design also favours the fixes in F-two and F-both (§11, review
+R5).</li>
+</ul></li>
+<li><strong>No late-arriving information</strong> (deferred by the
+user). With it, no order could decide first, and the right answer may be
+a hedging mixture.</li>
+<li><strong>Narrow method families:</strong> one window size (W = 2) for
+receding-horizon replanning; one grid family (ρ ∈ {0.5, 1, 2});
+stochastic DDPM only (E&#39;s convention). E&#39;s caveat about deterministic
+solvers applies.</li>
+<li><strong>Plan TV at 142 plans</strong> has a detection limit of about
+0.07 at n = 4,000 (§9). Smaller plan distortions count as matches. The
+report-only decision metrics (§9) see distortions of about 0.01–0.02 in
+the position and pair marginals, so the verdict note can say when a
+match on L hides a decision-level gap.</li>
+<li><strong>Oracle level only:</strong> a SHRINK verdict here does not
+rule out revision for learned networks, whose plan heads and motion are
+not exact.</li>
+</ul>
+<h2 id="16-open-points-settled-by-the-user-9-dec">16. Open points
+(settled by the user, 9 Dec)</h2>
+<ol type="1">
+<li><strong>K3&#39;s control:</strong> open-loop whole-row generation (E&#39;s
+whole-row samplers), as written.</li>
+<li><strong>The kill rule&#39;s quantifier:</strong> binding = &quot;in every
+variant, at least one of block_dec, plan_seq-C and RH matches revision&quot;.
+The stricter &quot;one fix matches in every variant&quot; is reported.</li>
+<li><strong>plan_seq and timing:</strong> plan_seq decides the actions
+only. B2c, which decides plan and timing first, is the timing-first
+reference.</li>
+</ol>
+<h2 id="17-code-plan-after-approval-new-files-only">17. Code plan (after
+approval; new files only)</h2>
+<ul>
+<li><code>configs/dataset_f_config.py</code>: settings, κ grid, act
+lengths, time and chunk grid, seeds.</li>
+<li><code>datasets/dataset_f.py</code>: the rollout with variable act
+lengths and the two-ahead offset, reusing E&#39;s target and dynamics
+helpers by import (E&#39;s module-private helpers are imported with a lint
+exemption; no E file changes); affine maps, the component table,
+Mahalanobis scoring, pools.</li>
+<li><code>samplers/oracle_samplers_f.py</code>: F&#39;s layout,
+<code>DatasetFOracle</code> with the vectorised B1.</li>
+<li><code>samplers/sequence_samplers_f.py</code>: the committed
+protocol, receding windows, grammar-masked unmasking and every §7 arm,
+as a subclass of <code>SequenceSamplerE</code>.</li>
+<li><code>evaluation/sequence_metrics_f.py</code>: L, the χ² criteria,
+floors, d_null, delta-method SEs.</li>
+<li><code>evaluation/closed_form_f.py</code>: §10.</li>
+<li><code>scripts/run_dataset_f_setup.py</code>,
+<code>run_dataset_f_barrier.py</code>,
+<code>run_dataset_f_grid.py</code> (pilot and main grid),
+<code>scripts/dataset_f_verdicts.py</code> (torch-free, local), the
+<code>scripts/submit_f_*.sh</code> job scripts, and
+<code>scripts/soc_push_dataset_f.sh</code> /
+<code>soc_pull_dataset_f.sh</code> (the push includes E&#39;s imported
+files).</li>
+<li><code>tests/test_dataset_f.py</code>,
+<code>tests/test_oracle_f.py</code>,
+<code>tests/test_samplers_f.py</code>,
+<code>tests/test_metrics_f.py</code>.</li>
+</ul>
+<h2 id="18-schedule-the-users-order-of-work">18. Schedule (the user&#39;s
+order of work)</h2>
+<ol type="1">
+<li>Spec and predictions: approved by the user on 9 Dec (v2.2). One
+review of the v2.1/v2.2 changes before any code.</li>
+<li>The three meeting figures (A, C, E) and the GO 0 status paragraph:
+by 11 Dec.</li>
+<li>F code and tests, with a Gemini code review: 11–12 Dec.</li>
+<li>Jobs 1–3 (setup, barrier, pilot): 12 Dec. Job 4 (grid): 12–13
+Dec.</li>
+<li>Verdict (Gemini debate) and a short story-style result note: 14 Dec,
+<strong>hard stop at noon</strong>. Whatever is verified is reported as
+preliminary; if the grid is incomplete, the spec and predicted numbers
+are reported alone.</li>
+</ol>
+<h2 id="19-changes-in-v2-gemini-round-1-all-14-findings-accepted">19.
+Changes in v2 (Gemini round 1, all 14 findings accepted)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Finding</th>
+<th style="text-align: left;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F1 revision-dec could not condition the
+chunk on the re-drawn action at M = 1</td>
+<td style="text-align: left;">revision is a sweep: re-noise, decide from
+the noised chunk, re-denoise given the decision; only chunks 0–2 (those
+followed by a decision) are revised</td>
+</tr>
+<tr>
+<td style="text-align: left;">F2 RH&#39;s action commitment and window
+undefined; grammar violations</td>
+<td style="text-align: left;">receding window defined; A_{c+1} committed
+with chunk c; grammar-masked unmasking in every joint step; revision-RH
+re-decides window actions one at a time</td>
+</tr>
+<tr>
+<td style="text-align: left;">F3 κ rule measured (p − q, w) (blind while
+holding; swamped by REACH&#39;s amount noise)</td>
+<td style="text-align: left;">separation on the whole chunk with its
+amounts; κ capped at 0.15 (raised to 0.20 in v2.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F4 row bootstrap inflates plan_tv</td>
+<td style="text-align: left;">delta-method SEs; decisive cells at 4,000
+rows; detection limit stated</td>
+</tr>
+<tr>
+<td style="text-align: left;">F5 HFM&#39;s &quot;current probability&quot; of a
+revealed token is always 1</td>
+<td style="text-align: left;">confidence = the probability the token was
+drawn with</td>
+</tr>
+<tr>
+<td style="text-align: left;">F6 oos_chunk underspecified; pooled and
+per-context quantiles mixed</td>
+<td style="text-align: left;">χ² criteria with an exact null rate for
+rows and chunks, used in §9 and §10 alike</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7 the restart identity was
+over-applied</td>
+<td style="text-align: left;">restricted to restarts without new
+information; commit delay reported</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8 time line arithmetic</td>
+<td style="text-align: left;">corrected (§3)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9 P-F10 ignored stopped rows; RH ranges
+too low</td>
+<td style="text-align: left;">typ_row over valid rows; RH predicted
+higher; P-F11 added</td>
+</tr>
+<tr>
+<td style="text-align: left;">F10 ranges too wide</td>
+<td style="text-align: left;">point estimates, narrower ranges and a
+calibration readout</td>
+</tr>
+<tr>
+<td style="text-align: left;">F11 compute and cell counts</td>
+<td style="text-align: left;">pools reduced (no pool A needed); pilot
+made explicit (37 configurations); 9-call block_dec2 added; B2c budget
+stated; whole-row cells sharded</td>
+</tr>
+<tr>
+<td style="text-align: left;">F12 barrier gaps</td>
+<td style="text-align: left;">identical components merged; draws per
+context fixed; numerical, not analytic</td>
+</tr>
+<tr>
+<td style="text-align: left;">F13 rule asymmetries and seeds</td>
+<td style="text-align: left;">point and interval estimates named; one
+seed per cell</td>
+</tr>
+<tr>
+<td style="text-align: left;">F14 statement precision</td>
+<td style="text-align: left;">fixed in the statement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>v2.1 (Claude, after the round-2 Gemini call failed on
+quota):</strong> the two-ahead offsets became asymmetric (o(GRASP) = 0),
+because symmetric offsets would place a Gaussian blend at the centre and
+leave plan frequencies untouched; the κ grid and cap went to 0.20 with a
+desk estimate; the χ² criteria&#39;s power limit is stated; and a per-chunk
+ambiguity metric was added (report-only).</p>
+<p><strong>v2.2 (the user&#39;s approval, 9 Dec, with three
+changes):</strong></p>
+<ol type="1">
+<li>Report-only decision metrics with their floors (§9): act_tv per
+position (5 categories) and pair_tv per adjacent pair (25 categories),
+with desk floors under π and the report-only prediction P-F12. L stays
+binding.</li>
+<li>The v2.1 changes (asymmetric offsets, κ cap 0.20, ambiguity metric)
+are reviewed once before any code. If no reviewer is available, the
+result note says so.</li>
+<li>The meaning of SHRINK and its follow-up are fixed before any run
+(§11) and copied into the verdict note (<a href="DATASET_F_GATE_NOTE.html"><code>DATASET_F_GATE_NOTE.md</code></a>).</li>
+</ol>
+<p>The open points were settled as written (§16).</p>
+<p><strong>v2.3: the one review before code (9 Dec).</strong></p>
+<ul>
+<li><strong>Reviewer:</strong> Gemini&#39;s quota was exhausted (exit 3), so
+the review came from an independent Claude reviewer: a fresh subagent
+that was read-only and did not see the author&#39;s reasoning. It is the
+same model family, so it is not fully independent.</li>
+<li><strong>Result:</strong> no blockers; 5 major and 5 minor findings.
+All were checked against the code and by small calculations, and all
+were accepted:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Finding</th>
+<th style="text-align: left;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R1 (major) the κ desk estimate (42κ) was
+wrong; κ* sat on a knife-edge; 7.5 is E&#39;s end-state metric, not F&#39;s</td>
+<td style="text-align: left;">closed form √n·k·m·κ/σ_f; κ* = 0.125;
+computed in F-two with a 10⁻⁶ tolerance; not reaching 7.5 at 0.20 is a
+code error; a §12 test; E&#39;s pairs reported on F&#39;s metric; §15 says F&#39;s
+two-ahead modes are closer than E&#39;s one-ahead</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2 (major) two closed-form desk numbers
+impossible or false</td>
+<td style="text-align: left;">corrected before any data (I_c ≈ 1.386; ≤
+1.04 in one F-dur chunk); the frozen values are kept and scored</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3 (major) amb degenerate (prior split
+over irrelevant later actions)</td>
+<td style="text-align: left;">posterior over merged components (distinct
+chunk laws)</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4 (major) P-F12 compared exact samples
+(plan_seq-C) and was two-sided</td>
+<td style="text-align: left;">one-sided; restricted to block_dec and RH;
+plan_seq-C&#39;s decision metrics are a bug check; 65%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R5 (major) the design favours the fixes in
+F-two and F-both</td>
+<td style="text-align: left;">disclosed in §11, §15 and the verdict
+note; veto cells listed separately; I_c by source in §10</td>
+</tr>
+<tr>
+<td style="text-align: left;">R6 (minor) amb gameable; its null not
+context-matched</td>
+<td style="text-align: left;">context-matched null from exact draws;
+binomial SE; shown next to oos_chunk; maha_excess added
+(report-only)</td>
+</tr>
+<tr>
+<td style="text-align: left;">R7 (minor) the verdict note overclaimed
+what SHRINK shows</td>
+<td style="text-align: left;">gloss replaced; per variant, the matching
+fix and whether it is within floor</td>
+</tr>
+<tr>
+<td style="text-align: left;">R8 (minor) power numbers off</td>
+<td style="text-align: left;">chunk dimensions 96/82/82/82/80; 50%
+detection at Δ ≈ 13 (chunk) and 20 (row)</td>
+</tr>
+<tr>
+<td style="text-align: left;">R9 (minor) three frozen P-Fs in tension
+with the predicted-values table</td>
+<td style="text-align: left;">noted; both left frozen; the readout says
+which was right</td>
+</tr>
+<tr>
+<td style="text-align: left;">R10 (minor) wording</td>
+<td style="text-align: left;">offsets in C₀ and segments 1–2 only;
+review scope aligned</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Unchanged:</strong> the binding rule (L, match/win,
+quantifier) and P-F0–P-F11.</li>
+</ul>
+</body>
+</html>

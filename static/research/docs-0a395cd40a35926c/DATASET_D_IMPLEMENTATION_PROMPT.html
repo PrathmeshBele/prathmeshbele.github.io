@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Prompt: implement the Dataset D infrastructure (Phase 0, local
+steps)</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="prompt-implement-the-dataset-d-infrastructure-phase-0-local-steps">Prompt:
+implement the Dataset D infrastructure (Phase 0, local steps)</h1>
+<p>You are a coding agent starting fresh on an existing research
+repository. Your job is to build the infrastructure for Dataset D: exact
+oracles, metrics, floors, samplers and the interface-sensitivity
+analysis. All of it must be tested, run locally, and stop at the point
+where cluster time is needed. The plan, its rules and its predictions
+already exist. Implement them faithfully. Do not redesign them.</p>
+<h2 id="1-context-in-five-sentences">1. Context in five sentences</h2>
+<p>The repository is an auditable benchmark for diagnosing failures of
+hybrid discrete–continuous diffusion models. Datasets A, B and C are
+finished and archived. Dataset D is a 2D pick-and-place benchmark:
+blocks of continuous motion alternate with binary grasp/place decisions,
+and every probability is known exactly. Its generator, splits, audit and
+figures are done. Nothing else is: no oracle, sampler, metric or model
+code exists yet. You implement steps 0–3 and 5 of the execution plan in
+<code>docs/DATASET_D_SPEC.md</code> §11, plus a local smoke run of the
+gate, the cluster scripts for the remaining Phase 0 steps, and a draft
+of the oracle predictions for the user to review.</p>
+<h2 id="2-read-first-in-this-order">2. Read first, in this order</h2>
+<p>Root: <code>ToyExpt/hybrid_diffusion_research/</code>. All paths are
+relative to it.</p>
+<ol type="1">
+<li><code>AGENTS.md</code>: mandatory rules (scientific integrity,
+PyTorch-first, immutability of A–C, required tests, deliverables).</li>
+<li><code>docs/DATASET_D_SPEC.md</code>: §9 (binding rules DD1–DD12),
+§9.7 (amendments), §10 (the exact generator law), <strong>§11 (the
+execution plan; your scope is steps 0–3 and 5)</strong>.</li>
+<li><code>docs/DATASET_D_PLAN.md</code>, all of it, especially:
+<ul>
+<li>§2.3: the two channels;</li>
+<li>§3.1: the training regimes your samplers must stay within;</li>
+<li>§4: samplers and NFE;</li>
+<li>§5: oracles, readout, ladder, gate checks;</li>
+<li>§6: metric groups L, G and I, with definitions;</li>
+<li>§7.2: experiment designs, context arms A0–A9, E2d remasking;</li>
+<li>§8.2: the context-level derivation.</li>
+</ul></li>
+<li><code>docs/DATASET_D_DATA_REPORT.md</code>: what the data look
+like.</li>
+<li><code>RESEARCH_LOG.md</code>: every entry whose ID contains
+<code>-D-</code> (search for it). Note the log format.</li>
+<li>Code you build on:
+<ul>
+<li><code>datasets/dataset_d.py</code>: <code>sample</code>,
+<code>trajectory_moments</code>, <code>decision_z</code>,
+<code>decision_log_likelihood</code>, <code>gaussian_log_density</code>,
+<code>joint_log_density</code>, <code>decision_posterior</code>,
+<code>marginal_decision_probs</code>, <code>sequence_index</code>,
+<code>load_split</code>;</li>
+<li><code>configs/dataset_d_config.py</code>;</li>
+<li><code>processes/continuous_noise.py</code>: α = cos(πt/2), σ =
+sin(πt/2), ancestral <code>reverse_step</code> with the q-posterior
+variance;</li>
+<li><code>processes/discrete_noise.py</code>;</li>
+<li><code>tests/test_dataset_d.py</code>.</li>
+</ul></li>
+<li>Patterns from Dataset C to copy (read, do not modify):
+<ul>
+<li><code>samplers/graph_samplers.py</code> and
+<code>samplers/graph_bank_oracle.py</code>: sampler and oracle
+interfaces;</li>
+<li><code>evaluation/graph_metrics.py</code>: floors;</li>
+<li><code>processes/time_mixture_c.py</code>: regime declaration;</li>
+<li><code>scripts/run_dataset_c_oracle_sweep.py</code>;</li>
+<li><code>scripts/soc_push_dataset_c.sh</code>,
+<code>scripts/soc_pull_dataset_c.sh</code>,
+<code>scripts/submit_c_eval.sh</code>;</li>
+<li><code>docs/NUS_SOC_CLUSTER_GUIDE.md</code>.</li>
+</ul></li>
+<li>Optional navigation aid:
+<code>graphify-out/GRAPH_REPORT.md</code>.</li>
+</ol>
+<h2 id="3-ground-rules">3. Ground rules</h2>
+<ul>
+<li><strong>Archived work is immutable.</strong> Do not modify, refactor
+or delete any Dataset A, B or C file: code, data, tests, figures,
+outputs or reports. Shared core modules (<code>processes/</code>,
+<code>models/ema.py</code>, <code>models/checkpoint.py</code>) may only
+be <em>extended</em>, backward-compatibly, with new tests. The full test
+suite must keep passing.</li>
+<li><strong>Do not change the D generator law,
+<code>data/dataset_D/v2/</code> splits for existing settings, or the
+plan&#39;s predictions and thresholds.</strong> You may add new setting
+folders. If you believe the plan is wrong or ambiguous, stop and write
+the issue and a proposed amendment in your report. Never silently
+deviate. If a choice is not specified, pick the simplest option that
+satisfies the plan and record it in the log entry.</li>
+<li><strong>Scientific integrity</strong> (AGENTS.md):
+<ul>
+<li>never fabricate numbers;</li>
+<li>never hardcode results in evaluation code;</li>
+<li>every reported number comes from committed code and a stored result
+file (DD11);</li>
+<li>tuning touches only the holdout split (DD10);</li>
+<li>failed or surprising results are logged, not dropped.</li>
+</ul></li>
+<li><strong>No cluster jobs and no model training.</strong> The user
+submits cluster jobs, because SSH needs their password. You prepare the
+scripts. Do not write model or training code (plan step 8) unless the
+user asks.</li>
+<li><strong>Tests before results.</strong> If a test fails, fix the
+implementation before interpreting anything.</li>
+</ul>
+<h2 id="4-environment">4. Environment</h2>
+<ul>
+<li><strong>Python:</strong>
+<code>~/miniconda3/envs/gnn_course_project/bin/python</code> (it has
+torch and numpy 2). <code>conda run</code> is broken by a plugin error,
+so call the interpreter directly.</li>
+<li><strong>Tests:</strong>
+<code>~/miniconda3/envs/gnn_course_project/bin/python -m pytest -q</code>.
+Baseline on 2026-11-22: <strong>198 passed</strong> in about 2 minutes.
+Re-run it first and report the count.</li>
+<li><strong>Scripts run as modules from the repo root</strong>
+(<code>python -m scripts.&lt;name&gt;</code>), so no
+<code>sys.path</code> edits.</li>
+<li><strong>Local hardware is CPU/MPS.</strong> Run long local jobs as
+one process with 2 CPU threads at <code>nice 10</code>. On MPS, call
+<code>torch.mps.empty_cache()</code> between large batches; oracle runs
+leak memory otherwise.</li>
+<li><strong>The repository is not under git.</strong> Keep a list of
+every file you create or change.</li>
+</ul>
+<h2 id="5-code-standards">5. Code standards</h2>
+<ul>
+<li><strong>Google Python Style Guide</strong> (copy at
+<code>&lt;workspace&gt;/PyStyle.html</code>):
+<ul>
+<li>80-column lines and 4-space indent;</li>
+<li>Google docstrings with Args, Returns and Raises;</li>
+<li><code>import module</code>, not <code>from module import Name</code>
+(typing and collections.abc excepted); one import per line;</li>
+<li>no <code>assert</code> for validation outside tests;</li>
+<li><code>main()</code> plus a <code>__main__</code> guard;</li>
+<li>no semicolons and no backslash continuations. Check with pyink
+(<code>--pyink-indentation 4 --line-length 80</code>), pylint and ruff
+in a scratch virtual environment; they are not installed in the conda
+env. No docstrings needed on pytest test functions.</li>
+</ul></li>
+<li><strong>PyTorch-first.</strong> All math is in
+<code>torch.Tensor</code>. NumPy only for
+<code>np.savez_compressed</code> and plotting.</li>
+<li><strong>Document conventions.</strong> State the tensor shape,
+dtype, noise-time convention (t ∈ [0, 1], t = 0 clean, t = 1
+uninformative) and RNG handling in every public function. Use explicit
+<code>torch.Generator</code> seeds, with separate streams for data,
+evaluation and sampling.</li>
+<li><strong>Precision.</strong> Oracle linear algebra in float64.
+Covariances Σ_d are ill-conditioned because positions integrate noise:
+use Cholesky with a documented jitter, and test that the jitter does not
+move results beyond tolerance. Score probit tails with log Φ(±Z) from
+float64 Z, never from float32 P.</li>
+<li><strong>Units.</strong> The model works in per-axis standardised
+units (mean and SD in each setting&#39;s <code>metadata.json</code>). The
+decision rule and the law are in data units. Every oracle and metric
+function must state which units it takes, and the samplers must convert
+at one place only. Test the round trip.</li>
+</ul>
+<h2 id="6-your-tasks-spec-11-steps-03-and-5-plus-preparation">6. Your
+tasks (spec §11 steps 0–3 and 5, plus preparation)</h2>
+<p>Each task lists its acceptance criteria. Proposed file names come
+from plan §10. Keep them unless you have a reason; if you change one,
+record why.</p>
+<p><strong>Step 0: housekeeping.</strong></p>
+<ul>
+<li>Add the settings <code>tau0.05</code>, <code>tau0.1</code> and
+<code>tau0.5</code> to <code>SETTINGS</code> in
+<code>scripts/generate_dataset_d_splits.py</code>. Prepare, but do not
+generate, <code>sigf0.025</code> (σ_f = 0.025). Changing σ_f may need a
+config field; add it only if it does not change the default law, and
+test that the default tag and data stay bitwise identical.</li>
+<li>Generate the small splits (val, test) for the new τ settings. Re-run
+<code>scripts/audit_dataset_d_generator.py</code> for them.</li>
+<li><em>Accept:</em> audit JSON per new setting; full suite passes;
+existing v2 splits unchanged (compare checksums before and after).</li>
+</ul>
+<p><strong>Step 1: exact oracles.</strong> File
+<code>samplers/oracle_samplers_d.py</code>, implementing plan §5:</p>
+<ul>
+<li><strong>Per-token noise posterior.</strong> For each decision
+sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+consistent with the unmasked decisions: the Gaussian prior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>d</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu_d, \Sigma_d)</annotation></semantics></math>
+times a Gaussian observation in which each block (and each decision
+token) has its own noise level. This gives the posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msub><mi>S</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(m_d, S_d)</annotation></semantics></math>
+and the evidence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>d</mi></msub><annotation encoding="application/x-tex">Z_d</annotation></semantics></math>.
+Blocks at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>
+carry no information.</li>
+<li><strong>Probit tilt</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>h</mi></msub><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>±</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>h</mi></msub><mo>⋅</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msub><mi>c</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\prod_h \Phi(\pm(a_h \cdot x_0 - c_h)/\tau)</annotation></semantics></math>.
+Its normaliser is a low-dimensional normal probability: closed form or
+2D quadrature for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H \le 2</annotation></semantics></math>,
+Monte Carlo with a reported error for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">H = 4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.</li>
+<li><strong>Mean oracle:</strong> mixture weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>d</mi></msub><annotation encoding="application/x-tex">w_d</annotation></semantics></math>,
+tilted means (plan §5.1 formula), and per-token marginal probabilities
+for masked decisions.</li>
+<li><strong>Sampling oracle:</strong> draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∝</mo><msub><mi>w</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">d \propto w_d</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+by rejection from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msub><mi>S</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(m_d, S_d)</annotation></semantics></math>
+with acceptance probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\prod \Phi</annotation></semantics></math>.
+Report acceptance rates. If acceptance becomes impractically low in some
+regime, stop and report it rather than switching to an
+approximation.</li>
+<li><strong>Closed-form noisy-context readout:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mtext mathvariant="normal">noisy past</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>s</mi></msub><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msub><mi>v</mi><mi>s</mi></msub></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D_h = 1 \mid \text{noisy past}) = \Phi((m_s - c)/\sqrt{\tau^2 + v_s})</annotation></semantics></math>
+without earlier decision factors, and as a ratio of normal probabilities
+with them (plan §5.2).</li>
+<li><strong>Ladder rungs B0, B1, B2, B2c, B2c-f, B3,</strong> exactly as
+defined in plan §5.3, including the discrete-update rule of each
+rung.</li>
+<li><em>Accept:</em> the four exactness tests of plan §5.5 pass as unit
+tests:
+<ol type="1">
+<li>under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{do}(d)</annotation></semantics></math>,
+B1 reproduces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>d</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(\mu_d, \Sigma_d)</annotation></semantics></math>
+at every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N = 1</annotation></semantics></math>;</li>
+<li>under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{do}(d)</annotation></semantics></math>,
+B0 matches the closed-form covariance recursion of the mean step. Scalar
+reference: a unit Gaussian under this schedule keeps 0.250 / 0.436 /
+0.774 / 0.872 / 0.931 of its variance at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>4</mn><mi>/</mi><mn>16</mn><mi>/</mi><mn>32</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">N = 2 / 4 / 16 / 32 / 64</annotation></semantics></math>,
+and 1.000 when the covariance term is added;</li>
+<li>the readout matches Monte Carlo over the posterior;</li>
+<li>the per-token posterior equals the single-t posterior when all
+levels are equal. Also required: tests of shapes, dtypes, seed
+reproducibility and posterior normalisation, and that the sampling
+oracle&#39;s decision frequencies match
+<code>marginal_decision_probs</code>.</li>
+</ol></li>
+</ul>
+<p><strong>Step 2: metrics and floors.</strong> File
+<code>evaluation/trajectory_metrics_d.py</code>, implementing plan
+§6:</p>
+<ul>
+<li>group L (L1–L3), group G (G1–G7), group I (I1–I3), horizon drift by
+event index, and an NFE/wall-clock record;</li>
+<li>G1 is the decision calibration given the generated past
+<em>before</em> the block, with equal-count bins;</li>
+<li>G3 reports the mean and the two tails against the reference
+quantiles;</li>
+<li>the floor computation: 200 independent 5,000-row draws per setting
+at matched n, storing q95 and q99 per metric.</li>
+<li><em>Accept:</em> tests show each metric separates reference samples
+from:
+<ul>
+<li>mean-collapsed motion (G3 too typical);</li>
+<li>branch-blended motion (G4, G3 out-of-support);</li>
+<li>shuffled decisions (L1, L2);</li>
+<li>over-dispersed motion (I1 &gt; 1);</li>
+<li>under-dispersed motion (I1 &lt; 1). Floors run end to end locally on
+a reduced draw count (for example 20 × 1,000) to prove the code. The
+full floors go to the cluster script.</li>
+</ul></li>
+</ul>
+<p><strong>Step 3: samplers.</strong> File
+<code>samplers/sequence_samplers_d.py</code>, implementing plan §4 and
+§7.2:</p>
+<ul>
+<li>joint parallel; block-AR (decision step in <strong>one
+call</strong>); causal pyramid; decisions-first cascade;</li>
+<li>context arms A0–A9 (A5 needs a separately trained model; leave the
+hook only);</li>
+<li>the mixed-source sampler (history blocks from one denoiser,
+downstream steps from another);</li>
+<li>final projection at t_proj; E2d decision remasking (ReMDM-style,
+probability as a parameter);</li>
+<li>an NFE counter on every denoiser call.</li>
+<li>The denoiser interface must accept the oracles now and a network
+later, given per-token noise times. Every query a sampler makes must
+fall in a regime of plan §3.1: write a test that checks this.</li>
+<li><em>Accept:</em> smoke tests with both oracles at small N for every
+sampler; NFE counts equal plan §4 (block-AR = (H + 1)N + H).</li>
+</ul>
+<p><strong>Gate smoke run (local, reduced).</strong> Run the sampling
+oracle through every sampler at N ∈ {1, 4, 16} with 1 evaluation seed
+and about 1,000 rows. Compare against reduced floors.</p>
+<ul>
+<li><em>Accept:</em> no gross failure. This is a code check only,
+<strong>not</strong> the gate. The real gate G0-D (spec §11 step 4) runs
+on the cluster.</li>
+</ul>
+<p><strong>Step 5: interface sensitivity (E0-S).</strong> File
+<code>scripts/dataset_d_interface_sensitivity.py</code>, implementing
+plan §7.2, E0-S:</p>
+<ul>
+<li>exact gains of the next decision&#39;s probit argument and of the next
+block&#39;s conditional mean path with respect to small errors in the last
+position, the last two positions and the whole block, under the full
+law;</li>
+<li>DR_s and DR_v of the mean oracle at N = 4, 8, 16 and 32;</li>
+<li>the rule levels v_ctx* = (1 − DR_s) v̄_s converted to t_ctx, per τ
+setting.</li>
+<li>Outputs go to <code>outputs/dataset_d/e0s/</code> (JSON plus a short
+text table).</li>
+<li><em>Accept:</em> the motion-equation gains reproduce plan §2.3
+(about 2.2δ unladen and 2.3δ laden for a final-position error, about
+1.0δ for a shared error) before feedback is added. Report whether the
+rule levels fit inside [0.005, 0.2]. If they do not, say so; do not
+change the plan.</li>
+</ul>
+<p><strong>Cluster preparation (do not submit).</strong></p>
+<ul>
+<li><code>scripts/soc_push_dataset_d.sh</code> and
+<code>scripts/soc_pull_dataset_d.sh</code>, modelled on C&#39;s. Those use
+an explicit file list: include every new file.</li>
+<li><code>scripts/submit_d_e0.sh</code>: a Slurm array for (a) large
+reference and holdout splits for every setting (<code>--large</code>),
+(b) full floors, (c) gate G0-D: all samplers × N ∈ {1, 2, 4, 8, 16, 32,
+64} × 3 evaluation seeds, with the pass rule of plan §5.5, (d) E1a, E2a
+and E3a with the grids of plan §7.2.</li>
+<li>Estimate each task&#39;s runtime from local timings and give a total in
+GPU- or CPU-hours.</li>
+<li>Warn the user that pushing changed code while a pending job still
+uses old launch commands breaks that job.</li>
+</ul>
+<p><strong>Draft pre-registration (do not finalise).</strong> Draft a
+log entry <code>PLAN-&lt;date&gt;-D-ORACLE</code> marked <strong>DRAFT,
+awaiting user review</strong>. Fill in predictions P-a to P-d (plan
+§8.2) and the E1a, E2a, E3a and H1 predictions, with numbers taken from
+your E0-S outputs. It must exist before any oracle experiment is run
+(DD9).</p>
+<h2 id="7-stopping-point-and-report">7. Stopping point and report</h2>
+<p>Stop after the tasks above. Do not run anything on the cluster and do
+not start model code. Then:</p>
+<ol type="1">
+<li>Append a research log entry <code>IMPL-&lt;date&gt;-D-INFRA</code>:
+what was built, the choices made where the plan was silent, test counts,
+local timings, the E0-S table, issues found, and proposed plan
+amendments if any.</li>
+<li>Update the D status line in <code>AGENTS.md</code>, keeping its
+style.</li>
+<li>Report to the user with the AGENTS.md deliverables:
+<ul>
+<li>(a) implementation summary;</li>
+<li>(b) exact commands to reproduce;</li>
+<li>(c) tests run and results (the full-suite count);</li>
+<li>(d) limitations and known issues;</li>
+<li>(e) every file created or changed;</li>
+<li>(f) compute used locally and the estimated cluster budget for
+<code>submit_d_e0.sh</code>. End with the exact push / submit / pull
+commands for the user to run, and the decisions you need from them. At
+minimum: approve the E0-D budget, and review the draft
+<code>PLAN-…-D-ORACLE</code> entry.</li>
+</ul></li>
+</ol>
+<p>Write documents in plain, simple language. Never present a smoke run,
+a reduced floor or a draft prediction as a result.</p>
+</body>
+</html>

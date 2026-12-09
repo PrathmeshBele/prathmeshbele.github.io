@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Systematic literature search: low-NFE dispersion in hybrid
+trajectory diffusion (protocol)</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="systematic-literature-search-low-nfe-dispersion-in-hybrid-trajectory-diffusion-protocol">Systematic
+literature search: low-NFE dispersion in hybrid trajectory diffusion
+(protocol)</h1>
+<p><strong>Status:</strong> protocol, written 2026-11-29 before any
+search (LIT-PROTOCOL-20261129). Serves the adopted problem statement <a href="DATASET_E_PROBLEM_STATEMENT.html"><code>DATASET_E_PROBLEM_STATEMENT.md</code></a>
+(DEC-20261129-E-PROBLEM).</p>
+<p><strong>Already verified, not repeated:</strong>
+<code>LIT-20261128-E-VARIANCE</code> and
+<code>LIT-20261128-E-ORDER</code> (RESEARCH_LOG.md).</p>
+<ul>
+<li>They cover: Improved DDPM, Analytic-DPM, SN/NPR-DPM, OCM;
+Vecchia/Schäfer; DDGAN, GMS, GMFlow; HDP, Diffusion Forcing, Decision
+Diffuser, Discrete Forcing, MiDi, Interleaved Gibbs Diffusion, CANDI,
+K-DCT, Biloš et al., Structured-Diffuser, PaCoDi.</li>
+<li>They are reused, and re-read only where a new question needs a
+detail they did not check.</li>
+</ul>
+<h2 id="1-questions">1. Questions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Why it matters (problem statement
+section)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Q1</td>
+<td style="text-align: left;">Which samplers, step counts and schedules
+do diffusion and flow policies and planners for robot or trajectory data
+use, at their defaults and in low-NFE variants (≤ 16 calls)?</td>
+<td style="text-align: left;">the baselines and the DDIM gate (§5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q2</td>
+<td style="text-align: left;">Does any work report under-dispersion,
+over-smoothing, loss of within-mode diversity or mode collapse of
+generated trajectories at low NFE, or a downstream cost from it
+(success, calibration, coverage)?</td>
+<td style="text-align: left;">does the failure already have a name and
+evidence? (§1, §6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q3</td>
+<td style="text-align: left;">Few-step methods for trajectory or action
+generation (consistency, distillation, shortcut, rectified or flow
+matching, one-step policies): do they measure diversity or dispersion,
+and how?</td>
+<td style="text-align: left;">competitors in the low-NFE regime (§1
+ii)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q4</td>
+<td style="text-align: left;">Reverse-step covariance beyond diagonal or
+scalar: structured, low-rank, temporally correlated or learned-full
+covariance, Gaussian-mixture or non-Gaussian kernels, especially for
+sequences or few steps</td>
+<td style="text-align: left;">prior art for a Phase-4 method; novelty
+limits (§6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q5</td>
+<td style="text-align: left;">Parameterisation and noise structure for
+trajectories: delta, velocity or increment actions; temporally
+correlated forward noise; smoothness priors; action chunking. Do they
+change dispersion at low NFE?</td>
+<td style="text-align: left;">trivial baselines (§4.6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q6</td>
+<td style="text-align: left;">Hybrid discrete–continuous generation of
+plans or skills with trajectories (diffusion or flow): how is
+discrete–continuous consistency evaluated, and is a
+calibration-versus-feasibility dissociation reported?</td>
+<td style="text-align: left;">the hybrid consequences (§2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q7</td>
+<td style="text-align: left;">Benchmarks pairing discrete skills or
+plans with continuous robot and object trajectories, with simulators and
+public data (e.g. HDP&#39;s tasks, CALVIN, Franka Kitchen, LIBERO, RLBench,
+TAMP suites): availability, licence, size, metrics</td>
+<td style="text-align: left;">the Phase-3 dataset choice (§5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q8</td>
+<td style="text-align: left;">Metrics for trajectory dispersion,
+diversity and feasibility without an exact law (difference variances,
+jerk, spectral power, MMD or Wasserstein on velocities, coverage)</td>
+<td style="text-align: left;">Phase-3 metrics (§5)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-sources-and-search">2. Sources and search</h2>
+<ul>
+<li><strong>Sources:</strong> arXiv (abstract and HTML pages), Semantic
+Scholar, OpenReview (ICLR, NeurIPS), the proceedings pages of ICML,
+CoRL, RSS, ICRA, IROS and RA-L, project pages and official code
+repositories (for sampler defaults, Q1, Q7). Google Scholar only to find
+versions.</li>
+<li><strong>Years:</strong> 2020 to 2026 (DDPM onwards), plus older
+classics only where a question needs them (e.g. Vecchia).</li>
+<li><strong>Search strings,</strong> run per question and adapted per
+source:
+<ul>
+<li><strong>Q1:</strong> &quot;diffusion policy&quot; sampler steps; &quot;DDIM&quot; robot
+policy; &quot;flow matching policy&quot; inference steps; &quot;diffusion planner&quot;
+denoising steps.</li>
+<li><strong>Q2:</strong> diffusion policy &quot;mode collapse&quot; OR
+&quot;over-smoothing&quot; OR &quot;diversity&quot; &quot;few steps&quot;; &quot;under-dispersion&quot;
+diffusion trajectories; &quot;low-temperature&quot; diffusion policy.</li>
+<li><strong>Q3:</strong> &quot;consistency policy&quot;; &quot;one-step diffusion
+policy&quot;; &quot;shortcut model&quot; robot; &quot;rectified flow&quot; policy; distillation
+diffusion policy diversity.</li>
+<li><strong>Q4:</strong> diffusion &quot;reverse covariance&quot; structured OR
+&quot;low-rank&quot; OR &quot;full covariance&quot;; &quot;Gaussian mixture&quot; diffusion sampler
+few steps; &quot;optimal covariance&quot; diffusion; &quot;learned variance&quot; diffusion
+sequences.</li>
+<li><strong>Q5:</strong> diffusion policy &quot;delta actions&quot; OR &quot;velocity&quot;;
+&quot;temporally correlated noise&quot; diffusion trajectories; &quot;action chunking&quot;
+diffusion smoothness.</li>
+<li><strong>Q6:</strong> &quot;hybrid&quot; diffusion &quot;discrete&quot; &quot;continuous&quot;
+planning skills; &quot;skill&quot; diffusion &quot;task and motion planning&quot;; mixed
+discrete continuous diffusion robotics.</li>
+<li><strong>Q7:</strong> CALVIN, Franka Kitchen, LIBERO, RLBench, TAMP
+benchmark with skill labels and simulator.</li>
+<li><strong>Q8:</strong> trajectory generation diversity metric; &quot;jerk&quot;
+diffusion policy evaluation; MMD velocity distribution motion
+generation.</li>
+</ul></li>
+<li><strong>Snowballing:</strong> one level of references and citations
+from each included core paper.</li>
+</ul>
+<h2 id="3-inclusion-and-exclusion">3. Inclusion and exclusion</h2>
+<ul>
+<li><strong>Include:</strong> peer-reviewed papers or preprints with a
+method or measurement relevant to a question; official code or docs for
+sampler defaults.</li>
+<li><strong>Exclude:</strong> blog posts and secondary summaries as
+evidence (allowed only as pointers to a primary source); image-only
+work, unless it is about reverse covariance or few-step kernels
+(Q4).</li>
+<li><strong>Core and peripheral:</strong> a paper is <em>core</em> if it
+answers a question directly; <em>peripheral</em> if it is adjacent.
+Peripheral papers are listed in a table but not read in full.</li>
+</ul>
+<h2 id="4-extraction-and-verification">4. Extraction and
+verification</h2>
+<ul>
+<li><strong>Fields per core paper:</strong> ID (arXiv or DOI), venue (or
+&quot;preprint&quot;), the question(s) it answers, data or task, sampler or step
+count, what is measured, the claim relevant to us, and a supporting
+quote with its section or equation.</li>
+<li><strong>Verification rule</strong> (as in the LIT entries):
+<ul>
+<li>every claim used in a conclusion must be checked against the primary
+source&#39;s text (abstract, HTML or PDF), with the quoted passage
+recorded;</li>
+<li>venues seen only in snippets are marked &quot;venue unverified&quot;;</li>
+<li>anything not read is marked &quot;not verified&quot; and cannot support a
+conclusion.</li>
+</ul></li>
+<li><strong>&quot;Not found&quot;</strong> is reported as &quot;not found in this
+search (N queries, sources)&quot;, never as absence.</li>
+</ul>
+<h2 id="5-outputs">5. Outputs</h2>
+<ul>
+<li><code>docs/LIT_REVIEW_LOW_NFE_DISPERSION.md</code>:
+<ul>
+<li>per-question findings, with the verified claims and quotes;</li>
+<li>an extraction table;</li>
+<li>what this means for the problem statement (does it stand, has it
+been addressed, which baselines and benchmarks);</li>
+<li>the explicit gaps, with the search effort behind each &quot;not
+found&quot;.</li>
+</ul></li>
+<li>A RESEARCH_LOG entry (LIT-20261129-…) summarising it.</li>
+<li><strong>Review:</strong> the review gets a Gemini critique (coverage
+and over-claiming) and a spot-check of quotes against sources before it
+informs any decision.</li>
+</ul>
+<h2 id="6-stop-rule">6. Stop rule</h2>
+<ul>
+<li>The search for a question stops when two consecutive search rounds
+(new strings or sources) add no new core paper, or after about 40
+queries per question.</li>
+<li>Anything still open is listed as a gap.</li>
+</ul>
+<h2 id="7-amendment-v2-before-any-search-gemini-protocol-review">7.
+Amendment v2 (before any search): Gemini protocol review</h2>
+<p>The review is gemini-review, high, conversation
+4c6154e4-43cd-4d58-8777-7d0ffe3c973e. All 10 findings were accepted;
+this section overrides §1–§6 where they differ.</p>
+<ul>
+<li><strong>A1, scope beyond robotics.</strong>
+<ul>
+<li>The non-trajectory exception now covers Q1, Q2, Q3 and Q8, for any
+work on low-NFE dispersion or diversity loss, ODE/SDE stiffness near t =
+0, solver stability, or dispersion and calibration metrics.</li>
+<li><strong>Required communities,</strong> each searched and screened
+before any &quot;not found&quot;:
+<ul>
+<li>robotics;</li>
+<li>RL and control (L4DC, CDC);</li>
+<li>human motion generation (CVPR, ICCV, ECCV, SIGGRAPH/TOG);</li>
+<li>autonomous driving and motion forecasting;</li>
+<li>weather, climate and time series (JAMES, GMD, QJRMS, TMLR);</li>
+<li>molecular dynamics (JCTC);</li>
+<li>diffusion solvers and theory.</li>
+</ul></li>
+</ul></li>
+<li><strong>A2, symptom vocabulary.</strong> Q2 adds: spread-skill,
+ensemble spread, under-dispersive, variance collapse, loss of
+stochasticity, mode averaging, high-frequency or power spectrum,
+blurriness, jitter or chattering (the overshoot side), and recall or
+diversity of DDIM, consistency and distilled models at few steps.</li>
+<li><strong>A3, solver vocabulary.</strong> Q1 adds: DPM-Solver(++),
+DEIS, UniPC, gDDIM, EDM / Heun / stochastic churn, exponential
+integrators, stiff diffusion ODEs, zero terminal SNR, clip_sample /
+variance clipping, DDIM η.</li>
+<li><strong>A4, covariance vocabulary.</strong> Q4 replaces &quot;reverse
+covariance&quot; with: posterior, denoising or transition covariance; full or
+non-diagonal; Cholesky; precision matrix; Kronecker; low-rank; score
+Jacobian, Hessian or second-order Tweedie; autoregressive, Kalman or
+state-space kernels; normalizing-flow or Schrödinger-bridge reverse
+kernels. It chases OCM&#39;s (2406.10808) citation of Zhang et al. (2024b),
+&quot;full analytic covariance&quot;.</li>
+<li><strong>A5, basis-space trajectories.</strong> Q5 adds diffusion in
+B-spline, DCT, Fourier, wavelet, DMP, ProMP or movement-primitive bases
+(a diagonal covariance there is a structured temporal covariance in
+trajectory space).</li>
+<li><strong>A6, low-NFE policy families.</strong> Q3 adds: flow-matching
+policies (π0/RDT-style, Flow Policy, AdaFlow, ActionFlow, Streaming Flow
+Policy), ManiCM, OneDP, Consistency Trajectory Models, MeanFlow,
+score-distillation policies, warm-started or streaming few-step methods
+(Streaming Diffusion Policy, Real-Time Action Chunking, Bidirectional
+Decoding) and latent or tokenised action models (all names to verify).
+Sub-questions:
+<ul>
+<li>(i) Do they keep multi-modal and within-mode dispersion and action
+calibration?</li>
+<li>(ii) Which NFE and control rate do they reach?</li>
+</ul></li>
+<li><strong>A7, benchmarks.</strong> Q7 adds Robomimic (mh vs ph),
+Push-T and Block-Push, MimicGen, ManiSkill, FurnitureBench, RoboCasa /
+ALOHA and SimplerEnv, with driving (nuScenes, Waymo, Argoverse 2) and
+human motion (HumanML3D, BABEL) as fallbacks.
+<ul>
+<li><strong>Mandatory fields per benchmark:</strong> object-state
+trajectories recorded; discrete skill, subgoal, gripper or contact
+labels; demonstration source (teleoperation or scripted) and within-plan
+variability; action space and control rate; simulator and licence.</li>
+</ul></li>
+<li><strong>A8, re-extraction.</strong> The previously verified core
+papers get the Q1–Q8 fields: HDP 2509.21983 (tasks, sampler, NFE,
+metrics), Structured-Diffuser, Biloš et al., PaCoDi, OCM, Bao et al.
+2206.07309, DDGAN, GMS, GMFlow. Zhang et al. (2024b) must be verified
+from the primary text.</li>
+<li><strong>A9, mechanisms.</strong> New extraction fields: prediction
+type
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>ε</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_0, \varepsilon, v</annotation></semantics></math>
+or flow velocity), loss weighting (min-SNR, EDM), execution horizon
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mtext mathvariant="normal">exec</mtext></msub><annotation encoding="application/x-tex">T_{\text{exec}}</annotation></semantics></math>
+against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>p</mi></msub><annotation encoding="application/x-tex">T_p</annotation></semantics></math>)
+and temporal ensembling. Q5/Q6 add temporal ensembling, receding
+horizon, chunk consistency and mode switching.</li>
+<li><strong>A10, metrics.</strong> Q8 adds: variogram score, energy
+score, CRPS; spread-skill ratio, PIT or rank histograms; power spectral
+density; PRDC, Vendi score, APD, minADE_k / minFDE_k; jerk.</li>
+<li><strong>A11, ablations and snowballing.</strong> Add queries aimed
+at step-count ablations (denoising steps, NFE, ablation or trade-off, in
+diffusion policy, planner or motion diffusion papers).
+<ul>
+<li><strong>Backward and forward snowballing</strong> (Semantic Scholar)
+from these seed hubs: Diffusion Policy, Diffuser, Consistency Policy,
+HDP, Analytic-DPM, Bao et al. 2206.07309, OCM, Zhang et al. 2024b,
+Karras EDM.</li>
+<li><strong>The stop rule</strong> for Q2, Q4 and Q8 cannot fire before
+every required community has been searched.</li>
+</ul></li>
+<li><strong>A12, audit and code.</strong>
+<ul>
+<li>Years 2020–2026, except Q4, Q5 and Q8, which include foundational
+earlier work (Gaussian processes, Vecchia, Kalman, ProMPs, DMPs,
+B-splines, proper scoring rules).</li>
+<li><strong>Code fields for Q1, Q3 and Q7 baselines:</strong> repo URL,
+commit or tag, scheduler class, default NFE, prediction type, variance
+type, clip_sample, η, and differences between paper and code.</li>
+<li><strong>A PRISMA-style query log</strong> (query, source, date,
+hits, screened, disposition) in the review.</li>
+</ul></li>
+</ul>
+<h2 id="8-amendment-v3-user-2026-11-29-generality-beyond-robotics">8.
+Amendment v3 (user, 2026-11-29): generality beyond robotics</h2>
+<p>The user asked that the problem statement generalise beyond robotics
+while still supporting robotics. Added:</p>
+<ul>
+<li><p><strong>Q9, which other domains share the problem&#39;s structure,
+and what are their models, benchmarks and baselines?</strong> The
+structure is:</p>
+<ul>
+<li>(a) continuous tokens whose meaningful variability lives in small,
+correlated increments or fine detail (trajectories, time series,
+geometric coordinates);</li>
+<li>(b) discrete tokens that are generated jointly and read the
+continuous ones, or are read by them;</li>
+<li>(c) diffusion or flow generation at few steps.</li>
+</ul>
+<p><strong>Candidate domains</strong> (to verify; find others): human
+motion with action labels; driving (manoeuvres with trajectories);
+molecules and proteins (atom or residue types with coordinates); vector
+graphics, CAD and sketches (command types with coordinates); layouts;
+time series with regimes or events; music (note events with timing and
+dynamics); mixed tabular data.</p>
+<p>For each: whether the three ingredients are present, the hybrid
+diffusion/flow models used and their samplers and step counts, any
+reported dispersion or consistency problem, and public benchmarks with
+official baselines.</p></li>
+<li><p><strong>The synthesis must also say</strong> which parts of the
+problem statement are domain-general, which are robotics-specific, and
+which second, non-robotics domain would best test generality in Phase 3
+next to the robotics testbed.</p></li>
+</ul>
+<h2 id="9-amendment-v4-user-2026-11-29-backups-coverage-check-re-verification-gemini-consensus">9.
+Amendment v4 (user, 2026-11-29): backups, coverage check,
+re-verification, Gemini consensus</h2>
+<ol type="1">
+<li><strong>Backups.</strong> When a research strand finishes, its notes
+file is copied read-only to
+<code>research_notes/&lt;title&gt;/_snapshots/&lt;strand&gt;__&lt;timestamp&gt;.md</code>,
+and its returned summary is saved next to it. No later step edits the
+snapshots.</li>
+<li><strong>Coverage check.</strong> After the synthesis is written,
+every core paper and finding in the notes is listed and matched against
+the synthesis, as a table: item, strand, in the synthesis (yes/no),
+reason if excluded. Dropped items are restored or excluded with a
+reason.</li>
+<li><strong>Re-verification.</strong> Every claim that a conclusion of
+the synthesis rests on, and every item restored by the coverage check,
+is re-checked against its primary source by a fresh verifier: the quote
+is re-found and the venue and ID confirmed. Failures are corrected or
+removed.</li>
+<li><strong>Gemini consensus.</strong> The synthesis and the revised,
+generalised problem statement go through Gemini debate rounds (xhigh)
+until agreement, or until 4 rounds are used. Only then is the result
+reported to the user, with any remaining disagreement and both
+positions.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The phase after Dataset E: problem statement (v2.1,
+generalised)</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-phase-after-dataset-e-problem-statement-v21-generalised" id="toc-the-phase-after-dataset-e-problem-statement-v21-generalised">The
+phase after Dataset E: problem statement (v2.1, generalised)</a>
+<ul>
+<li><a href="#1-the-problem-statement" id="toc-1-the-problem-statement">1. The problem statement</a></li>
+<li><a href="#2-why-this-problem-in-plain-words" id="toc-2-why-this-problem-in-plain-words">2. Why this problem, in plain
+words</a></li>
+<li><a href="#3-candidates-considered-and-set-aside-unchanged-from-v1" id="toc-3-candidates-considered-and-set-aside-unchanged-from-v1">3.
+Candidates considered and set aside (unchanged from v1)</a></li>
+<li><a href="#4-what-a-solution-must-do-properties-not-a-method" id="toc-4-what-a-solution-must-do-properties-not-a-method">4. What a
+solution must do (properties, not a method)</a></li>
+<li><a href="#5-phase-3-does-it-transfer-to-real-data-before-any-method" id="toc-5-phase-3-does-it-transfer-to-real-data-before-any-method">5.
+Phase 3: does it transfer to real data? (before any method)</a></li>
+<li><a href="#6-what-must-not-be-claimed" id="toc-6-what-must-not-be-claimed">6. What must not be claimed</a></li>
+<li><a href="#7-decisions-for-the-user" id="toc-7-decisions-for-the-user">7. Decisions for the user</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="the-phase-after-dataset-e-problem-statement-v21-generalised">The
+phase after Dataset E: problem statement (v2.1, generalised)</h1>
+<p><strong>Status:</strong></p>
+<ul>
+<li><strong>v2, 2026-11-30.</strong> This version is generalised beyond
+robotics at the user&#39;s request (&quot;generalizable, instead of being limited
+to robotics, while definitely being able to support robotics&quot;).</li>
+<li>It was revised after the systematic literature search
+(<code>LIT_REVIEW_LOW_NFE_DISPERSION.md</code>, v4) and agreed by Claude
+and Gemini with no open disagreement:
+<ul>
+<li>Claude: chat 7959d06d;</li>
+<li>Gemini: 4 Carbon high, conversation
+454aff2c-63c1-4dc9-b415-5d6f3249b387, rounds 1–2;</li>
+<li>log entries: <code>GEMINI_DEBATE_LOG.md</code> and
+<code>LIT-20261130-E-REVIEW</code>.</li>
+</ul></li>
+<li>It awaited the user&#39;s confirmation (§7) until v2.1 below.</li>
+<li><strong>2026-12-01:</strong> two evidence notes added (the repeat
+with uniform action noise, below and §6). On 2026-12-02 one sentence was
+refined after a confirmation run.</li>
+<li><strong>2026-12-02, after an external review</strong> (ChatGPT,
+<code>docs/external_reviews/CHATGPT_REVIEW_E_20261202.md</code>; checked
+with Gemini, <code>REVIEW-20261202-E-EXTERNAL</code>): three additions
+to Phase 3.
+<ul>
+<li>a causal autoregressive baseline;</li>
+<li>chunk-wise deltas and step-wise increments as separate
+parameterisations;</li>
+<li>the jitter risk (Risk 6 of the v4 review), which had been left out.
+The statement itself is unchanged.</li>
+</ul></li>
+<li><strong>v2.1, 2026-12-05: confirmed</strong> on Claude&#39;s
+recommendation, at the user&#39;s request (&quot;what is the best one?&quot;), as part
+of the Phase 3.0 plan&#39;s approval package
+(<code>PLAN-20261205-PHASE3-0</code> §2 item 4; debated with Gemini,
+<code>GEMINI_DEBATE_LOG.md</code>). Three small edits, from writing that
+plan: the first &quot;What is known&quot; bullet now names the noise floor; tier 1
+gains one sentence separating fine-detail loss from the generic few-step
+shrink and from a schedule&#39;s noise floor; GO 1 in §5 gains a bracketed
+clarification (no rule change). The v2 text before these edits is kept
+in the session scratchpad only.</li>
+<li>The adopted robotics-first v1 (<code>DEC-20261129-E-PROBLEM</code>)
+is in <a href="DATASET_E_PROBLEM_STATEMENT_v1_robotics_20261129.html"><code>archive/DATASET_E_PROBLEM_STATEMENT_v1_robotics_20261129.md</code></a>.</li>
+</ul>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li>Dataset E: <a href="DATASET_E_ORACLE_REPORT.html"><code>DATASET_E_ORACLE_REPORT.md</code></a>,
+<a href="DATASET_E_LEARNED_REPORT.html"><code>DATASET_E_LEARNED_REPORT.md</code></a>,
+and the log entries <code>EXP-20261129-E-LEARNED</code>,
+<code>-FOLLOWUP</code>, <code>-PERCALL</code> and
+<code>-DDIM</code>.</li>
+<li><strong>The kind of discrete noise does not change E&#39;s
+findings</strong> (<code>EXP-20261201-E-UNIFORM-FULL</code>; <a href="DATASET_E_MILESTONE_REPORT.html">milestone report</a> §9). E was
+repeated in full with uniform action noise (random replacement instead
+of masking), with exact oracles and six retrained networks. The missing
+fine variability, the order × anticipation error and the over-dispersion
+of per-coordinate fixes appear under both. The two kinds of noise differ
+meaningfully only when actions are revealed gradually with few steps. At
+moderate step counts one sampler (plan_first) keeps a small difference
+whose sign depends on the setting: about 1 point in uniform noise&#39;s
+favour in two settings and 2–3 points against it in the other two
+(<code>EXP-20261202-E-UNIFORM-CONFIRM</code>).</li>
+<li>Literature: the v4 review. Its &quot;not found&quot; verdicts are bounded by a
+budget-stopped search.</li>
+</ul>
+<hr />
+<h2 id="1-the-problem-statement">1. The problem statement</h2>
+<blockquote>
+<p><strong>Setting.</strong> Many generative tasks produce continuous
+data together with discrete tokens. Much of the meaningful continuous
+variability sits in <strong>small, strongly correlated fine
+detail</strong>: trajectory increments, interaction-scale relative
+positions, bond geometry. The discrete tokens either read that detail (a
+contact, possession or bond decided from it) or change its local
+covariance (a skill or phase switch). The generator is a diffusion or
+flow model run at few steps with an imperfect learned network.</p>
+<p><strong>What is known.</strong></p>
+<ul>
+<li>A reverse step that uses only the posterior mean shrinks exactly
+these small-variance directions, unless many fine steps lie near t = 0
+and the smallest noise level the sampler reaches lies below their
+scale.</li>
+<li>Independent per-coordinate noise inflates fine differences by about
+1/(1 − ρ).</li>
+<li>No single-Gaussian reverse step can be exact for a mixture law, and
+at large steps it bridges unresolved modes.</li>
+<li>Fixed structured reverse covariances already exist for sequences and
+robot trajectories.</li>
+</ul>
+<p><strong>What Dataset E adds.</strong> All of these come from the
+exact-Gaussian, plan-resolved closed form, except the trained-network
+result in the third bullet.</p>
+<ul>
+<li>No tested sampler keeps the step-to-step variability accurately at
+about 16 calls or fewer. Stochastic and first-order steps keep at most
+about two thirds, and E&#39;s own uniform-grid stochastic sampler keeps
+under a fifth.</li>
+<li>Heun on a quadratic grid keeps about two thirds at 15 calls and
+94–99% at 31. On steep Karras grids it overshoots, by 2.5–7.8× at 15
+calls.</li>
+<li>With trained networks at 1–2 calls per block, the network&#39;s own
+error replaces B0&#39;s missing noise: learned rows carry 0.4–1.5× the law&#39;s
+step innovation where B0 has 0.00–0.07, and one isolated t = 1 call on
+law contexts gives 2.0–3.8× the law&#39;s object step variance.</li>
+</ul>
+<p><strong>The problem, in three tiers.</strong></p>
+<ol type="1">
+<li><strong>Measure.</strong> At about 16 calls or fewer, do learned
+hybrid generators lose within-mode fine variability against held-out
+data?
+<ul>
+<li>This must be separated from mean error, from mode collapse, from
+difference parameterisations and from spectrum-aware ODE solvers.</li>
+<li>It must also separate the fine-detail-specific loss from the shrink
+that unstructured motion at the data&#39;s own scale also suffers at very
+few calls, and a few-step deficit from a noise floor: with a mean-only
+final step, a schedule whose smallest trained noise level lies above the
+fine detail&#39;s scale loses it even with many steps.</li>
+</ul></li>
+<li><strong>Consequence.</strong> Does that loss miscalibrate the
+discrete decisions that read the detail, or cut coverage or success? Do
+coordinate-wise variance fixes trade calibration against
+feasibility?</li>
+<li><strong>Method, only if 1 and 2 hold.</strong> Find a reverse step
+that keeps both, with an imperfect network.
+<ul>
+<li>It must work where modes are resolved, and be paired with early mode
+commitment or a mixture kernel where they are not.</li>
+<li>It must win at matched cost against more steps, better schedules and
+solvers, difference parameterisations and fixed structured
+covariances.</li>
+</ul></li>
+</ol>
+<p><strong>Testbeds.</strong> Robotic manipulation is primary: skill,
+phase, contact and gripper decisions on trajectories. A second,
+non-robotics domain with the same ingredients tests generality.</p>
+</blockquote>
+<h2 id="2-why-this-problem-in-plain-words">2. Why this problem, in plain
+words</h2>
+<ul>
+<li><strong>What goes wrong.</strong> A posterior-mean step averages
+away the tiny, correlated detail. What comes out is too smooth and too
+typical, and the choices that read the detail are mis-set (shown in E
+for its stochastic sampler).</li>
+<li><strong>What is new and what is not.</strong>
+<ul>
+<li>The mechanism is prior art (Heek et al.; Align Your Steps; Benita et
+al.; Merizzi et al. note reports back to DDIM).</li>
+<li>What the search did not find:
+<ul>
+<li>a measurement of within-mode fine variability against held-out data
+as a function of step count;</li>
+<li>a calibration check of discrete decisions that read generated
+continuous data;</li>
+<li>a calibration-versus-feasibility dissociation for variance
+fixes.</li>
+</ul></li>
+<li>These are &quot;not found in this search&quot;, not proven absent.</li>
+</ul></li>
+<li><strong>Why it might matter in practice.</strong>
+<ul>
+<li>Deployed continuous robot policies already run at 1–16 calls (π0 10
+Euler, GR00T 4, Diffusion Policy&#39;s real-robot DDIM 8–16, Consistency
+Policy 1–3).</li>
+<li>Their metrics (success, mode entropy, &quot;lower jerk is better&quot;) cannot
+see the deficit.</li>
+<li>Most published hybrid planners run 100–200 steps (HDP, Hybrid Flow
+Matching, SkillDiffuser, Generative Skill Chaining), so what happens
+when they are run faster is untested.</li>
+</ul></li>
+<li><strong>Why it might not.</strong>
+<ul>
+<li>Several papers find fewer steps or less noise harmless or helpful
+(BESO, Dense-Jump, DAMPC).</li>
+<li>Low-level controllers filter fine detail.</li>
+<li>Delta-action spaces may lack E&#39;s tiny eigenvalues.</li>
+<li>Learned-network error can push toward over-dispersion instead.</li>
+<li><strong>Flow-matching models are not exempt.</strong> With an exact
+velocity, a flow model&#39;s Euler step is DDIM on another time grid. Flow&#39;s
+even grid keeps about twice as much small-detail variance as E&#39;s grid,
+but a direction with std 0.02 still keeps only 8% at 16 steps.
+Straightened or distilled flows (reflow, shortcut, consistency,
+MeanFlow) can avoid this in principle, but only measurement can tell.
+Deployed flow policies replan often (every 0.5–0.8 s in π0) and have no
+discrete decision that reads the trajectory inside a chunk, so in
+robotics the hybrid part has no deployed few-step target today
+(<code>NOTE-20261203-E-FLOW</code>).</li>
+<li>Real fine variability may be partly teleoperation or sensor jitter
+rather than task-relevant motion; a spectrum cannot tell the two apart
+(Risk 6 of the v4 review). So a deficit against raw demonstrations
+matters only if it also costs something downstream (GO 2).</li>
+<li>Phase 3 exists to find out.</li>
+</ul></li>
+<li><strong>Why it is hybrid at all.</strong> At its core this is a
+continuous problem. The hybrid parts are its consequences (miscalibrated
+decisions, distorted plan frequencies) and the mode dependence of the
+structure a fix would need.</li>
+</ul>
+<p><strong>Domain-general parts:</strong></p>
+<ul>
+<li>the shrinkage mechanism;</li>
+<li>the 1/(1 − ρ) difference inflation;</li>
+<li>the mixture-bridging limit;</li>
+<li>the blind spot of per-sample hybrid metrics;</li>
+<li>learned high-noise error and prior under-contraction pushing the
+other way.</li>
+</ul>
+<p><strong>Robotics-specific parts:</strong></p>
+<ul>
+<li>deployed defaults;</li>
+<li>absolute against delta action spaces (Diffusion Policy uses absolute
+positions on Robomimic; Feng et al. favour chunk-wise deltas);</li>
+<li>chunking, temporal ensembling, <code>clip_sample</code> and
+low-level controllers;</li>
+<li>success-based and &quot;lower jerk is better&quot; evaluation;</li>
+<li>scripted demonstrations in some benchmarks.</li>
+</ul>
+<h2 id="3-candidates-considered-and-set-aside-unchanged-from-v1">3.
+Candidates considered and set aside (unchanged from v1)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: left;">Why it is not the main thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Few-call single-call network error</td>
+<td style="text-align: left;">Removed by 4+ calls per block; kept inside
+the main thread as &quot;learned, imperfect model&quot;</td>
+</tr>
+<tr>
+<td style="text-align: left;">Order × anticipation</td>
+<td style="text-align: left;">Avoidable in open-loop generation by order
+(block_dec, plan_seq) or by about 8 steps per block; kept as an order
+ablation (HDP&#39;s <code>disc_first_sample</code> and related samplers). It
+becomes unavoidable only under committed execution, late-arriving
+information, or learned plan heads that cannot judge geometric
+feasibility from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>o</mi><mn>0</mn></msub><annotation encoding="application/x-tex">o_0</annotation></semantics></math>.
+Any test of it needs decide-first and joint baselines at matched calls.
+Prior art for revision by re-noising: Diffusion ReRoll (continuous
+only); Hybrid Flow Matching remasks tokens but shifts only the discrete
+time (<code>NOTE-20261203-E-NEON</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Invented anticipation (leak)</td>
+<td style="text-align: left;">Not found: under 1% of real anticipation
+(<code>EXP-20261129-E-FOLLOWUP</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Law F against J</td>
+<td style="text-align: left;">No measurable sampler difference in E&#39;s
+lean settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-what-a-solution-must-do-properties-not-a-method">4. What a
+solution must do (properties, not a method)</h2>
+<ol type="1">
+<li>Keep the fine variability (increments, or local geometry) and the
+support of held-out data, not only per-coordinate marginals.</li>
+<li>Keep the discrete decisions that read the detail calibrated.</li>
+<li>Work with a learned, imperfect mean. Residual variance targets
+include the mean&#39;s error.</li>
+<li>Handle unresolved modes. A single Gaussian step bridges them, so
+pair it with mode commitment or a mixture kernel.</li>
+<li>Win at matched cost against more steps and well-configured solvers,
+counting all network calls, JVPs and wall-clock time.</li>
+<li>Use only learnable quantities. The exact plan-known covariance is an
+oracle, not a method.</li>
+<li>Beat the published baselines first:
+<ul>
+<li>difference or velocity parameterisations;</li>
+<li>spectrum-aware schedules;</li>
+<li>noise corrections (aDDIM, churn);</li>
+<li>temporally correlated forward noise;</li>
+<li>published structured reverse covariances: fixed trajectory priors
+(Biloš et al.; Structured-Diffuser) and JVP or stationary-basis
+covariances (Lanczos; the Fourier-block covariance; K-DCT);</li>
+<li>and be distinguished from learned post-hoc trajectory covariances:
+SCOPE learns a mode-conditioned banded plus low-rank precision but
+applies it after decoding, not in the reverse step (same lab as the
+intended PhD group; <code>NOTE-20261203-E-NEON</code>).</li>
+</ul></li>
+</ol>
+<h2 id="5-phase-3-does-it-transfer-to-real-data-before-any-method">5.
+Phase 3: does it transfer to real data? (before any method)</h2>
+<p>The full design is in the v4 review, under &quot;Phase-3 robotics design&quot;.
+In short:</p>
+<ul>
+<li><strong>GO 0, spectral precheck (no training).</strong> Estimate
+each candidate dataset&#39;s residual covariance, conditioned on the initial
+scene and the plan, in the model&#39;s own normalised units and in each
+parameterisation: absolute positions, chunk-wise deltas (relative to the
+chunk&#39;s start, as in Feng et al.; still integrated over time) and
+step-wise increments (differences between consecutive steps, the
+innovation-like space). Then compute E-style closed-form mean-only
+retention for each baseline&#39;s own schedule and integrator at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{4, 5, 8, 10, 16\}</annotation></semantics></math>.
+Retention is scored on increments (or on linearised bond-length and
+angle Jacobians, with rigid motions removed, for molecules), never on
+the full-vector trace.
+<ul>
+<li>Report it per coordinate group (position, rotation, gripper) and per
+difference order (first and second), with the conditional spectrum, and
+for the executed prefix of each chunk as well as the whole chunk.</li>
+<li>Estimate the residual covariance on held-out data with
+cross-validation and a bandwidth sensitivity check (Robomimic PH has 200
+demos). Use both [−1, 1] and z-score normalisation where the baselines
+differ.</li>
+<li>Scope: standard flow-matching Euler, ODE, DDIM and DDPM samplers.
+Straightened or distilled policies cannot be predicted this way and are
+tested only in GO 1–3.</li>
+<li>If the predicted retention lies in [0.8, 1.25] at the deployed N,
+that arm is NO-GO before any training.</li>
+</ul></li>
+<li><strong>Robotics: one dataset for all GO criteria.</strong>
+<ul>
+<li>The data are Robomimic Square and Can (PH; MH stratified by
+operator; MIT), in closed-loop MuJoCo.</li>
+<li>The discrete tokens are time-indexed phase or subtask-termination
+tokens and gripper transitions. They come from MimicGen-style subtask
+signals, to be checked by a replay audit.</li>
+<li>The controls are MimicGen&#39;s generated Square data (narrow) and HDP&#39;s
+tasks (order ablation only).</li>
+</ul></li>
+<li><strong>Second domain: chosen by a pre-registered feasibility
+audit.</strong> Driving and 3D small molecules are checked first; sports
+only if JointDiff&#39;s model code is released.
+<ul>
+<li>A candidate needs official code and weights at a commit, a research
+licence, discrete tokens coupled to the fine detail (or evaluable
+against a rule on it), and a sampler that runs at several N.</li>
+<li>It must also pass GO 0.</li>
+</ul></li>
+<li><strong>Baselines (lean):</strong>
+<ul>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mtext mathvariant="normal">default</mtext><mo>,</mo><mn>100</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{4, 8, 16, 32, \text{default}, 100\}</annotation></semantics></math>,
+3 seeds, raw and EMA weights, temporal ensembling off.</li>
+<li>HDP, adapted to Robomimic, in absolute and delta spaces, with its
+joint and discrete-first samplers and plan-conditioned continuous
+sampling.</li>
+<li>Diffusion Policy in position and delta spaces, with DDPM, and with
+DDIM on the shipped against start-matched dense grids.</li>
+<li>The same-weights ODE gate: Heun at matched calls, DPM-Solver++ and
+an AYS-type schedule.</li>
+<li>A flow-matching policy and Consistency Policy.</li>
+<li>A coordinate-variance probe.</li>
+<li>A causal autoregressive policy (VQ-BeT, or a π0-FAST-style tokenised
+policy) at matched wall-clock time. It generates each step given the
+previous one, so it shows whether avoiding a fixed generation order is
+worth what it costs.</li>
+<li>Structured covariances are deferred to the method phase.</li>
+</ul></li>
+<li><strong>Metrics:</strong>
+<ul>
+<li>difference-variance ratios against PH data and against the same
+model at N = 100;</li>
+<li>the CRPS or energy score split into accuracy and spread;</li>
+<li>increment spread-skill and rank histograms (PH only);</li>
+<li>two-sided spectra;</li>
+<li>plan TV and mode entropy;</li>
+<li>decision ECE, log score and reliability;</li>
+<li>feasibility exceedance against human percentiles;</li>
+<li>success, calls and wall-clock time.</li>
+</ul></li>
+<li><strong>GO</strong>, read per sampler and parameterisation, never
+pooled. It needs all of GO 0–4 in robotics and GO 0–3 in the second
+domain, across 3 seeds:
+<ul>
+<li><strong>GO 0:</strong> the precheck passes, as above.</li>
+<li><strong>GO 1, within-mode deficit:</strong> at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">\le 16</annotation></semantics></math>
+calls, plan-conditioned baselines show an increment ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\le 0.5</annotation></semantics></math>
+(or spread-skill
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">\le 0.7</annotation></semantics></math>
+with a U-shaped rank histogram and no dominant CRPS accuracy error),
+against both PH data and the same model at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>
+(the same-model
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>
+reference sees only the few-step part; a schedule floor shows only
+against the data; Phase 3.1 states how the two are separated).</li>
+<li><strong>GO 2, downstream cost:</strong> the decision or coverage
+metrics worsen by more than 2× the matched floor, or success drops by at
+least 5 points.</li>
+<li><strong>GO 3, solver and parameterisation gate:</strong> neither the
+best solver nor a delta parameterisation (chunk-wise deltas or step-wise
+increments) removes the deficit and its cost, including with
+ground-truth plans.</li>
+<li>A within-mode deficit (GO 1) motivates a method only together with a
+downstream cost (GO 2). Matching raw jitter for its own sake is not a
+goal.</li>
+<li><strong>GO 4, dissociation and hybrid structure:</strong>
+coordinate-wise fixes break feasibility, and covariances differ across
+phases.</li>
+<li>Thresholds are frozen in the Phase-3 plan after a finite-sample
+floor simulation.</li>
+</ul></li>
+<li><strong>NO-GO</strong> if any of these holds:
+<ul>
+<li>a delta parameterisation or a dense or spectrum-aware ODE removes
+the cost at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">\le 16</annotation></semantics></math>
+calls;</li>
+<li>learned high-noise error dominates;</li>
+<li>the smoothing is neutral or helpful on every downstream metric.</li>
+</ul></li>
+</ul>
+<h2 id="6-what-must-not-be-claimed">6. What must not be claimed</h2>
+<ul>
+<li><strong>Novelty of the mechanism.</strong> It is prior art. Any
+novelty claim (measurement in hybrid generators, the calibration
+consequence, a learned mode-dependent covariance for sequences) needs a
+fresh search first. The review&#39;s searches stopped on budget, with known
+gaps: Q4 in weather, MD and driving; Schrödinger bridges; Semantic
+Scholar snowballing; IEEE CDC/ACC; abstract-only hybrid papers.</li>
+<li><strong>E&#39;s magnitudes for real data.</strong> They depend on E&#39;s
+tiny step noise and integrated positions.</li>
+<li><strong>Anything beyond E&#39;s configuration.</strong> E&#39;s sampler
+results are for stochastic DDPM on a uniform grid. The closed-form check
+covers exact Gaussian means only. The findings hold under both masking
+and uniform action noise, but only for E&#39;s samplers and the two
+action-corruption schedules tested (the default, and one faster schedule
+for one joint variant).</li>
+<li><strong>That hybrid models are harmed at their deployed step
+counts.</strong> They mostly run 100–200 steps.</li>
+<li><strong>Confirmation of E&#39;s stage-3 hypotheses.</strong> All four
+failed as written, and runs are single-seed outside J-core.</li>
+</ul>
+<h2 id="7-decisions-for-the-user">7. Decisions for the user</h2>
+<ol type="1">
+<li><strong>Confirm this generalised statement (v2)</strong> in place of
+the adopted v1, or ask for changes.</li>
+<li><strong>Approve Phase 3.0:</strong>
+<ul>
+<li>the spectral precheck (GO 0);</li>
+<li>the Robomimic replay audit (subtask signals, object states, demo
+counts);</li>
+<li>the second-domain feasibility audit. These are cheap and come before
+any training.</li>
+</ul></li>
+<li><strong>The real dataset and baselines</strong> (decision 3 from v1)
+are now proposed in §5. Confirm them or change them.</li>
+</ol>
+</body>
+</html>

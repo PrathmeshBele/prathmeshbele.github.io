@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 3.1 scoping note: decision calibration (gate 2) and a
+task with real branching</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="phase-31-scoping-note-decision-calibration-gate-2-and-a-task-with-real-branching">Phase
+3.1 scoping note: decision calibration (gate 2) and a task with real
+branching</h1>
+<p>Status: scoping only, no code, nothing approved. Written 2026-12-09,
+while the GO 0 chain runs unchanged. Log entry:
+<code>NOTE-20261209-P3-1-SCOPING</code>.</p>
+<blockquote>
+<p><strong>Superseded in part by the user&#39;s decisions</strong>
+(<code>DEC-20261209-STEERING</code>,
+<code>PREREG-20261209-AFTER-GO0</code>):</p>
+<ul>
+<li>Phase 3.1 starts only if a Tier A arm is GO on Can PH.</li>
+<li>It is then limited to GO 1 and GO 2 on <strong>Can only</strong>,
+with Diffusion Policy plus the Heun/DPM-Solver gate, about 3 weeks and
+an approved GPU budget. GO 2 decides; if it fails, the thread
+closes.</li>
+<li>If no Tier A arm is GO, the dispersion thread closes as a
+write-up.</li>
+<li>The branching-task part (b) now feeds the Blueprint 1 gate (Dataset
+F, desk spec first), not Phase 3.1.</li>
+<li>Section (a) below stays as the gate-2 (GO 2) design input,
+restricted to Can.</li>
+</ul>
+</blockquote>
+<h2 id="why-this-note">Why this note</h2>
+<p>The research direction is open between two candidates (log
+<code>PROP-20261209-PROBLEM-DIRECTION</code>):</p>
+<ul>
+<li><strong>Within-mode variance direction.</strong> Few-step samplers
+lose fine within-mode variability. Gate 1 is GO 0, which measures the
+loss on real data. Gate 2 asks whether the loss costs anything in the
+discrete decisions read from generated trajectories.</li>
+<li><strong>Anticipation direction (&quot;Blueprint 1&quot;).</strong> Earlier
+continuous segments carry information about a later discrete choice, and
+few-step Gaussian or factorised kernels cannot represent the per-choice
+mixture. Its kill test is the oracle-only Dataset E study.</li>
+</ul>
+<p>Both need two things Phase 3.0 does not give:</p>
+<ul>
+<li>a measurement of decision calibration under few-step sampling (gate
+2);</li>
+<li>a task where the discrete decision really branches. Square and Can
+each have one plan, so their switches differ only in timing.</li>
+</ul>
+<h2 id="a-gate-2-are-gripper-and-phase-decisions-read-from-generated-trajectories-miscalibrated-at-416-calls">(a)
+Gate 2: are gripper and phase decisions read from generated trajectories
+miscalibrated at 4–16 calls?</h2>
+<p><strong>Question.</strong> Generate action chunks for held-out states
+with a trained policy at N = 4, 5, 8, 10 and 16 calls, plus a many-call
+reference (100 calls). Are the discrete decisions read from those chunks
+calibrated against the data&#39;s conditional law? The decisions are:</p>
+<ul>
+<li>the gripper command and when it switches;</li>
+<li>the phase switch (Can&#39;s grasp token; Square&#39;s gripper
+segments).</li>
+</ul>
+<p><strong>Policy, cheapest first:</strong></p>
+<ol type="1">
+<li><strong>Diffusion Policy&#39;s released low-dim CNN checkpoints</strong>
+for Square and Can, PH and MH. Step 3.0a found them still listed and did
+not download them; which action space and normaliser they use is
+unverified. They need no training. Their own training data (the DP
+files) are the GO 0 data.</li>
+<li><strong>If unusable</strong> (wrong action space, missing files):
+train DP&#39;s low-dim UNet with its own config (5,000 epochs, batch 256),
+for abs and native-delta, on Square and Can PH.</li>
+</ol>
+<p><strong>Measurements</strong>, per state, task, parameterisation,
+sampler and N, with K chunks per state:</p>
+<ul>
+<li><strong>Switch-time calibration:</strong> the generated chunks&#39;
+probability of a gripper or phase switch within the executed span
+(horizon indices 1–8), against the empirical rate from the 16 nearest
+demos (as in T4 / c1–c3 of
+<code>AMEND-20261209-P3-REPORT-ANTICIPATION</code>). Scored by Brier
+score, reliability (ECE in 10 bins) and log-score, against the many-call
+reference and against held-out demo pairs (the floor).</li>
+<li><strong>Validity:</strong> switches the data never show from that
+state, e.g. an open command mid-transport, or a close far from any
+contact state.</li>
+<li><strong>Report-only:</strong> closed-loop success at each N (the
+plan&#39;s RF2/RF3b and 3.1 evaluation; simulator effects as RF0
+decides).</li>
+</ul>
+<p><strong>Gate 2 passes</strong> for the variance direction if, at N ≤
+16, switch calibration is worse than the many-call reference beyond the
+floor&#39;s 95% band in at least one task, in a parameterisation where GO 0
+found a within-mode loss. The exact rule is written with predictions
+before any data.</p>
+<p><strong>Compute:</strong></p>
+<ul>
+<li>Released checkpoints: under 1 GPU-hour of sampling (about 2,000
+held-out states × K = 32 chunks × 5 call counts × 2–4 checkpoints), plus
+a CPU job for the nearest-demo rates.</li>
+<li>Training instead: about 4–10 GPU-hours per model on an A100 (DP&#39;s
+5,000 epochs on about 30,000–80,000 steps of data, with fewer rollouts).
+For 2 tasks × 2 parameterisations × 1 seed that is about 20–40
+GPU-hours.</li>
+</ul>
+<h2 id="b-a-task-with-real-branching-decisions">(b) A task with real
+branching decisions</h2>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>several valid discrete choices from the same state (which object,
+which bin, which order);</li>
+<li>continuous motion that anticipates the choice;</li>
+<li>ideally a known law, so plan TV and out-of-support mass can be
+scored exactly, as in Dataset E.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Branching</th>
+<th>Anticipation</th>
+<th>Law known?</th>
+<th>Data</th>
+<th>Cost to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scripted bin sorting</strong> (own generator; a robosuite or
+MuJoCo pick-and-place scene, or HDP&#39;s scripted sorting scenes as a
+template)</td>
+<td>which object, which bin, in which order, with set probabilities</td>
+<td>reach and transport bend toward the chosen bin; set lead time and
+strength</td>
+<td><strong>yes</strong>: we set the plan probabilities and the
+within-plan noise. HDP&#39;s own demos are noise-free waypoints (desk check
+H1), so we add noise with a known law</td>
+<td>generated, any size</td>
+<td>1–2 weeks to build; generation a few CPU-hours</td>
+</tr>
+<tr>
+<td><strong>OGBench Scene / Puzzle</strong></td>
+<td>several valid orders and goals (drawers, buttons, cubes; light
+puzzles)</td>
+<td>some</td>
+<td>approximately: scripted noisy experts, the law not written down</td>
+<td>public, large, state-based</td>
+<td>days; training a policy several GPU-hours per task</td>
+</tr>
+<tr>
+<td><strong>LIBERO-10</strong></td>
+<td>some tasks allow either pick order</td>
+<td>weak</td>
+<td>no (human demos, 50 per task)</td>
+<td>public; vision optional</td>
+<td>days; training 5–20 GPU-hours per task</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> scripted bin sorting first. It is
+the only option with an exact law, so both directions can be scored the
+way Dataset E was:</p>
+<ul>
+<li><strong>anticipation direction:</strong> the barrier and the
+kill-test fixes on a simulated robot;</li>
+<li><strong>variance direction:</strong> gate 2 with known decision
+probabilities.</li>
+</ul>
+<p>Then OGBench Scene/Puzzle as the public benchmark, then LIBERO-10 if
+a human-data case is needed.</p>
+<p><strong>Compute for the bin-sorting task:</strong></p>
+<ul>
+<li>building the generator: engineering time;</li>
+<li>data: a few CPU-hours;</li>
+<li>oracle measurements as in E: tens of CPU-hours;</li>
+<li>one trained hybrid policy per variant: about 5–10 GPU-hours
+each.</li>
+</ul>
+<h2 id="order">Order</h2>
+<ol type="1">
+<li><strong>GO 0, unchanged:</strong> sanity pass, budget approval,
+production runs, verdict script frozen with the report-only anticipation
+additions, verdicts. Gate 1 of the variance direction, and the
+within-mode control for the anticipation direction.</li>
+<li><strong>The Dataset E kill test</strong> for the anticipation
+direction (oracle-only, CPU), as soon as its plan is approved. It does
+not depend on GO 0.</li>
+<li><strong>Gate 2 on Square/Can</strong> with DP&#39;s released
+checkpoints, if gate 1 shows a within-mode loss somewhere. First check
+the checkpoints&#39; action space (desk check plus one download of under 1
+GB).</li>
+<li><strong>Scripted bin sorting:</strong> a plan, then the generator,
+then oracle measurements. Built if either direction survives its first
+test, since both need it.</li>
+<li>OGBench Scene/Puzzle, then LIBERO-10, only after step 4 has a
+result.</li>
+</ol>
+<p><strong>Not decided here:</strong> which direction leads. That is the
+user&#39;s decision, following the two-test rule in
+<code>PROP-20261209-PROBLEM-DIRECTION</code>.</p>
+</body>
+</html>

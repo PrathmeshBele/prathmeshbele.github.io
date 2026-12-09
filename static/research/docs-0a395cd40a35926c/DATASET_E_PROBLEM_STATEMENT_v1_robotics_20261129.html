@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset E → the next phase: problem statement (proposal for
+decision)</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="dataset-e--the-next-phase-problem-statement-proposal-for-decision">Dataset
+E → the next phase: problem statement (proposal for decision)</h1>
+<p><strong>Status:</strong> ADOPTED by the user on 2026-11-29
+(<code>DEC-20261129-E-PROBLEM</code>); the systematic literature search
+is the first step. Written by Claude (chat 7959d06d) after a 4-round
+debate with Gemini (xhigh, conversation
+0a8788a0-241e-4e39-b3af-52044a730950). The debate converged with no open
+disagreement; its record is in <code>GEMINI_DEBATE_LOG.md</code>.</p>
+<p><strong>User requirement (2026-11-29):</strong> the statement should
+generalise beyond robotics while still supporting robotics. It will be
+revised after the literature search, whose question Q9 maps the domains
+that share the structure, and the revision will be debated with Gemini.
+The wording below is the adopted robotics-first version.</p>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li>reports: <a href="DATASET_E_ORACLE_REPORT.html"><code>DATASET_E_ORACLE_REPORT.md</code></a>,
+<a href="DATASET_E_LEARNED_REPORT.html"><code>DATASET_E_LEARNED_REPORT.md</code></a>;</li>
+<li>log entries: <code>EXP-20261129-E-LEARNED</code>,
+<code>-FOLLOWUP</code>, <code>-PERCALL</code>, <code>-DDIM</code>;</li>
+<li>literature: only the verified set in
+<code>LIT-20261128-E-VARIANCE</code> and
+<code>LIT-20261128-E-ORDER</code>; anything else is marked &quot;to
+verify&quot;.</li>
+</ul>
+<hr />
+<h2 id="1-the-problem-statement">1. The problem statement</h2>
+<blockquote>
+<p>In Dataset E, <strong>mean-only diffusion samplers</strong> that
+generate trajectories keep the data&#39;s step-to-step variability only with
+many fine steps near t = 0.</p>
+<ul>
+<li>With the exact mean, stochastic sampling keeps at most about half of
+it at 16 calls on any tested grid, and E&#39;s own uniform-grid sampler
+keeps under a fifth.</li>
+<li>A second-order deterministic sampler on a grid dense near t = 0
+keeps 94–99% at about 31 calls, but at most about two thirds at about
+16.</li>
+</ul>
+<p>Where decisions read the trajectory, the loss miscalibrates them
+(shown for E&#39;s stochastic sampler). Coordinate-wise variance fixes
+(diagonal heads or isotropic scalars) overshoot increment variability
+9–339× while the calibration improves. Trained networks add their own
+error, largest at high noise and in block patterns.</p>
+<p><strong>The open problem is the low-NFE regime:</strong></p>
+<ol type="1">
+<li><strong>First, test on real hybrid trajectory data</strong> whether
+a dispersion deficit appears and costs anything downstream (decision
+calibration, coverage, task success). Run published baselines at their
+defaults and at about 16 calls or fewer, with stochastic samplers,
+well-configured deterministic samplers, and increment or velocity
+parameterisations. Also check whether variance fixes degrade physical
+feasibility where stochastic low-NFE sampling is used.</li>
+<li><strong>Only then, find a reverse step</strong> that keeps
+calibrated decisions and valid trajectory dispersion with a learned,
+imperfect model at about 16 calls or fewer.</li>
+</ol>
+</blockquote>
+<h2 id="2-why-this-problem-in-plain-words">2. Why this problem, in plain
+words</h2>
+<ul>
+<li><strong>What goes wrong.</strong> A posterior-mean step averages
+away the tiny step-to-step randomness of motion. What comes out is too
+smooth and too typical, and the choices that read the motion are
+mis-set.
+<ul>
+<li>A trained network does the same wherever it is accurate
+(<code>EXP-20261129-E-LEARNED</code>).</li>
+<li>With few calls, its own error takes over. That error is largest at
+high noise and in block patterns
+(<code>EXP-20261129-E-PERCALL</code>).</li>
+</ul></li>
+<li><strong>What does not fix it:</strong>
+<ul>
+<li><strong>More training:</strong> the network converges to the
+posterior mean.</li>
+<li><strong>The standard variance fixes:</strong> they add independent
+noise to every coordinate, which becomes huge noise on increments. Every
+trajectory then leaves the law&#39;s support, even though the calibration
+improves. A decision-only evaluation would call that a success.</li>
+</ul></li>
+<li><strong>What does fix it, and where the real question lies:</strong>
+<ul>
+<li>In exact tests, the full posterior covariance fixes both problems,
+but only where the discrete modes are resolved. Closed-form checks say
+the missing structure is plan-dependent and local in time, but that is
+untested in samplers and for calibration.</li>
+<li>A well-configured deterministic sampler fixes the smoothness at
+about 31 calls in the exact-Gaussian case
+(<code>EXP-20261129-E-DDIM</code>).</li>
+<li>So the open question is the <strong>low-NFE regime (about 16 calls
+or fewer)</strong>, and whether real learned samplers pay a real
+cost.</li>
+</ul></li>
+<li><strong>Why it is hybrid at all.</strong> At its core this is a
+continuous trajectory problem. The hybrid parts are its consequences
+(miscalibrated decisions, distorted plan frequencies) and the
+plan-dependence of the structure a fix would need.</li>
+</ul>
+<h2 id="3-candidates-considered-and-set-aside">3. Candidates considered
+and set aside</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: left;">Why it is not the main thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Few-call single-call network error</td>
+<td style="text-align: left;">Removed by 4+ calls per block; may shrink
+with more block-pattern training (untested). It is kept inside the main
+thread as &quot;learned, imperfect model&quot;</td>
+</tr>
+<tr>
+<td style="text-align: left;">Order × anticipation (drawing motion
+before the action it prepares for)</td>
+<td style="text-align: left;">Gone by about 8 steps per block and
+avoidable by order; in learned models only 39–77% of the oracle&#39;s size
+at N = 2. Kept as an order ablation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Invented anticipation (leak)</td>
+<td style="text-align: left;">Not found: under 1% of real anticipation
+(<code>EXP-20261129-E-FOLLOWUP</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Law F against J</td>
+<td style="text-align: left;">No measurable sampler difference in E&#39;s
+lean settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-what-a-solution-must-do-properties-not-a-method">4. What a
+solution must do (properties, not a method)</h2>
+<ol type="1">
+<li>Keep the increment variability and the support of held-out
+trajectories, not only per-coordinate marginals.</li>
+<li>Keep decisions that read the trajectory calibrated.</li>
+<li>Work with a learned, imperfect mean (residual variance targets
+include the mean&#39;s error).</li>
+<li>Win at matched cost against simply running more steps or a better
+deterministic sampler. Count all calls and wall-clock time.</li>
+<li>Use only learnable quantities: the exact plan-known covariance is an
+oracle, not a method.</li>
+<li>Beat the trivial baselines first:
+<ul>
+<li>increment or velocity parameterisation (data-space; distinct from
+E&#39;s <code>ar2a</code>, which is a reverse covariance shape);</li>
+<li>temporally correlated forward noise (Biloš et al. 2211.02590;
+Structured-Diffuser 2509.25685; both in LIT-ORDER);</li>
+<li>a well-configured deterministic sampler.</li>
+</ul></li>
+</ol>
+<h2 id="5-phase-3-does-it-transfer-to-real-data-before-any-method">5.
+Phase 3: does it transfer to real data? (before any method)</h2>
+<ul>
+<li><strong>Data</strong> (choice open; all &quot;to verify&quot;): demonstrations
+that pair discrete skills or plans with continuous robot and object
+trajectories, ideally with a simulator. Candidates:
+<ul>
+<li>the tasks of Hybrid Diffusion Planner (2509.21983, in
+LIT-ORDER);</li>
+<li>multi-stage manipulation suites (e.g. CALVIN, Franka Kitchen; to
+verify).</li>
+</ul></li>
+<li><strong>Baselines</strong> (official implementations where
+available; matched capacity and compute; at least 3 seeds):
+<ul>
+<li>a hybrid planner in its native stochastic mode;</li>
+<li>the same weights with well-configured deterministic samplers (DDIM
+and a second-order ODE solver, several schedules);</li>
+<li>a learned diagonal and a scalar variance variant (secondary);</li>
+<li>increment or velocity parameterisations;</li>
+<li>all at N ∈ {4, 8, 16, 32, default}, plus a converged N ≥ 100
+reference.</li>
+</ul></li>
+<li><strong>Metrics</strong> (no exact law on real data):
+<ul>
+<li>first- and second-difference variance ratios against held-out
+demonstrations, per skill and phase;</li>
+<li>within-plan spread from repeated draws;</li>
+<li>feasibility (velocity, acceleration and jerk limits,
+collisions);</li>
+<li>plan coverage and grammar validity;</li>
+<li>action calibration given trajectory prefixes;</li>
+<li>task success;</li>
+<li>NFE and wall-clock time.</li>
+<li>To separate missing variability from mean error, sweep N and use
+feasibility metrics.</li>
+</ul></li>
+<li><strong>GO</strong> (fixed before data):
+<ol type="1">
+<li>At about 16 calls or fewer, the baselines under-disperse (a
+difference-variance ratio of 0.5 or less against held-out data) or lose
+within-plan diversity.</li>
+<li><strong>This loss costs something downstream:</strong> calibration,
+coverage or task success.</li>
+<li><strong>DDIM gate:</strong> deterministic sampling, at the best
+tested schedule and solver, does not resolve the deficit or its cost
+across N ≤ 32 and at the default. It still shows the loss when
+conditioned on ground-truth plans.</li>
+<li><strong>Hybrid relevance:</strong> residual covariance differs
+across skills or modes.</li>
+</ol></li>
+<li><strong>NO-GO:</strong> any of
+<ul>
+<li>well-configured deterministic sampling or a velocity
+parameterisation removes the deficit at N ≤ 16–32 with no feasibility
+cost;</li>
+<li>the smoothing is harmless or helpful on every downstream
+metric;</li>
+<li>the metrics cannot separate dispersion from mean error.</li>
+</ul></li>
+</ul>
+<h2 id="6-what-must-not-be-claimed">6. What must not be claimed</h2>
+<ul>
+<li><strong>Novelty.</strong> A 58-call search is not a systematic one.
+A systematic literature search, and an inspection of the baseline&#39;s
+sampler code (DDPM or DDIM, variance clipping), come first.</li>
+<li><strong>E&#39;s magnitudes for real data.</strong> They depend on E&#39;s
+tiny step noise (0.005, 0.02) and integrated positions.</li>
+<li><strong>Anything beyond E&#39;s configuration.</strong> All E sampler
+results are for stochastic DDPM on a uniform grid. The closed-form check
+covers exact Gaussian means only: not learned means, not mixture
+posteriors, not variance fixes on dense grids.</li>
+<li><strong>Confirmation of E&#39;s stage-3 hypotheses.</strong> All four
+failed as written. Single seeds outside J-core.</li>
+</ul>
+<h2 id="7-decisions-for-the-user">7. Decisions for the user</h2>
+<ol type="1">
+<li><strong>Adopt this problem statement</strong> for Phase 3, or choose
+another thread (§3).</li>
+<li><strong>Approve a systematic literature search</strong> as the first
+step.</li>
+<li><strong>Choose the real dataset and baselines</strong> (§5).</li>
+</ol>
+</body>
+</html>

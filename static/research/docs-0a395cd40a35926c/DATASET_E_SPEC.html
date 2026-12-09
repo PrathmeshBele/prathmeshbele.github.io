@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset E Specification: Action Plans with Amounts and
+Anticipatory Motion</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-e-specification-action-plans-with-amounts-and-anticipatory-motion" id="toc-dataset-e-specification-action-plans-with-amounts-and-anticipatory-motion">Dataset
+E Specification: Action Plans with Amounts and Anticipatory Motion</a>
+<ul>
+<li><a href="#1-question-and-positioning" id="toc-1-question-and-positioning">1. Question and positioning</a></li>
+<li><a href="#2-one-row" id="toc-2-one-row">2. One row</a></li>
+<li><a href="#3-how-every-quantity-is-generated" id="toc-3-how-every-quantity-is-generated">3. How every quantity is
+generated</a>
+<ul>
+<li><a href="#31-scene-continuous" id="toc-31-scene-continuous">3.1
+Scene (continuous)</a></li>
+<li><a href="#32-action-vocabulary-and-grammar-discrete" id="toc-32-action-vocabulary-and-grammar-discrete">3.2 Action vocabulary
+and grammar (discrete)</a></li>
+<li><a href="#33-amounts-continuous-linear-in-the-state" id="toc-33-amounts-continuous-linear-in-the-state">3.3 Amounts
+(continuous, linear in the state)</a></li>
+<li><a href="#34-motion-within-a-segment-continuous-linear-gaussian-given-the-plan" id="toc-34-motion-within-a-segment-continuous-linear-gaussian-given-the-plan">3.4
+Motion within a segment (continuous, linear-Gaussian given the
+plan)</a></li>
+<li><a href="#35-how-actions-depend-on-the-continuous-state-discrete-leftarrow-continuous" id="toc-35-how-actions-depend-on-the-continuous-state-discrete-leftarrow-continuous">3.5
+How actions depend on the continuous state (discrete
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>←</mo><annotation encoding="application/x-tex">\leftarrow</annotation></semantics></math>
+continuous)</a></li>
+<li><a href="#36-the-two-laws-and-exact-sampling" id="toc-36-the-two-laws-and-exact-sampling">3.6 The two laws and exact
+sampling</a></li>
+</ul></li>
+<li><a href="#4-settings" id="toc-4-settings">4. Settings</a></li>
+<li><a href="#5-dataset-size-splits-and-audit" id="toc-5-dataset-size-splits-and-audit">5. Dataset size, splits and
+audit</a>
+<ul>
+<li><a href="#51-splits-per-setting" id="toc-51-splits-per-setting">5.1
+Splits per setting</a></li>
+<li><a href="#52-storage-and-seeds" id="toc-52-storage-and-seeds">5.2
+Storage and seeds</a></li>
+<li><a href="#53-audit-written-before-any-model-like-ds" id="toc-53-audit-written-before-any-model-like-ds">5.3 Audit (written
+before any model, like D&#39;s)</a></li>
+<li><a href="#54-calibration-targets-fix-the-cal-values-before-any-split-is-written" id="toc-54-calibration-targets-fix-the-cal-values-before-any-split-is-written">5.4
+Calibration targets (fix the <em>(cal)</em> values before any split is
+written)</a></li>
+</ul></li>
+<li><a href="#6-exact-oracles-generalising-ds-machinery" id="toc-6-exact-oracles-generalising-ds-machinery">6. Exact oracles
+(generalising D&#39;s machinery)</a></li>
+<li><a href="#7-samplers-same-code-for-oracles-and-learned-models" id="toc-7-samplers-same-code-for-oracles-and-learned-models">7. Samplers
+(same code for oracles and learned models)</a></li>
+<li><a href="#8-metrics-against-exact-quantities-with-floors-at-matched-n" id="toc-8-metrics-against-exact-quantities-with-floors-at-matched-n">8.
+Metrics (against exact quantities, with floors at matched
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>)</a></li>
+<li><a href="#9-the-learned-model-and-how-it-will-work" id="toc-9-the-learned-model-and-how-it-will-work">9. The learned model,
+and how it will work</a></li>
+<li><a href="#10-predictions-directions-now-numbers-from-11-logged-in-research_logmd-before-any-data" id="toc-10-predictions-directions-now-numbers-from-11-logged-in-research_logmd-before-any-data">10.
+Predictions (directions now; numbers from §11, logged in
+<code>RESEARCH_LOG.md</code> before any data)</a>
+<ul>
+<li><a href="#oracle-phase" id="toc-oracle-phase">Oracle phase</a></li>
+<li><a href="#learned-phase-primary-hypotheses-holm-corrected-restated-2026-11-28" id="toc-learned-phase-primary-hypotheses-holm-corrected-restated-2026-11-28">Learned
+phase (primary hypotheses, Holm-corrected; restated 2026-11-28)</a></li>
+</ul></li>
+<li><a href="#11-closed-form-analysis-before-predictions-e0-s-analogue" id="toc-11-closed-form-analysis-before-predictions-e0-s-analogue">11.
+Closed-form analysis before predictions (E0-S analogue)</a></li>
+<li><a href="#12-phases-each-needs-approval-all-compute-on-the-cluster-none-on-the-laptop" id="toc-12-phases-each-needs-approval-all-compute-on-the-cluster-none-on-the-laptop">12.
+Phases (each needs approval; all compute on the cluster, none on the
+laptop)</a></li>
+<li><a href="#13-limits" id="toc-13-limits">13. Limits</a></li>
+<li><a href="#14-changes-from-v1-review-rev-20261123-e-spec" id="toc-14-changes-from-v1-review-rev-20261123-e-spec">14. Changes from
+v1 (review <code>REV-20261123-E-SPEC</code>)</a></li>
+<li><a href="#15-amendments-after-phase-2-each-logged-in-research_logmd" id="toc-15-amendments-after-phase-2-each-logged-in-research_logmd">15.
+Amendments after Phase 2 (each logged in
+<code>RESEARCH_LOG.md</code>)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-e-specification-action-plans-with-amounts-and-anticipatory-motion">Dataset
+E Specification: Action Plans with Amounts and Anticipatory Motion</h1>
+<p><strong>Status (updated 2026-11-28): v2, approved 2026-11-23 with the
+lean settings (§4). Phases 1–3 are complete (data, exact oracles,
+oracle-phase predictions and verdicts:
+<code>EXP-20261126-E-ORACLE</code>). Phase 4 was re-scoped to diagnosis
+on 2026-11-28 (<code>DEC-20261128-E-SCOPE</code>, §15). Its stage 1, the
+re-scoped step-4.0b oracle grid, is done
+(<code>EXP-20261128-E-STEP4B</code>: all seven predictions hold). The
+oracle-phase report is <a href="DATASET_E_ORACLE_REPORT.html"><code>DATASET_E_ORACLE_REPORT.md</code></a>.
+The learned phase (§9, §10) waits for a GPU profile (submitted) and
+budget approval.</strong> The rest of this header describes v2 as
+approved. v2 applies the independent review of v1 (log
+<code>REV-20261123-E-SPEC</code>) and the user&#39;s decision to build
+<strong>two laws</strong>: a forward law F and a joint law J (§3.6).
+Parameter values marked <em>(cal)</em> are provisional: Phase 1
+calibrates them on the cluster against the targets in §5.4, on a
+calibration seed stream separate from every split, before any split is
+written. Successor to Dataset D (<a href="DATASET_D_MILESTONE_REPORT.html"><code>DATASET_D_MILESTONE_REPORT.md</code></a>).
+Log entries: <code>WRAPUP-20261123-D</code>,
+<code>DOC-20261123-E-SPEC</code>, <code>DOC-20261123-E-SPEC-V1</code>,
+<code>REV-20261123-E-SPEC</code>, <code>DOC-20261123-E-SPEC-V2</code>.
+The changes from v1 are listed in §14.</p>
+<p>User decisions (2026-11-23):</p>
+<ul>
+<li>actions depend on continuous variables;</li>
+<li>a vocabulary of 5 actions, each with continuous parameters (force,
+distance, location);</li>
+<li>the motion after an action is influenced by later actions and their
+amounts (A₁, C₁, A₂, C₂: C₁ depends on A₂ and U₂);</li>
+<li><strong>4 actions per episode</strong>;</li>
+<li>a gripper-opening channel;</li>
+<li>the object position as its own channel;</li>
+<li>the name &quot;Dataset E&quot;;</li>
+<li><strong>both a forward law (decide, then prepare) and a joint law
+(plan and motion shape each other); the joint law is the main
+interest</strong> (after the review).</li>
+</ul>
+<hr />
+<h2 id="1-question-and-positioning">1. Question and positioning</h2>
+<blockquote>
+<p>When discrete choices and continuous motion depend on each other in
+both directions, which samplers and denoisers keep the plan, the amounts
+and the motion consistent? Is it better to fix the plan first and then
+generate motion, or to let plan and motion evolve together? Which error
+dominates as a function of the number of denoising steps N and of when
+the action tokens resolve relative to the continuous tokens? Do the
+answers change when the data themselves are generated jointly (law J)
+rather than forward in time (law F)?</p>
+</blockquote>
+<p><strong>Two laws, one family</strong> (§3.6):</p>
+<ul>
+<li><strong>Law F (forward, β = 0).</strong> At each decision point the
+actor picks the next action from the state, then its arm prepares for
+it. In generation time the decision comes first. The anticipation is
+real in <em>token order</em>: the action token sits after the motion
+that prepared for it, so a sampler that writes tokens in row order has
+to guess.</li>
+<li><strong>Law J (joint, β &gt; 0).</strong> The choice also depends on
+how the arm is already prepared, and the arm prepares for the action
+that is chosen. No forward simulator exists: plan and motion are
+selected together, like a planner scoring whole plans by how well the
+motion fits. Every token affects every other token.</li>
+<li>β = 0 turns J into F exactly, so the two laws differ in one knob and
+share all code, oracles and metrics.</li>
+</ul>
+<p><strong>Positioning</strong> (from
+<code>docs/claude_deep_research.md</code>,
+<code>docs/Neon_deep_research.md</code> and the source-checked
+<code>LIT-20261123-D-GAP</code>):</p>
+<ul>
+<li><strong>Known, and used as instruments, not findings:</strong>
+<ul>
+<li>mean or Gaussian steps average modes at few steps (DDGAN);</li>
+<li>the plug-in step loses variance (Analytic-DPM);</li>
+<li>parallel discrete steps pay a factorisation error (Discrete Copula
+Diffusion);</li>
+<li>with exact oracles, every sequential factorisation is exact.</li>
+</ul></li>
+<li><strong>Open, and targeted:</strong>
+<ol type="1">
+<li><strong>Branch blending in hybrid decision sequences against exact
+oracles.</strong> The Neon report: &quot;whether coupling discrete event
+diffusion to continuous motion diffusion (as in HDP, Høeg et al., IEEE
+RA-L 2026) prevents post-decision branch blending at low NFE … remains
+untested against exact sequential oracles.&quot;</li>
+<li><strong>Ordering and NFE allocation in hybrid models</strong>,
+including plan-first against co-evolving schedules. The Claude report
+found no theory and no matched-NFE benchmark. Hybrid models fix their
+schedules by hand (MiDi, Multiflow, JointDiff).</li>
+<li><strong>Calibration of discrete choices read from generated
+continuous context, against choice sharpness.</strong> D confirmed the
+mechanism for binary outcomes.</li>
+<li><strong>Whether the causal structure of the data (forward vs joint)
+changes which sampler order is best.</strong> Not found in the checked
+literature.</li>
+</ol></li>
+<li><strong>Nearest applied precedent:</strong> Hybrid Diffusion for
+Simultaneous Symbolic and Continuous Planning (Høeg et al.; masked
+symbolic plan plus continuous trajectory, with independent noise
+levels). E is an exactly solvable version of that setting.</li>
+</ul>
+<h2 id="2-one-row">2. One row</h2>
+<p>A 2D tabletop episode with one gripper, one object and one goal
+region, in four action segments:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><msub><mi>C</mi><mn>0</mn></msub><mo>→</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>U</mi><mn>1</mn></msub><mo>,</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>2</mn></msub><mo>,</mo><msub><mi>U</mi><mn>2</mn></msub><mo>,</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>3</mn></msub><mo>,</mo><msub><mi>U</mi><mn>3</mn></msub><mo>,</mo><msub><mi>C</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>4</mn></msub><mo>,</mo><msub><mi>U</mi><mn>4</mn></msub><mo>,</mo><msub><mi>C</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S \to C_0 \to (A_1, U_1, C_1) \to (A_2, U_2, C_2) \to (A_3, U_3, C_3) \to (A_4, U_4, C_4)</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+is an 8-step approach from home toward the pre-pose of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>1</mn></msub><annotation encoding="application/x-tex">A_1</annotation></semantics></math>;
+it already anticipates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>1</mn></msub><annotation encoding="application/x-tex">A_1</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type, shape</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
+<td style="text-align: left;">float [4]</td>
+<td style="text-align: left;">object start
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mn>0</mn><mi>x</mi></mrow></msub><mo>,</mo><msub><mi>q</mi><mrow><mn>0</mn><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_0 = (q_{0x}, q_{0y})</annotation></semantics></math>,
+goal centre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mi>x</mi></msub><mo>,</mo><msub><mi>g</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g = (g_x, g_y)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+<td style="text-align: left;">int [4]
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mi>…</mi><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\in \{0 \dots 4\}</annotation></semantics></math></td>
+<td style="text-align: left;">actions: 0 REACH, 1 PUSH, 2 PULL, 3 GRASP,
+4 PLACE</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></td>
+<td style="text-align: left;">float [4, 2]</td>
+<td style="text-align: left;">amounts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_h = (u_{h,1}, u_{h,2})</annotation></semantics></math>
+of each action (§3.3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math></td>
+<td style="text-align: left;">float [8, 5]</td>
+<td style="text-align: left;">approach block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
+<td style="text-align: left;">float [4, 16, 5]</td>
+<td style="text-align: left;">per step: gripper position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>,</mo><msub><mi>p</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">p_x, p_y</annotation></semantics></math>;
+gripper opening
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>;
+object position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>x</mi></msub><mo>,</mo><msub><mi>q</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">q_x, q_y</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size per row:</strong></p>
+<ul>
+<li>Discrete: 4 tokens over 5 values.</li>
+<li>Continuous:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>320</mn><mo>=</mo><mn>372</mn></mrow><annotation encoding="application/x-tex">4 + 8 + 40 + 320 = 372</annotation></semantics></math>
+numbers.</li>
+</ul>
+<p><strong>Stored alongside each row</strong> (exact, for scoring, never
+shown to models):</p>
+<ul>
+<li>base choice features
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>h</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Υ</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s_h = (\Delta_h, \Upsilon_h)</annotation></semantics></math>,
+[4, 2], float64;</li>
+<li>prepared-arm readout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>h</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub><mo>,</mo><msub><mi>p</mi><mi>y</mi></msub><mo>−</mo><msub><mi>q</mi><mi>y</mi></msub><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_h = (p_x - q_x, p_y - q_y, w)</annotation></semantics></math>
+at the step before segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+starts, [4, 3], float64 (stored under both laws; used by the choice only
+under J);</li>
+<li>log choice factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>P</mi><mtext mathvariant="normal">probit</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>s</mi><mi>h</mi></msub><mo>,</mo><msub><mi>r</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log P_{\text{probit}}(A_h = k \mid s_h, r_h)</annotation></semantics></math>,
+[4, 5], <strong>float64 log-probabilities</strong> computed by 1-D
+quadrature (§3.5). Under F these are the exact conditionals given the
+past through the decision point. Under J they are factors of the law,
+<strong>not</strong> its conditionals; the exact J conditionals come
+from the Phase-2 oracle;</li>
+<li>holding flag at each decision, [4] (1 means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><mtext mathvariant="normal">PLACE</mtext></mrow><annotation encoding="application/x-tex">A_h = \text{PLACE}</annotation></semantics></math>
+is forced; its features are stored as NaN and its log factors as 0 for
+PLACE and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>
+otherwise);</li>
+<li>plan index in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>…</mi><mn>141</mn></mrow><annotation encoding="application/x-tex">0 \dots 141</annotation></semantics></math>:
+the rank of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>,</mo><msub><mi>A</mi><mn>3</mn></msub><mo>,</mo><msub><mi>A</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A_1, A_2, A_3, A_4)</annotation></semantics></math>
+among grammar-allowed plans in lexicographic order of action codes;</li>
+<li>law id (F or J) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>.</li>
+</ul>
+<p>D stored its probit arguments the same way, and its spec warned that
+float32 probabilities round to 1 in the tails; hence float64 log values
+here.</p>
+<h2 id="3-how-every-quantity-is-generated">3. How every quantity is
+generated</h2>
+<h3 id="31-scene-continuous">3.1 Scene (continuous)</h3>
+<ul>
+<li>Gripper start:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p = (0, 0)</annotation></semantics></math>,
+velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+opening
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w = 1</annotation></semantics></math>
+(open).</li>
+<li>Object start:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>3.0</mn><mo>,</mo><mn>0.0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>0.30</mn><mn>2</mn></msup><mo>,</mo><msup><mn>0.20</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_0 \sim \mathcal{N}((3.0, 0.0), \operatorname{diag}(0.30^2, 0.20^2))</annotation></semantics></math>
+<em>(cal)</em>.</li>
+<li>Goal:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>3.6</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>0.50</mn><mn>2</mn></msup><mo>,</mo><msup><mn>0.40</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g \sim \mathcal{N}((3.6, 0.8), \operatorname{diag}(0.50^2, 0.40^2))</annotation></semantics></math>
+<em>(cal)</em>, independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>.</li>
+</ul>
+<p>So the goal is usually to the right of the object (push), sometimes
+to the left (pull;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Δ</mi><mn>1</mn></msub><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.6</mn><mi>/</mi><mn>0.583</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">P(\Delta_1 &lt; 0) = \Phi(-0.6/0.583) \approx 0.15</annotation></semantics></math>),
+and usually above it (grasp and place).</p>
+<h3 id="32-action-vocabulary-and-grammar-discrete">3.2 Action vocabulary
+and grammar (discrete)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Allowed when</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">REACH</td>
+<td style="text-align: left;">not holding</td>
+<td style="text-align: left;">reposition the gripper to a hover point
+near the object without contact</td>
+</tr>
+<tr>
+<td style="text-align: left;">PUSH</td>
+<td style="text-align: left;">not holding</td>
+<td style="text-align: left;">contact from the left, slide the object
++x</td>
+</tr>
+<tr>
+<td style="text-align: left;">PULL</td>
+<td style="text-align: left;">not holding</td>
+<td style="text-align: left;">hook from the right, drag the object
+−x</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRASP</td>
+<td style="text-align: left;">not holding</td>
+<td style="text-align: left;">close on the object; holding
+afterwards</td>
+</tr>
+<tr>
+<td style="text-align: left;">PLACE</td>
+<td style="text-align: left;">holding</td>
+<td style="text-align: left;">carry the object to a location and release
+it; not holding afterwards</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Not holding: 4 actions are allowed. Holding: only PLACE.</li>
+<li>Number of grammar-allowed 4-action plans: <strong>142</strong>
+(recursion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>k</mi></msub><mo>=</mo><mn>3</mn><msub><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>h</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">n_k = 3n_{k-1} + h_{k-1}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>k</mi></msub><mo>=</mo><msub><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_k = n_{k-1}</annotation></semantics></math>;
+the totals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>k</mi></msub><mo>+</mo><msub><mi>h</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">n_k + h_k</annotation></semantics></math>
+are 4, 13, 43, 142; 1,549 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">H = 6</annotation></semantics></math>).
+33 of the 142 end while holding.</li>
+<li>Each not-holding decision has 4 allowed actions, so 3 argmax
+constraints; at most 12 per row.</li>
+</ul>
+<h3 id="33-amounts-continuous-linear-in-the-state">3.3 Amounts
+(continuous, linear in the state)</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>=</mo><msub><mi>g</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_h = g_x - q_x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Υ</mi><mi>h</mi></msub><mo>=</mo><msub><mi>g</mi><mi>y</mi></msub><mo>−</mo><msub><mi>q</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">\Upsilon_h = g_y - q_y</annotation></semantics></math>
+are the object&#39;s offset from the goal at decision point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(§3.5).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">u_{h,1}</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">u_{h,2}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">REACH</td>
+<td style="text-align: left;">hover offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.8</mn><mo>,</mo><msup><mn>0.15</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x \sim \mathcal{N}(-0.8, 0.15^2)</annotation></semantics></math></td>
+<td style="text-align: left;">hover offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><msup><mn>0.15</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y \sim \mathcal{N}(0.6, 0.15^2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">PUSH</td>
+<td style="text-align: left;">distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.2</mn><mo>+</mo><mn>0.8</mn><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>+</mo><mn>0.10</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">d = 0.2 + 0.8 \Delta_h + 0.10 \eta</annotation></semantics></math></td>
+<td style="text-align: left;">lateral contact offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.08</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim \mathcal{N}(0, 0.08^2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">PULL</td>
+<td style="text-align: left;">distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.2</mn><mo>−</mo><mn>0.8</mn><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>+</mo><mn>0.10</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">d = 0.2 - 0.8 \Delta_h + 0.10 \eta</annotation></semantics></math></td>
+<td style="text-align: left;">lateral contact offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.08</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim \mathcal{N}(0, 0.08^2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">GRASP</td>
+<td style="text-align: left;">grip force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo>,</mo><msup><mn>0.20</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f \sim \mathcal{N}(1.0, 0.20^2)</annotation></semantics></math></td>
+<td style="text-align: left;">lateral grasp offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.05</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sim \mathcal{N}(0, 0.05^2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">PLACE</td>
+<td style="text-align: left;">location
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>x</mi></msub><mo>=</mo><msub><mi>g</mi><mi>x</mi></msub><mo>+</mo><mn>0.15</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">\ell_x = g_x + 0.15 \eta</annotation></semantics></math></td>
+<td style="text-align: left;">location
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>y</mi></msub><mo>=</mo><msub><mi>g</mi><mi>y</mi></msub><mo>+</mo><mn>0.15</mn><msup><mi>η</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\ell_y = g_y + 0.15 \eta&#39;</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>η</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\eta&#39;</annotation></semantics></math>
+are independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0, 1)</annotation></semantics></math>
+noises. All coefficients are <em>(cal)</em>. Nothing is clipped, so
+every quantity stays linear-Gaussian given the plan.</li>
+<li>In the <strong>open-loop</strong> and <strong>independent</strong>
+settings (§4) the amounts do not read the state: PUSH and PULL distances
+are drawn from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msubsup><mi>s</mi><mi>d</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(m_d, s_d^2)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>d</mi></msub><mo>,</mo><msub><mi>s</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">m_d, s_d</annotation></semantics></math>
+equal to the mean and SD of the core PUSH distance in the calibration
+stream. This keeps &quot;actions ignore the motion&quot; true for the amount
+tokens and avoids negative distances (§5.4 T6).</li>
+</ul>
+<h3 id="34-motion-within-a-segment-continuous-linear-gaussian-given-the-plan">3.4
+Motion within a segment (continuous, linear-Gaussian given the
+plan)</h3>
+<p><strong>Phases of each 16-step segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></strong>
+(steps numbered 1–16):</p>
+<ul>
+<li><strong>align</strong> (steps 1–4): no contact; the target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>&#39;s
+contact pose:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>s</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>r</mi><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^s + (-r, u_{h,2})</annotation></semantics></math>
+for PUSH,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>s</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>+</mi><mi>r</mi><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^s + (+r, u_{h,2})</annotation></semantics></math>
+for PULL,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>s</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^s + (0, u_{h,2})</annotation></semantics></math>
+for GRASP, and the execute target itself for REACH and PLACE;</li>
+<li><strong>act</strong> (steps 5–10): contact on for PUSH and PULL; the
+execute targets below;</li>
+<li><strong>transition</strong> (steps 11–16): prepares the next action
+(the anticipation).</li>
+</ul>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">r = 0.3</annotation></semantics></math>
+is the contact radius,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>s</mi></msup><annotation encoding="application/x-tex">q^s</annotation></semantics></math>
+is the object position after the last step of the previous block (step
+16 of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h - 1</annotation></semantics></math>,
+or step 8 of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>),
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>e</mi></msup><annotation encoding="application/x-tex">q^e</annotation></semantics></math>
+is the object position after step 10 of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.</p>
+<p><strong>Per-step update</strong>, in this order, for step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+with the phase values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>t</mi><mo>*</mo></msubsup><mo>,</mo><msubsup><mi>w</mi><mi>t</mi><mo>*</mo></msubsup><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo>,</mo><msub><mi>m</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">p^*_t, w^*_t, c_t, m_t</annotation></semantics></math>
+of that step, and independent standard normal noises
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+(2D),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ζ</mi><annotation encoding="application/x-tex">\zeta</annotation></semantics></math>
+(2D):</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>←</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>γ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>p</mi><mi>t</mi><mo>*</mo></msubsup><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>σ</mi><mi>f</mi></msub><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>m</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">v \leftarrow (1 - \gamma_d) v + (k_t (p^*_t - p) + \sigma_f \varepsilon) / m_t</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>←</mo><mi>p</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">p \leftarrow p + v</annotation></semantics></math>
+(so the gripper displacement of the step is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\Delta p = v</annotation></semantics></math>)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>+</mo><msub><mi>κ</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>w</mi><mi>t</mi><mo>*</mo></msubsup><mo>−</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>σ</mi><mi>w</mi></msub><mi>ξ</mi></mrow><annotation encoding="application/x-tex">w \leftarrow w + \kappa_w (w^*_t - w) + \sigma_w \xi</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>←</mo><mi>q</mi><mo>+</mo><msub><mi>c</mi><mi>t</mi></msub><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>+</mo><msub><mi>σ</mi><mi>q</mi></msub><mi>ζ</mi></mrow><annotation encoding="application/x-tex">q \leftarrow q + c_t \Delta p + \sigma_q \zeta</annotation></semantics></math></li>
+</ol>
+<p>The recorded
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p, w, q)</annotation></semantics></math>
+after each step.</p>
+<p><strong>Contact and holding by step index</strong> (never by
+position, so the law stays Gaussian given the plan):</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_t = 1</annotation></semantics></math>
+in the act steps 5–10 of PUSH and PULL, and at every step while holding;
+otherwise 0.</li>
+<li>Holding starts at step 11 of a GRASP segment (its transition carries
+the object toward the PLACE pre-pose) and ends after step 10 of the
+PLACE segment (released from step 11).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m_t = 1.0</annotation></semantics></math>
+free and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+while holding, and
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>t</mi></msub><mo>=</mo><mi>k</mi><mo>⋅</mo><msub><mi>m</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">k_t = k \cdot m_t</annotation></semantics></math></strong>,
+so the poles of the gripper dynamics do not change with the load; the
+load only scales the force noise
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mi>/</mi><msub><mi>m</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_f / m_t</annotation></semantics></math>).
+This deliberately drops D&#39;s slower holding dynamics, so target T4 holds
+in both regimes.</li>
+</ul>
+<p><strong>Parameters</strong> <em>(cal)</em>:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><msub><mi>γ</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">k, \gamma_d</annotation></semantics></math>:
+chosen by the deterministic recursion to meet T4 (§5.4). Reference
+point: a double pole at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\rho = 0.3</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>d</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo>=</mo><mn>0.91</mn></mrow><annotation encoding="application/x-tex">\gamma_d = 1 - \rho^2 = 0.91</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>ρ</mi><mo>−</mo><msub><mi>γ</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">k = (2 - 2\rho - \gamma_d) = 0.49</annotation></semantics></math>.
+By hand recursion from rest this covers 49%, 78%, 92%, 97% of the
+distance after steps 1–4, with no overshoot. The Phase-1 tests recompute
+it. v1&#39;s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.15</mn><mo>,</mo><msub><mi>γ</mi><mi>d</mi></msub><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">k = 0.15, \gamma_d = 0.40</annotation></semantics></math>
+overshot by 11% (free) and reached 78.6% in 6 steps while holding
+(review, finding 9).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mi>w</mi></msub><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\kappa_w = 0.35</annotation></semantics></math>
+(covers 92.5% of the opening gap in 6 steps);</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><mn>0.02</mn><mo>,</mo><msub><mi>σ</mi><mi>w</mi></msub><mo>=</mo><mn>0.01</mn><mo>,</mo><msub><mi>σ</mi><mi>q</mi></msub><mo>=</mo><mn>0.005</mn></mrow><annotation encoding="application/x-tex">\sigma_f = 0.02, \sigma_w = 0.01, \sigma_q = 0.005</annotation></semantics></math>,
+to be set by T3.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>q</mi></msub><annotation encoding="application/x-tex">\sigma_q</annotation></semantics></math>
+keeps the object channel non-degenerate while the object rests.</li>
+</ul>
+<p><strong>Execute targets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>*</mo></msup><mo>,</mo><msup><mi>w</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p^*, w^*)</annotation></semantics></math></strong>
+for steps 1–10 (align uses the contact pose above for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>*</mo></msup><annotation encoding="application/x-tex">p^*</annotation></semantics></math>,
+and the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mo>*</mo></msup><annotation encoding="application/x-tex">w^*</annotation></semantics></math>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>*</mo></msup><annotation encoding="application/x-tex">p^*</annotation></semantics></math>
+(act)</th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mo>*</mo></msup><annotation encoding="application/x-tex">w^*</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">REACH</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>s</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^s + (u_{h,1}, u_{h,2})</annotation></semantics></math></td>
+<td style="text-align: left;">1.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">PUSH</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>q</mi><mi>x</mi><mi>s</mi></msubsup><mo>−</mo><mi>r</mi><mo>+</mo><mi>d</mi><mo>,</mo><msubsup><mi>q</mi><mi>y</mi><mi>s</mi></msubsup><mo>+</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q^s_x - r + d, q^s_y + u_{h,2})</annotation></semantics></math></td>
+<td style="text-align: left;">0.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">PULL</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>q</mi><mi>x</mi><mi>s</mi></msubsup><mo>+</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>,</mo><msubsup><mi>q</mi><mi>y</mi><mi>s</mi></msubsup><mo>+</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q^s_x + r - d, q^s_y + u_{h,2})</annotation></semantics></math></td>
+<td style="text-align: left;">0.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRASP</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>q</mi><mi>x</mi><mi>s</mi></msubsup><mo>,</mo><msubsup><mi>q</mi><mi>y</mi><mi>s</mi></msubsup><mo>+</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q^s_x, q^s_y + u_{h,2})</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><mo>=</mo><mn>0.2</mn><mo>−</mo><mn>0.1</mn><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_{\text{grip}} = 0.2 - 0.1 (f - 1)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">PLACE</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>x</mi></msub><mo>,</mo><msub><mi>ℓ</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\ell_x, \ell_y)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>
+of the current hold (closed)</td>
+</tr>
+</tbody>
+</table>
+<p>During align, GRASP keeps its pre-shape
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>*</mo></msup><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">w^* = 1.2</annotation></semantics></math>
+(open wide) and closes to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>
+only in act; every other action uses the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mo>*</mo></msup><annotation encoding="application/x-tex">w^*</annotation></semantics></math>
+in align and act.</p>
+<p>&quot;Closed&quot; always means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>
+of the GRASP that started the hold. The release at the end of PLACE is
+the holding flag turning off from step 11; the opening then follows the
+transition&#39;s pre-shape.</p>
+<p><strong>Transition targets: the anticipation.</strong> For steps
+11–16 of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(and for all 8 steps of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">q^e = q_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">A_{h+1} = A_1</annotation></semantics></math>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mo>*</mo></msup><mo>,</mo><msup><mi>w</mi><mo>*</mo></msup><mo>=</mo><mi>λ</mi><mo>⋅</mo><mrow><mi mathvariant="normal">prepose</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msup><mi>q</mi><mi>e</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mrow><mi mathvariant="normal">neutral</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>q</mi><mi>e</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p^*, w^* = \lambda \cdot \operatorname{prepose}(A_{h+1}, u_{h+1}, q^e) + (1 - \lambda) \cdot \operatorname{neutral}(q^e)</annotation></semantics></math></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Next action</th>
+<th style="text-align: left;">Pre-pose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>*</mo></msup><annotation encoding="application/x-tex">p^*</annotation></semantics></math></th>
+<th style="text-align: left;">Pre-shape
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mo>*</mo></msup><annotation encoding="application/x-tex">w^*</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">REACH</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + (u_{h+1,1}, u_{h+1,2})</annotation></semantics></math>
+(its hover point)</td>
+<td style="text-align: left;">1.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">PUSH</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>r</mi><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + (-r, u_{h+1,2})</annotation></semantics></math></td>
+<td style="text-align: left;">0.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">PULL</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>+</mi><mi>r</mi><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + (+r, u_{h+1,2})</annotation></semantics></math></td>
+<td style="text-align: left;">0.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRASP</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + (0, u_{h+1,2})</annotation></semantics></math></td>
+<td style="text-align: left;">1.2 (open wide)</td>
+</tr>
+<tr>
+<td style="text-align: left;">PLACE</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mn>0.5</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mi>q</mi><mi>e</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + 0.5 (\ell_{h+1} - q^e)</annotation></semantics></math>
+(start carrying)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>
+(closed)</td>
+</tr>
+<tr>
+<td style="text-align: left;">neutral</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>e</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^e + (0, 0.9)</annotation></semantics></math>
+(lift clear)</td>
+<td style="text-align: left;">1.0, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>
+if holding</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The neutral pose is distinct from every pre-pose (v1&#39;s neutral
+equalled the REACH pre-pose; review finding 8c).</li>
+<li>After the last segment the transition target is neutral.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>
+depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">A_{h+1}</annotation></semantics></math>
+and on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">u_{h+1}</annotation></semantics></math></strong>
+(REACH, PUSH, PULL, GRASP through the pose; PLACE through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>).
+The GRASP pre-shape does not depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</li>
+<li><strong>Separation of nominal pre-poses</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+at its mean, relative to the object): PUSH–GRASP 0.3 and PULL–GRASP 0.3
+in position; PUSH–PULL 0.6; REACH–PUSH 0.78; REACH–GRASP 1.0; REACH–PULL
+1.25. The openings differ by 0.2–0.8. GRASP&#39;s position is the midpoint
+of PUSH and PULL, so only the opening separates a PUSH/PULL blend from
+GRASP; every metric therefore uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p - q, w)</annotation></semantics></math>
+jointly (§8).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>
+in the core settings;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+removes the anticipation (every transition goes to neutral).</li>
+</ul>
+<h3 id="35-how-actions-depend-on-the-continuous-state-discrete-leftarrow-continuous">3.5
+How actions depend on the continuous state (discrete
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>←</mo><annotation encoding="application/x-tex">\leftarrow</annotation></semantics></math>
+continuous)</h3>
+<ul>
+<li><strong>Decision point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.</strong>
+The base features are read at the end of the act phase of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h - 1</annotation></semantics></math>
+(after step 10; from the scene for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h = 1</annotation></semantics></math>):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>=</mo><msub><mi>g</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_h = g_x - q_x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Υ</mi><mi>h</mi></msub><mo>=</mo><msub><mi>g</mi><mi>y</mi></msub><mo>−</mo><msub><mi>q</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">\Upsilon_h = g_y - q_y</annotation></semantics></math>.</li>
+<li><strong>Prepared-arm readout</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>h</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub><mo>,</mo><msub><mi>p</mi><mi>y</mi></msub><mo>−</mo><msub><mi>q</mi><mi>y</mi></msub><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_h = (p_x - q_x, p_y - q_y, w)</annotation></semantics></math>
+after the last step before segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(step 16 of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h - 1</annotation></semantics></math>,
+or step 8 of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>).
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda &gt; 0</annotation></semantics></math>
+it depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+through the transition.</li>
+<li><strong>Utilities</strong> of the allowed actions
+<em>(cal)</em>:</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Δ</mi><mi>h</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Υ</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mi>β</mi><mn>2</mn></mfrac><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>r</mi><mi>h</mi></msub><mo>−</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>W</mi><mn>2</mn></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">V_k = b_k(\Delta_h, \Upsilon_h) - \frac{\beta}{2} \lVert r_h - m_k \rVert_W^2,</annotation></semantics></math></p>
+<p>with base utilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">REACH</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_{\text{REACH}} = 0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">PUSH</mtext></msub><mo>=</mo><mi>−</mi><mn>0.3</mn><mo>+</mo><mn>2.5</mn><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">b_{\text{PUSH}} = -0.3 + 2.5 \Delta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">PULL</mtext></msub><mo>=</mo><mi>−</mi><mn>0.6</mn><mo>−</mo><mn>2.5</mn><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">b_{\text{PULL}} = -0.6 - 2.5 \Delta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">GRASP</mtext></msub><mo>=</mo><mi>−</mi><mn>0.8</mn><mo>+</mo><mn>1.5</mn><mi mathvariant="normal">Υ</mi></mrow><annotation encoding="application/x-tex">b_{\text{GRASP}} = -0.8 + 1.5 \Upsilon</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>k</mi></msub><annotation encoding="application/x-tex">m_k</annotation></semantics></math>
+the nominal pre-pose and pre-shape of action
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+at its mean, as offsets from the object); and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msubsup><mi>s</mi><mi>p</mi><mn>2</mn></msubsup><mo>,</mo><mn>1</mn><mi>/</mi><msubsup><mi>s</mi><mi>p</mi><mn>2</mn></msubsup><mo>,</mo><mn>1</mn><mi>/</mi><msubsup><mi>s</mi><mi>w</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W = \operatorname{diag}(1/s_p^2, 1/s_p^2, 1/s_w^2)</annotation></semantics></math>
+with scales
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>p</mi></msub><mo>,</mo><msub><mi>s</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">s_p, s_w</annotation></semantics></math>
+<em>(cal)</em>.</p>
+<ul>
+<li>The proximity term says: an action is more attractive when the arm
+is already prepared for it.</li>
+<li>In the comparisons that decide the argmax, the term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>r</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>W</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\lVert r_h \rVert_W^2</annotation></semantics></math>
+is common to all actions and cancels, so the choice depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><msubsup><mi>m</mi><mi>k</mi><mi>⊤</mi></msubsup><mi>W</mi><msub><mi>r</mi><mi>h</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>m</mi><mi>k</mi><mi>⊤</mi></msubsup><mi>W</mi><msub><mi>m</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\beta m_k^\top W r_h - (\beta/2) m_k^\top W m_k</annotation></semantics></math>,
+which is <strong>linear in the continuous variables</strong>. Every
+oracle stays exact.</li>
+<li><strong>Choice:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">max</mi></mrow><annotation encoding="application/x-tex">A_h = \arg\max</annotation></semantics></math>
+over allowed actions of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub><mo>+</mo><mi>τ</mi><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">V_k + \tau e_k</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_k \sim \mathcal{N}(0, 1)</annotation></semantics></math>
+independent.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+is the choice sharpness. While holding,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><mtext mathvariant="normal">PLACE</mtext></mrow><annotation encoding="application/x-tex">A_h = \text{PLACE}</annotation></semantics></math>.</li>
+<li><strong>Choice factors:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>s</mi><mi>h</mi></msub><mo>,</mo><msub><mi>r</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msub><mo>∏</mo><mrow><mi>j</mi><mo>≠</mo><mi>k</mi><mo>,</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> allowed</mtext></mrow></mrow></msub><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mi>k</mi></msub><mo>−</mo><msub><mi>V</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>τ</mi><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">P(A_h = k \mid s_h, r_h) = \int \phi(z) \prod_{j \ne k, \text{ allowed}} \Phi((V_k - V_j)/\tau + z)\,dz</annotation></semantics></math>,
+computed by 1-D quadrature in log space (relative error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\le 10^{-8}</annotation></semantics></math>
+against a refined rule, checked in the tests). No Monte Carlo enters the
+stored values (review finding 7).</li>
+<li><strong>Reading:</strong> push when the object is short of the goal,
+pull when it overshot, grasp when the goal is far in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+reach when nothing is pressing; under J, also lean toward whatever the
+arm is set up for.</li>
+</ul>
+<h3 id="36-the-two-laws-and-exact-sampling">3.6 The two laws and exact
+sampling</h3>
+<p>For plan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+every continuous quantity is jointly Gaussian,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>a</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>a</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S, U, X) \mid a \sim \mathcal{N}(\mu_a, \Sigma_a)</annotation></semantics></math>,
+because the dynamics, targets, contact, holding and amounts are linear
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and nothing is clipped. Every coordinate receives fresh noise at every
+step, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\Sigma_a</annotation></semantics></math>
+is non-singular. The joint law, for both F and J, is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>X</mi><mo>;</mo><msub><mi>μ</mi><mi>a</mi></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><munder><mo>∏</mo><mrow><mi>h</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> not holding</mtext></mrow></mrow></munder><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><msub><mi>a</mi><mi>h</mi></msub><mo>∣</mo><msub><mi>s</mi><mi>h</mi></msub><mo>,</mo><msub><mi>r</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p(S, A = a, U, X) \propto \pi(a) \cdot \mathcal{N}(S, U, X; \mu_a, \Sigma_a) \cdot \prod_{h \text{ not holding}} P(A_h = a_h \mid s_h, r_h),</annotation></semantics></math></p>
+<p>with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+uniform over the 142 grammar-allowed plans.</p>
+<p><strong>Law F
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>):
+a forward process.</strong> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>
+the choice reads only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>h</mi></msub><annotation encoding="application/x-tex">s_h</annotation></semantics></math>,
+taken at step 10, and nothing before step 10 of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h - 1</annotation></semantics></math>
+depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>h</mi></msub><annotation encoding="application/x-tex">u_h</annotation></semantics></math>
+(only the transition steps 11–16 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+do). Ordering the quantities as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><msub><mtext mathvariant="normal">act</mtext><mn>1</mn></msub><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mtext mathvariant="normal">trans</mtext><mn>1</mn></msub><mo>,</mo><msub><mtext mathvariant="normal">act</mtext><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">S, A_1, u_1, C_0, \text{act}_1, A_2, u_2, \text{trans}_1, \text{act}_2, \dots</annotation></semantics></math>,
+every factor is a normalised conditional on earlier quantities.
+Integrating backwards, the sum over plans of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>a</mi></msub><mo>=</mo><mo>∫</mo><msub><mi>N</mi><mi>a</mi></msub><mo>∏</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Z_a = \int N_a \prod P</annotation></semantics></math>
+equals 1, so the law equals ancestral sampling in that order.</p>
+<ul>
+<li><strong>Generation:</strong> exact ancestral sampling (decide at
+step 10, draw the amounts, then simulate the transition and the next
+segment). Acceptance is 1.</li>
+<li>Rejection from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+would accept exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>142</mn><mo>≈</mo><mn>0.70</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1/142 \approx 0.70\%</annotation></semantics></math>
+of proposals, for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+and every <em>(cal)</em> value (review finding 1); it stays only as an
+exactness test.</li>
+<li>The stored choice factors are the exact conditionals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>h</mi></msub><mo>∣</mo><mrow><mtext mathvariant="normal">everything up to step 10 of segment </mtext><mspace width="0.333em"></mspace></mrow><mi>h</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A_h \mid \text{everything up to step 10 of segment } h - 1)</annotation></semantics></math>.</li>
+<li>In token order the transition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">[</mo><mn>11</mn><mo>:</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_{h-1}[11:16]</annotation></semantics></math>
+comes before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+and depends on it: a token-order sampler must anticipate. A
+<strong>decision-aligned</strong> order (§7) follows the generating
+order.</li>
+</ul>
+<p><strong>Law J
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta &gt; 0</annotation></semantics></math>):
+a joint law.</strong> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta &gt; 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda &gt; 0</annotation></semantics></math>
+the factor for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+reads
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>h</mi></msub><annotation encoding="application/x-tex">r_h</annotation></semantics></math>,
+which the transition moved toward
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>&#39;s
+pre-pose. There is no forward simulator: the arm prepares for the
+action, and the action follows the arm.</p>
+<ul>
+<li><strong>Generation, exact rejection:</strong>
+<ol type="1">
+<li>draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∼</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">a \sim \pi</annotation></semantics></math>;</li>
+<li>simulate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S, U, X)</annotation></semantics></math>
+forward from the linear system given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+(given the plan, the simulation is forward);</li>
+<li>draw the utility noises
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>;</li>
+<li>accept the row if the argmax at every not-holding decision equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>h</mi></msub><annotation encoding="application/x-tex">a_h</annotation></semantics></math>.</li>
+</ol></li>
+<li>The accepted rows follow the law exactly. The acceptance rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>Z</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\sum_a \pi(a) Z_a</annotation></semantics></math>.
+It is no longer fixed at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>142</mn></mrow><annotation encoding="application/x-tex">1/142</annotation></semantics></math>,
+rising with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+because each plan&#39;s arm favours its own actions. It is reported by the
+audit, with target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 1\%</annotation></semantics></math>
+(§5.4 T5).</li>
+<li>The stored factors are not conditionals of J. In every block order,
+the conditional of a block given its past is tilted by the future
+factors, so no order makes the per-block conditionals Gaussian. This is
+the &quot;everything affects everything&quot; case.</li>
+<li><strong>Controls inside the family:</strong> J with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>
+is F; J with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+is again a forward process
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>h</mi></msub><annotation encoding="application/x-tex">r_h</annotation></semantics></math>
+no longer depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>),
+with extra choice noise from the arm&#39;s random position.</li>
+</ul>
+<p>No orthant probability is needed to generate data under either law.
+Orthant probabilities are needed only for the oracles (§6).</p>
+<h2 id="4-settings">4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Law</th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></th>
+<th style="text-align: left;">Choice and amounts read the state</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F-core</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">forward, full anticipation</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-core</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">joint, full two-way coupling</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-sharp</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">0.3 \tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">choice sharpness under J</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-soft</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2 \tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">choice sharpness under J</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-no-anticipation</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">J structure without anticipation (forward
+again)</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-weak</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>w</mi></msub><annotation encoding="application/x-tex">\beta_w</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">weak extreme of the coupling: barely
+joint</td>
+</tr>
+<tr>
+<td style="text-align: left;">J-strong</td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\beta_s</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">strong extreme: the prepared arm dominates
+the choice</td>
+</tr>
+<tr>
+<td style="text-align: left;">open-loop</td>
+<td style="text-align: left;">F = J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">no: uniform over allowed actions;
+state-free amounts (§3.3)</td>
+<td style="text-align: left;">actions ignore the motion</td>
+</tr>
+<tr>
+<td style="text-align: left;">independent</td>
+<td style="text-align: left;">F = J</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">the only coupling left is the current
+action setting its own motion</td>
+</tr>
+<tr>
+<td style="text-align: left;">long <em>(contingent)</em></td>
+<td style="text-align: left;">F, J</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msub><mi>β</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">0, \beta_0</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">horizon (1,549 plans)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau_0 = 0.5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>,</mo><msub><mi>β</mi><mi>w</mi></msub><mo>,</mo><msub><mi>β</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\beta_0, \beta_w, \beta_s</annotation></semantics></math>
+are <em>(cal)</em>; sharp and soft follow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math>
+by the factors above (v1 fixed them at 0.15 and 1.0).</li>
+<li><strong>Coupling sweep at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\lambda = 1, \tau_0</annotation></semantics></math>:</strong>
+F-core
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+J-weak
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>w</mi></msub><annotation encoding="application/x-tex">\beta_w</annotation></semantics></math>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+J-core
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+J-strong
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\beta_s</annotation></semantics></math>).
+The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+values are set by the flip share of target T7 (§5.4), so the sweep reads
+as &quot;how much of the choice the prepared arm decides&quot;: 0%, 10–20%,
+30–50%, 60–80%.</li>
+<li><strong>Lean set (user decision 2026-11-23):</strong> J is the main
+interest, so F keeps only F-core, the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>
+end of the coupling sweep and the correctness reference. F-sharp, F-soft
+and F-no-anticipation are dropped; the same code can generate them
+later.</li>
+<li>Open-loop has no choice factors, so F and J coincide there; the same
+holds for independent.</li>
+<li>&quot;independent&quot; replaces v1&#39;s &quot;null&quot;, which collided with the gate&#39;s
+&quot;null trials&quot; and wrongly said &quot;no coupling either way&quot;.</li>
+</ul>
+<h2 id="5-dataset-size-splits-and-audit">5. Dataset size, splits and
+audit</h2>
+<h3 id="51-splits-per-setting">5.1 Splits per setting</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Split</th>
+<th style="text-align: left;">Rows</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">train</td>
+<td style="text-align: left;">streamed from the exact sampler on a
+dedicated seed stream; a 1,000,000-row cache is optional</td>
+<td style="text-align: left;">training</td>
+</tr>
+<tr>
+<td style="text-align: left;">val</td>
+<td style="text-align: left;">5,000</td>
+<td style="text-align: left;">monitoring</td>
+</tr>
+<tr>
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">10,000</td>
+<td style="text-align: left;">final checks</td>
+</tr>
+<tr>
+<td style="text-align: left;">ref</td>
+<td style="text-align: left;">200,000</td>
+<td style="text-align: left;">reference values for every metric</td>
+</tr>
+<tr>
+<td style="text-align: left;">holdout</td>
+<td style="text-align: left;">200,000</td>
+<td style="text-align: left;">all tuning (never test)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-storage-and-seeds">5.2 Storage and seeds</h3>
+<ul>
+<li>About 1.6 KB per row (372 float32 numbers, plus the float64 features
+and log factors), so about 0.65 GB for ref plus holdout per setting,
+about 5.9 GB for the nine settings.</li>
+<li><strong>Device.</strong> Generation is batched PyTorch with a
+<code>device</code> argument. Rejection under J is embarrassingly
+parallel: millions of proposals are simulated as one batch of 72
+sequential linear steps, then filtered. It runs on a cluster GPU when
+the acceptance or the row count makes CPU slow. The device, dtype and
+torch version used for each split are recorded in its metadata, because
+the same seed gives different draws on CPU and GPU. Each split is
+generated on one fixed device and is never regenerated on another. Tests
+check the law, not bitwise equality across devices.</li>
+<li>Large splits stay on the cluster. Only val, test and audit summaries
+are pulled.</li>
+<li>Independent seeds per split, plus a calibration stream, a stats
+stream and a floor stream, as in D. Under J, the rejection proposals of
+each split use that split&#39;s stream.</li>
+<li>Standardisation is per channel, from the stats stream.</li>
+</ul>
+<h3 id="53-audit-written-before-any-model-like-ds">5.3 Audit (written
+before any model, like D&#39;s)</h3>
+<ul>
+<li>Action frequencies overall and by position; plan frequencies.</li>
+<li>Under F: plan frequencies against exact plan probabilities from
+ancestral enumeration (a test, not only an audit line).</li>
+<li>Ancestral F against rejection-from-π F on the same law (distribution
+test).</li>
+<li>Amount distributions per action; share of negative PUSH and PULL
+distances per setting.</li>
+<li>Pre-pose separation in Mahalanobis SD units on (p − q, w) at step
+16.</li>
+<li>Share of choices with max probability &lt; 0.9.</li>
+<li>Under J: rejection acceptance rate; share of decisions whose argmax
+would change if the proximity term were removed (same e).</li>
+<li>Exact log-density checks on the Gaussian part.</li>
+<li>Contact consistency: object displacement in the act phase against
+the push or pull distance; final object position against the law&#39;s
+conditional expectation given ℓ (the object ends near ℓ minus the grasp
+offset, not at ℓ).</li>
+<li><strong>A printout of 8 real sample rows</strong> (S, A, U, a few
+steps of X, features, log factors) per setting.</li>
+<li><strong>One episode figure per plan type</strong>, where a plan type
+is the action multiset pattern of the plan (for example
+PUSH-REACH-REACH-REACH, GRASP-PLACE-…); each figure shows the gripper
+path, the object path, the opening over time, the goal and the segment
+boundaries.</li>
+</ul>
+<h3 id="54-calibration-targets-fix-the-cal-values-before-any-split-is-written">5.4
+Calibration targets (fix the <em>(cal)</em> values before any split is
+written)</h3>
+<blockquote>
+<p><strong>Calibrated values actually used (added 2026-12-02, after a
+code-against-document audit).</strong> Several values below and in §3–§4
+are marked <em>(cal)</em> or written provisionally. The generated law
+uses the calibrated values stored in
+<code>data/dataset_E/v1/calibration.json</code> and read by
+<code>build_config()</code>. They differ from the provisional text in
+four places:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>w</mi></msub><annotation encoding="application/x-tex">\sigma_w</annotation></semantics></math>
+(<code>open_noise</code>) = <strong>0.08</strong> (text: 0.01);
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math>
+(<code>choice_temp</code>) = <strong>0.15</strong>, with sharp and soft
+0.045 and 0.30 (text: 0.5); the PULL intercept in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mtext mathvariant="normal">PULL</mtext></msub><annotation encoding="application/x-tex">b_{\text{PULL}}</annotation></semantics></math>
+= <strong>−0.45</strong> (text: −0.6); the open-loop state-free distance
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0.706</mn><mo>,</mo><msup><mn>0.405</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0.706, 0.405^2)</annotation></semantics></math>.
+The calibrated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+values are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mtext mathvariant="normal">weak</mtext></msub><annotation encoding="application/x-tex">\beta_{\text{weak}}</annotation></semantics></math>
+0.01,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mtext mathvariant="normal">core</mtext></msub><annotation encoding="application/x-tex">\beta_{\text{core}}</annotation></semantics></math>
+0.0562 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mtext mathvariant="normal">strong</mtext></msub><annotation encoding="application/x-tex">\beta_{\text{strong}}</annotation></semantics></math>
+0.5623. The reports (milestone, data, oracle, learned) quote the
+calibrated values. The provisional defaults in
+<code>configs/dataset_e_config.py</code> apply only when no calibration
+record is passed. The &quot;7.8% against 7.55%&quot; of J-strong negative
+distances: 7.8% is the validation split, 7.55% the reference split.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Target</th>
+<th style="text-align: left;">Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">Every action makes up
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 8\%</annotation></semantics></math>
+of tokens; the audit reports how many of the 142 plans have frequency
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\ge 10^{-4}</annotation></semantics></math></td>
+<td style="text-align: left;">F-core, J-core</td>
+</tr>
+<tr>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">40–60% of not-holding choices have max
+factor probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">&lt; 0.9</annotation></semantics></math></td>
+<td style="text-align: left;">F-core, J-core</td>
+</tr>
+<tr>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">The closest pair of next-action end states
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p - q, w)</annotation></semantics></math>
+at step 16 is 4–8 Mahalanobis SD apart under the law&#39;s own spread
+(distinct modes, but not trivially separated)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>
+settings</td>
+</tr>
+<tr>
+<td style="text-align: left;">T4</td>
+<td style="text-align: left;">Align covers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 95\%</annotation></semantics></math>
+of the distance in 4 steps with overshoot
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le 5\%</annotation></semantics></math>;
+act
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 90\%</annotation></semantics></math>
+in 6 steps; transition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 90\%</annotation></semantics></math>
+in 6 steps;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>≥</mo><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">C_0 \ge 95\%</annotation></semantics></math>
+in 8 steps; at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m = 1.0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math></td>
+<td style="text-align: left;">all (deterministic recursion)</td>
+</tr>
+<tr>
+<td style="text-align: left;">T5</td>
+<td style="text-align: left;">Rejection acceptance reported;
+<strong>cost guard, not a gate</strong> (user decision 2026-11-23: extra
+compute is acceptable). If it falls below 1%, generation runs batched on
+a GPU (§5.2)</td>
+<td style="text-align: left;">J settings</td>
+</tr>
+<tr>
+<td style="text-align: left;">T6</td>
+<td style="text-align: left;">Push and pull distances negative in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">&lt; 2\%</annotation></semantics></math>
+of PUSH and PULL actions</td>
+<td style="text-align: left;">every state-dependent setting; reported,
+not required, for open-loop and independent (their state-free distances
+match F-core&#39;s mean and SD, which gives about 4% negatives; user
+decision 2026-11-23) and for J-strong (strong coupling chooses PUSH/PULL
+where the arm is prepared even when the goal offset has the other sign;
+7.8% negatives at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\beta_s</annotation></semantics></math>;
+user decision 2026-11-24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">T7</td>
+<td style="text-align: left;">Flip share (accepted not-holding decisions
+whose argmax changes when the proximity term is removed, same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>):
+<strong>30–50% in J-core</strong>, with T1 still holding (T2 reported,
+not required: under J the stored factor reads the prepared arm and is
+not the law&#39;s conditional; user decision 2026-11-23); 10–20% in J-weak;
+60–80% in J-strong (T1, T2 and T6 reported, not required: the arm is
+meant to dominate there)</td>
+<td style="text-align: left;">J-core, J-weak, J-strong</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Calibration procedure</strong> (cluster, calibration stream
+only, before any split):</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><msub><mi>γ</mi><mi>d</mi></msub><mo>,</mo><msub><mi>κ</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">k, \gamma_d, \kappa_w</annotation></semantics></math>
+from the deterministic recursion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+T4 (no randomness).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>w</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_f, \sigma_w, \sigma_q</annotation></semantics></math>
+from the closed-form covariance given each plan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+T3.</li>
+<li>Scene, amount and base-utility coefficients and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math>
+under F, by forward sampling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+T1, T2, T6.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>p</mi></msub><mo>,</mo><msub><mi>s</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">s_p, s_w</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>,</mo><msub><mi>β</mi><mi>w</mi></msub><mo>,</mo><msub><mi>β</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\beta_0, \beta_w, \beta_s</annotation></semantics></math>
+under J
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+T7 (one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+per flip-share band), then recheck T1 and T2 for J-core, T6 for J-weak
+and J-core (second stream), and report T5 for every J setting.</li>
+</ol>
+<ul>
+<li>Each step searches a small grid declared in
+<code>configs/dataset_e_config.py</code> before the run. Among the grid
+points that meet every target, the one closest to the v1 values is
+chosen. The grid, every target&#39;s value at every point and the choice are
+written to a result file and logged. If no grid point meets every
+target, Phase 1 stops and reports; it does not loosen a target on its
+own.</li>
+</ul>
+<h2 id="6-exact-oracles-generalising-ds-machinery">6. Exact oracles
+(generalising D&#39;s machinery)</h2>
+<ul>
+<li><p><strong>Per plan:</strong> the Gaussian posterior of the noised
+continuous tokens given the noised observation (per-token VP cosine
+noise; absorbing masks for actions), with probit tilt.</p>
+<ul>
+<li>The tilt constraints are linear in (continuous, e): 3 per
+not-holding decision, at most 12 per row. Under J, the constraints of
+decision h involve the transition of segment h − 1.</li>
+<li>Within a decision the constraint noises are correlated:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>k</mi></msub><mo>−</mo><msub><mi>e</mi><mi>j</mi></msub><mo>,</mo><msub><mi>e</mi><mi>k</mi></msub><mo>−</mo><msub><mi>e</mi><msup><mi>j</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>j</mi><mo>=</mo><msup><mi>j</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(e_k - e_j, e_k - e_{j&#39;}) = \tau^2 (1 + [j = j&#39;])</annotation></semantics></math>.
+D&#39;s oracle assumes independent noise per constraint
+(<code>D (A S_d A^T + tau^2 I) D</code> in
+<code>oracle_samplers_d.py</code>), so E needs its own tilt module that
+imports D&#39;s Gaussian algebra but not its tilt.</li>
+<li>A decision whose inputs are all clean factorises into the 1-D
+integral of §3.5. Otherwise: RQMC GHK with the relative MC error
+reported per cell. A single free decision already has 3 constraints, so
+the closed form for ≤ 2 constraints rarely applies.</li>
+<li>Stein identities give the tilted mean and covariance.</li>
+</ul></li>
+<li><p><strong>Mixture over plans:</strong> the 142 plans are weighted
+by evidence, pruned at 40 nats as in D, and plans inconsistent with
+revealed actions are dropped.</p></li>
+<li><p><strong>After a grammar violation</strong> (a revealed action
+sequence no plan matches), the oracle stops that row; see §8.</p></li>
+<li><p><strong>Rungs:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rung</th>
+<th style="text-align: left;">Step uses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">B0</td>
+<td style="text-align: left;">posterior mean, then an ancestral
+q-posterior step (what an MSE network learns)</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">one moment-matched Gaussian</td>
+</tr>
+<tr>
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;">a plan drawn by its weight, then its
+mean</td>
+</tr>
+<tr>
+<td style="text-align: left;">B2c</td>
+<td style="text-align: left;">B2 plus the within-plan covariance</td>
+</tr>
+<tr>
+<td style="text-align: left;">B2c-f</td>
+<td style="text-align: left;">B2c with actions and motion decoupled (not
+built)</td>
+</tr>
+<tr>
+<td style="text-align: left;">B3</td>
+<td style="text-align: left;">exact sampler</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B1 family (built in Phase 4;
+<code>samplers/oracle_samplers_e.py</code>).</strong> B1 is B0&#39;s mean
+plus a Gaussian draw from a covariance applied to the coordinates with t
+&gt; 0. The q-posterior step then uses that draw.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: left;">Covariance of the draw</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">the mixture&#39;s exact covariance: the best
+any Gaussian head can do</td>
+<td style="text-align: left;">drawn; stage 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1-diag</td>
+<td style="text-align: left;">its diagonal: the exact-mean optimum of
+Improved DDPM&#39;s v, SN-DPM and NPR-DPM</td>
+<td style="text-align: left;">drawn; stage 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1-iso</td>
+<td style="text-align: left;">one mean variance per row and noise-time
+group (not Analytic-DPM)</td>
+<td style="text-align: left;">drawn; stage 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1-adpm</td>
+<td style="text-align: left;">Analytic-DPM generalised to per-token
+noise times: one data-averaged scalar per noise-time group and call
+pattern (512 val rows), clipped at σ²/α²</td>
+<td style="text-align: left;">drawn; stage 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1-lr&lt;r&gt;</td>
+<td style="text-align: left;">low rank r plus a diagonal</td>
+<td style="text-align: left;">drawn (4.0a timing) and closed form</td>
+</tr>
+<tr>
+<td style="text-align: left;">B1-act</td>
+<td style="text-align: left;">diagonal in the dominant plan&#39;s untilted
+prior basis</td>
+<td style="text-align: left;">drawn (4.0b pre-run timing) and closed
+form</td>
+</tr>
+<tr>
+<td style="text-align: left;">inc, law, blk, prec, plan,
+ar&lt;b&gt;[a]</td>
+<td style="text-align: left;">motion-aware and autoregressive (Vecchia)
+shapes</td>
+<td style="text-align: left;">closed form only</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Exactness tests:</strong> D&#39;s four, plus:</p>
+<ul>
+<li>the 5-way probit quadrature against Monte Carlo;</li>
+<li>plan enumeration against the grammar;</li>
+<li>ancestral F against the exact plan probabilities and against
+rejection-from-π;</li>
+<li>B3 reproducing the law in every sampler, <strong>in every
+setting</strong>.</li>
+</ul></li>
+<li><p><strong>Cost:</strong> the oracle evaluates up to 142 plans per
+row, against D&#39;s 4–16, with GHK in most rows. D&#39;s B3 rejection already
+stalled on about 1 row in 5,000 (<code>FIX-20261123-D-B3-PAIR</code>).
+Phase 2 times one cell before any grid is sized.</p></li>
+</ul>
+<h2 id="7-samplers-same-code-for-oracles-and-learned-models">7. Samplers
+(same code for oracles and learned models)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Order</th>
+<th style="text-align: left;">NFE</th>
+<th style="text-align: left;">Sees
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">A_{h+1}</annotation></semantics></math>
+when generating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>&#39;s
+transition?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">joint
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>)</td>
+<td style="text-align: left;">all tokens over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps; a masked action is revealed by time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">(1 - t)^\gamma</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\gamma \in \{0.5, 1, 2, 4\}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></td>
+<td style="text-align: left;">depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">decoupled-time path (as in the Hybrid
+Diffusion Planner)</td>
+<td style="text-align: left;">a path through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mtext mathvariant="normal">cont</mtext></msub><mo>,</mo><msub><mi>t</mi><mtext mathvariant="normal">act</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_{\text{cont}}, t_{\text{act}})</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></td>
+<td style="text-align: left;">depends on the path (generalises
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">plan-first</td>
+<td style="text-align: left;">actions over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps, then amounts and motion over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">2N</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">block-AR, segment-aligned</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S, C_0)</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps; then for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+(one call), then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>h</mi></msub><mo>,</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(U_h, C_h)</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>N</mi><mo>+</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">(H + 1) N + H</annotation></semantics></math></td>
+<td style="text-align: left;"><strong>no</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">block-AR, decision-aligned</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps; then for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+(one call), then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">(U_h</annotation></semantics></math>,
+transition of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h - 1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>,
+act of segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h)</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps; the last block also takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>H</mi></msub><annotation encoding="application/x-tex">C_H</annotation></semantics></math>&#39;s
+transition</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>N</mi><mo>+</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">(H + 1) N + H</annotation></semantics></math></td>
+<td style="text-align: left;"><strong>yes</strong>; this is law F&#39;s
+generating order</td>
+</tr>
+<tr>
+<td style="text-align: left;">causal pyramid</td>
+<td style="text-align: left;">segments lag by an offset; actions follow
+their segment</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mi>H</mi><mo>⋅</mo><mtext mathvariant="normal">offset</mtext></mrow><annotation encoding="application/x-tex">N + H \cdot \text{offset}</annotation></semantics></math></td>
+<td style="text-align: left;">partly</td>
+</tr>
+<tr>
+<td style="text-align: left;">partial cascade</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>1</mn></msub><annotation encoding="application/x-tex">N_1</annotation></semantics></math>
+joint steps to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>,
+commit the actions (one call),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>2</mn></msub><annotation encoding="application/x-tex">N_2</annotation></semantics></math>
+continuous steps</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo>+</mo><msub><mi>N</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">N_1 + 1 + N_2</annotation></semantics></math></td>
+<td style="text-align: left;">after commitment</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Plan-first against co-evolving</strong> is the user&#39;s main
+comparison: plan-first fixes the whole plan before any motion; joint
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>),
+the decoupled path and the partial cascade let plan and motion evolve
+together; block-AR fixes one action at a time.</li>
+<li><strong>What happens at a mean step (B0) in segment-aligned
+block-AR.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>&#39;s
+transition is drawn from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo>,</mo><msub><mi>A</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C_h \mid \text{past}, A_h)</annotation></semantics></math>,
+a mixture over the next action. At the first, noisiest steps the
+posterior mean lies between the pre-poses; as the noise falls, the noisy
+transition tokens themselves identify the mode and the B0 step converges
+to the mixture, as D&#39;s B0 did (variance ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.384</mn><mo>→</mo><mn>0.823</mn></mrow><annotation encoding="application/x-tex">0.384 \to 0.823</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">N = 4</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math>).
+So blending is expected at small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+and fades with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>;
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+where it fades is set by the pre-pose separation at each noise level
+(§11). v1&#39;s &quot;more steps cannot help&quot; was wrong (review finding 2).</li>
+<li><strong>Decision-aligned block-AR.</strong> Under F, each block&#39;s
+conditional given its past and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+is exactly Gaussian (the future factors sum to 1), so B0 has only the
+Gaussian variance error. Under J the future factors tilt it, so no order
+is exact for B0. The contrast between the two block-AR orders, and
+between F and J, isolates the anticipation effect (review finding
+3).</li>
+</ul>
+<h2 id="8-metrics-against-exact-quantities-with-floors-at-matched-n">8.
+Metrics (against exact quantities, with floors at matched
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>)</h2>
+<p>All pose quantities are relative to the object:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p - q, w)</annotation></semantics></math>
+at the step in question.</p>
+<ul>
+<li><strong>Plan:</strong>
+<ul>
+<li><strong>choice calibration:</strong> per-decision reliability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>h</mi></msub><annotation encoding="application/x-tex">A_h</annotation></semantics></math>
+(one-vs-rest, 4 free actions, 10 equal-count bins) against its reference
+probability given the earlier state up to the decision point (step 10).
+Under F the reference is the stored factor evaluated at the
+<em>generated</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>h</mi></msub><annotation encoding="application/x-tex">s_h</annotation></semantics></math>.
+Under J it is the law&#39;s conditional given the past through step 10,
+which marginalises the transition (from the oracle). Analogues of D&#39;s L1
+and G1;</li>
+<li>plan-sequence TV over the 142 plans;</li>
+<li><strong>grammar violations:</strong> a reported metric, not a
+requirement. A row whose revealed actions break the grammar is stopped;
+it counts as out-of-support in every density metric and is excluded,
+with its count reported, from metrics that need a valid plan. A
+grammar-masked variant (logits of grammar-inconsistent actions set to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>
+given the actions already revealed) is reported separately.</li>
+</ul></li>
+<li><strong>Anticipation and blending (one-sided):</strong>
+<ul>
+<li><strong>next-action consistency:</strong> the share of rows where
+the generated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">A_{h+1}</annotation></semantics></math>
+differs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>p</mi><mtext mathvariant="normal">law</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi><mo>∣</mo><mrow><mtext mathvariant="normal">all tokens before </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\arg\max_k p_{\text{law}}(A_{h+1} = k \mid \text{all tokens before } A_{h+1})</annotation></semantics></math>,
+and the cross-entropy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mtext mathvariant="normal">gen</mtext></msub><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mtext mathvariant="normal">law</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">all tokens before it</mtext><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}_{\text{gen}}[-\log p_{\text{law}}(A_{h+1} \mid \text{all tokens before it})]</annotation></semantics></math>;
+both reported as excess over the law&#39;s own value;</li>
+<li><strong>ambiguity share:</strong> rows where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>p</mi><mtext mathvariant="normal">law</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi><mo>∣</mo><mtext mathvariant="normal">all tokens before it</mtext><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\max_k p_{\text{law}}(A_{h+1} = k \mid \text{all tokens before it}) &lt; 0.9</annotation></semantics></math>,
+excess over the law;</li>
+<li><strong>excess out-of-support:</strong> exact log-density of the
+transition block given its past below the reference&#39;s 0.1% quantile,
+beyond its floor.</li>
+</ul></li>
+<li><strong>Variance (one-sided):</strong> excess too-typical rows;
+dispersion ratios of (Δ, Υ) and of r given the earlier state; dispersion
+of amounts.</li>
+<li><strong>Consistency:</strong>
+<ul>
+<li>amount against motion (act-phase object displacement against d;
+final object position against its conditional expectation given ℓ);</li>
+<li>contact (the object moves only in contact or while holding).</li>
+</ul></li>
+<li><strong>Cost:</strong> NFE and wall-clock time.</li>
+<li><strong>Gate:</strong> B3 through every sampler, in every setting,
+within floors, with a pass rule calibrated on null trials as in D.</li>
+</ul>
+<h2 id="9-the-learned-model-and-how-it-will-work">9. The learned model,
+and how it will work</h2>
+<p>Rewritten 2026-11-28 to match the stage-3 code
+(<code>IMPL-20261128-E-PROFILE</code>) and arms
+(<code>DEC-20261128-E-SCOPE</code>, <code>DEC-20261128-E-STAGE3</code>).
+The final sizes, pattern shares, steps and budget are fixed in the
+stage-3 plan after the GPU profile.</p>
+<ul>
+<li><strong>Tokens</strong> (81 per row;
+<code>models/sequence_transformer_e.py</code>):
+<ul>
+<li>77 continuous tokens in the packed layout: the scene (4 numbers), 8
+approach steps (5 each), then per segment the amount (2) and 16 steps
+(5);</li>
+<li>4 action tokens (5 values plus MASK).</li>
+<li>Continuous tokens use per-token VP cosine noise; actions are
+absorbing-masked.</li>
+</ul></li>
+<li><strong>Network:</strong>
+<ul>
+<li>a bidirectional Transformer with learned positions and one input map
+per token kind;</li>
+<li>per-token AdaLN-Zero time conditioning (an action token is
+conditioned on its mask);</li>
+<li>sizes s / m / l = W 192, depth 6 / W 256, depth 8 / W 384, depth 8.
+The m size is about 9–10 M parameters; the profile confirms the count
+and picks the size.</li>
+</ul></li>
+<li><strong>Outputs:</strong>
+<ul>
+<li><strong>mean head</strong> E[x₀ | row] in standardised units,
+preconditioned as x₀ = α x_t + σ F (a clean token is returned exactly;
+F&#39;s target is the v-prediction target);</li>
+<li><strong>action logits;</strong></li>
+<li><strong>optional diagonal variance head:</strong> log v = log σ² +
+s, reading the trunk through a stop-gradient.</li>
+</ul></li>
+<li><strong>Training</strong>
+(<code>processes/token_patterns_e.py</code>,
+<code>losses/sequence_loss_e.py</code>):
+<ul>
+<li>one network per setting (J-core, F-core, J-no-anticipation), used by
+every sampler;</li>
+<li><strong>noise patterns:</strong> joint (shared t; actions masked
+with probability 1 − (1 − t)^γ, γ ∈ {0.5, 1, 2, 4}), independent
+per-token (Diffusion Forcing), plan-first action and motion calls, and
+block_seg/block_dec stages built from the samplers&#39; own block stages, so
+training covers exactly the samplers&#39; calls;</li>
+<li>provisional shares 0.35 / 0.20 / 0.20 / 0.125 / 0.125. The causal
+pyramid and partial cascade have no sampler and are not drawn;</li>
+<li><strong>loss:</strong> MSE on the noisy coordinates with 1/σ² weight
+(any positive weight has the B0 mean as its optimum), plus cross-entropy
+on the masked actions, plus, with the head, the Gaussian NLL of the
+detached residual;</li>
+<li>fused AdamW, EMA with warm-up; raw and EMA weights are both
+evaluated (C&#39;s lesson).</li>
+</ul></li>
+<li><strong>Arms, all from one network per setting</strong> (the head
+does not change the mean model):
+<ol type="1">
+<li><strong>mean:</strong> the network&#39;s mean (what B0 computes);</li>
+<li><strong>adpm:</strong> Analytic-DPM&#39;s scalar per noise-time group
+and call pattern, from the network&#39;s squared residuals on held-out rows
+(<code>samplers/learned_denoiser_e.network_adpm_table</code>), clipped
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><msup><mi>α</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2/\alpha^2</annotation></semantics></math>;</li>
+<li><strong>diag:</strong> the stop-gradient diagonal residual-variance
+head (an NPR-DPM-style target; labelled by its target, not as a
+reproduction).</li>
+</ol></li>
+<li><strong>Sampling</strong>
+(<code>samplers/learned_denoiser_e.py</code>): the network is called
+through the same <code>SequenceSamplerE</code> as the oracles. The diag
+and adpm arms add their Gaussian draw to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+exactly as the oracle&#39;s B1 rungs do. Samplers: joint, plan_seq,
+block_dec, and block_seg at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{1, 2, 4, 8\}</annotation></semantics></math>
+(the order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+anticipation probe).</li>
+</ul>
+<p><strong>What the oracle predicts the network will do</strong>
+(oracle-phase report §4):</p>
+<ul>
+<li>the mean arm misses most of the motion noise (B0 keeps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">\le 0.45</annotation></semantics></math>
+of the law&#39;s step-innovation variance at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">\le 84</annotation></semantics></math>
+calls);</li>
+<li>the diag and adpm arms restore decision calibration but
+over-disperse motion steps as their exact-mean optima do (B1-diag /
+B1-adpm:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.9</mn><mtext mathvariant="normal">–</mtext><mn>339</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8.9\text{–}339\times</annotation></semantics></math>,
+every row out of support);</li>
+<li>block_seg fails at small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+(B1: oos_row 0.52–0.70 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N = 1</annotation></semantics></math>
+in F-core, J-core and open-loop; clean in J-no-anticipation).</li>
+</ul>
+<p><strong>Not built:</strong> a covariance head with a plan-dependent
+or autoregressive basis. That would be a method needing a novelty search
+and baselines (<code>DEC-20261128-E-SCOPE</code>); the closed-form
+shapes of §6 stay diagnostics. Also not built: context-noise arms and
+the partial-cascade schedule.</p>
+<h2 id="10-predictions-directions-now-numbers-from-11-logged-in-research_logmd-before-any-data">10.
+Predictions (directions now; numbers from §11, logged in
+<code>RESEARCH_LOG.md</code> before any data)</h2>
+<h3 id="oracle-phase">Oracle phase</h3>
+<p><strong>Superseded by <code>PLAN-20261126-E-ORACLE</code>
+(2026-11-26).</strong> Verdicts (<code>EXP-20261126-E-ORACLE</code>): X
+and P-E6 hold; P-E1, P-E3 (c only), P-E4 (order), P-E5 (a only) and P-E7
+fail as written. The stage-1 predictions P-4B-1 to P-4B-6 and D-adpm
+(<code>PLAN-20261128-E-STEP4B</code>) all hold
+(<code>EXP-20261128-E-STEP4B</code>). The text below is the original v2
+direction, kept for the record.</p>
+<ul>
+<li><strong>P-E1 (anticipation forces blending at small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>).</strong>
+In segment-aligned block-AR at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>,
+B0&#39;s excess next-action inconsistency is above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mtext mathvariant="normal">floor</mtext></mrow><annotation encoding="application/x-tex">2 \times \text{floor}</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><msup><mi>N</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">N \le N^*</annotation></semantics></math>
+and decays with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mo>*</mo></msup><annotation encoding="application/x-tex">N^*</annotation></semantics></math>
+comes from the §11 separation analysis. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+it is at floor. B3 is at floor everywhere. Its size tracks the
+transition&#39;s information about the next action beyond the decision
+features,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>11</mn><mo>:</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo><mo>;</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo>,</mo><msub><mi>A</mi><mi>h</mi></msub><mo>,</mo><msub><mi>u</mi><mi>h</mi></msub><mo>,</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>:</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_h[11:16]; A_{h+1} \mid \text{past}, A_h, u_h, C_h[1:10])</annotation></semantics></math>
+(v1 used
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo>;</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_h; A_{h+1} \mid \text{past})</annotation></semantics></math>,
+which is non-zero at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>
+contains the decision features; review finding 3).</li>
+<li><strong>P-E2 (schedule map).</strong> In joint B0, excess
+inconsistency and excess out-of-support rise with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\gamma \in [1, 4]</annotation></semantics></math>
+at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+and fall with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\gamma = 0.5</annotation></semantics></math>
+is reported separately (early unmasking brings back the
+parallel-unmasking error). Plan-first shows no excess inconsistency at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">N \ge H</annotation></semantics></math>.</li>
+<li><strong>P-E3 (variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+miscalibration).</strong> In decision-aligned block-AR, and in every
+sampler at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>,
+the choice calibration error under B0 history follows the 5-way
+generalisation of D&#39;s formula (written down with 2D features in the log
+before any data) and grows as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+falls. In open-loop it vanishes. In segment-aligned samplers at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>
+the blending-induced part is reported separately (review finding
+5).</li>
+<li><strong>P-E4 (matched NFE).</strong> On the choice-calibration and
+next-action-consistency excesses of rung B0, no single sampler is lowest
+at every budget in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{4, 8, 16, 32, 64\}</annotation></semantics></math>.
+The partial cascade&#39;s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(N_1, t_c)</annotation></semantics></math>
+is tuned once on holdout at NFE 16 and frozen; it is then within 2 MC-SE
+of the lowest at every budget.</li>
+<li><strong>P-E5 (ladder).</strong> B2 removes blending but not
+under-dispersion; B2c removes both. This separates the two failure
+modes, which D could not do.</li>
+<li><strong>P-E6 (forward vs joint law).</strong> Under F,
+decision-aligned block-AR B0 has no excess next-action inconsistency at
+any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+(its blocks are Gaussian given the past). Under J it has excess at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><msubsup><mi>N</mi><mi>J</mi><mo>*</mo></msubsup></mrow><annotation encoding="application/x-tex">N \le N^*_J</annotation></semantics></math>.
+Plan-first B0 behaves alike under both laws on inconsistency. So whether
+&quot;decide, then move&quot; beats &quot;co-evolve&quot; depends on the law&#39;s causal
+structure.</li>
+</ul>
+<h3 id="learned-phase-primary-hypotheses-holm-corrected-restated-2026-11-28">Learned
+phase (primary hypotheses, Holm-corrected; restated 2026-11-28)</h3>
+<p>The numbers, cells, rows and tests are fixed in the stage-3 plan
+before any learned data. The hypotheses below are the restated
+directions (<code>DEC-20261128-E-SCOPE</code>; the v2 text is in
+<code>DOC-20261123-E-SPEC-V2</code>).</p>
+<p><strong>Binding rules are in the log, not here:</strong>
+<code>PLAN-20261128-E-LEARNED</code>,
+<code>DEC-20261128-E-LEARNED-CHOICES</code>,
+<code>FIX-20261128-E-STEP-RULE</code> and
+<code>AMEND-20261128-E-LEARNED-EVAL</code> (2026-11-28). That amendment
+records, with reasons, where the binding rules depart from the text
+below:</p>
+<ul>
+<li><p>H-E1 uses absolute rules (innov_step &lt; 0.5 × the law&#39;s,
+typ_row ≥ 0.5), not a band around B0;</p></li>
+<li><p>H-E2 reads the plan-TV contrast between block_seg and block_dec
+at matched n, not oos and ambiguity;</p></li>
+<li><p>the sentence &quot;Learned plan_seq and block_dec show no next-action
+inconsistency excess&quot; is dropped, because it contradicts P-E6;</p></li>
+<li><p>D(1) is exploratory;</p></li>
+<li><p>fixed floor rules replace Holm;</p></li>
+<li><p>every hypothesis must hold in all three J-core seeds.</p></li>
+<li><p><strong>H-E1 (restated: the mean model inherits B0&#39;s missing
+motion noise).</strong> In the cells where B0 keeps less than 0.5 of the
+law&#39;s step-innovation variance, the learned mean arm&#39;s innov_step is
+within a band around B0&#39;s value fixed in the plan, and far below the
+law&#39;s 1. Its too-typical rate is at least B0&#39;s minus a margin.</p>
+<ul>
+<li>v2&#39;s &quot;±0.1 in dispersion ratio&quot; is withdrawn: B0&#39;s ratio is
+0.015–0.45, so an absolute band is meaningless.</li>
+</ul></li>
+<li><p><strong>H-E2 (kept, adapted).</strong> Learned block_seg shows
+the order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
+anticipation failure at the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+where the oracle does (oos_row and ambiguity excess above floor at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N \le 2</annotation></semantics></math>
+in F-core and J-core; at floor in J-no-anticipation). Learned plan_seq
+and block_dec show no next-action inconsistency excess.</p></li>
+<li><p><strong>H-E4 (kept).</strong> In J-no-anticipation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>),
+the learned model invents no dependence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">A_{h+1}</annotation></semantics></math>
+(leak test).</p></li>
+<li><p><strong>H-E3 (dropped).</strong> The lean settings have no
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+variation and no context-noise arms, and block_dec&#39;s calibration error
+is zero by construction for exact oracles.</p></li>
+<li><p><strong>Existing-fix arms (new, from stage 1).</strong> The diag
+and adpm arms over-disperse motion steps by at least 3× and put most
+rows out of support where their oracle optima do, while their decision
+calibration excess is at most half of the mean arm&#39;s in plan_seq N =
+4.</p></li>
+</ul>
+<p>Every readout is one-sided per failure direction, and every
+level-matching claim is tested only where the predicted effect exceeds 2
+× floor (lessons from D).</p>
+<h2 id="11-closed-form-analysis-before-predictions-e0-s-analogue">11.
+Closed-form analysis before predictions (E0-S analogue)</h2>
+<ul>
+<li><strong>Pre-pose separation at each noise level:</strong> the
+Mahalanobis distance between next-action modes of the noised transition
+block, per sampler path. This sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mo>*</mo></msup><annotation encoding="application/x-tex">N^*</annotation></semantics></math>
+for P-E1 and P-E6 before any oracle run.</li>
+<li><strong>Anticipation information:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>11</mn><mo>:</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo><mo>;</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo>,</mo><msub><mi>A</mi><mi>h</mi></msub><mo>,</mo><msub><mi>u</mi><mi>h</mi></msub><mo>,</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>:</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_h[11:16]; A_{h+1} \mid \text{past}, A_h, u_h, C_h[1:10])</annotation></semantics></math>
+and its value at each noise level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+along each sampler&#39;s path, by Monte Carlo with exact mixture densities
+and a reported MC error. Under F at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+it is exactly 0.</li>
+<li><strong>Dispersion ratios</strong> of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi mathvariant="normal">Υ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Delta, \Upsilon)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+under B0 at each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+from Gaussian algebra per plan, as in D.</li>
+<li><strong>Predicted calibration error</strong> per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+(5-way formula).</li>
+<li><strong>Under J:</strong> the strength of the future-factor tilt on
+each block (how far the block&#39;s conditional is from Gaussian).</li>
+</ul>
+<h2 id="12-phases-each-needs-approval-all-compute-on-the-cluster-none-on-the-laptop">12.
+Phases (each needs approval; all compute on the cluster, none on the
+laptop)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Compute (estimate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">approve this spec</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">generator (both laws), calibration to
+§5.4, splits for every setting, audit, figures, data report</td>
+<td style="text-align: left;">~2–8 CPU-h, or under 1 GPU-h if J&#39;s
+acceptance is low (at 1% acceptance, ~4 × 10⁷ linear-simulation
+proposals for 415,000 rows per J setting; J-weak may be near 1/142)</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">oracles, exactness tests, metrics, floors,
+samplers, gate</td>
+<td style="text-align: left;">timing measured first; likely 10–50× D per
+cell</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">E0-S analogue, then predictions logged
+with numbers, then oracle experiments</td>
+<td style="text-align: left;">sized from Phase-2 timing</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">learned models after the oracle results.
+Re-scoped 2026-11-28: stage 1 oracle grid (done), stage 2 report (done),
+stage 3 learned phase</td>
+<td style="text-align: left;">to approve after the J-core GPU profile
+(submitted 2026-11-28)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-limits">13. Limits</h2>
+<ul>
+<li>Linear-Gaussian motion given the plan, with probit choices, keeps
+every oracle exact. It limits generality: no contact-rich or
+non-Gaussian dynamics (contact and holding switch by step index, not by
+geometry), and no high-dimensional observations.</li>
+<li>Law F is a forward process: the action is chosen before the motion
+that anticipates it, and the anticipation exists in token order. Law J
+is a joint law with no forward simulator. E can compare them because one
+knob (β) separates them.</li>
+<li>Law J&#39;s coupling is one specific mechanism (the proximity of the
+prepared arm). Other joint mechanisms, such as a non-uniform plan prior,
+are not covered.</li>
+<li>E cannot show that results transfer to real robot data. It can show
+which sampler and denoiser properties are necessary even in a case where
+everything is known.</li>
+</ul>
+<h2 id="14-changes-from-v1-review-rev-20261123-e-spec">14. Changes from
+v1 (review <code>REV-20261123-E-SPEC</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">v1</th>
+<th style="text-align: left;">v2</th>
+<th style="text-align: left;">Review finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">One &quot;joint law&quot; sampled by rejection,
+target acceptance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 1\%</annotation></semantics></math></td>
+<td style="text-align: left;">Two laws: F
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>,
+exact ancestral, acceptance 1; rejection only as a test) and J
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta &gt; 0</annotation></semantics></math>,
+proximity term, exact rejection, target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 1\%</annotation></semantics></math>)</td>
+<td style="text-align: left;">1 (acceptance is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>142</mn></mrow><annotation encoding="application/x-tex">1/142</annotation></semantics></math>
+under v1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">&quot;More steps cannot help&quot; (§7); P-E1 &quot;does
+not fade with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>&quot;</td>
+<td style="text-align: left;">Blending expected at small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+and fades; P-E1 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><msup><mi>N</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">N \le N^*</annotation></semantics></math>
+from §11</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo>;</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_h; A_{h+1} \mid \text{past})</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>11</mn><mo>:</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo><mo>;</mo><msub><mi>A</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mtext mathvariant="normal">past</mtext><mo>,</mo><msub><mi>A</mi><mi>h</mi></msub><mo>,</mo><msub><mi>u</mi><mi>h</mi></msub><mo>,</mo><msub><mi>C</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>:</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(C_h[11:16]; A_{h+1} \mid \text{past}, A_h, u_h, C_h[1:10])</annotation></semantics></math>;
+decision-aligned block-AR added</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align 3 steps,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.15</mn><mo>,</mo><msub><mi>γ</mi><mi>d</mi></msub><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">k = 0.15, \gamma_d = 0.40</annotation></semantics></math></td>
+<td style="text-align: left;">Align 4 steps, act 6 steps,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>d</mi></msub><annotation encoding="application/x-tex">\gamma_d</annotation></semantics></math>
+from T4 (reference: double pole 0.3),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+scales with mass</td>
+<td style="text-align: left;">4, 9</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-E3 &quot;vanishes in no-feedback&quot;; &quot;earlier
+state&quot; ambiguous</td>
+<td style="text-align: left;">Reference defined at the decision point;
+tested where blending is absent</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grammar violations &quot;must be 0&quot;</td>
+<td style="text-align: left;">Reported metric with a stop rule and a
+grammar-masked variant</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Closed form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\le 2</annotation></semantics></math>
+constraints, GHK otherwise, also for stored values</td>
+<td style="text-align: left;">Stored values by 1-D quadrature;
+correlated within-decision noise; new tilt module</td>
+<td style="text-align: left;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pre-pose mismatch and between-modes share,
+frame unstated</td>
+<td style="text-align: left;">Object-relative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p - q, w)</annotation></semantics></math>;
+law-posterior consistency, cross-entropy and ambiguity share</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-E4 without metric or tuning rule; P-E2
+over all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></td>
+<td style="text-align: left;">Metric, rung and tuning rule named;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\gamma \in [1, 4]</annotation></semantics></math></td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">&quot;0.3–0.6&quot; separation; neutral = REACH
+pre-pose</td>
+<td style="text-align: left;">0.3–1.25; neutral
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0.9)</annotation></semantics></math>
+distinct; T3 as 4–8 Mahalanobis SD</td>
+<td style="text-align: left;">8c, 11</td>
+</tr>
+<tr>
+<td style="text-align: left;">null / no-feedback with state-dependent
+amounts</td>
+<td style="text-align: left;">independent / open-loop with state-free
+amounts; T6 per setting</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">T2 &quot;(0.1, 0.9)&quot;; sharp and soft fixed</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo>&lt;</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\max &lt; 0.9</annotation></semantics></math>;
+sharp and soft relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\tau_0</annotation></semantics></math></td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mi>/</mi><msub><mi>U</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1/U_2</annotation></semantics></math>
+columns; &quot;closed&quot;; update order; holding steps;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>s</mi></msup><mo>,</mo><msup><mi>q</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">q^s, q^e</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">u_{h,1}, u_{h,2}</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mtext mathvariant="normal">grip</mtext></msub><annotation encoding="application/x-tex">w_{\text{grip}}</annotation></semantics></math>;
+explicit step order; holding by step; defined indices</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr>
+<td style="text-align: left;">float32 probabilities; &quot;C and D
+showed&quot;</td>
+<td style="text-align: left;">float64 log factors; C only (W5)</td>
+<td style="text-align: left;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Lean settings: F-core only on the F side
+(9 settings); GRASP keeps its pre-shape 1.2 during align and closes only
+in act</td>
+<td style="text-align: left;">user and implementation, 2026-11-23</td>
+</tr>
+<tr>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">User decisions after the v2 draft: T7 at
+30–50% for J-core; J-weak (10–20%) and J-strong (60–80%) added as the
+extremes of a coupling sweep; T5 made a cost guard; GPU generation
+allowed</td>
+<td style="text-align: left;">user, 2026-11-23</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-amendments-after-phase-2-each-logged-in-research_logmd">15.
+Amendments after Phase 2 (each logged in
+<code>RESEARCH_LOG.md</code>)</h2>
+<ul>
+<li><strong>2026-11-26, <code>DEC-20261126-E-PHASE2C</code></strong>
+(after an external review; before any oracle-phase data):
+<ul>
+<li><strong>§7:</strong> a sequential plan-first sampler
+(<code>plan_seq</code>) is the main plan-first. It spends H calls with
+motion unobserved, one action per call in order, then N continuous steps
+(NFE = H + N). The N + N plan-first stays as a secondary row.</li>
+<li><strong>§7 and §10, P-E4:</strong> methods are compared at matched
+calls per row, with every method on its natural grid. Headline
+comparisons are at block-AR&#39;s budgets (H + 1) N + H, and joint also runs
+at low budgets. The budget list is fixed with the Phase-3 predictions
+after the §11 N* analysis. P-E4&#39;s grid {4, …, 64} and its
+partial-cascade clause are superseded.</li>
+<li><strong>§4 (lean set):</strong> open-loop is added as the control
+where actions ignore the state.</li>
+<li><strong>§6:</strong> B2c is built (P-E5 needs it); B1 and B2c-f are
+not. B2c is a moment-matched rung, exact only without the choice tilt,
+so it is tested but not gated.</li>
+<li><strong>§8 gate:</strong> new code paths are gated as their own
+families; the passing 2b cells are not re-run.</li>
+<li><strong>§11:</strong> items 1–2 run first, with N* from a two-mode
+Gaussian surrogate of segment-aligned block-AR&#39;s B0 block (a stated
+approximation). Items 3–5 follow before the predictions.</li>
+</ul></li>
+<li><strong>2026-11-26, <code>PLAN-20261126-E-ORACLE</code></strong>
+(FINAL before any oracle-phase data): replaces §10&#39;s oracle-phase
+predictions (P-E1 to P-E7 and the exactness check X). Verdicts:
+<code>EXP-20261126-E-ORACLE</code>.</li>
+<li><strong>2026-11-26, <code>DEC-20261126-E-PHASE4</code>:</strong>
+Phase 4 with a covariance head as a main arm (option b); step 4.0 builds
+B1 (§6) and structured approximations before any GPU time. Superseded by
+the next entry.</li>
+<li><strong>2026-11-28, <code>DEC-20261128-E-SCOPE</code></strong>
+(Phase 4 re-scoped to diagnosis):
+<ul>
+<li><strong>§9:</strong> no covariance head is designed as a main arm.
+The learned phase trains the mean model (MSE + CE) and reads two
+existing fixes from it: the Analytic-DPM scalar (no extra training) and
+one stop-gradient diagonal residual-variance head. Both are labelled by
+their targets, not as reproductions
+(<code>LIT-20261128-E-VARIANCE</code>).</li>
+<li><strong>§10:</strong> H-E1 is restated in E&#39;s metrics before any
+learned data; H-E2 and H-E4 are kept; H-E3 is dropped (no τ variation or
+context-noise arms in the lean scope; block_dec calibration is exact by
+construction for exact oracles).</li>
+<li><strong>§6:</strong> B1 is built. Drawn variants: B1, B1-iso,
+B1-diag, B1-lr&lt;r&gt;, B1-act and B1-adpm (Analytic-DPM generalised to
+per-token noise times). Closed-form-only shapes: inc, law, blk, prec,
+plan and the autoregressive ar&lt;b&gt;[a]. Step-4.0b predictions:
+<code>PLAN-20261128-E-STEP4B</code>.</li>
+<li>Corrections to earlier entries:
+<code>FIX-20261128-E-LOG</code>.</li>
+</ul></li>
+<li><strong>2026-11-28, <code>EXP-20261128-E-STEP4B</code> and
+<code>DEC-20261128-E-STAGE3</code>:</strong>
+<ul>
+<li><strong>Stage 1 done:</strong> all seven predictions hold.</li>
+<li><strong>Stage-3 arms confirmed:</strong> mean, Analytic-DPM from the
+network, and the stop-gradient diagonal head, all from one network per
+setting.</li>
+<li><strong>Samplers:</strong> block_seg is added to the learned phase&#39;s
+samplers.</li>
+<li><strong>Spec updates:</strong>
+<ul>
+<li>§6 lists the B1 family;</li>
+<li>§9 is rewritten to the stage-3 code
+(<code>IMPL-20261128-E-PROFILE</code>);</li>
+<li>§10&#39;s learned-phase hypotheses are restated in directions; numbers
+come with the stage-3 plan;</li>
+<li>§12 status.</li>
+</ul></li>
+<li><strong>Oracle-phase report:</strong> <a href="DATASET_E_ORACLE_REPORT.html"><code>DATASET_E_ORACLE_REPORT.md</code></a>.</li>
+</ul></li>
+<li><strong>2026-11-28, <code>DEC-20261128-E-LEARNED-CHOICES</code> …
+<code>AMEND-20261128-E-LEARNED-EVAL</code></strong> (stage 3; amendment
+written after the main runs were submitted, before any learned
+sampling):
+<ul>
+<li><strong>§10:</strong> the binding learned-phase rules and their
+departures from §10&#39;s text are listed under §10 and in the
+amendment.</li>
+<li><strong>§10, H-E2:</strong> matched-n contrast on both mean arms;
+thresholds re-derived from oracle B0&#39;s matched contrast
+(<code>EXP-20261128-E-H2-B0</code>).</li>
+<li><strong>§10, existing-fix arms:</strong> a testability rule for the
+calibration clause.</li>
+<li><strong>Report-only:</strong> a training-adequacy flag.</li>
+</ul></li>
+<li><strong>2026-11-30 to 12-01, uniform action noise
+(<code>PLAN-20261130-E-UNIFORM</code>,
+<code>PLAN-20261130-E-UNIFORM-FULL</code>,
+<code>AMEND-20261201-E-UNIFORM-NA</code>,
+<code>EXP-20261201-E-UNIFORM-FULL</code>):</strong>
+<ul>
+<li><strong>Extension:</strong> a second discrete kernel,
+<code>kernel=&quot;uniform&quot;</code>, in the oracle, the samplers, training and
+the learned adapter, beside the default masking (&quot;absorbing&quot;) kernel. A
+corrupted action becomes a random action, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>p</mi><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">q(a_t \mid a_0) = (1-p)\mathbf 1[a_t = a_0] + p/5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">p = 1 - (1-t)^\gamma</annotation></semantics></math>.
+The network gets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+per action. The masking code paths and their random streams are
+unchanged (tested bitwise).</li>
+<li><strong>Run:</strong> the full oracle grid and six retrained
+networks under uniform noise, compared cell by cell with a
+pre-registered equivalence rule.</li>
+<li><strong>Result:</strong> E&#39;s findings hold under both kernels. They
+differ only for joint and plan_first at N up to about 12. Details: <a href="DATASET_E_MILESTONE_REPORT.html">milestone report</a> §9, <a href="DATASET_E_ORACLE_REPORT.html">oracle report</a> §9, <a href="DATASET_E_LEARNED_REPORT.html">learned report</a> §11.</li>
+</ul></li>
+<li><strong>2026-12-02, <code>PLAN-20261201-E-UNIFORM-CONFIRM</code> (+
+<code>-R1</code>, <code>-R2</code>) and
+<code>EXP-20261202-E-UNIFORM-CONFIRM</code>:</strong>
+<ul>
+<li><strong>Run:</strong> a confirmation of the one borderline kernel
+effect, with 10,000 fresh rows per plan_first oracle cell, all four
+settings, N = 4–22.</li>
+<li><strong>Result:</strong> the uniform advantage at moderate N is real
+but small (J-no-anticipation 1.3 points, F-core 0.6) and reversed in
+J-core and open-loop.</li>
+<li><strong>Code:</strong> opt-in
+<code>DatasetEOracle(unobserved_chunk=...)</code> (the default is
+unchanged), used only by that run.</li>
+</ul></li>
+</ul>
+</body>
+</html>

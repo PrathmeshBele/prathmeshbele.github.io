@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Research Specification: Diagnosing Mixed-State Generative
+Models</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="research-specification-diagnosing-mixed-state-generative-models">Research
+Specification: Diagnosing Mixed-State Generative Models</h1>
+<h2 id="1-scientific-objective">1. Scientific objective</h2>
+<p>Study the ability of generative models to reproduce the joint
+distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C, X)</annotation></semantics></math>
+of categorical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+and continuous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.
+Specifically, separate (i) learning/representation error, (ii)
+finite-step reverse-transition approximation, (iii) schedule choice, and
+(iv) inference cost. No particular failure or proposed fix is presumed
+to exist.</p>
+<h3 id="definitions">Definitions</h3>
+<ul>
+<li><strong>Marginal fidelity</strong>: matching
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X)</annotation></semantics></math>
+separately.</li>
+<li><strong>Joint fidelity</strong>: matching
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C, X)</annotation></semantics></math>,
+including which category–geometry combinations occur and how often.</li>
+<li><strong>Forward corruption</strong>: distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(C_t, X_t \mid C_0, X_0)</annotation></semantics></math>
+used to create noisy training states.</li>
+<li><strong>Reverse transition</strong>: procedure producing a less
+noisy state from a noisier state.</li>
+<li><strong>Conditional forward independence</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(C_t, X_t \mid C_0, X_0) = q(C_t \mid C_0) q(X_t \mid X_0)</annotation></semantics></math>.
+This does <strong>not</strong> imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_t(C_t, X_t)</annotation></semantics></math>
+or the reverse process is independent.</li>
+<li><strong>NFE</strong>: number of neural-network function evaluations;
+report wall-clock time as well.</li>
+</ul>
+<h2 id="2-dataset-a--analytic-parity-gaussian-mixture">2. Dataset A —
+analytic parity Gaussian mixture</h2>
+<p>Draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">S_1, S_2</annotation></semantics></math>
+independently uniformly from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{-1, +1\}</annotation></semantics></math>;
+draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\varepsilon \sim \mathcal{N}(0, I_2)</annotation></semantics></math>.
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>σ</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">X = a(S_1, S_2) + \sigma \varepsilon</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext mathvariant="normal">parity</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_{\text{parity}} = 0</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">S_1 S_2 = +1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+otherwise. With probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mtext mathvariant="normal">parity</mtext></msub><annotation encoding="application/x-tex">C_{\text{parity}}</annotation></semantics></math>,
+else draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0, 1\}</annotation></semantics></math>.
+Each observation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C, X)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">X \in \mathbb{R}^2</annotation></semantics></math>.</p>
+<p>Initial sweeps:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a \in \{1, 2, 4\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.2</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\sigma \in \{0.2, 0.5, 1\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\rho \in \{0, 0.5, 1\}</annotation></semantics></math>;
+vary <strong>one parameter at a time</strong> for causal interpretation.
+Category and continuous marginals remain fixed when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+alone changes. Gaussian overlap means a category–quadrant mismatch is
+not automatically an invalid sample; compare actual target
+frequencies.</p>
+<p>Implement a specified Gaussian continuous forward kernel and a
+categorical masking or replacement kernel. Enumerate mixture components
+to calculate exact noisy-time densities, conditional posteriors, and
+reverse transitions for the <strong>chosen</strong> process. Verify
+normalization and marginalization numerically.</p>
+<p><strong>Primary oracle experiment:</strong> compare (1) exact joint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>,</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(C_s, X_s \mid C_t, X_t)</annotation></semantics></math>,
+(2) product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>∣</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(C_s \mid C_t, X_t) q(X_s \mid C_t, X_t)</annotation></semantics></math>
+using exact marginal draws, and (3) exact conditional chain-rule
+sampling. Preserve the full multimodal continuous conditional; do not
+replace it with a single Gaussian and call the difference factorization
+error. Sweep reverse-step budgets and schedules. A result here
+demonstrates a property of the specified reverse approximation, not a
+universal lower bound for learned samplers.</p>
+<h2 id="3-dataset-b--nonlinear-mixed-table">3. Dataset B — nonlinear
+mixed table</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn><mi>…</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">g = 1 \dots 8</annotation></semantics></math>
+draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>∼</mo><mtext mathvariant="normal">Categorical</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>π</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_g \sim \text{Categorical}(\pi_g)</annotation></semantics></math>,
+initially uniform over 4 values. Conditional on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>g</mi></msub><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">C_g = k</annotation></semantics></math>,
+draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>g</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z_g \sim \mathcal{N}(\mu_{g,k}, \Sigma_{g,k})</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\mathbb{R}^4</annotation></semantics></math>.
+Sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+and positive-definite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>
+once using a saved parameter seed. Concatenate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">Z \in \mathbb{R}^{32}</annotation></semantics></math>
+and transform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>β</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X = F_\beta(Z)</annotation></semantics></math>
+with a fixed, invertible, numerically validated coupling transform
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>
+identity). Save parameters and inverse/Jacobian tests.</p>
+<p>Dependence control:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><mspace width="0.167em"></mspace><msub><mi>p</mi><mtext mathvariant="normal">paired</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_\rho(C, X) = \rho \, p_{\text{paired}}(C, X) + (1 - \rho) \, p(C) p(X)</annotation></semantics></math>.
+Implement via an independent Bernoulli branch that retains the entire
+paired categorical vector or independently redraws the entire vector.
+This preserves complete
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(C)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(X)</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+changes. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho &lt; 1</annotation></semantics></math>,
+mismatched pairs may be valid low-probability events; assess probability
+calibration and joint fidelity, not hard validity. The exact clean
+density may be tractable; <strong>do not claim exact noisy-time reverse
+transitions</strong> after nonlinear transformation.</p>
+<p>Primary factorial experiment:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mtext mathvariant="normal">moderate</mtext><mo>,</mo><mtext mathvariant="normal">high</mtext><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\beta \in \{0, \text{moderate}, \text{high}\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\rho \in \{0, 0.5, 1\}</annotation></semantics></math>,
+with other parameters fixed. Diagnostic question: does joint error rise
+with dependence after controlling continuous geometry? Include
+conditional cascades and all-continuous latent baselines where
+appropriate.</p>
+<h2 id="4-dataset-c--graph-topology-and-continuous-geometry">4. Dataset
+C — graph topology and continuous geometry</h2>
+<p>Represent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+labeled nodes with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo>×</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">X \in \mathbb{R}^{N \times 2}</annotation></semantics></math>
+and undirected binary edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">C_{ij}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i &lt; j</annotation></semantics></math>).
+Start
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N = 5</annotation></semantics></math>.
+Graph families: chain, random spanning tree, and connected cycle-rich
+graphs. Define edge-specific target lengths and tolerances. Generate
+coordinates constructively along a spanning tree; for extra edges,
+optimize to reduce residuals and reject configurations outside
+tolerance. Anchor translation during construction; optionally apply a
+documented bounded global transformation afterward. Store topology,
+coordinates, target lengths, residuals, acceptance/rejection counts, and
+graph family.</p>
+<p><strong>Do not assume</strong> the unanchored energy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mo>−</mo><msub><mo>∑</mo><mtext mathvariant="normal">edges</mtext></msub><mo stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mo>−</mo><msub><mi>ℓ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mi>τ</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\exp\big[-\sum_{\text{edges}} (\lVert X_i - X_j \rVert - \ell_{ij})^2 / \tau\big]</annotation></semantics></math>
+defines a normalized density over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mrow><mn>2</mn><mi>N</mi></mrow></msup><annotation encoding="application/x-tex">\mathbb{R}^{2N}</annotation></semantics></math>.
+A constructive generator is the initial source of ground truth. Vary
+node count, extra edges, tolerance, geometry noise, and ambiguity
+separately. Measure graph frequencies, edge-length residuals, full joint
+fidelity, and coverage; a single valid graph repeated is not a good
+generative model.</p>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math>
+Gauge Canonicalization:</strong> Continuous node coordinates are
+canonically anchored (Node 0 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math>,
+Node 1 along the positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis,
+Node 2 in the upper half-plane
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y \ge 0</annotation></semantics></math>).
+This eliminates rotational and translational orbit averaging under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>
+denoising loss, ensuring that non-equivariant architectures (MLPs,
+Transformers) are tested strictly on cross-modal relational coupling
+rather than geometric symmetry averaging.</p>
+<h2 id="5-dataset-d--alternating-sequential-continuous-discrete-generation">5.
+Dataset D — alternating sequential continuous-discrete generation</h2>
+<p>Refined from a dense instantaneous SLDS into an <strong>alternating
+sequential benchmark (<code>CCC-D-CCC-D</code>)</strong> where
+continuous trajectory segments alternate with discrete decision events
+(e.g., 2D robotic approach motion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">X_{1:L}^{(1)}</annotation></semantics></math>
+followed by discrete grasp decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>1</mn></msub><mo>∣</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_1 \sim p(D_1 \mid X_{1:L}^{(1)})</annotation></semantics></math>,
+which alters subsequent physical dynamics
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>∣</mo><msubsup><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_{1:L}^{(2)} \sim p(X_{1:L}^{(2)} \mid X_{1:L}^{(1)}, D_1)</annotation></semantics></math>).
+Full specification documented in <a href="DATASET_D_SPEC.html"><code>docs/DATASET_D_SPEC.md</code></a>.</p>
+<p><strong>Core Diagnostic Goals:</strong></p>
+<ol type="1">
+<li><strong>Error A
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">X \to D</annotation></semantics></math>
+Consistency):</strong> Diagnoses whether discrete decisions are
+physically consistent with preceding continuous trajectories.</li>
+<li><strong>Error B
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">D \to X</annotation></semantics></math>
+Feedback):</strong> Diagnoses whether downstream continuous motion
+respects the dynamical shift implied by discrete decisions.</li>
+<li><strong>Horizon Error Drift:</strong> Measures compounding error
+accumulation across multiple horizons
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H \in \{2, 4, 8\}</annotation></semantics></math>).</li>
+<li><strong>Algorithmic Comparison:</strong> Fairly contrasts Joint
+Full-Sequence Diffusion vs. Block-Autoregressive Diffusion vs.
+Interleaved Diffusion to test whether joint diffusion can preserve
+causal dependencies over long horizons without autoregressive error
+accumulation.</li>
+</ol>
+<h2 id="6-baselines-and-scientific-controls">6. Baselines and scientific
+controls</h2>
+<ul>
+<li>Exact oracle versus learned denoiser where tractable (A).</li>
+<li>Parallel factorized versus exact joint versus sequential conditional
+reverse updates (A).</li>
+<li>Shared denoiser with fixed versus tuned/learned modality
+schedules.</li>
+<li>Strong conditional cascade p(C)p(X|C), with both orderings when
+feasible.</li>
+<li>Interleaved conditional updates and appropriate remasking
+baselines.</li>
+<li>Selected official published implementations on matching data types;
+never call a common-backbone adaptation a faithful reproduction.</li>
+<li>Compare at matched capacity/training compute <strong>and
+separately</strong> at converged quality with matched inference
+compute.</li>
+<li><strong>Strict Iso-NFE Falsification Protocol:</strong> Compare
+Parallel Factorized sampling at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">2N</annotation></semantics></math>
+steps (1 NFE/step) against Within-Step Sequential Cascade sampling at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+steps (2 NFEs/step) at matched NFEs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\in \{2, 4, 8, 16, 32, 64\}</annotation></semantics></math>.
+This isolates true cross-modal coordination bottlenecks from
+discretization step-size artifacts.</li>
+<li><strong>Sequential Conditioning Regimes:</strong> Explicitly
+contrast Within-Step Micro-Cascades
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(C_{t-\Delta t} \mid C_t, X_t)</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(X_{t-\Delta t} \mid C_{t-\Delta t}, C_t, X_t)</annotation></semantics></math>)
+with Full-Trajectory Modality Cascades
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_0 \sim p(C_0)</annotation></semantics></math>
+generated over all steps first, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>∼</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_0 \sim p(X_0 \mid C_0)</annotation></semantics></math>)
+to test whether continuous spatial drift before discrete unmasking traps
+generation in suboptimal geometric basins.</li>
+</ul>
+<h3 id="side-by-side-reverse-process-comparison-protocol">Side-by-Side
+Reverse Process Comparison Protocol</h3>
+<p>To rigorously isolate sampler factorization error from neural
+approximation error, the experimental protocol requires side-by-side
+visualization of the reverse denoising process across time:</p>
+<ol type="1">
+<li><strong>Reverse Trajectory Snapshots</strong>: Evaluate particles
+contracting at intermediate reverse diffusion timesteps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1.00</mn><mo>,</mo><mn>0.67</mn><mo>,</mo><mn>0.33</mn><mo>,</mo><mn>0.00</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">t \in \{1.00, 0.67, 0.33, 0.00\}</annotation></semantics></math>:
+<ul>
+<li><strong>Oracle A (Exact Joint Reverse)</strong>: Couples continuous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>s</mi></msub><annotation encoding="application/x-tex">X_s</annotation></semantics></math>
+and categorical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>s</mi></msub><annotation encoding="application/x-tex">C_s</annotation></semantics></math>
+via the true mixture component posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>K</mi><mo>*</mo></msup><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(K^* \mid X_t, C_t)</annotation></semantics></math>.</li>
+<li><strong>Oracle B (Factorized Reverse)</strong>: Samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>s</mi></msub><annotation encoding="application/x-tex">X_s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>s</mi></msub><annotation encoding="application/x-tex">C_s</annotation></semantics></math>
+independently from their exact marginal conditionals given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X_t, C_t)</annotation></semantics></math>.</li>
+<li><strong>Learned Denoiser
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">p_\theta</annotation></semantics></math>)</strong>:
+Parameterized neural network predicting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>,</mo><msub><mover><mi>z</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\hat{X}_0, \hat{z}_c)</annotation></semantics></math>.</li>
+</ul></li>
+<li><strong>Step Budget Diagnostic Sweep</strong>:
+<ul>
+<li>Evaluate across reverse step counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{1, 2, 4, 8, 16, 32, 64\}</annotation></semantics></math>.</li>
+<li>Compare empirical category-geometry agreement against the
+theoretical Bayes-optimal bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>1</mn><mo>+</mo><mi>ρ</mi><mo>⋅</mo><mrow><mi mathvariant="normal">erf</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{1 + \rho \cdot \operatorname{erf}(a / (\sigma \sqrt{2}))^2}{2}</annotation></semantics></math>.</li>
+<li>Side-by-side 2D scatter plots across key step budgets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{1, 2, 4, 16\}</annotation></semantics></math>
+to visually contrast single-step failure against multi-step
+recovery.</li>
+</ul></li>
+</ol>
+<p>Do not change architecture, data distribution, or objective while
+claiming to isolate only the sampler. If a sampler requires different
+training support, document and train appropriately.</p>
+<h2 id="7-metrics-and-interpretations">7. Metrics and
+interpretations</h2>
+<ol type="1">
+<li><strong>Marginals</strong>: category frequencies, continuous feature
+distributions and distributional distances.</li>
+<li><strong>Joint</strong>: category-conditioned continuous statistics,
+joint contingency tables (A), joint two-sample metrics, and held-out log
+likelihood only when computable.</li>
+<li><strong>Structure</strong>:
+<ul>
+<li><em>Probabilistic dependence (B1)</em>: conditional calibration, TV,
+and continuous Wasserstein distance.</li>
+<li><em>Hard relational constraints (B2 and C)</em>: Edge Length
+Residual (ELR), Physical Constraint Violation Rate
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>ℓ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><msub><mi>ϵ</mi><mtext mathvariant="normal">tol</mtext></msub></mrow><annotation encoding="application/x-tex">|d_{ij} - \ell_0| &gt; \epsilon_{\text{tol}}</annotation></semantics></math>),
+Steric Clashing Rate
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&lt;</mo><msub><mi>d</mi><mi mathvariant="normal">min</mi></msub></mrow><annotation encoding="application/x-tex">d_{ij} &lt; d_{\min}</annotation></semantics></math>),
+and Graph Mode Entropy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(C)</annotation></semantics></math>
+(to detect evasion via trivial topologies); mode-conditioned motion and
+switch timing (D).</li>
+</ul></li>
+<li><strong>Calibration</strong>: discrete NLL, accuracy, and
+calibration by corruption level; continuous prediction errors by noise
+level.</li>
+<li><strong>Efficiency</strong>: NFE, wall-clock time, GPU-hours, peak
+VRAM, training throughput.</li>
+<li><strong>Uncertainty</strong>: repeated seeds and confidence
+intervals where appropriate.</li>
+</ol>
+<p>For all metrics, test identical-reference, independent-reference, and
+deliberately mismatched distributions to confirm sensitivity. Avoid
+interpreting PCA/UMAP plots as proof of full-dimensional fidelity.
+Intermediate noisy states need not satisfy clean-data constraints.</p>
+<h2 id="8-validation-splits-and-checkpoints">8. Validation, splits, and
+checkpoints</h2>
+<p>Training: unlimited independent online draws or refreshed cached
+pools. Validation/test: independently seeded, immutable draws from the
+same saved distribution parameters. Use distinct random streams for
+dataset parameters, train/val/test observations, diffusion corruption,
+model initialization, and evaluation generation. Save resolved configs,
+code commit, model/optimizer/scheduler/EMA/RNG states.</p>
+<p>Suggested initial fixed validation/test sizes: 20k/50k samples per
+configuration. Use larger reference sets when needed to estimate
+distributional statistics accurately. Training length is chosen by
+convergence and budget; pilot a short throughput run before allocating
+large GPU time.</p>
+<h2 id="9-experimental-sequence-and-stopgo-criteria">9. Experimental
+sequence and stop/go criteria</h2>
+<p><strong>Phase 1:</strong> Implement A and prove oracle correctness;
+establish whether factorization effects exist at practical step budgets
+and survive schedule tuning. <strong>Phase 2:</strong> Add learned
+model; distinguish prediction error from reverse-sampling error. Test
+conditional cascade and interleaving. <strong>Phase 3:</strong> Transfer
+a specific failure to B or C, then a relevant established real-world
+benchmark. <strong>Phase 4:</strong> Only then propose a method; D is an
+optional temporal/robotics-facing extension.</p>
+<p>Stop or redirect if simple alternatives remove the error, effects
+vanish with adequate training, metrics are unstable, or the failure does
+not transfer. An unexplored implementation choice is not itself a
+publishable research gap.</p>
+<h2 id="10-training-dashboard-and-diagnostic-visualization-requirements">10.
+Training dashboard and diagnostic visualization requirements</h2>
+<ul>
+<li>Scalars every ~50–100 steps: total and per-modality loss, weighted
+contributions, LR, gradient norms, nonfinite counts, throughput,
+memory.</li>
+<li>Validation every ~1k–2k: noise-binned losses, discrete
+NLL/accuracy/calibration; 2D noise grid if applicable.</li>
+<li>Sample diagnostics every ~5k: reference vs generated
+scatter/graphs/trajectories, joint heatmaps, constraint residuals,
+coverage.</li>
+<li>Major evaluation every ~10k–20k: quality versus NFE {1, 2, 4, 8, 16,
+32, 64} and runtime; fixed evaluation seeds and stored raw results.</li>
+<li><strong>Analytical vs. Learned Reverse Trajectory
+Visualizations</strong>:
+<ul>
+<li><code>fig7_neural_reverse_trajectories.png</code>: Intermediate
+particle snapshots of the neural reverse process contracting from
+Gaussian prior to modes
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1.00</mn><mo>→</mo><mn>0.67</mn><mo>→</mo><mn>0.33</mn><mo>→</mo><mn>0.00</mn></mrow><annotation encoding="application/x-tex">t=1.00 \to 0.67 \to 0.33 \to 0.00</annotation></semantics></math>).</li>
+<li><code>fig8_three_way_reverse_dynamics.png</code>: Three-way matrix
+comparing Oracle A (Exact Joint), Oracle B (Factorized), and Learned
+Denoiser
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">p_\theta</annotation></semantics></math>)
+along reverse time.</li>
+<li><code>fig9_learned_vs_oracle_step_curves.png</code>: Step budget
+curves for Agreement, Joint TV, and Continuous Wasserstein
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒲</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathcal{W}_1</annotation></semantics></math>.</li>
+<li><code>fig10_final_distribution_scatter_comparison.png</code>:
+Generated 2D cluster comparison across step budgets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N \in \{1, 2, 4, 16\}</annotation></semantics></math>.</li>
+</ul></li>
+<li>All intervals configurable; asynchronous expensive evaluation
+preferred.</li>
+</ul>
+<h2 id="11-prior-art-caution">11. Prior-art caution</h2>
+<p>The following are starting points for literature verification,
+<strong>not a guarantee of novelty</strong>: TabDiff, TabSyn, DLT, IGD,
+JointDiff (trajectories/events), HDP, CCDD, CADD, CANDI, Generator
+Matching and Multiflow. Native mixed-output generation and continuous
+augmentation of categorical generation must be compared as distinct
+tasks.</p>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Anticipatory hybrid generation (Blueprint 1): statement
+v2</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="anticipatory-hybrid-generation-blueprint-1-statement-v2">Anticipatory
+hybrid generation (Blueprint 1): statement v2</h1>
+<p><strong>Status (9 Dec 2026):</strong> candidate thesis direction, not
+adopted. It is gated by Dataset F (<a href="DATASET_F_SPEC.html"><code>DATASET_F_SPEC.md</code></a>): an
+oracle-level kill test due by noon on 14 Dec. Learned arms come after 15
+Dec with a separate approval. This version applies the corrections of
+<code>NOTE-20261209-BP1-ALIGN</code> and
+<code>NOTE-20261209-E-NUMBERS-CHECK</code>, and the narrowed scope of
+<code>DEC-20261209-STEERING</code> item 3.</p>
+<p><strong>Source.</strong> v1 was written in another Claude session and
+pasted by the user on 9 Dec. Only a summary of it is on disk
+(<code>research_notes/Blueprint 1 alignment check/pasted_blueprint1.md</code>).
+This rewrite works from that summary. The wording of any v1 passage that
+the summary does not quote may be lost.</p>
+<h2 id="1-the-claim-narrowed">1. The claim, narrowed</h2>
+<p>Some generators commit their output piece by piece: streaming,
+receding-horizon and block-causal samplers. In sequential hybrid data, a
+continuous segment can prepare for a discrete decision that comes after
+it. If that decision is still open when the segment is committed, the
+segment&#39;s exact law is a mixture over the open choices. A sampler that
+takes a few unimodal (Gaussian or mean) steps per piece then averages
+the modes or collapses onto one of them. Either way the later decision
+no longer agrees with the motion that prepared for it.</p>
+<p>v1 claimed this happens generally. Dataset E shows that it does not:
+simple escapes exist (§3). The claim is therefore worth making only
+where those escapes are unavailable or costly:</p>
+<ol type="1">
+<li><strong>Committed or asynchronous execution.</strong> The executed
+prefix is frozen. It cannot wait for a later decision or be regenerated
+after it.</li>
+<li><strong>Chunk boundaries misaligned with variable-duration
+switches.</strong> Switch times vary and do not line up with chunk ends,
+so no fixed decision-aligned block order exists.</li>
+<li><strong>Multi-block anticipation.</strong> The motion anticipates a
+choice two or more blocks ahead, beyond one block of lookahead.</li>
+<li><strong>Learned few-call samplers.</strong> At 1–4 calls per block
+the network&#39;s mean-like step is too smooth
+(<code>FINDING-20261209-E-BRIDGE</code>), and extra steps cost too
+much.</li>
+</ol>
+<p>Dataset F builds conditions 1–3 with an exact law. Condition 4 is F&#39;s
+learned phase. Late-arriving information (a decision that depends on
+observations made after the anticipating motion) is deferred.</p>
+<h2 id="2-what-dataset-e-established-corrected">2. What Dataset E
+established (corrected)</h2>
+<p>All numbers are from Dataset E&#39;s exact oracles. Each holds only with
+the conditions stated.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Conditions</th>
+<th style="text-align: left;">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The mean step collapses onto one plan: 95%
+of rows on one plan, plan TV 0.94</td>
+<td style="text-align: left;">B0 (exact posterior mean, stochastic DDPM,
+uniform grid), <code>block_seg</code> order, one step per block, J-core.
+F-core 0.75, open-loop 0.98</td>
+<td style="text-align: left;">oracle report §3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">A trained network does the same</td>
+<td style="text-align: left;">block_seg: 81% of rows on one plan, plan
+TV 0.89–0.92 over three J-core seeds</td>
+<td style="text-align: left;">milestone report §5.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">One exact Gaussian per call still leaves
+impossible rows</td>
+<td style="text-align: left;">exact B1 in block_seg: 52–70% of rows out
+of support at 1 step per block, 13–46% at 2, 1–12% at 4, 0–1% at 8</td>
+<td style="text-align: left;">oracle report §3.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">The error belongs to the order ×
+anticipation pair</td>
+<td style="text-align: left;">absent without anticipation
+(J-no-anticipation: 0.1% out of support, plan TV 0.037)</td>
+<td style="text-align: left;">oracle report §3.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Masking and uniform action noise differ
+only in gradual reveal</td>
+<td style="text-align: left;">joint and plan_first at N ≤ 12; identical
+for plan-resolved samplers and N ≥ 14–22</td>
+<td style="text-align: left;">oracle report §9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-where-the-escapes-are-what-e-rules-out">3. Where the escapes
+are (what E rules out)</h2>
+<ul>
+<li><strong>Decide first, one block ahead.</strong> The decision-aligned
+order (<code>block_dec</code>) never draws an inconsistent next action.
+With exact B1 it is an exact sampler at N = 1, 2, 4 under F-core and
+open-loop (oracle report §3.6). It needs only one block of lookahead,
+not the whole plan. v1&#39;s &quot;decide-first works only if every decision is
+fixed up front&quot; is wrong.
+<ul>
+<li>The escape is from the order × anticipation error only. With the
+mean step (B0) or a trained network, block_dec still drifts from the
+law&#39;s plan frequencies at one step per block (plan TV 0.51–0.52 in
+J-core), because the generated motion is too smooth
+(<code>FINDING-20261209-E-BRIDGE</code>).</li>
+</ul></li>
+<li><strong>Plan first.</strong> plan_seq is exact by the chain rule
+when the conditionals are exact.</li>
+<li><strong>More steps per block.</strong> The one-Gaussian error is
+gone by about 8 steps per block (44 calls per row). v1&#39;s &quot;better solvers
+and larger models do not remove it&quot; is withdrawn. What E supports is
+narrower: the error persists at ≤ 4 steps per block whatever the
+covariance. Deterministic solvers were never run on block_seg.</li>
+<li><strong>Mixture kernels.</strong> B2c (draw a plan by its weight,
+then its Gaussian) gives plan TV 0.03–0.07 at N = 1–2. B2c is an exact
+mixture-of-plans kernel, not revision.</li>
+<li><strong>Not established:</strong> &quot;cross-modal revision fixes it&quot;. E
+never ran a revision, re-noising or remasking sampler. This must not be
+cited.</li>
+</ul>
+<h2 id="4-a-desk-finding-that-shapes-the-gate">4. A desk finding that
+shapes the gate</h2>
+<p>Two facts, both checkable by hand:</p>
+<ol type="1">
+<li><strong>Deciding first makes one Gaussian step exact.</strong> With
+an oracle that draws exactly at every call, every order is exact. With
+one Gaussian per call (the best any Gaussian head can do), an order that
+decides every discrete variable the next committed piece depends on,
+before committing it, makes that piece a single Gaussian, so the
+Gaussian step is exact there. A Gaussian revision step cannot beat such
+an order at the oracle level. It can only match it.</li>
+<li><strong>A restart without new information is a time grid.</strong>
+In a stochastic DDPM sampler, a reverse step from t = 1 to s draws x_s =
+α_s x̂₀ + σ_s ε, which is exactly re-noising the prediction x̂₀ to time s.
+A continuous-only &quot;re-noise and re-denoise&quot; pass therefore acts largely
+like a choice of time grid, unless a decision arrives between the two
+passes. Waiting for that decision is a commit delay. A fair comparison
+gives the cheap fixes a tuned grid and reports every arm&#39;s delay.</li>
+</ol>
+<p>So at the oracle level, revision can win only where some latent
+variable cannot be decided first. In F that is the segment timing, which
+is not a token (as in real demonstrations and in the Hybrid Diffusion
+Planner&#39;s symbolic plans). F&#39;s prediction (spec §11) is that the
+oracle-level gate most likely says <strong>shrink</strong>. If the
+thesis survives anywhere, it is expected in the learned phase, where a
+network&#39;s plan head and its too-smooth motion are not exact.</p>
+<h2 id="5-research-questions">5. Research questions</h2>
+<ul>
+<li><strong>RQ1 (barrier).</strong> For a committed piece generated by
+an order, define its <em>unresolved set</em>: the discrete variables
+(undecided actions, segment timings) that its law depends on and that
+are not yet fixed. Give a closed-form lower bound on the error of any
+single-Gaussian call in terms of that set&#39;s information about the piece
+and the separation of its components. The bound is zero when the set is
+empty, and that is exactly when an order escapes. This is the content of
+the fallback &quot;barrier-plus-ordering&quot; paper.</li>
+<li><strong>RQ2 (revision).</strong> When the unresolved set cannot be
+emptied (timing not tokenized, lookahead below the anticipation range,
+learned conditionals), does a step that re-opens both the uncommitted
+motion and the uncommitted decisions beat the best ordering with a tuned
+schedule, at matched calls and matched commit latency?</li>
+<li><strong>RQ3 (learned, after F&#39;s oracle gate).</strong> Do the
+answers to RQ1–RQ2 hold for a trained network at 1–4 calls per
+block?</li>
+<li>Real data (robotics) and a second domain come only after F.
+Robomimic Square and Can have no branching choice, only uncertain timing
+(<code>NOTE-20261209-BP1-ALIGN</code>). FlowMol3 already re-masks
+committed tokens and is a later testbed without time order
+(<code>ADDENDUM-20261209-P3-DOMAIN2-FLOWMOL3</code>).</li>
+</ul>
+<h2 id="6-kill-rule-the-users">6. Kill rule (the user&#39;s)</h2>
+<p>If block_dec, plan_seq or receding-horizon replanning matches
+revision within the floor in every structural variant, Blueprint 1
+shrinks to a barrier-plus-ordering paper. The operational definitions
+(floor, match, win, variants, budgets) are in the F spec §11.</p>
+<h2 id="7-claims-dropped-or-marked-unverified">7. Claims dropped or
+marked unverified</h2>
+<ul>
+<li>Synthea is a forward simulator, not a closed-form law over lab
+trajectories. Its &quot;known law&quot; claim is dropped.</li>
+<li>The citations Multi-Block Editing, Coupled MJP, ProSeCo, GIDD, and
+the MIMIC-IV usage claims are unverified and are not cited.</li>
+<li>Verified related work in the project&#39;s notes: Hybrid Flow Matching
+(re-masks a fixed fraction of the least-confident visible tokens at
+predefined steps; the trajectory is not rewound), Diffusion ReRoll
+(re-noises chunk regions; Gaussian only, no discrete variables), SCOPE
+(post-hoc uncertainty tubes) and FlowMol3 (masked CTMC that re-masks
+committed tokens).</li>
+</ul>
+</body>
+</html>

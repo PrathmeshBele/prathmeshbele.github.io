@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset F gate: result note</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<h1 id="dataset-f-gate-result-note">Dataset F gate: result note</h1>
+<p><strong>Status (9 Dec 2026):</strong> the sections under &quot;Written
+before any run&quot; were written before the grid and are unchanged. The
+Results section was added after the grid (job 1292514). The binding
+rules are in <a href="DATASET_F_SPEC.html"><code>DATASET_F_SPEC.md</code></a> v2.2 (§9
+metrics, §11 kill rule and predictions); the claim under test is in <a href="BLUEPRINT1_STATEMENT.html"><code>BLUEPRINT1_STATEMENT.md</code></a>.</p>
+<hr />
+<h2 id="written-before-any-run">Written before any run</h2>
+<h3 id="what-the-gate-asks">What the gate asks</h3>
+<p>Can a cheap fix to the order of generation match cross-modal revision
+when executed chunks are frozen? The order fixes are block_dec, plan_seq
+and receding-horizon replanning, run with exact single-Gaussian steps.
+The question is asked at the same number of denoiser calls, in each of
+the four structural variants of Dataset F:</p>
+<ul>
+<li>the control;</li>
+<li>segments of variable length;</li>
+<li>anticipation two decisions ahead;</li>
+<li>both together.</li>
+</ul>
+<p>The score is plan TV plus the out-of-support share, against the exact
+law.</p>
+<h3 id="what-each-verdict-will-mean">What each verdict will mean</h3>
+<ul>
+<li><p><strong>SHRINK</strong> (in every variant, at least one fix
+matches revision, at both budgets) means, in the user&#39;s words fixed
+before any run:</p>
+<blockquote>
+<p><strong>Ordering suffices with exact Gaussian kernels; revision
+remains open for late-arriving information and for learned
+networks.</strong></p>
+</blockquote>
+<p>The follow-up is <strong>the learned arms</strong> (1–4 calls per
+block; specified in the spec §13, not started) <strong>plus a
+late-information variant.</strong> A SHRINK verdict does not show that
+revision is useless.</p>
+<p>What it shows is narrower: with exact kernels and no late
+information, <strong>revision does not beat the best cheap fix at
+matched calls.</strong> A match does not require the fix to be within
+its floor, and the matching fix may be receding-horizon replanning,
+which does not decide first. No fix decides the segment timing first.
+For each variant and budget, this note will list which fix matched and
+whether that fix is within floor.</p></li>
+<li><p><strong>SURVIVES (oracle level)</strong> means that revision wins
+in at least one variant at both budgets and is never worse than the best
+fix. If it wins only where segment timing is latent, the note says what
+survives is &quot;revision when timing is not a token&quot;. Deciding the timing
+first (B2c) is exact.</p></li>
+<li><p><strong>PARTIAL</strong> is anything else. It goes to the user
+with the cells.</p></li>
+</ul>
+<p>The binding reading of the quantifier is &quot;in every variant, at least
+one fix matches&quot;. The stricter reading, &quot;one fix matches in every
+variant&quot;, is reported beside it.</p>
+<h3 id="what-f-means-for-the-thesis-direction-whatever-the-verdict-the-users-reading-fixed-before-any-run">What
+F means for the thesis direction, whatever the verdict (the user&#39;s
+reading, fixed before any run)</h3>
+<ul>
+<li><strong>Where the barrier comes from:</strong> a step that uses a
+mean (B0) or a single Gaussian (B1). An exact coupled draw (B2c) needs
+no ordering.</li>
+<li><strong>What this note reports for that reason:</strong>
+<ul>
+<li>the closed-form barrier table: per order and chunk, the information
+the chunk carries about what is still undecided (I_c), next to the lower
+bound on what any single Gaussian gets wrong;</li>
+<li>the B2c cells, which include B2c through block_dec at one call per
+chunk.</li>
+</ul></li>
+<li><strong>Why:</strong> together these are the motivation for a
+learned joint (distributional) denoiser. A SHRINK verdict does not
+change that reading. It says only that, with exact Gaussian steps,
+choosing the order is enough to avoid the barrier.</li>
+</ul>
+<h3 id="what-is-reported-but-does-not-decide">What is reported but does
+not decide</h3>
+<ul>
+<li><strong>The decision metrics:</strong> TV of each action position&#39;s
+marginal (5 categories) and of each adjacent pair (25 categories), each
+with its floor. Any variant where a fix matches revision on the score
+but not on these metrics is listed here.</li>
+<li><strong>Also reported:</strong>
+<ul>
+<li>the timing TV;</li>
+<li>the per-chunk out-of-support and ambiguity shares;</li>
+<li>the &quot;too typical&quot; share;</li>
+<li>the B0 cells, labelled exploratory;</li>
+<li>calls, commit delay and wall clock per row.</li>
+</ul></li>
+</ul>
+<h3 id="where-the-design-itself-favours-the-cheap-fixes-stated-before-any-run">Where
+the design itself favours the cheap fixes (stated before any run)</h3>
+<ul>
+<li><strong>Anticipation two ahead alone:</strong> deciding the whole
+plan first removes the two-ahead offset by construction. So this variant
+can only come out &quot;matched&quot;, or block a SURVIVES verdict where revision
+is worse.</li>
+<li><strong>Both knobs together:</strong> when segments run short, part
+of the offset motion falls into a chunk that is executed before any arm
+except plan-first has decided the action it depends on. Revision cannot
+repair those steps.</li>
+<li><strong>The cells where this happens are listed
+separately.</strong></li>
+<li><strong>The anticipation is milder than E&#39;s.</strong> At the chosen
+strength (κ = 0.125), the two-ahead modes are 7.5 SD apart on F&#39;s
+metric. E&#39;s one-ahead modes are several times farther apart on the same
+metric.</li>
+</ul>
+<h3 id="review-of-the-spec-before-code">Review of the spec before
+code</h3>
+<p>The user asked for one review of the v2.1 changes before any code:
+the asymmetric two-ahead offsets, the cap of 0.20 on their strength κ,
+and the per-chunk ambiguity metric.</p>
+<ul>
+<li><strong>Reviewer:</strong> Gemini was not available (quota
+exhausted), so the review was done by an independent Claude reviewer: a
+fresh agent that read the spec and E&#39;s code without seeing the author&#39;s
+reasoning. It is the same model family as the author, so it is not a
+fully independent check.</li>
+<li><strong>Outcome:</strong> no blockers; 5 major and 5 minor findings,
+all checked and accepted before code. They are listed in the spec, §19,
+v2.3. The main ones:
+<ul>
+<li>the two-ahead strength comes out at κ = 0.125, not 0.18–0.20,
+because the desk estimate was wrong;</li>
+<li>the ambiguity metric needed merged components and a context-matched
+null;</li>
+<li>two closed-form desk numbers were corrected; the originals are kept
+and scored;</li>
+<li>the report-only decision prediction was restated;</li>
+<li>the design&#39;s lean towards the fixes is now disclosed (above).</li>
+</ul></li>
+<li><strong>Unchanged:</strong> the binding rule and the frozen
+predictions P-F0–P-F11.</li>
+</ul>
+<h3 id="time-limit">Time limit</h3>
+<p>The hard stop is noon on 14 Dec. Whatever is verified by then is
+reported here, labelled <strong>preliminary</strong>. If the grid is
+incomplete, this note gives the spec and the predicted numbers only.</p>
+<hr />
+<h2 id="deliverable-at-noon-on-14-dec">Deliverable at noon on 14
+Dec</h2>
+<ul>
+<li><strong>The verdict,</strong> labelled preliminary if
+incomplete.</li>
+<li><strong>One meeting figure:</strong> L minus its floor, by arm and
+setting, at the low budget, with the floor band.</li>
+<li><strong>The closed-form barrier table.</strong></li>
+<li><strong>This note&#39;s results,</strong> half a page.</li>
+<li><strong>If the grid is incomplete:</strong> the spec, the predicted
+numbers, and whatever cells passed their tests.</li>
+</ul>
+<h2 id="results">Results</h2>
+<h3 id="the-short-version">The short version</h3>
+<ul>
+<li><strong>The verdict:</strong> in all four variants, revision does
+not beat the best cheap fix at the same number of calls, so the frozen
+rule returns <strong>SHRINK</strong>.</li>
+<li><strong>Where only the actions matter</strong> (the control, and
+anticipation two ahead): deciding each action before its motion is exact
+at 14 calls, and revision adds nothing.</li>
+<li><strong>Where segment lengths vary:</strong> every committed sampler
+fails, whether it fixes the order, replans, or revises. When a segment
+ends is not a token, so no order can decide it first.
+<ul>
+<li>The same sampler with nothing committed stays near the floor.</li>
+<li>An exact coupled draw is exact even at 9 calls.</li>
+</ul></li>
+<li><strong>Two cautions:</strong>
+<ul>
+<li>The variable-length &quot;matches&quot; come from receding horizon, which does
+not decide first and gets the decisions wrong.</li>
+<li>Revision&#39;s score there is dominated by the one chunk it does not
+revise. With one more call in that chunk, the F-dur match would be
+borderline.</li>
+</ul></li>
+<li><strong>So the verdict means</strong> the order fixes are not
+beaten, not that ordering suffices.</li>
+<li><strong>For the thesis:</strong> the barrier is a
+one-Gaussian-per-step barrier, so the case for a learned joint denoiser
+stands.</li>
+<li><strong>Next, as fixed before the run:</strong> the learned arms
+plus a late-information variant.</li>
+</ul>
+<h3 id="details">Details</h3>
+<p><strong>Verdict: SHRINK under the frozen rule</strong> (complete
+grid: 127 of 127 cells, job 1292514, 9 Dec; every task first passed the
+45 code tests).</p>
+<ul>
+<li><strong>In the user&#39;s words:</strong> <em>ordering suffices with
+exact Gaussian kernels; revision remains open for late-arriving
+information and for learned networks.</em></li>
+<li><strong>What the data support is narrower:</strong> revision does
+not beat the best cheap fix at matched calls.</li>
+<li><strong>&quot;Ordering suffices&quot; does not hold where segment timing is
+latent.</strong> In the two variable-length variants, no committed
+sampler reaches the floor at up to 25 calls. The only low-budget match
+there is receding horizon, which does not decide first.</li>
+</ul>
+<p><img role="img" aria-label="L minus floor by arm and setting at the low budget" src="img/3a0e4ddca475a119b701.png" alt="L minus floor by arm and setting at the low budget" /></p>
+<p><strong>What happened at 14–15 calls per row:</strong></p>
+<ul>
+<li><strong>Control:</strong> deciding each action before its block
+(block_dec, plan_seq) is exact, and so is revision. Receding horizon
+fails (+0.12): its joint window blends the actions it holds.</li>
+<li><strong>Anticipation two ahead:</strong> block_dec fails (+0.16)
+because it commits motion before the choice that motion anticipates.
+Revision repairs most of that (+0.009). Deciding the whole plan first
+repairs all of it at the same cost (−0.003), as the design
+guarantees.</li>
+<li><strong>Variable segment lengths, and both knobs:</strong> every
+committed sampler fails.
+<ul>
+<li>The excesses are block_dec +0.69 / +0.78, plan_seq +0.48, revision
++0.24, receding horizon +0.12 / +0.10.</li>
+<li>The same one-Gaussian-per-call sampler, run on the whole row with
+nothing committed, stays near the floor (+0.005 to +0.012), 10–100 times
+below the committed arms. So do the exact coupled draws.</li>
+<li><strong>The cause is timing:</strong> when a segment ends is not a
+token, so no order can decide it first. The closed form predicted this
+before the grid: with one call per chunk, 97% of rows fail in some
+chunk; measured, 96%.</li>
+</ul></li>
+<li><strong>At 24–25 calls</strong> the gaps shrink to 2–8 times the
+open-loop excess, but no committed sampler reaches the floor in these
+two variants.</li>
+</ul>
+<p><strong>Two caveats on the variable-length cells:</strong></p>
+<ul>
+<li><strong>Revision&#39;s score there is mostly one unrevised
+chunk.</strong> As specified, revision revises chunks 0–2 only and runs
+chunk 3 with a single call. Chunk 3 then fails in 19% of rows, against
+3–5% in the chunks it revises. On those chunks, revision is about as
+good as receding horizon on support and better on decisions.
+<ul>
+<li>So the flags that call revision &quot;worse than the best fix&quot; are not
+robust.</li>
+<li>With one more call in chunk 3 (an estimate from rates measured
+elsewhere in the grid), the low-budget F-dur match would be borderline;
+F-both would still match.</li>
+</ul></li>
+<li><strong>Receding horizon&#39;s edge over the decide-first orders is
+confounded.</strong> At matched calls it spends one more step per chunk
+on motion and sees two chunks at a time. The grid cannot attribute its
+edge to replanning.</li>
+</ul>
+<p><strong>Which fix matched</strong> (✓ = within floor):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: left;">14–15 calls</th>
+<th style="text-align: left;">24–25 calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Control</td>
+<td style="text-align: left;">block_dec ✓, plan_seq ✓</td>
+<td style="text-align: left;">block_dec, plan_seq ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">Variable lengths</td>
+<td style="text-align: left;">receding horizon</td>
+<td style="text-align: left;">plan_seq, receding horizon</td>
+</tr>
+<tr>
+<td style="text-align: left;">Two ahead</td>
+<td style="text-align: left;">plan_seq ✓</td>
+<td style="text-align: left;">plan_seq ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">Both</td>
+<td style="text-align: left;">receding horizon</td>
+<td style="text-align: left;">plan_seq, receding horizon</td>
+</tr>
+</tbody>
+</table>
+<p>No single fix matches everywhere (the stricter reading fails for all
+three).</p>
+<p><strong>A trade-off the score hides (report-only):</strong> where
+receding horizon matches revision, its action marginals are worse than
+revision&#39;s by more than the margin (0.06 against 0.03). The score adds
+plan TV and the out-of-support share, so a decision error and a motion
+error count alike.</p>
+<p><strong>For the thesis direction:</strong></p>
+<ul>
+<li>An exact coupled draw through block_dec is at the floor at 9 calls
+in all four variants.</li>
+<li>Where lengths vary, the single-Gaussian TV bound is 0.11–0.45 per
+chunk.</li>
+<li>With the timing failure above, this is the case for a learned joint
+(distributional) denoiser.</li>
+</ul>
+<p><strong>Trust and predictions:</strong></p>
+<ul>
+<li><strong>Exact-draw gate:</strong>
+<ul>
+<li>The family-wise reading passes (largest z 1.89, limit 2.99).</li>
+<li>As written it fails 3 of its 36 checks, all in variable lengths (z
+1.7–1.9). The 12 checks on the 9-call exact draws all pass.</li>
+<li><strong>The user chooses which reading gates trust.</strong> The
+recommendation is the family-wise reading: as written, an exact sampler
+fails about 84% of the time by chance.</li>
+<li>No grammar violations anywhere.</li>
+</ul></li>
+<li><strong>Held:</strong> P-F2, P-F2b, P-F3, P-F4, P-F5, P-F6 (all
+three), P-F7 (SHRINK, the 65% call), P-F8, P-F10, P-F11.</li>
+<li><strong>Failed:</strong>
+<ul>
+<li>P-F1: block_dec and block_dec2 at 24 calls in the control, just
+above q95. Most likely chance: their motion is at the null.</li>
+<li>P-F3b: plan_seq never reaches the floor where lengths vary.</li>
+<li>P-F9: ReRoll and revision differ.</li>
+<li>P-F9b: HFM remasking lowers out-of-support rows in the control.</li>
+<li>P-F12: the trade-off above.</li>
+</ul></li>
+<li><strong>Desk calibration:</strong> 20 of 36 ranges hold. 12 of the
+16 misses are in the variable-length variants, where the desk assumed
+that timing modes resolve by mid-schedule. They do not.</li>
+</ul>
+<p><strong>Scope and limits:</strong></p>
+<ul>
+<li>The result holds for the open law, two-ahead modes 7.5 SD apart,
+binary {4, 8} segment lengths, and stochastic DDPM steps on a power
+grid.</li>
+<li>The low-budget revision set has one arm, tuned on one variant.</li>
+<li>The other revision arm (receding-horizon revision) was hobbled by
+its frozen tuning rule. It decides nothing here.</li>
+<li><strong>Not shown:</strong> that revision is useless; that ordering
+is enough when timing is latent; anything about learned networks or late
+information.</li>
+</ul>
+<p><strong>Follow-up, as fixed before the run:</strong> the learned arms
+plus a late-information variant. Full numbers:
+<code>EXP-20261209-F-GRID</code> and
+<code>REVIEW-20261209-F-VERDICT</code> in the research log. Barrier
+table: <code>outputs/dataset_f/barrier_table.md</code>.</p>
+</body>
+</html>
