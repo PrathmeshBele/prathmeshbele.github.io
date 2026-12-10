@@ -2,7 +2,7 @@
 
 # Dataset F gate: result note
 
-**Status (9 Dec 2026):** the sections under "Written before any run" were written before the grid and are unchanged. The Results section was added after the grid (job 1292514). The binding rules are in [`DATASET_F_SPEC.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_F_SPEC-part-1-of-3.md) v2.2 (§9 metrics, §11 kill rule and predictions); the claim under test is in [`BLUEPRINT1_STATEMENT.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/BLUEPRINT1_STATEMENT.md).
+**Status (9 Dec 2026):** the sections under "Written before any run" were written before the grid and are unchanged. The Results section was added after the grid (job 1292514). Two preliminary follow-up sections (10 Dec) come after it; they change nothing in the verdict. The binding rules are in [`DATASET_F_SPEC.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_F_SPEC-part-1-of-3.md) v2.2 (§9 metrics, §11 kill rule and predictions); the claim under test is in [`BLUEPRINT1_STATEMENT.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/BLUEPRINT1_STATEMENT.md).
 
 ---
 
@@ -164,5 +164,68 @@ No single fix matches everywhere (the stricter reading fails for all three).
 - **Not shown:** that revision is useless; that ordering is enough when timing is latent; anything about learned networks or late information.
 
 **Follow-up, as fixed before the run:** the learned arms plus a late-information variant. Full numbers: `EXP-20261209-F-GRID` and `REVIEW-20261209-F-VERDICT` in the research log. Barrier table: `outputs/dataset_f/barrier_table.md`.
+
+## Two follow-ups after the verdict (preliminary, 10 Dec; they change nothing above)
+
+**How many components would a mixture head need?** The exact posterior was truncated to its k heaviest components (k = 1, 2, 4) and run through block_dec in the two variable-length variants.
+- **Any mixture draw removes the out-of-support failure:** 0–0.15% of rows, against 54–99% with one moment-matched Gaussian. So the single Gaussian's failure is blending.
+- **What remains is wrong frequencies.**
+  - With one component, the sampler picks the heaviest mode (ties broken at random), so the segment lengths collapse: timing TV 0.53–0.61, against 0.01–0.03 for exact draws.
+  - With four components, F-dur gets support and decisions right but timing is still off (0.04 at 14 calls, 0.10 at 9). F-both keeps support but gets neither the decisions (score +0.05, all from plan TV) nor the timing (0.35–0.41) right.
+- **Counting the modes in the first chunk:** 5 distinct modes for each non-GRASP action in F-dur (2 for GRASP), and 17 in F-both. An unstructured mixture head needs about as many components as there are combinations of segment length and upcoming action in a chunk. A head that factorises the two would need far fewer (not tested).
+
+**Does the barrier table predict Dataset E's failures?** The closed-form code was run on E's orders, using two Gaussian stand-ins for E's law.
+- **It ranks them correctly:**
+  - the order that commits a transition before the action it prepares (block_seg) fails, and the others do not (predicted 0.67–0.79 against ≤ 0.004);
+  - the first chunk fails most;
+  - J-core fails more than F-core.
+- **It under-predicts their size:** the prediction is below the measurement in 15 of 16 chunk × stand-in pairs, by up to about 2.3× in later chunks.
+- **Its step count N* (2 steps per block) is one doubling short:** E is near-clean at 4 steps per block, not 2.
+- **Agreement within ±0.05 or ±30%:** 4 of 8 chunks with the better stand-in when 30% is of the measured value (as pre-registered here), 3 of 8 under P-F4's own rule (30% of the prediction).
+- **So,** on laws it was not built for, it is a ranking tool, not a calibrated predictor.
+
+**The learned arm was skipped:** its code (spec §13) does not exist yet.
+
+Numbers: `EXP-20261210-F-PREMEETING` in the research log.
+
+## Second round of follow-ups (preliminary, 10 Dec; they change nothing above)
+
+**How many components does a mixture head need? (top-K at K = 8 and 16)**
+- **F-dur needs between 5 and 8.** K = 8 is at the floor on all four measures (score, timing, both decision TVs) at both budgets, and drops essentially nothing (2–4 × 10⁻⁵ of the posterior per call). K = 4 still gets timing wrong.
+- **F-both needs about 17, the number of modes in its first chunk.**
+  - K = 8 fails clearly on all four measures.
+  - K = 16 is at the floor at 9 calls. At 14 calls timing is just outside it (z 2.8), and the score sits on the line.
+  - K = 16 drops one light short-segment mode, so P(first segment short) becomes 0.487 instead of 0.5. That small bias is real, but at 4,000 rows the test barely has the power to see it: an exact sampler also reached z 2.5–3.2 in these tables. So K = 16 sits at the edge of the floor rather than clearly outside it.
+- **Read the 14-call cells.** At 9 calls each block gets one call, at t = 1, where many modes weigh exactly the same, and the random tie-break rotates the winner from row to row. A learned head that picks the same winner every time would not get that help.
+- **Why an unstructured head loses timing first:** in F-both's first chunk the long-segment branch has 4 modes of 1/8 each, while the short branch has 12 modes of 1/32 (plus one of 1/8). Keeping "the k heaviest" therefore drains the short branch first.
+
+**Do the uncommitted samplers stay near the floor beyond the score? Mostly yes.**
+- The exact draws are at the floor on timing in 8 of 8 checks, and on decisions in 32 of 32.
+- The open loop is at the floor on timing in 8 of 8 checks and on both decision measures in 13 of 16 cells. The one clear exception is F-both's joint open loop at the high budget, whose action TV is 3.5 SD above the floor. The same sampler at the lower budget is clean, and the cause is not established (one seed).
+
+**Does a non-Gaussianity measure predict better than the barrier's information measure?** No. The measure is the distance (TV) between each chunk's exact law and the moment-matched Gaussian.
+- **Under E's choice tilt it predicts a cost that is not there:** 0.10–0.12 in block_dec's first block, where the sampler is exact. The cause is the Gaussian stand-in for the tilted law: the true law of that block is one Gaussian, but the stand-in's mixture is not.
+- **It ranks E's failures like the earlier readout:** the same order fails, the first chunk fails most, and the later chunks come in the same (partly wrong) order. It loses one detail the earlier readout got right: F-core's first chunk fails slightly more than J-core's.
+- **It over-predicts their size:** 8 of 8 chunks, by 1.3–3.1×, where the earlier readout under-predicted by up to 2.3×.
+- **On F:**
+  - It keeps the 97% against 96% cell only by saturating (99.9% against 95.6%).
+  - It fails the control with close modes (93% predicted, 25% measured).
+  - Per chunk it meets the ±0.05 / 30% rule in 6 of 15 chunks, against 9 of 15 for the earlier readout.
+- **Why:** it counts every mismatch with the Gaussian, including blends close to the modes that the out-of-support test does not flag. So it is an upper bound, not a calibrated prediction. The earlier readout (b1_fail) stays the better one.
+
+**A structured head (segment length and actions as separate factors)**
+- **First try (B1S):** it needed all action values to reach the floor. That result measures a flaw in the rung, not the head's needs.
+  - When actions are truncated inside the short-segment branch, renormalising all kept weights together hands that branch's mass to the long one: P(first segment short) drops to 0.26–0.41.
+  - Ranking the next-but-one action across all branches lets the single-child GRASP → PLACE mode win a slot, which biases the decisions.
+- **Branch-wise version (B1T):** each factor is truncated inside its branch, and the branch keeps its mass, as an autoregressive head would. Both segment-length values are kept; ka action values are kept per node.
+  - The large timing failures are gone: the worst is z 2.8, against up to 36 before.
+  - **Decisions do not improve steadily with ka.**
+    - Keeping 1 or 3 action values is clearly biased (at 14 calls, z 30 and z 7).
+    - Keeping 2 passes the floor, but only just: inside by less than one row's worth.
+    - Keeping all 4 is the exact sampler.
+  - **Why 3 is worse than 2 (Gemini's geometric argument, checked against a one-call measurement):** GRASP's mode sits at the centre of the other three actions, so it can never be the least likely one. Dropping one value of four therefore always keeps GRASP, and its share grows. With two of four, the biases cancel to first order, which leaves a small real bias (A₂ TV 0.014 at the second call).
+  - **What is dropped matters more than how much.** Only keeping every action value is unbiased; whether two values reliably reach the floor needs more rows or seeds than one 4,000-row cell. No saving in components over the unstructured head is shown: the branch-wise head with two values keeps up to 14 components in a call.
+
+Numbers: `EXP-20261210-F-PREMEETING-2` and `EXP-20261210-F-STRUCTURED-BRANCH` in the research log.
 
 > End of the document.
