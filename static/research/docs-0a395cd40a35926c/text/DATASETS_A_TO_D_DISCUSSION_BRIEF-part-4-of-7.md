@@ -1,60 +1,5 @@
 > Plain text version of "Hybrid Diffusion Research: Final Report on All Experiments", part 4 of 7. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-3-of-7.md) | [Next part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-5-of-7.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF.html)
 
-### 8.2 How it works
-
-**One row is a short table-top episode:** a scene, an 8-step approach, then four actions from {REACH, PUSH, PULL, GRASP, PLACE}. Each action has two continuous **amounts** (how far to push, how hard to grip, where to place) and 16 motion steps of the gripper (position, opening) and the object (position). That is 4 action tokens and 372 numbers. A grammar (after GRASP only PLACE is allowed) leaves **142** possible plans.
-
-**Anticipation.** Each 16-step segment has three phases: align (4 steps), act (6 steps) and **transition** (6 steps). During the transition the arm moves to the **next** action's starting pose. So the motion "knows" the next action before that action's token appears.
-
-**Figure E1. One episode.** Left: the gripper path (light to dark over time), the object (dashed) and the goal (yellow). Right: the gripper opening and the gripper position relative to the object over 72 steps. Blue shading marks the transitions, where the arm prepares for the next action. Source: E report, Figure E1 (file fig50).
-
-![One Dataset E episode](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png)
-
-**Every probability is exact.** Given the plan, the dynamics, targets and amounts are all linear with Gaussian noise, so every continuous quantity is jointly Gaussian. Each choice is a probit (the best of several utilities after Gaussian noise), and its comparisons depend linearly on the state.
-- **Law F** (forward): each action is chosen from the object's position, then the arm moves. It can be sampled forward in time.
-- **Law J** (joint): the choice also leans towards whatever pose the arm is already in. No forward simulator exists, so rows are drawn by exact rejection (acceptance 4.5% in the main setting). A knob β sets the lean; J-core flips 42% of choices compared with F.
-
-**Fine motion noise is tiny.** The object moves by 0.005 per step when untouched, against positions of order 1. This small, real randomness is what the results are about.
-
-**Settings:** J-core (main), F-core, and two controls: J-no-anticipation (transitions go to a neutral pose) and open-loop (choices ignore the state).
-
-**Five sampler orders, compared at matched calls:**
-
-| Sampler | Order | Calls per row |
-| --- | --- | ---: |
-| joint | everything at one noise time; actions are revealed as t falls | N |
-| plan_seq | the four actions first, one per call, with the motion at full noise; then all motion over N steps | 4 + N |
-| plan_first | all actions over N steps, then all motion over N steps | 2N |
-| block_seg | block by block; each segment's transition is finished **before** the next action is chosen | 5N + 4 |
-| block_dec | block by block; each transition is drawn **after** the action it prepares for (law F's own order) | 5N + 4 |
-
-**Oracles:** the ladder of §2.4 (B0, B1, B2c, B3), made exact with a probit "tilt" computed by quasi-Monte Carlo. A pre-registered check confirmed that B3 is exact (whole-row log-density within ±0.04 nats in every setting).
-
-**Networks:** a 9.78-million-parameter Transformer over 81 tokens, with a separate noise time per token, trained 100,000 steps (EMA with warm-up). Six networks (three seeds in J-core), and six more for the repeat with uniform action noise. Each network gives four "arms": its mean with raw or EMA weights, the mean plus its learned per-coordinate variance (**diag**), and the mean plus Analytic-DPM's single variance per call (**adpm**).
-
-**Motion noise score.** Given a row and its plan, every hidden random draw behind the motion can be recovered exactly. Their mean square is 1 for law rows (measured 0.997–1.002). An error of 0.005 in an object position already counts as one whole unit.
-
-### 8.3 Result 1: the average step throws away the fine motion noise
-
-- **Closed form** (one plan, already decided): B0 keeps 0.000 / 0.015 / about 0.05 / 0.10 / 0.17 / 0.27 of the law's step variance at N = 1 / 2 / 4 / 8 / 16 / 32.
-- <span class="preread">Pre-read</span> **Measured:** at up to 84 calls per row, no B0 cell with a resolved plan keeps more than **0.452**; the block orders keep at most 0.18. In cells with under 5% grammar breaks, every row is too smooth to be real (log-density 99–190 nats above the law).
-- <span class="preread">Pre-read</span> **Fix:** B2c restores it in all 40 of its cells (0.996–1.005). Exact B1 restores it (0.997–1.006) wherever each call's posterior has one main mode.
-- **Trained networks** reproduce B0 wherever they are accurate (at most 0.48 kept). With one or two calls per block, their own error replaces the missing noise, but as *wrong* motion: up to 51% of rows impossible.
-
-**Figure E2. Motion noise kept, J-core** <span class="preread">Pre-read</span> (log scales; law = 1). Blue: exact average step; green: exact Gaussian draws; orange: trained network; pink and yellow: the variance fixes. These are EMA weights. Source: E report, Figure E6 (file fig74).
-
-![E motion noise against calls](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png)
-
-**Figure E3. There and back: where the noise is lost.** Real rows are noised (left half), then sampled back (right half); joint sampler, 24 steps, 300 rows. The top panels follow the object's jitter while untouched (real rows = 1). All samplers retrace the forward curve until the **last step**. There the exact sampler lands on the law's value (median 1.01), while the average step lands at 0.23–0.24 and the network at 0.27: about a quarter of the jitter, or 5–7% of its variance. Bottom: the action tokens; left masking, right uniform noise. Source: E report, Figure E12 (file fig92).
-
-![E there and back](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig92_there_and_back.png)
-
-**Round trips** (E report §7.2): starting from real rows noised to t0 = 0.25 or 0.5, every sampler brings back the plan in 99–100% of rows, but the brought-back rows keep only 0.11–0.12 of the motion noise with the average step and 0.16–0.18 with the network, against 0.99–1.01 for the exact sampler. Starting closer to the clean row does not help, because the loss happens in the last step.
-
-**Figure E4. One J-core row, call by call** <span class="preread">Pre-read</span> (plan_seq, 20 motion calls; every arm starts from the same noise). Columns: the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. The exact sampler B3 shows a realistic, wiggly episode from the first call. The exact average step B0 and the network mean draw straight, smooth segments from first call to last: the missing motion noise seen directly. B1 puts the wiggles back; the diagonal variance fix is a tangle. Source: E report, Figure E14 (file fig79).
-
-![E one row denoised call by call](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png)
-
 ### 8.4 Result 2: finishing the preparation before the decision collapses the plan
 
 - <span class="preread">Pre-read</span> **Average step.** In block_seg with one step per block, B0 puts **95%** of J-core rows on one plan (plan TV 0.94; F-core 0.75, open-loop 0.98). The prediction written in advance expected blending; it failed, because with five actions the blended mean sits closest to one mode, so it **collapses** onto it.
@@ -186,5 +131,34 @@ E showed, on synthetic data with an exact law, that an average step loses the fi
 | RF3a | do DP's absolute actions match the controller's goal? | fails **only at each demo's first step** (median 0.02 m and 0.07 rad off); every later step agrees to 10⁻⁷. So each demo's first chunk is left out of the binding build (1–3% of chunks). Putting it back changes no binding verdict (it lowers some phase-0 rotation values, because the faulty first action raises that phase's rotation spread by 38% on Square), so leaving it out is the cautious choice |
 
 - **Phase labels.** Retention is measured within a phase, because a covariance pooled over a switch would mix "when the switch happens" into "how finely the motion varies". Can's subtask labels pass their two checks: a single rise of the simulator's grasp flag before success (99% of demos), and a rise soon after a close command (100%). Square's do not (86.5% and 64.5%): contact comes a median of 9 steps after the close command, and 27 demos flicker in and out of contact. So Square uses **gripper segments** (open, closed, open again). A rerun of the replay wrote byte-identical labels.
+
+### 9.3 How GO 0 predicts what a sampler keeps
+
+**Derivation 5: retention from the data's covariance.**
+1. Estimate Σ, the covariance of the next chunk given the observation and the phase, from the demos. For each chunk, the nearest chunks of *other* demos in the same phase are found, a local linear regression predicts the chunk, and the leftovers (residuals) give Σ. Settings are chosen by cross-validation, and three neighbouring settings must agree.
+2. For a Gaussian direction with variance λ, a sampler with a perfect network keeps a predictable share $g_N(\lambda)$ of it, computed by replaying the sampler's own step arithmetic (a one-number recursion like the one in §2.3, for each library's exact scheduler).
+3. What is scored is the **fine detail**: the variance of the step-to-step changes $a_k - a_{k-1}$ over the executed steps (position in metres, and rotation), through a scoring map L. With $u_i$ the directions of Σ and weights $w_i = \lVert L u_i \rVert^2$,
+
+$$R_N = \frac{\sum_i g_N(\lambda_i)\, w_i}{\sum_i \lambda_i\, w_i}.$$
+
+**Why R alone is not enough: the excess ratio.** Every first-order sampler loses variance at 4–8 calls whatever the data; even a direction at the prior's own scale keeps only 0.63 under DP's DDIM at N = 4. So GO 0 compares R with what the same sampler keeps of **structure-free noise** at the data's own scale (white in time, each coordinate at its own variance), $R_N^{\text{marg}}$:
+
+$$E_N = R_N / R_N^{\text{marg}}.$$
+
+White noise gives E = 1 exactly. **E below 1 means the fine detail is lost more than generic noise would be.** Two more numbers per cell: $R_{100}$ (100 calls), and the few-step factor $F_N = R_N / R_{100}$.
+
+**Samplers.**
+- **Tier A (deployed):** **DP-DDIM-lead**, the DDIM sampler (a deterministic first-order sampler) that DP uses on real robots, with its library's "leading" spacing of time steps, at 8, 10 and 16 calls; **FM-Euler-u**, flow matching with Euler steps on a uniform time grid (as in the GR00T and π0 robot models) at 4 and 10 calls.
+- **Tier B (shipped at 100 steps, read "as if run fast"):** the stochastic DDPM loops of the Hybrid Diffusion Planner (HDP, Høeg et al., a published planner that generates symbolic plans and motion together; the Phase 3.0 report calls it "Hierarchical Diffusion Policy") and of DP's simulation setup.
+- **Competitors:** better solvers or time grids at the same calls: DDIM on a smoothed or a quadratic grid (more steps near the clean end), Heun (a second-order solver), DPM-Solver++ (2M) (a popular multistep solver), flow Euler on a quadratic grid, and a tuned **Karras grid** (a family of grids that packs steps near the clean end, with an exponent ρ; chosen on half the demos, scored on the other half).
+- **Normalisers:** DP maps each absolute position coordinate's range to [−1, 1] ("DP's normaliser"); a **z-score** normaliser (subtract the mean, divide by the SD) is reported beside it.
+
+**How a verdict is read** (rules frozen before any estimate was read).
+- Uncertainty comes from 500 random halves of each set's demos.
+- A cell is **UNDER** when the upper bounds of both R and E are below 0.8 (the loss is clear, beyond generic noise); **NO-EXCESS** when the lower bound of E is at least 0.8; otherwise **UNCLEAR**.
+- A **verdict cell** is one sampler, call count, coordinate group (position or rotation) and phase (or phases pooled). An arm is **GO** if some cell is UNDER; **NO-GO** if every cell is NO-EXCESS; otherwise UNCLEAR.
+- **Early warnings** ask whether something cheaper (another normaliser, action format, solver or grid) shows no excess loss. A warning **fires** when every cell it reads is NO-EXCESS, and **binds** (so the next phase must include that competitor) when every cell also clears extra margins: lower bound of E at least 0.90, R at least 0.2, and at least 100 demos.
+- **Why GO can be trusted and NO-GO is weak.** Before real data, the estimator was tested on synthetic demos with a known answer, and it failed that test as written. The user chose to go on under a waiver. The upper bounds (used by GO) covered the truth in 10 of 10 replicates. The lower bounds (used by NO-GO) did not (coverage 0.51 pooled, 0.20 in the worst phase). So a NO-GO binds only when every cell also has a lower bound of E of at least 0.90, R of at least 0.2, and at least 100 demos.
+- **Checks on the machinery:** each sampler's closed form matched the library's own scheduler in 188 checks (deterministic ones to 8 × 10⁻¹⁴). DP clips its predicted clean chunk to [−1, 1] at every step, which the closed form ignores; a simulation with DP's own schedulers changed no Tier A verdict (it mostly touches native position and Square abs rotation, where it makes the loss larger, so the rule that marks those cells UNCLEAR is conservative). Two GPU card types agreed at the verdict level. All 16 production runs passed their input checks.
 
 > End of part 4 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-5-of-7.md

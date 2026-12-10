@@ -1,56 +1,5 @@
 > Plain text version of "Hybrid Diffusion Research: Final Report on All Experiments", part 7 of 7. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-6-of-7.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF.html)
 
-## 14. Process lessons
-
-- **Write predictions before data, and score them as written.** Many failed as written for understood reasons (E: all four learned hypotheses; Phase 3.0: 8 of 27), and the failures taught as much as the successes.
-- **Exact oracles first.** Every main finding was first seen, or confirmed, with an oracle. They also check the code itself: an exact sampler must reproduce the data through every sampler (the trust gates in C, D, E and F).
-- **Check the weights.** The unwarmed EMA produced two false findings in B.
-- **Floors and calibrated gates.** A naive pass rule would have failed perfect samples 96% of the time in D, and about 84% of the time in F's exact-draw gate as written.
-- **One change at a time.** B's training-protocol comparison changed several things at once and could not attribute its gain.
-- **Independent review.** Gemini debates (and an independent Claude reviewer when Gemini was unavailable) found real problems in plans, code and readings before results were final.
-
-
----
-
-**About the appendices.** Appendices A–C keep the full tables of the 4 December brief unchanged. A few words there differ from the main text: NFE means network calls; "nominal N" is the number of steps per stage; "categorical" means labels; "continuous discrepancy" means the error in the numbers; "correlation Frobenius error" is the size of the difference between the generated and true 32 × 32 correlation matrices; "covariance log-det gap" compares the overall volume (log-determinant) of the generated and true covariance matrices.
-
-## Appendix A: Additional evidence for Dataset A
-
-### Full exact-oracle step sweep
-
-Each cell is **agreement (%) / joint TV**. The oracle evaluations use 4,000 generated samples and a 10,000-row reference. Values are reported point estimates without a repeated-run uncertainty band; tiny differences among near-perfect oracles should not be ranked. Source: A milestone report, Phase 2.
-
-| N | Exact joint | Exact factorized | Exact sequential |
-| ---: | ---: | ---: | ---: |
-| 1 | 99.95 / 0.002 | 50.15 / 0.498 | 99.98 / 0.007 |
-| 2 | 99.98 / 0.002 | 95.10 / 0.049 | 100.00 / 0.009 |
-| 4 | 100.00 / 0.007 | 99.10 / 0.009 | 100.00 / 0.015 |
-| 8 | 100.00 / 0.009 | 99.85 / 0.007 | 100.00 / 0.008 |
-| 16 | 100.00 / 0.012 | 100.00 / 0.022 | 100.00 / 0.012 |
-| 32 | 99.98 / 0.015 | 100.00 / 0.008 | 100.00 / 0.015 |
-| 64 | 100.00 / 0.012 | 100.00 / 0.011 | 100.00 / 0.009 |
-
-At N=1, sliced W1 is 0.022 / 0.050 / 0.032 for joint / factorized / sequential oracles, respectively. Together with Table A1, this shows small continuous-marginal discrepancy despite the factorized oracle’s failed pairing.
-
-### Raw and EMA weight comparison
-
-Raw values average 12 runs; EMA values average one sampling seed for each of the three trained models. This is a weight diagnostic, not an equal-repeat uncertainty comparison. Source: A corrected Phase 4 re-evaluation.
-
-| Weights | N | Agreement (%) | Joint TV | Coordinate W1 | Sliced W1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Raw | 16 | 99.96 | 0.0143 | 0.0854 | 0.0789 |
-| EMA | 16 | 99.90 | 0.0205 | 0.4108 | 0.3926 |
-| Raw | 64 | 99.99 | 0.0140 | 0.0591 | 0.0547 |
-| EMA | 64 | 99.98 | 0.0253 | 0.5933 | 0.5527 |
-
-**Figure A4. Reverse trajectories at N=16.** All three rows end in recognizable category-paired clusters. This figure illustrates multi-step recovery, not the N=1 failures shown in Figure A3. It is an archived illustrative run. Source: A Figure 8.
-
-![A exact joint factorized and learned reverse dynamics at N16](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig8_three_way_reverse_dynamics.png)
-
-## Appendix B: Full Dataset B result grid
-
-All tables use **NFE=64**: parallel N=64, cascade and interleaved N=32. Raw weights, EMA in brackets. Each cell uses one trained model and three evaluation repeats. References come from the 5,000-row reference sets (a 20,000-row diagnostic gives 27.22% and 13.53% for the whole-vector references). Source: B report §6. The original EMA tables at NFE=32 are in the archived B report.
-
 ### Mean-column agreement
 
 | β | ρ | Reference | Parallel N=64 | Cascade N=32 | Interleaved N=32 |

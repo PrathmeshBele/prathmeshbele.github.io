@@ -1,36 +1,5 @@
 > Plain text version of "Hybrid Diffusion Research: Final Report on All Experiments", part 2 of 7. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-1-of-7.md) | [Next part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-3-of-7.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF.html)
 
-### 3.2 How it works
-
-**The data.** Each example has two coordinates and a binary label. The coordinates come from four equally likely Gaussian blobs centred at (±2, ±2), each with standard deviation 0.5. At ρ = 1 the label is the **parity** of the blob the point came from: 0 if the two signs of the blob centre are equal (top right, bottom left), 1 if they differ.
-
-**Derivation 3: the best possible agreement is 99.9937%, not 100%.** A point can cross an axis because Gaussian tails are unbounded, and then its position says the wrong parity.
-- One coordinate keeps its blob's sign with probability $p = \Phi(a/\sigma) = \Phi(4)$, where Φ is the standard normal distribution function.
-- The parity read from the position is right if both coordinates keep their signs, or both flip: $p^2 + (1-p)^2$.
-- Writing $\xi = \mathrm{erf}(a / (\sigma\sqrt 2))$, this simplifies to $(1 + \xi^2)/2$. With ρ < 1, the label is random with probability 1 − ρ, which gives
-
-$$P(\text{label} = \text{parity of position}) = \frac{1 + \rho\, \mathrm{erf}\big(a/(\sigma\sqrt2)\big)^2}{2} = 0.999937 \text{ at } \rho = 1.$$
-
-So about 6 points in 100,000 cross an axis. In a batch of 4,000 the expected number is 0.25, and 78% of batches have none, so exact data usually score 100.0%.
-
-**Figure A1. Clean data at three values of ρ.** The blobs and the label shares stay the same; only the pairing changes. The printed percentages describe these illustrative samples. Source: A report, Figure 1 (file fig1).
-
-![A ground truth under three dependence settings](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png)
-
-**Derivation 4: the exact posterior over blobs.** Given a noisy pair $(x_t, c_t)$, Bayes' rule weighs each blob k by how well it explains both parts:
-
-$$P(K = k \mid x_t, c_t) \;\propto\; \mathcal N\big(x_t;\ \alpha_t \mu_k,\ (\alpha_t^2 \sigma^2 + \sigma_t^2) I\big)\; \times\; p(c_t \mid k),$$
-
-with $p(c_t \mid k) = 1 - \beta(t)$ if the label is hidden (the same for every blob, so it carries no information), and $\beta(t)\,\big(\rho\, \mathbb I[c_t = \text{parity}(k)] + (1-\rho)/2\big)$ if it is visible. Here $\mathbb I[\cdot]$ is 1 when the statement inside is true and 0 otherwise.
-- *Worked example* (t = 0.5, $x_t$ = (1.0, 0.5), ρ = 1; blobs in the order top right, top left, bottom left, bottom right): with the label hidden the weights are 89.6%, 1.0%, 0.1% and 9.3%. If the label 1 is visible, the blobs with parity 0 drop out, and the weights become 0%, 9.4%, 0% and 90.6%.
-
-**Three exact samplers** isolate the sampler's rule:
-- the **joint oracle** draws the next noisy (position, label) pair together, from their exact joint law;
-- the **factorized oracle** draws the position and the label each from its own exact law, independently;
-- the **sequential oracle** draws the label first, then the position given that label.
-
-The **learned model** is a residual MLP (a fully connected network with skip connections) of about 1.26 million parameters, trained for 20,000 steps.
-
 ### 3.3 What we found
 
 **Table A1. One reverse step separates the failure mechanisms (ρ = 1).** <span class="preread">Pre-read</span> Oracle values come from one sampling seed (4,000 samples). Over four sampling seeds, the joint and sequential oracles sit at the floor (joint TV 0.0145 and 0.013) and the factorized oracle gives 50.4% agreement and joint TV 0.496. The learned row is the raw-weight mean over 12 runs. Joint TV here is the error in the 2 × 4 table of (label, quadrant).
@@ -244,5 +213,47 @@ Learned values are means over **3 training seeds × 3 evaluation seeds** (the ρ
 **Figure C3. Reverse denoising from the same starting noise, parallel sampler, N = 16.** Rows: learned model (raw weights), mean oracle, sampling oracle. The learned model and the mean oracle follow almost the same path, which is Result 2 in picture form. The sampling oracle draws a different but equally valid graph. Validity is over 400 rows, so these values are illustrative. Source: C report, file fig32.
 
 ![C reverse denoising trajectories for learned model and both oracles](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig32_dataset_c_reverse_parallel.png)
+
+### 5.3 Result 1: the average step squashes shapes; parallel is best at low cost
+
+At full noise, the average of a shape that can rotate freely is its centre. So a one-step average predictor puts every node at the centre, whatever the data. What matters is how slowly it recovers as steps are added.
+
+**Why averaging breaks shapes: chord collapse.** <span class="preread">Pre-read</span> A node with two edges can fold to either side of the line joining its two neighbours, and both folds are valid. Their average lies on that line, at the foot of the perpendicular. By Pythagoras, the distance from that point to each neighbour is shorter than the edge, so averaging two valid folds shortens *both* edges and can push other nodes into clashes. The mean oracle's chord collapse falls from 100% at one step to under 0.1% by 8 steps in the fixed-graph test.
+
+**Table C2. Mean-oracle validity on Task 2, by number of steps** (ρ = 1). <span class="preread">Pre-read</span> The sampling oracle is 100% valid at every N.
+
+| Fixed graph | N = 1 | N = 2 | N = 4 | N = 8 | N = 16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 0 | 0 | 0.39 | 0.97 | 1.00 |
+| Star | 0 | 0 | 0.64 | 0.99 | 1.00 |
+| 5-cycle | 0 | 0 | 0.31 | 0.96 | 1.00 |
+| Y-tree | 0 | 0 | 0.45 | 0.98 | 1.00 |
+| top6 | 0 | 0 | 0.07 | 0.88 | 1.00 |
+
+**Figure C4. Final samples against the number of steps, parallel sampler.** At N = 1 the learned model and the mean oracle put all nodes at one point; by N = 4 shapes appear but most break a rule. The sampling oracle is valid at every N. Source: C report, file fig33.
+
+![C final samples against number of steps for learned model and both oracles](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig33_dataset_c_final_samples_parallel.png)
+
+**Table C3. Matched calls, Task 1, ρ = 1.** <span class="preread">Pre-read</span> Learned / mean oracle. Bold: the best learned value at each budget.
+
+| Calls | Parallel validity | Parallel struct TV | C-first validity | C-first struct TV |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | **0.748** / 0.917 | **0.150** / 0.141 | 0.333 / 0.375 | 0.264 / 0.265 |
+| 16 | **0.927** / 0.994 | **0.082** / 0.071 | 0.849 / 0.960 | 0.149 / 0.152 |
+| 32 | **0.969** / 1.000 | **0.054** / 0.034 | 0.959 / 0.995 | 0.082 / 0.086 |
+| 64 | 0.974 / 1.000 | 0.047 / 0.026 | **0.978** / 0.999 | **0.041** / 0.044 |
+| 128 | 0.971 / 1.000 | 0.038 / 0.008 | **0.976** / 0.999 | **0.017** / 0.020 |
+
+**Figure C5. Left: mean-oracle validity against steps, per graph. Right: learned validity against matched calls.** <span class="preread">Pre-read</span> Values from the C report §6.1 and §7.3.
+
+![C exact mean oracle collapse and learned samplers at matched cost](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_results_exact_vs_learned.png)
+
+- **The average step collapses the geometry.** No graph is valid at one or two steps, and the hardest graph needs about 16. Drawing instead of averaging removes the failure.
+- **The cost is larger when the graph constrains the shape less** (ρ < 1), and for flexible graphs such as the star.
+- **Validity alone can mislead the other way.** top6's spread (CDR) is about 1.02 at N = 4 while only 7% of its graphs are valid. So validity and chord collapse are the main readouts of this failure.
+- **Matched cost changes the ranking.**
+  - Up to 32 calls, parallel is best, for the learned model and the oracle. Below about 16 calls every sampler fails, because the average step fails.
+  - At 64 calls the learned graph-first cascade is slightly ahead (validity 0.978 against 0.974; struct TV 0.041 against 0.047), though the mean oracle still prefers parallel.
+  - At 128 calls, deciding the graph first is clearly best for the learned model: struct TV 0.017, near the 0.015 floor, better than parallel in all 9 seed pairs.
 
 > End of part 2 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-3-of-7.md

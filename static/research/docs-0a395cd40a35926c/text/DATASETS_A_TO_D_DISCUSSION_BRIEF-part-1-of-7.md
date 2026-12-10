@@ -92,7 +92,7 @@ The thesis-direction pre-read (9 December) uses the results below. Each is marke
 | In delta actions a better grid removes the excess | quadratic and Karras grids, E 0.92–1.06 | §9.5 |
 | Gripper timing is uncertain; anticipation is a shift within one mode (Robomimic) | neighbour agreement 0.25–0.38; separation 0.33–0.72 (Can contact), 0.63–1.10 (Square contact); actions add 0.05–0.12 bits; gaps in at most 5.1% of queries (0–1.2% pooled) | §9.6, Figure P5 |
 
-The pre-read rounds a few numbers. One differs from this report: it gives B's spread as "0.84 raw against 0.53 EMA against 0.87 exact mean". The first two come from the one-seed check of 17 November at 32 steps (0.838 and 0.531). The three-seed values at 32 steps are 0.861, 0.545 and 0.880 (Table B2), and 0.872 is the closed-form value for a unit Gaussian (§2.3).
+The pre-read rounds a few numbers; all match this report. Its B spread values (0.861 raw, 0.545 EMA, 0.880 exact mean at 32 steps) are the three-seed values of Table B2.
 
 ---
 
@@ -194,5 +194,36 @@ Each dataset has exact oracles: "perfect networks" computed from the known law. 
 ### 3.1 What we asked
 
 Can a generator produce good positions and good labels and still pair them wrongly? If so, does the error come from the sampler's rule, from too few steps, or from the trained network?
+
+### 3.2 How it works
+
+**The data.** Each example has two coordinates and a binary label. The coordinates come from four equally likely Gaussian blobs centred at (±2, ±2), each with standard deviation 0.5. At ρ = 1 the label is the **parity** of the blob the point came from: 0 if the two signs of the blob centre are equal (top right, bottom left), 1 if they differ.
+
+**Derivation 3: the best possible agreement is 99.9937%, not 100%.** A point can cross an axis because Gaussian tails are unbounded, and then its position says the wrong parity.
+- One coordinate keeps its blob's sign with probability $p = \Phi(a/\sigma) = \Phi(4)$, where Φ is the standard normal distribution function.
+- The parity read from the position is right if both coordinates keep their signs, or both flip: $p^2 + (1-p)^2$.
+- Writing $\xi = \mathrm{erf}(a / (\sigma\sqrt 2))$, this simplifies to $(1 + \xi^2)/2$. With ρ < 1, the label is random with probability 1 − ρ, which gives
+
+$$P(\text{label} = \text{parity of position}) = \frac{1 + \rho\, \mathrm{erf}\big(a/(\sigma\sqrt2)\big)^2}{2} = 0.999937 \text{ at } \rho = 1.$$
+
+So about 6 points in 100,000 cross an axis. In a batch of 4,000 the expected number is 0.25, and 78% of batches have none, so exact data usually score 100.0%.
+
+**Figure A1. Clean data at three values of ρ.** The blobs and the label shares stay the same; only the pairing changes. The printed percentages describe these illustrative samples. Source: A report, Figure 1 (file fig1).
+
+![A ground truth under three dependence settings](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png)
+
+**Derivation 4: the exact posterior over blobs.** Given a noisy pair $(x_t, c_t)$, Bayes' rule weighs each blob k by how well it explains both parts:
+
+$$P(K = k \mid x_t, c_t) \;\propto\; \mathcal N\big(x_t;\ \alpha_t \mu_k,\ (\alpha_t^2 \sigma^2 + \sigma_t^2) I\big)\; \times\; p(c_t \mid k),$$
+
+with $p(c_t \mid k) = 1 - \beta(t)$ if the label is hidden (the same for every blob, so it carries no information), and $\beta(t)\,\big(\rho\, \mathbb I[c_t = \text{parity}(k)] + (1-\rho)/2\big)$ if it is visible. Here $\mathbb I[\cdot]$ is 1 when the statement inside is true and 0 otherwise.
+- *Worked example* (t = 0.5, $x_t$ = (1.0, 0.5), ρ = 1; blobs in the order top right, top left, bottom left, bottom right): with the label hidden the weights are 89.6%, 1.0%, 0.1% and 9.3%. If the label 1 is visible, the blobs with parity 0 drop out, and the weights become 0%, 9.4%, 0% and 90.6%.
+
+**Three exact samplers** isolate the sampler's rule:
+- the **joint oracle** draws the next noisy (position, label) pair together, from their exact joint law;
+- the **factorized oracle** draws the position and the label each from its own exact law, independently;
+- the **sequential oracle** draws the label first, then the position given that label.
+
+The **learned model** is a residual MLP (a fully connected network with skip connections) of about 1.26 million parameters, trained for 20,000 steps.
 
 > End of part 1 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-2-of-7.md

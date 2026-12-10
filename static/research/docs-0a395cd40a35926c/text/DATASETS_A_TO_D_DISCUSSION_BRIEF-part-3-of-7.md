@@ -1,47 +1,5 @@
 > Plain text version of "Hybrid Diffusion Research: Final Report on All Experiments", part 3 of 7. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-2-of-7.md) | [Next part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-7.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF.html)
 
-### 5.3 Result 1: the average step squashes shapes; parallel is best at low cost
-
-At full noise, the average of a shape that can rotate freely is its centre. So a one-step average predictor puts every node at the centre, whatever the data. What matters is how slowly it recovers as steps are added.
-
-**Why averaging breaks shapes: chord collapse.** <span class="preread">Pre-read</span> A node with two edges can fold to either side of the line joining its two neighbours, and both folds are valid. Their average lies on that line, at the foot of the perpendicular. By Pythagoras, the distance from that point to each neighbour is shorter than the edge, so averaging two valid folds shortens *both* edges and can push other nodes into clashes. The mean oracle's chord collapse falls from 100% at one step to under 0.1% by 8 steps in the fixed-graph test.
-
-**Table C2. Mean-oracle validity on Task 2, by number of steps** (ρ = 1). <span class="preread">Pre-read</span> The sampling oracle is 100% valid at every N.
-
-| Fixed graph | N = 1 | N = 2 | N = 4 | N = 8 | N = 16 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Path | 0 | 0 | 0.39 | 0.97 | 1.00 |
-| Star | 0 | 0 | 0.64 | 0.99 | 1.00 |
-| 5-cycle | 0 | 0 | 0.31 | 0.96 | 1.00 |
-| Y-tree | 0 | 0 | 0.45 | 0.98 | 1.00 |
-| top6 | 0 | 0 | 0.07 | 0.88 | 1.00 |
-
-**Figure C4. Final samples against the number of steps, parallel sampler.** At N = 1 the learned model and the mean oracle put all nodes at one point; by N = 4 shapes appear but most break a rule. The sampling oracle is valid at every N. Source: C report, file fig33.
-
-![C final samples against number of steps for learned model and both oracles](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig33_dataset_c_final_samples_parallel.png)
-
-**Table C3. Matched calls, Task 1, ρ = 1.** <span class="preread">Pre-read</span> Learned / mean oracle. Bold: the best learned value at each budget.
-
-| Calls | Parallel validity | Parallel struct TV | C-first validity | C-first struct TV |
-| ---: | ---: | ---: | ---: | ---: |
-| 8 | **0.748** / 0.917 | **0.150** / 0.141 | 0.333 / 0.375 | 0.264 / 0.265 |
-| 16 | **0.927** / 0.994 | **0.082** / 0.071 | 0.849 / 0.960 | 0.149 / 0.152 |
-| 32 | **0.969** / 1.000 | **0.054** / 0.034 | 0.959 / 0.995 | 0.082 / 0.086 |
-| 64 | 0.974 / 1.000 | 0.047 / 0.026 | **0.978** / 0.999 | **0.041** / 0.044 |
-| 128 | 0.971 / 1.000 | 0.038 / 0.008 | **0.976** / 0.999 | **0.017** / 0.020 |
-
-**Figure C5. Left: mean-oracle validity against steps, per graph. Right: learned validity against matched calls.** <span class="preread">Pre-read</span> Values from the C report §6.1 and §7.3.
-
-![C exact mean oracle collapse and learned samplers at matched cost](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_results_exact_vs_learned.png)
-
-- **The average step collapses the geometry.** No graph is valid at one or two steps, and the hardest graph needs about 16. Drawing instead of averaging removes the failure.
-- **The cost is larger when the graph constrains the shape less** (ρ < 1), and for flexible graphs such as the star.
-- **Validity alone can mislead the other way.** top6's spread (CDR) is about 1.02 at N = 4 while only 7% of its graphs are valid. So validity and chord collapse are the main readouts of this failure.
-- **Matched cost changes the ranking.**
-  - Up to 32 calls, parallel is best, for the learned model and the oracle. Below about 16 calls every sampler fails, because the average step fails.
-  - At 64 calls the learned graph-first cascade is slightly ahead (validity 0.978 against 0.974; struct TV 0.041 against 0.047), though the mean oracle still prefers parallel.
-  - At 128 calls, deciding the graph first is clearly best for the learned model: struct TV 0.017, near the 0.015 floor, better than parallel in all 9 seed pairs.
-
 ### 5.4 Result 2: the trained model keeps about as much spread as the perfect average predictor
 
 **Table C4. Shape spread (CDR) on Task 2 at N = 64, parallel sampler.** Target 1; floors 0.008–0.029.
@@ -216,5 +174,60 @@ Motion blocks of 16 steps alternate with yes/no events. Given the events, the mo
 2. Does the **order** of generating actions and motion matter, in particular when the motion prepares for an action that comes later?
 3. Does a network trained the usual way behave like the exact average step, and do the standard **variance fixes** help?
 4. Does it matter whether the data are generated forward in time (decide, then move) or jointly (plan and motion shape each other)?
+
+### 8.2 How it works
+
+**One row is a short table-top episode:** a scene, an 8-step approach, then four actions from {REACH, PUSH, PULL, GRASP, PLACE}. Each action has two continuous **amounts** (how far to push, how hard to grip, where to place) and 16 motion steps of the gripper (position, opening) and the object (position). That is 4 action tokens and 372 numbers. A grammar (after GRASP only PLACE is allowed) leaves **142** possible plans.
+
+**Anticipation.** Each 16-step segment has three phases: align (4 steps), act (6 steps) and **transition** (6 steps). During the transition the arm moves to the **next** action's starting pose. So the motion "knows" the next action before that action's token appears.
+
+**Figure E1. One episode.** Left: the gripper path (light to dark over time), the object (dashed) and the goal (yellow). Right: the gripper opening and the gripper position relative to the object over 72 steps. Blue shading marks the transitions, where the arm prepares for the next action. Source: E report, Figure E1 (file fig50).
+
+![One Dataset E episode](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png)
+
+**Every probability is exact.** Given the plan, the dynamics, targets and amounts are all linear with Gaussian noise, so every continuous quantity is jointly Gaussian. Each choice is a probit (the best of several utilities after Gaussian noise), and its comparisons depend linearly on the state.
+- **Law F** (forward): each action is chosen from the object's position, then the arm moves. It can be sampled forward in time.
+- **Law J** (joint): the choice also leans towards whatever pose the arm is already in. No forward simulator exists, so rows are drawn by exact rejection (acceptance 4.5% in the main setting). A knob β sets the lean; J-core flips 42% of choices compared with F.
+
+**Fine motion noise is tiny.** The object moves by 0.005 per step when untouched, against positions of order 1. This small, real randomness is what the results are about.
+
+**Settings:** J-core (main), F-core, and two controls: J-no-anticipation (transitions go to a neutral pose) and open-loop (choices ignore the state).
+
+**Five sampler orders, compared at matched calls:**
+
+| Sampler | Order | Calls per row |
+| --- | --- | ---: |
+| joint | everything at one noise time; actions are revealed as t falls | N |
+| plan_seq | the four actions first, one per call, with the motion at full noise; then all motion over N steps | 4 + N |
+| plan_first | all actions over N steps, then all motion over N steps | 2N |
+| block_seg | block by block; each segment's transition is finished **before** the next action is chosen | 5N + 4 |
+| block_dec | block by block; each transition is drawn **after** the action it prepares for (law F's own order) | 5N + 4 |
+
+**Oracles:** the ladder of §2.4 (B0, B1, B2c, B3), made exact with a probit "tilt" computed by quasi-Monte Carlo. A pre-registered check confirmed that B3 is exact (whole-row log-density within ±0.04 nats in every setting).
+
+**Networks:** a 9.78-million-parameter Transformer over 81 tokens, with a separate noise time per token, trained 100,000 steps (EMA with warm-up). Six networks (three seeds in J-core), and six more for the repeat with uniform action noise. Each network gives four "arms": its mean with raw or EMA weights, the mean plus its learned per-coordinate variance (**diag**), and the mean plus Analytic-DPM's single variance per call (**adpm**).
+
+**Motion noise score.** Given a row and its plan, every hidden random draw behind the motion can be recovered exactly. Their mean square is 1 for law rows (measured 0.997–1.002). An error of 0.005 in an object position already counts as one whole unit.
+
+### 8.3 Result 1: the average step throws away the fine motion noise
+
+- **Closed form** (one plan, already decided): B0 keeps 0.000 / 0.015 / about 0.05 / 0.10 / 0.17 / 0.27 of the law's step variance at N = 1 / 2 / 4 / 8 / 16 / 32.
+- <span class="preread">Pre-read</span> **Measured:** at up to 84 calls per row, no B0 cell with a resolved plan keeps more than **0.452**; the block orders keep at most 0.18. In cells with under 5% grammar breaks, every row is too smooth to be real (log-density 99–190 nats above the law).
+- <span class="preread">Pre-read</span> **Fix:** B2c restores it in all 40 of its cells (0.996–1.005). Exact B1 restores it (0.997–1.006) wherever each call's posterior has one main mode.
+- **Trained networks** reproduce B0 wherever they are accurate (at most 0.48 kept). With one or two calls per block, their own error replaces the missing noise, but as *wrong* motion: up to 51% of rows impossible.
+
+**Figure E2. Motion noise kept, J-core** <span class="preread">Pre-read</span> (log scales; law = 1). Blue: exact average step; green: exact Gaussian draws; orange: trained network; pink and yellow: the variance fixes. These are EMA weights. Source: E report, Figure E6 (file fig74).
+
+![E motion noise against calls](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png)
+
+**Figure E3. There and back: where the noise is lost.** Real rows are noised (left half), then sampled back (right half); joint sampler, 24 steps, 300 rows. The top panels follow the object's jitter while untouched (real rows = 1). All samplers retrace the forward curve until the **last step**. There the exact sampler lands on the law's value (median 1.01), while the average step lands at 0.23–0.24 and the network at 0.27: about a quarter of the jitter, or 5–7% of its variance. Bottom: the action tokens; left masking, right uniform noise. Source: E report, Figure E12 (file fig92).
+
+![E there and back](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig92_there_and_back.png)
+
+**Round trips** (E report §7.2): starting from real rows noised to t0 = 0.25 or 0.5, every sampler brings back the plan in 99–100% of rows, but the brought-back rows keep only 0.11–0.12 of the motion noise with the average step and 0.16–0.18 with the network, against 0.99–1.01 for the exact sampler. Starting closer to the clean row does not help, because the loss happens in the last step.
+
+**Figure E4. One J-core row, call by call** <span class="preread">Pre-read</span> (plan_seq, 20 motion calls; every arm starts from the same noise). Columns: the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. The exact sampler B3 shows a realistic, wiggly episode from the first call. The exact average step B0 and the network mean draw straight, smooth segments from first call to last: the missing motion noise seen directly. B1 puts the wiggles back; the diagonal variance fix is a tangle. Source: E report, Figure E14 (file fig79).
+
+![E one row denoised call by call](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png)
 
 > End of part 3 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-7.md
