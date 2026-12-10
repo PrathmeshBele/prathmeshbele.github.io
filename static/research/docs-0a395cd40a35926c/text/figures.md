@@ -2,6 +2,45 @@
 
 Every figure of the documents, with its address and the caption written under it in the document. The figure files are PNG pictures; the caption and the surrounding text describe what each shows.
 
+## Hybrid Diffusion Research: Final Report on All Experiments
+
+- A ground truth under three dependence settings: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png
+- Corrected multi-seed A agreement and coordinate Wasserstein results: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/a_corrected_step_results.png
+- A final sample distributions at several step budgets: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig10_final_distribution_scatter_comparison.png
+- B latent and observed geometry across transformation strengths: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig11_dataset_b_latent_vs_observed_geometry.png
+- B central matched-NFE results and conditional variance retention: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig19_dataset_b_three_seed_summary.png
+- B exact posterior sampling versus exact mean and learned cascade variance: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/b_oracle_variance_decomposition.png
+- B nine-cell grid showing agreement errors and continuous discrepancy: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig20_dataset_b_agreement_ablations.png
+- C graph geometry and evaluation design: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_geometry_design.png
+- C forward noising along the three paths used in training: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig37_dataset_c_forward_corruption.png
+- C reverse denoising trajectories for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig32_dataset_c_reverse_parallel.png
+- C final samples against number of steps for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig33_dataset_c_final_samples_parallel.png
+- C exact mean oracle collapse and learned samplers at matched cost: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_results_exact_vs_learned.png
+- C geometry-first reverse trajectories for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig32g_dataset_c_reverse_cascade_x_first.png
+- C reading generated geometry with an effective noise level, and one extra denoising call: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_interface_fixes.png
+- Eight Dataset D examples: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig47_dataset_d_gallery.png
+- D branches after the first event: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig42_dataset_d_feedback_branches.png
+- One Dataset E episode: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png
+- E motion noise against calls: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png
+- E there and back: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig92_there_and_back.png
+- E one row denoised call by call: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png
+- E plan collapse: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig77_plan_collapse.png
+- E prepared arm before each decision: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig81_readout.png
+- E order x anticipation contrast: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig75_order_contrast.png
+- E per-call error: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig76_percall.png
+- E joint sampler under masking and uniform noise: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png
+- Excess ratio of the deployed samplers against calls: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/excess_tier_a.png
+- Where the abs loss comes from: R at 100 calls and the few-step factor: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/loss_decomposition.png
+- Eigenvalue spectra of the residual covariances: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/spectra.png
+- Excess ratio of solver and schedule competitors on Can PH: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/gate_arms_excess.png
+- Switch rate and pre-switch separation by lead: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/switch_anticipation_gaps.png
+- L minus floor by arm and setting at the low budget: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_gate_low.png
+- A exact joint factorized and learned reverse dynamics at N16: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig8_three_way_reverse_dynamics.png
+- B directional factorization agreement and continuous diagnostics: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig29_dataset_b_directional_factorizations.png
+- B candidate selection agreement discrepancy effective sample size and runtime: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig30_dataset_b_candidate_resampling.png
+- B continuous correlation matrices and absolute differences: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig15_dataset_b_correlation_comparison.png
+- B projected reverse trajectories: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig18_dataset_b_reverse_trajectories.png
+
 ## Dataset A Milestone Archive & Scientific Report: Failure Mechanisms, Discretization Dynamics, and Representation Bounds
 
 - Figure 1: Clean Distribution & Rho Sweep (Figure 1: Clean Dataset A distribution across dependence parameter $\rho \in [0.0, 0.5, 1.0]$. The 4 quadrant Gaussian modes remain invariant while the discrete-continuous coupling sweeps from independent ($\rho=0.0$) to deterministic parity ($\rho=1.0$).): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png
@@ -132,13 +171,40 @@ Every figure of the documents, with its address and the caption written under it
 - Excess ratio of solver and schedule competitors on Can PH (Figure 5. E_N of the deployed DDIM and the competitors on Can PH (log scale; lines at 0.8 and 1). Data: [`gate_arms_excess.npz`](../figures/realdata/gate_arms_excess.npz).): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/gate_arms_excess.png
 - Switch predictability and pre-switch separation by lead (Figure 6. Left (c1): of the 16 neighbours, the median share whose own switch follows within 8 steps, for queries 1–16 steps before the demo's switch. Right (c2): the bias-corrected separation of the next chunk's pre-switch actions (steps 1–4), position, between neighbours switching "soon" (in 5–8 steps) and "not yet" (more than 8). Data: [`switch_anticipation.npz`](../figures/realdata/switch_anticipation.npz).): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/switch_anticipation.png
 
+## Hybrid Diffusion Research Discussion
+
+- A ground truth under three dependence settings: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png
+- Corrected multi-seed A agreement and coordinate Wasserstein results: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/a_corrected_step_results.png
+- A final sample distributions at several step budgets: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig10_final_distribution_scatter_comparison.png
+- B latent and observed geometry across transformation strengths: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig11_dataset_b_latent_vs_observed_geometry.png
+- B central matched-NFE results and conditional variance retention: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig19_dataset_b_three_seed_summary.png
+- B exact posterior sampling versus exact mean and learned cascade variance: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/b_oracle_variance_decomposition.png
+- B nine-cell grid showing agreement errors and continuous discrepancy: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig20_dataset_b_agreement_ablations.png
+- C graph geometry and evaluation design: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_geometry_design.png
+- C forward noising along the three paths used in training: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig37_dataset_c_forward_corruption.png
+- C reverse denoising trajectories for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig32_dataset_c_reverse_parallel.png
+- C final samples against number of steps for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig33_dataset_c_final_samples_parallel.png
+- C exact mean oracle collapse and learned samplers at matched cost: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_results_exact_vs_learned.png
+- C geometry-first reverse trajectories for learned model and both oracles: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig32g_dataset_c_reverse_cascade_x_first.png
+- C reading generated geometry with an effective noise level, and one extra denoising call: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/c_interface_fixes.png
+- Eight Dataset D examples: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig47_dataset_d_gallery.png
+- D branches after the first event: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig42_dataset_d_feedback_branches.png
+- One Dataset E episode: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png
+- E motion noise against calls: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png
+- E plan collapse: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig77_plan_collapse.png
+- A exact joint factorized and learned reverse dynamics at N16: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig8_three_way_reverse_dynamics.png
+- B directional factorization agreement and continuous diagnostics: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig29_dataset_b_directional_factorizations.png
+- B candidate selection agreement discrepancy effective sample size and runtime: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig30_dataset_b_candidate_resampling.png
+- B continuous correlation matrices and absolute differences: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig15_dataset_b_correlation_comparison.png
+- B projected reverse trajectories: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig18_dataset_b_reverse_trajectories.png
+
 ## Dataset B Final Milestone Report: Nonlinear Mixed Tabular Diffusion
 
 - Figure 19: Corrected central comparison and variance diagnostics (Figure 19: Refreshed from corrected results. All curves use training seed 42 and are plotted against NFE, not equal N. Error bars in agreement/W1 are sampling-repeat SD. The last panel pools the 32 category/group conditional trace-variance ratios over three repeats and shows their median; the log scale exposes strong single-step shrinkage. The historical filename includes “three_seed,” but this refreshed figure uses three evaluation seeds, not three asymmetric training seeds.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig19_dataset_b_three_seed_summary.png
 - Figure 20: Matched-compute full-grid discrepancies (Figure 20: Refreshed for all nine asymmetric cells at NFE=32. Top: signed agreement minus reference, in percentage points; positive values denote excess agreement. Bottom: W1 divided by the target-matched empirical floor. The ratios are descriptive multiples, not calibrated goodness-of-fit scores. This figure makes agreement overconcentration and continuous error visible together.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig20_dataset_b_agreement_ablations.png
 - Primary asymmetric sweep (Primary sweep: agreement, W1, continuous target log-density, and synchronized sampling time. Equal N on this source plot means different NFE across samplers; Figure 19 provides the matched-NFE view. The cascade/interleaved curves stop at N=32 because of the NFE cap.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig14_dataset_b_step_budget_sweep.png
 - High-nonlinearity partial-dependence sweep (High-beta/partial-dependence counterexample: the cascade can be nearer reference agreement while its continuous marginal remains substantially distorted. The target log-density curve is a diagnostic, not a distribution-distance objective.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig14_dataset_b_step_budget_sweep-a4480dc4.png
-- Asymmetric learned reverse trajectories (Reverse trajectories: 1,200 generated rows projected to the first two continuous coordinates, categorical column zero, N=16, seed 42. Actual displayed continuous times are 1.00, 0.69, 0.38, and 0.00. The cascade row shows only its continuous stage: categories were already generated and are clean at the first panel. This is NFE=16 versus NFE=32, not matched compute, and a two-coordinate image cannot establish full joint fidelity. The current central Figure 18 is byte-identical to this asymmetric image.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/reverse_trajectories.png
+- Asymmetric learned reverse trajectories (Reverse trajectories: 1,200 generated rows projected to the first two continuous coordinates, categorical column zero, N=16, seed 42. Actual displayed continuous times are 1.00, 0.69, 0.38, and 0.00. The cascade row shows only its continuous stage: categories were already generated and are clean at the first panel. This is NFE=16 versus NFE=32, not matched compute, and a two-coordinate image cannot establish full joint fidelity. The current central Figure 18 is byte-identical to this asymmetric image.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig18_dataset_b_reverse_trajectories.png
 - Figure 29: Directional Reverse Factorizations Comparison (Figure 29: Mean ± SD over 3 evaluation seeds; most error bars are smaller than the markers. The dotted line in panel (a) is the reference agreement.): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig29_dataset_b_directional_factorizations.png
 - Figure 30: Candidate Resampling Study: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig30_dataset_b_candidate_resampling.png
 

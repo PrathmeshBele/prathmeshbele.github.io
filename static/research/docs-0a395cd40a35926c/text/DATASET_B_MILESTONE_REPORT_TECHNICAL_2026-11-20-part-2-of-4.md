@@ -171,7 +171,7 @@ The stored successful learned-sampling records sum to **6.99 hours** of synchron
 
 *High-beta/partial-dependence counterexample: the cascade can be nearer reference agreement while its continuous marginal remains substantially distorted. The target log-density curve is a diagnostic, not a distribution-distance objective.*
 
-![Asymmetric learned reverse trajectories](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/reverse_trajectories.png)
+![Asymmetric learned reverse trajectories](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig18_dataset_b_reverse_trajectories.png)
 
 *Reverse trajectories: 1,200 generated rows projected to the first two continuous coordinates, categorical column zero, N=16, seed 42. Actual displayed continuous times are 1.00, 0.69, 0.38, and 0.00. The cascade row shows only its continuous stage: categories were already generated and are clean at the first panel. This is NFE=16 versus NFE=32, not matched compute, and a two-coordinate image cannot establish full joint fidelity. The current central Figure 18 is byte-identical to this asymmetric image.*
 

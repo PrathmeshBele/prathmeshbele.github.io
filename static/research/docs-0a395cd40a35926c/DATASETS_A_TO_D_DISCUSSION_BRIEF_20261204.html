@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Hybrid Diffusion Research Discussion</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
+.preread { background: #fff3c4; border: 1px solid #e0b100; border-radius: 3px;
+padding: 0 4px; font-size: 0.85em; font-weight: 700; color: #6b4e00;
+white-space: nowrap; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204-part-1-of-4.md">part 1 of 4</a> · <a href="text/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204-part-2-of-4.md">part 2 of 4</a> · <a href="text/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204-part-3-of-4.md">part 3 of 4</a> · <a href="text/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204-part-4-of-4.md">part 4 of 4</a></div>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#hybrid-diffusion-research-discussion" id="toc-hybrid-diffusion-research-discussion">Hybrid Diffusion Research
+Discussion</a>
+<ul>
+<li><a href="#main-message" id="toc-main-message">Main message</a></li>
+<li><a href="#reading-the-evidence" id="toc-reading-the-evidence">Reading the evidence</a></li>
+<li><a href="#dataset-a" id="toc-dataset-a">Dataset A</a>
+<ul>
+<li><a href="#what-we-are-checking" id="toc-what-we-are-checking">What
+we are checking</a></li>
+<li><a href="#the-experiment-and-how-it-works" id="toc-the-experiment-and-how-it-works">The experiment and how it
+works</a></li>
+<li><a href="#the-results" id="toc-the-results">The results</a></li>
+<li><a href="#what-we-infer" id="toc-what-we-infer">What we
+infer</a></li>
+</ul></li>
+<li><a href="#dataset-b" id="toc-dataset-b">Dataset B</a>
+<ul>
+<li><a href="#what-we-are-checking-1" id="toc-what-we-are-checking-1">What we are checking</a></li>
+<li><a href="#the-experiment-and-how-it-works-1" id="toc-the-experiment-and-how-it-works-1">The experiment and how it
+works</a></li>
+<li><a href="#result-1-the-cascade-pairs-best-parallel-keeps-the-numbers-best" id="toc-result-1-the-cascade-pairs-best-parallel-keeps-the-numbers-best">Result
+1: The cascade pairs best; parallel keeps the numbers best</a></li>
+<li><a href="#result-2-exact-oracles-separate-the-cost-of-mean-prediction-from-the-effect-of-the-weights" id="toc-result-2-exact-oracles-separate-the-cost-of-mean-prediction-from-the-effect-of-the-weights">Result
+2: Exact oracles separate the cost of mean prediction from the effect of
+the weights</a></li>
+<li><a href="#result-3-average-column-scores-miss-whole-row-failures" id="toc-result-3-average-column-scores-miss-whole-row-failures">Result
+3: Average column scores miss whole-row failures</a></li>
+<li><a href="#what-the-additional-controls-tell-us" id="toc-what-the-additional-controls-tell-us">What the additional
+controls tell us</a></li>
+<li><a href="#what-we-infer-1" id="toc-what-we-infer-1">What we
+infer</a></li>
+</ul></li>
+<li><a href="#dataset-c" id="toc-dataset-c">Dataset C</a>
+<ul>
+<li><a href="#what-we-are-checking-2" id="toc-what-we-are-checking-2">What we are checking</a></li>
+<li><a href="#the-experiment-and-how-it-works-2" id="toc-the-experiment-and-how-it-works-2">The experiment and how it
+works</a></li>
+<li><a href="#result-1-the-average-step-squashes-shapes-and-parallel-sampling-is-best-at-low-cost" id="toc-result-1-the-average-step-squashes-shapes-and-parallel-sampling-is-best-at-low-cost">Result
+1: The average step squashes shapes, and parallel sampling is best at
+low cost</a></li>
+<li><a href="#result-2-the-trained-model-keeps-nearly-as-much-spread-as-the-perfect-average-predictor" id="toc-result-2-the-trained-model-keeps-nearly-as-much-spread-as-the-perfect-average-predictor">Result
+2: The trained model keeps nearly as much spread as the perfect average
+predictor</a></li>
+<li><a href="#result-3-small-geometric-errors-made-large-by-treating-generated-shapes-as-exact" id="toc-result-3-small-geometric-errors-made-large-by-treating-generated-shapes-as-exact">Result
+3: Small geometric errors, made large by treating generated shapes as
+exact</a></li>
+<li><a href="#what-the-additional-controls-tell-us-1" id="toc-what-the-additional-controls-tell-us-1">What the additional
+controls tell us</a></li>
+<li><a href="#what-we-infer-2" id="toc-what-we-infer-2">What we
+infer</a></li>
+</ul></li>
+<li><a href="#what-the-literature-review-changed" id="toc-what-the-literature-review-changed">What the literature review
+changed</a></li>
+<li><a href="#dataset-d" id="toc-dataset-d">Dataset D</a>
+<ul>
+<li><a href="#what-this-dataset-checks" id="toc-what-this-dataset-checks">What this dataset checks</a></li>
+<li><a href="#what-the-data-are-like" id="toc-what-the-data-are-like">What the data are like</a></li>
+<li><a href="#what-the-exact-oracles-showed" id="toc-what-the-exact-oracles-showed">What the exact oracles
+showed</a></li>
+<li><a href="#what-we-infer-3" id="toc-what-we-infer-3">What we
+infer</a></li>
+<li><a href="#why-d-was-closed-and-what-came-next" id="toc-why-d-was-closed-and-what-came-next">Why D was closed and what
+came next</a></li>
+</ul></li>
+<li><a href="#dataset-e" id="toc-dataset-e">Dataset E</a>
+<ul>
+<li><a href="#what-we-are-checking-3" id="toc-what-we-are-checking-3">What we are checking</a></li>
+<li><a href="#the-experiment-and-how-it-works-3" id="toc-the-experiment-and-how-it-works-3">The experiment and how it
+works</a></li>
+<li><a href="#result-1-the-average-step-throws-away-the-fine-motion-noise" id="toc-result-1-the-average-step-throws-away-the-fine-motion-noise">Result
+1: The average step throws away the fine motion noise</a></li>
+<li><a href="#result-2-finishing-the-preparation-before-the-decision-collapses-the-plan" id="toc-result-2-finishing-the-preparation-before-the-decision-collapses-the-plan">Result
+2: Finishing the preparation before the decision collapses the
+plan</a></li>
+<li><a href="#result-3-per-coordinate-variance-fixes-have-the-wrong-shape" id="toc-result-3-per-coordinate-variance-fixes-have-the-wrong-shape">Result
+3: Per-coordinate variance fixes have the wrong shape</a></li>
+<li><a href="#what-the-additional-checks-tell-us" id="toc-what-the-additional-checks-tell-us">What the additional checks
+tell us</a></li>
+<li><a href="#what-we-infer-4" id="toc-what-we-infer-4">What we
+infer</a></li>
+</ul></li>
+<li><a href="#decisions-for-discussion" id="toc-decisions-for-discussion">Decisions for discussion</a></li>
+<li><a href="#appendix-a-additional-evidence-for-dataset-a" id="toc-appendix-a-additional-evidence-for-dataset-a">Appendix A:
+Additional evidence for Dataset A</a>
+<ul>
+<li><a href="#full-exact-oracle-step-sweep" id="toc-full-exact-oracle-step-sweep">Full exact-oracle step
+sweep</a></li>
+<li><a href="#raw-and-ema-weight-comparison" id="toc-raw-and-ema-weight-comparison">Raw and EMA weight
+comparison</a></li>
+</ul></li>
+<li><a href="#appendix-b-full-dataset-b-result-grid" id="toc-appendix-b-full-dataset-b-result-grid">Appendix B: Full Dataset
+B result grid</a>
+<ul>
+<li><a href="#mean-column-agreement" id="toc-mean-column-agreement">Mean-column agreement</a></li>
+<li><a href="#whole-vector-agreement" id="toc-whole-vector-agreement">Whole-vector agreement</a></li>
+<li><a href="#continuous-fidelity-sliced-w1-over-its-floor-and-vr" id="toc-continuous-fidelity-sliced-w1-over-its-floor-and-vr">Continuous
+fidelity: sliced W1 over its floor, and VR</a></li>
+<li><a href="#the-clean-marginal-control" id="toc-the-clean-marginal-control">The clean-marginal control</a></li>
+</ul></li>
+<li><a href="#appendix-c-diagnostic-extensions-for-dataset-b" id="toc-appendix-c-diagnostic-extensions-for-dataset-b">Appendix C:
+Diagnostic extensions for Dataset B</a>
+<ul>
+<li><a href="#directional-factorization" id="toc-directional-factorization">Directional factorization</a></li>
+<li><a href="#density-weighted-conditional-candidate-selection" id="toc-density-weighted-conditional-candidate-selection">Density-weighted
+conditional candidate selection</a></li>
+<li><a href="#standardized-coordinate-retraining" id="toc-standardized-coordinate-retraining">Standardized-coordinate
+retraining</a></li>
+<li><a href="#synchronous-versus-asymmetric-training" id="toc-synchronous-versus-asymmetric-training">Synchronous versus
+asymmetric training</a></li>
+<li><a href="#continuous-correlations-and-reverse-trajectories" id="toc-continuous-correlations-and-reverse-trajectories">Continuous
+correlations and reverse trajectories</a></li>
+</ul></li>
+<li><a href="#sources-and-provenance" id="toc-sources-and-provenance">Sources and provenance</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="hybrid-diffusion-research-discussion">Hybrid Diffusion Research
+Discussion</h1>
+<p><strong>Results from Datasets A to E, and the plan for the next
+phase</strong> (updated 23 November 2026; Dataset B results updated 29
+November 2026 after a raw-weight re-scoring; Dataset E added 4 December
+2026)</p>
+<h2 id="main-message">Main message</h2>
+<p>We are testing whether hybrid diffusion keeps discrete labels and
+continuous values correctly paired, <strong>and keeps the right amount
+of spread</strong> in the continuous values.</p>
+<ul>
+<li><strong>Dataset A</strong> shows two ways this can fail: drawing
+labels and values independently breaks the pairing, and a model that
+predicts an average pulls samples toward the middle.</li>
+<li><strong>Dataset B</strong> shows that labels can look right while
+the continuous values are too tightly bunched, that the bunching comes
+from the averaging step rather than the network, and that strong
+nonlinearity breaks whole-row structure.</li>
+</ul>
+<p>B&#39;s missing spread looked like it had two sources; only one is
+real.</p>
+<ul>
+<li><strong>Predicting an average at each step.</strong> Even a perfect
+average predictor loses some spread, and loses less as the number of
+steps grows. With raw weights, B&#39;s trained network follows the perfect
+average predictor at every step count (at β=0, its VR is within 0.02 of
+it).</li>
+<li><strong>Which weights were evaluated.</strong> B&#39;s original results
+used averaged (EMA) weights without warm-up. Re-scoring all 11
+asymmetric and standardised checkpoints with raw weights (29 November)
+showed that the EMA multiplied B&#39;s continuous error by 2–6 at β ≤ 0.5
+and made the spread look stuck near 53%. With raw weights the network
+keeps 82–94% of the spread at 64 network calls (β ≤ 0.5).</li>
+</ul>
+<p><strong>Dataset C confirms the first source on graphs and shapes, and
+finds a second kind of failure.</strong></p>
+<ul>
+<li><strong>The average step.</strong> With a perfect average predictor,
+few-step sampling squashes every graph onto its centre and recovers only
+slowly as steps increase. Drawing from the full posterior instead
+removes the failure.</li>
+<li><strong>No extra shrinkage.</strong> Scored with raw weights, the
+trained model keeps as much spread as the perfect average
+predictor.</li>
+<li><strong>Small errors, made large.</strong> Its own errors are small:
+graphs that miss a spacing rule by about 0.01. They become large when a
+sampler treats its own generated shapes as exact. Reading the graph off
+a generated shape that way gives graph errors five times the oracle&#39;s.
+Telling the network the shape is slightly noisy cuts that error by a
+factor of four.</li>
+<li><strong>Dataset D</strong> (closed after its exact-oracle phase)
+confirms the average-step failure in sequences: generated motion is too
+tightly bunched, and decisions that read it become miscalibrated by a
+predictable amount. Its binary outcomes could not test the coupling
+question the project cares most about, so it was closed and replaced by
+Dataset E.</li>
+</ul>
+<p><strong>Dataset E tests the coupling question on robot-arm episodes
+with an exact law, and finds three failures.</strong></p>
+<ul>
+<li><strong>Missing fine motion noise.</strong> At up to 84 network
+calls, wherever the plan is resolved, the exact average step keeps at
+most 0.452 of the law&#39;s step-to-step variance (the block orders at most
+0.18), so generated rows are too smooth to be real. Trained networks
+reproduce this wherever they are accurate. Drawing the plan first and
+then from that plan&#39;s exact Gaussian restores it (0.996–1.005).</li>
+<li><strong>Order × anticipation.</strong> When the arm&#39;s preparing
+motion is finished before the action it prepares for, the average step
+collapses onto one plan (95% of rows in the main setting), and even an
+exact single Gaussian makes 52–70% of rows impossible at one step per
+block. Drawing the action first, or about 8 steps per block, avoids it;
+the control without anticipation is clean.</li>
+<li><strong>Wrong-shaped variance fixes.</strong> Diagonal and scalar
+variance fixes over-disperse the motion steps 9–339 times and make every
+row impossible while the diagonal fix&#39;s decision calibration looks fine,
+because positions add up the steps.</li>
+<li>The missing-noise result belongs to E&#39;s sampler configuration
+(stochastic steps on an even grid): a second-order sampler on a grid
+packed near the clean end keeps 94–99% of the motion noise at about 31
+calls, although at about 16 calls no configuration tested keeps more
+than about two thirds. The order and variance-fix results do not depend
+on the sampler configuration. Masking actions or replacing them at
+random gives the same results except, mainly, when actions are revealed
+gradually with few steps.</li>
+</ul>
+<p><strong>One working framing covers C&#39;s two results.</strong> The
+few-step failure is a property of the average step itself, confirmed
+with exact oracles in every dataset, and it is the dominant error at low
+budgets. The readout failure can be seen as the same kind of mistake
+between the two data types. In both, a single best guess is used where
+the uncertainty should be passed on. The literature review (below) shows
+that both mechanisms are known within a single data type, and that the
+framing holds only if two cases are kept apart: genuine posterior width
+(the average step) and off-distribution generated inputs (the readout).
+Whether one explains the other was a hypothesis for D; D found the
+average step’s missing spread to be the dominant error in its sequences.
+C does not test changing the forward noise process; its main errors do
+not call for one.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Question</th>
+<th>Current status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · parity mixture</td>
+<td>Can correct marginals conceal incorrect pairings?</td>
+<td>Completed; analytical oracles and a learned baseline</td>
+</tr>
+<tr>
+<td>B · nonlinear mixed tables</td>
+<td>Do sampling order and training support recover dependence and
+continuous spread?</td>
+<td>Completed; all 11 asymmetric and standardised checkpoints re-scored
+with raw weights (29 Nov): the spread loss is the averaging step, the
+β=1 whole-row failure is real</td>
+</tr>
+<tr>
+<td>C · graphs and coordinates</td>
+<td>Can we preserve geometric validity and diversity for the same
+topology?</td>
+<td>Completed and independently verified; 19 trained models,
+exact-for-bank oracles</td>
+</tr>
+<tr>
+<td>D · trajectories and decisions</td>
+<td>Can we preserve decision probabilities and their downstream effects
+over time?</td>
+<td>Closed after the exact-oracle phase (no training): gate passed;
+variance law and miscalibration confirmed; branch blending only at 1–2
+steps</td>
+</tr>
+<tr>
+<td>E · action plans with anticipatory motion</td>
+<td>Do samplers keep actions, amounts and anticipatory motion consistent
+when each depends on the other?</td>
+<td>Completed: data, exact-oracle and learned phases, plus a full repeat
+with uniform action noise; a problem statement for the next phase awaits
+confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>The main sections follow the discussion narrative. The appendices
+retain the full numerical grids, ablations, and supporting visual
+evidence.</p>
+<h2 id="reading-the-evidence">Reading the evidence</h2>
+<p>A, B and C all use a dependence control <strong>ρ</strong>: retain a
+correctly paired example with probability ρ; otherwise independently
+pair its modalities. This changes the joint law while preserving each
+modality’s full marginal law. It is not the probability that a label is
+correct: independent labels can agree by chance.</p>
+<table>
+<thead>
+<tr>
+<th>Diagnostic</th>
+<th>What it checks</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreement</td>
+<td>Whether categories match the known geometry-based decision rule</td>
+<td>Match the clean reference. Excess agreement can mean overly sharp
+labels or concentrated coordinates.</td>
+</tr>
+<tr>
+<td>Joint contingency TV in A</td>
+<td>Error in the quadrant–category table</td>
+<td>Lower is better; it does not determine the full continuous joint
+density.</td>
+</tr>
+<tr>
+<td>Whole-vector agreement in B</td>
+<td>Whether all eight categories match the rule in the same row</td>
+<td>Reveals errors hidden by average per-column agreement; also a
+two-sided target.</td>
+</tr>
+<tr>
+<td>Coordinate or sliced Wasserstein distance, W1</td>
+<td>Continuous-distribution discrepancy</td>
+<td>Lower is better; compare with a target- and sample-size-matched
+reference-versus-reference floor.</td>
+</tr>
+<tr>
+<td>Conditional variance ratio, VR</td>
+<td>Generated conditional covariance trace divided by the reference
+trace</td>
+<td>Target is 1. A value near 0.5 means about half the measured variance
+remains; it is not a complete calibration test.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Budget and uncertainty.</strong> N counts reverse steps; NFE
+counts denoiser network evaluations. Matching NFE controls network-call
+budget, not exact wall-clock time. In B, a parallel step costs one call,
+while the cascade and interleaved settings below cost two per nominal N.
+A’s corrected neural uncertainties span three trained models and four
+sampling seeds; the three models share their training batches after step
+2,000 (a reseeding side effect in A’s frozen code), so these spreads
+understate what independent training data would give. B’s
+asymmetric-grid uncertainties span three evaluation seeds for
+<strong>one trained model per cell</strong>; they do not establish
+robustness across training seeds. Percentages in tables are percentages;
+their ± values are standard deviations in percentage points. A
+finite-sample floor is an empirical comparison baseline, not a universal
+significance threshold.</p>
+<p><strong>Which weights.</strong> A’s learned results use raw weights.
+B’s learned results are reported with raw weights, EMA in brackets: all
+11 asymmetric and standardised checkpoints were re-scored on 29
+November. The original EMA weights (decay 0.9999, no warm-up) remain the
+only numbers for the synchronous models, the directional and
+candidate-selection extensions and the diagnostic plots in Appendix C,
+the one-step cascade at β = 0.5, and Figures B2 and B4. C scores both
+raw and EMA weights (EMA with warm-up) and reports raw weights. E
+reports both raw and EMA weights (EMA with warm-up); Figure E2 shows the
+network&#39;s EMA weights.</p>
+<h2 id="dataset-a">Dataset A</h2>
+<h3 id="what-we-are-checking">What we are checking</h3>
+<p>Can a generator produce plausible coordinates and plausible labels
+but pair them incorrectly? If it fails, does the error come from the
+reverse factorization, limited reverse steps, or the learned
+denoiser?</p>
+<h3 id="the-experiment-and-how-it-works">The experiment and how it
+works</h3>
+<p>Each example has two coordinates and a binary label. Coordinates come
+from four equally weighted Gaussian clusters centered at (±2, ±2), each
+with standard deviation 0.5. At ρ=1, the label is the parity of the
+<strong>latent cluster center</strong>: same-sign versus opposite-sign
+centers. Gaussian tails can cross coordinate axes, so the geometry-based
+agreement ceiling is approximately 99.9937%, rather than exactly
+100%.</p>
+<p><strong>Figure A1. Clean data and controlled dependence.</strong>
+Cluster locations and class frequencies stay fixed as ρ changes; the
+category-to-cluster pairing changes. The displayed empirical percentages
+describe these illustrative samples. Source: archived Dataset A Figure
+1.</p>
+<p><img role="img" aria-label="A ground truth under three dependence settings" src="img/fig1_clean_distribution_rho_sweep.png" alt="A ground truth under three dependence settings" /></p>
+<p>Forward diffusion adds Gaussian noise to coordinates and
+progressively masks the category. Reverse generation starts from noise
+and a masked label. Three analytical samplers isolate the sampling rule:
+the joint oracle draws a coupled reverse state; the factorized oracle
+draws its exact continuous and categorical marginals independently; the
+sequential oracle first draws the category and then draws coordinates
+conditional on that realized category. A residual MLP of approximately
+1.26 million parameters, trained for 20,000 steps, supplies the learned
+baseline.</p>
+<h3 id="the-results">The results</h3>
+<p><strong>Table A1. One reverse step separates the failure mechanisms
+at ρ=1.</strong> Oracle values are single-sampling-seed evaluations
+(4,000 samples); over four sampling seeds the joint and sequential
+oracles sit at the finite-sample floor (joint TV 0.0145 and 0.013) and
+the factorized oracle gives 50.4% agreement and joint TV 0.496. The
+neural row is the corrected raw-weight aggregate. Joint TV is rounded to
+three decimals for the oracles.</p>
+<table>
+<thead>
+<tr>
+<th>Method at N=1</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Joint TV</th>
+<th style="text-align: right;">Coordinate W1</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact joint oracle</td>
+<td style="text-align: right;">99.95</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.021</td>
+<td>Correct joint sampling</td>
+</tr>
+<tr>
+<td>Exact factorized oracle</td>
+<td style="text-align: right;">50.15</td>
+<td style="text-align: right;">0.498</td>
+<td style="text-align: right;">0.047</td>
+<td>Good continuous marginal; broken pairing</td>
+</tr>
+<tr>
+<td>Exact sequential oracle</td>
+<td style="text-align: right;">99.98</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.031</td>
+<td>Conditioning restores pairing</td>
+</tr>
+<tr>
+<td>Learned model, raw weights</td>
+<td style="text-align: right;">49.79 ± 0.62</td>
+<td style="text-align: right;">0.5021 ± 0.0062</td>
+<td style="text-align: right;">1.9623 ± 0.0009</td>
+<td>Coordinate mean collapses toward the origin</td>
+</tr>
+</tbody>
+</table>
+<p>The factorized oracle’s approximately chance agreement is not caused
+by a poorly learned network: it uses exact marginals. The learned
+one-step failure is different. Under mean-squared-error training, an
+uninformative noisy input leads to a conditional mean across symmetric
+modes; the final coordinate update places samples near the center
+instead of drawing a mode.</p>
+<p><strong>Table A2. Corrected learned results and the finite-sample
+floor.</strong> Raw weights; 12 runs per budget, comprising three
+trained models × four sampling seeds. Each run uses 4,000 generated and
+10,000 reference samples. Floors use 300 exact-data comparisons at the
+same sizes. Source: A milestone report, “Phase 4 Multi-Seed
+Re-Evaluation.”</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Reverse steps N</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Joint TV</th>
+<th style="text-align: right;">Coordinate W1</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">49.79 ± 0.62</td>
+<td style="text-align: right;">0.5021 ± 0.0062</td>
+<td style="text-align: right;">1.9623 ± 0.0009</td>
+<td style="text-align: right;">1.7758 ± 0.0012</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">97.50 ± 0.30</td>
+<td style="text-align: right;">0.0316 ± 0.0050</td>
+<td style="text-align: right;">0.2823 ± 0.0056</td>
+<td style="text-align: right;">0.2563 ± 0.0050</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">99.96 ± 0.02</td>
+<td style="text-align: right;">0.0143 ± 0.0031</td>
+<td style="text-align: right;">0.0854 ± 0.0069</td>
+<td style="text-align: right;">0.0789 ± 0.0050</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">99.99 ± 0.01</td>
+<td style="text-align: right;">0.0140 ± 0.0061</td>
+<td style="text-align: right;">0.0591 ± 0.0068</td>
+<td style="text-align: right;">0.0547 ± 0.0057</td>
+</tr>
+<tr>
+<td style="text-align: right;">Exact-data floor</td>
+<td style="text-align: right;">99.99</td>
+<td style="text-align: right;">0.0133 ± 0.0054</td>
+<td style="text-align: right;">0.0345 ± 0.0118</td>
+<td style="text-align: right;">0.0392 ± 0.0107</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure A2. Pairing recovers before continuous error reaches
+the reference floor.</strong> Replotted from Table A2 and the oracle
+sweep. Neural error bars show across-run SD; shading shows floor mean ±
+one SD. Lines connect reported budgets and do not add measurements
+between them.</p>
+<p><img role="img" aria-label="Corrected multi-seed A agreement and coordinate Wasserstein results" src="img/a_corrected_step_results.png" alt="Corrected multi-seed A agreement and coordinate Wasserstein results" /></p>
+<p><strong>Figure A3. The two one-step failures are visually
+distinct.</strong> The exact factorized sampler has four spatial
+clusters with mismatched colors; the learned sampler collapses near the
+origin. At larger budgets the learned samples resolve into clusters.
+These are archived illustrative runs, drawn on 1 November 2026 from an
+earlier evaluation and not regenerated; their printed scores are not the
+aggregate estimates in Table A2. Source: A Figure 10.</p>
+<p><img role="img" aria-label="A final sample distributions at several step budgets" src="img/fig10_final_distribution_scatter_comparison.png" alt="A final sample distributions at several step budgets" /></p>
+<h3 id="what-we-infer">What we infer</h3>
+<p><strong>Established:</strong> correct modality marginals do not imply
+a correct joint distribution. Exact sequential conditioning avoids A’s
+one-step pairing failure. At N≥16 the learned raw-weight model recovers
+the measured parity structure close to its finite-sample floor and
+covers all four modes.</p>
+<p><strong>Limit:</strong> this does not establish recovery of the
+entire joint density. At N=64, coordinate W1 is 0.0591 versus a floor
+mean of 0.0345, and sliced W1 is 0.0547 versus 0.0392. Nor does the
+oracle result imply that a learned one-step cascade can sample a
+multimodal conditional correctly.</p>
+<p><strong>Practical lesson:</strong> evaluated weights matter. The
+archived EMA used decay 0.9999 without warmup and retained approximately
+13.5% of its initialization after 20,000 steps. Its continuous errors
+are much larger than those of raw weights, despite high agreement;
+Appendix A records this comparison. B used the same EMA setting, with
+the same effect on every checkpoint (Result 2).</p>
+<h2 id="dataset-b">Dataset B</h2>
+<h3 id="what-we-are-checking-1">What we are checking</h3>
+<p>We increase dimensionality and nonlinear complexity to ask whether
+sampling order and appropriate training conditions preserve cross-modal
+dependence, whole-row structure, and continuous variation. The critical
+distinction is between a sampler that makes labels look correct and one
+that reproduces the distribution.</p>
+<h3 id="the-experiment-and-how-it-works-1">The experiment and how it
+works</h3>
+<p>Each row has <strong>eight four-way categorical variables and 32
+continuous coordinates</strong>. Latent categories select eight
+four-dimensional Gaussian blocks. A fixed invertible transformation maps
+their concatenation to observed coordinates. <strong>β ∈ {0, 0.5,
+1}</strong> controls the transformation strength; β=0 is the identity.
+Invertibility preserves the underlying information about categories,
+while making the geometry harder for the model. The distribution remains
+full-dimensional.</p>
+<p>The dependence switch <strong>ρ ∈ {0, 0.5, 1} applies once to the
+entire row</strong>. When a row is decoupled, its full category vector
+is independently redrawn. At intermediate ρ this creates conditional
+relationships across columns that a product of one-column posteriors
+cannot represent correctly.</p>
+<p><strong>Figure B1. Latent and observed geometry.</strong> The
+invertible flow changes continuous geometry as β rises. Each panel has
+its own fitted PCA projection and axis scale; these are illustrative
+views, not aligned coordinates or a measure of information loss. Source:
+B Figure 11.</p>
+<p><img role="img" aria-label="B latent and observed geometry across transformation strengths" src="img/fig11_dataset_b_latent_vs_observed_geometry.png" alt="B latent and observed geometry across transformation strengths" /></p>
+<p>The shared denoiser is a <strong>16.63-million-parameter, 40-token
+Transformer</strong>, trained for 35,000 steps using clean-coordinate
+MSE plus categorical cross entropy. Comparisons use the final raw
+weights, with the original EMA weights in brackets. Gaussian corruption
+acts on coordinates and absorbing masks on categories.</p>
+<table>
+<thead>
+<tr>
+<th>Sampler</th>
+<th>How generation proceeds</th>
+<th style="text-align: right;">Network calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel</td>
+<td>Update coordinates and categories together from the current noisy
+state</td>
+<td style="text-align: right;">N</td>
+</tr>
+<tr>
+<td>Discrete-first cascade</td>
+<td>Complete category generation with coordinates at full noise; then
+generate coordinates with those categories held clean</td>
+<td style="text-align: right;">2N</td>
+</tr>
+<tr>
+<td>Interleaved</td>
+<td>Alternate categorical and continuous updates within each
+reverse-time interval</td>
+<td style="text-align: right;">2N</td>
+</tr>
+</tbody>
+</table>
+<p>Training must cover the states queried by a sampler. Synchronous
+training sees equal noise times for the two modalities. The revised
+asymmetric mixture also includes independent times and explicit
+conditions needed by the discrete-first cascade: noisy coordinates with
+partially masked categories, and noisy coordinates with clean
+categories. Comparisons between samplers using the <strong>same
+asymmetric weights at matched NFE</strong> are the cleanest central
+comparison. Before/after training-protocol comparisons have additional
+changes and are less diagnostic of cause.</p>
+<h3 id="result-1-the-cascade-pairs-best-parallel-keeps-the-numbers-best">Result
+1: The cascade pairs best; parallel keeps the numbers best</h3>
+<p><strong>Table B1. Central target β=0.5, ρ=1 at matched
+NFE=32.</strong> One trained model, three evaluation seeds × 5,000
+generated rows. Raw weights, EMA in brackets. VR is the mean over seeds
+of the median over 32 category/group subgroups. References are from the
+5,000-row reference set. Source: B report §5.3.</p>
+<table>
+<thead>
+<tr>
+<th>Sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Whole-vector agreement (%)</th>
+<th style="text-align: right;">Sliced W1</th>
+<th style="text-align: right;">VR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">79.36 (80.31)</td>
+<td style="text-align: right;">15.41 (16.85)</td>
+<td style="text-align: right;"><strong>0.119</strong> (0.339)</td>
+<td style="text-align: right;"><strong>0.832</strong> (0.529)</td>
+</tr>
+<tr>
+<td>Discrete-first cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>82.91</strong> (84.19)</td>
+<td style="text-align: right;"><strong>21.80</strong> (24.65)</td>
+<td style="text-align: right;">0.130 (0.283)</td>
+<td style="text-align: right;">0.739 (0.541)</td>
+</tr>
+<tr>
+<td>Interleaved</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">81.18 (81.46)</td>
+<td style="text-align: right;">18.49 (18.77)</td>
+<td style="text-align: right;">0.170 (0.333)</td>
+<td style="text-align: right;">0.734 (0.522)</td>
+</tr>
+<tr>
+<td>Clean reference / W1 floor</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">0.03743</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>The cascade is closest to the reference on both agreement measures,
+though 2 points short of it with raw weights rather than within one
+point as the EMA suggested. Parallel has the lowest W1 and the most
+spread, most likely because at equal NFE it gives the numbers twice as
+many reverse steps, so it pays less of the averaging cost (an inference,
+not tested directly). With raw weights, W1 is 3.2–4.5× the floor here
+(EMA: 7.6–9.1×). At N=1 the cascade reaches about 97% agreement with
+almost no spread (96.75% and VR 0.10 at β=0.5 with EMA weights; 96.77%
+and VR 0.000 at β=0 with raw weights): higher agreement can mean
+stronger concentration.</p>
+<p>Here VR conditions each observed four-coordinate block on its
+corresponding category, then compares covariance traces. After nonlinear
+cross-block mixing, this is a <strong>partial-conditional</strong>
+diagnostic, not the covariance given all eight categories. It detects
+missing spread but does not identify every error in covariance shape or
+the joint law.</p>
+<p><strong>Figure B2. Agreement, continuous discrepancy, and variance
+must be read together (original EMA results).</strong> The horizontal
+axis is NFE. Dashed synchronous curves and solid asymmetric curves also
+show the effect of the bundled training-protocol revision. All curves
+use training seed 42; error bars are evaluation-repeat SD. The
+historical filename “three_seed” does not mean three asymmetric training
+seeds. Source: corrected B Figure 19.</p>
+<p><img role="img" aria-label="B central matched-NFE results and conditional variance retention" src="img/fig19_dataset_b_three_seed_summary.png" alt="B central matched-NFE results and conditional variance retention" /></p>
+<h3 id="result-2-exact-oracles-separate-the-cost-of-mean-prediction-from-the-effect-of-the-weights">Result
+2: Exact oracles separate the cost of mean prediction from the effect of
+the weights</h3>
+<p>At <strong>β=0</strong>, the continuous noisy posterior is
+analytically available. Passing an exact posterior mean through the same
+cascade asks what a perfect MSE predictor can achieve. Drawing from the
+exact posterior instead tests whether sampling the missing uncertainty
+restores the target.</p>
+<p><strong>Table B2. Conditional variance at β=0, ρ=1, cascade.</strong>
+Oracles: 3 evaluation seeds × 5,000 rows. Learned: the same trained
+model with raw and with EMA weights, 3 seeds × 5,000 rows, same seeds
+for both. Sources: B report §5.1 and §5.3.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Reverse steps N</th>
+<th style="text-align: right;">Exact posterior mean</th>
+<th style="text-align: right;">Learned, raw weights</th>
+<th style="text-align: right;">Learned, EMA weights</th>
+<th style="text-align: right;">Exact posterior sampling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.007</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.430</td>
+<td style="text-align: right;">0.424</td>
+<td style="text-align: right;">0.369</td>
+<td style="text-align: right;">1.004</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.761</td>
+<td style="text-align: right;">0.542</td>
+<td style="text-align: right;">1.010</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">0.861</td>
+<td style="text-align: right;">0.545</td>
+<td style="text-align: right;">1.009</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.940</td>
+<td style="text-align: right;">0.922</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">1.011</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure B3. With raw weights, the trained model tracks the
+exact-mean oracle; the EMA weights do not.</strong> Replotted from Table
+B2; both learned curves also include N=2 and 8 from the same
+re-scoring.</p>
+<p><img role="img" aria-label="B exact posterior sampling versus exact mean and learned cascade variance" src="img/b_oracle_variance_decomposition.png" alt="B exact posterior sampling versus exact mean and learned cascade variance" /></p>
+<p>The table separates <strong>the cost of predicting an
+average</strong> from <strong>the effect of the weights</strong>. Even a
+perfect average predictor (the exact-mean oracle) loses spread when N is
+small and recovers most of it as N grows; exact posterior sampling,
+which draws instead of averaging, stays near 1 throughout. The trained
+network with raw weights follows the oracle at every N checked (1, 4,
+16, 32, 64), 1–2% below it, and also matches its agreement to within
+0.15 points, including the overshoot (e.g. 87.13% against 87.09% at
+N=32). The EMA weights stall near 0.54 and fall at N=64. So, as far as
+β=0 can show, B&#39;s &quot;learned shrinkage&quot; (W5) was almost entirely the
+unwarmed EMA, which still holds about 3% of its random starting weights
+after 35,000 steps (0.9999^35000 ≈ 0.030) and averages in earlier,
+less-trained weights.</p>
+<p>A first check on 17 November (one seed, 1,024 rows) had found raw VR
+0.838 against EMA 0.531 at N=32. The 29 November re-scoring repeated the
+original EMA evaluation exactly (all 11 checkpoints, every repeated
+condition identical to 4 decimals) and scored raw weights under the same
+protocol. Three pre-registered predictions held and one failed narrowly:
+raw weights had more spread in all 54 grid conditions but lower W1 in
+only 52 (the two exceptions are at β=1, ρ=0). Results:
+<code>outputs/dataset_b/raw_vs_ema_grid/</code>, from
+<code>scripts/dataset_b_raw_vs_ema.py</code>; log entry
+<code>EXP-20261129-B-RAWEMA</code>.</p>
+<h3 id="result-3-average-column-scores-miss-whole-row-failures">Result
+3: Average column scores miss whole-row failures</h3>
+<p><strong>Table B3. An exact clean-data control exposes the shared
+dependence branch.</strong> β=0.5, ρ=0.5; 20,000 rows. Both categorical
+methods see clean X. Source: B report §3.</p>
+<table>
+<thead>
+<tr>
+<th>Category sampling rule given clean X</th>
+<th style="text-align: right;">Mean-column agreement (%)</th>
+<th style="text-align: right;">Whole-vector agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference data</td>
+<td style="text-align: right;">55.21</td>
+<td style="text-align: right;">13.53</td>
+</tr>
+<tr>
+<td>Correct joint row-level conditional</td>
+<td style="text-align: right;">55.01</td>
+<td style="text-align: right;">13.89</td>
+</tr>
+<tr>
+<td>Product of per-column conditionals</td>
+<td style="text-align: right;">54.99</td>
+<td style="text-align: right;">0.82</td>
+</tr>
+</tbody>
+</table>
+<p>The incorrect factorization nearly matches mean-column agreement
+while destroying the whole-vector statistic. This is the
+higher-dimensional analogue of A’s warning about marginal metrics.</p>
+<p>Strong nonlinearity creates a further difficulty, and it is a real
+failure that survives raw weights; whether the network, the averaging
+step or both cause it is unknown. At <strong>β=1, ρ=1</strong> with raw
+weights, cascade whole-vector agreement is <strong>1.42% at NFE=32 and
+1.21% at NFE=64, against a 26.02% reference</strong> (EMA: 2.21% and
+2.11%), and per-column agreement is 59.09% and 56.85% against 84.92%.
+Raw weights are slightly worse than EMA here, so the EMA is not the
+cause. The continuous values also suffer: at NFE=64 the W1 is 4.2–6.4×
+the floor at β=1, against 1.6–2.2× at β=0, and generated rows are far
+less likely under the true density. The full grid is in Appendix B.</p>
+<p><strong>Figure B4. Full asymmetric grid at matched NFE=32 (original
+EMA results; raw-weight tables in Appendix B).</strong> Top panels show
+signed agreement error; bottom panels show W1 divided by its matched
+floor. Zero signed error and a ratio near one are the desired reference
+behavior. A low agreement error alone is insufficient. Source: B Figure
+20; one training seed per cell.</p>
+<p><img role="img" aria-label="B nine-cell grid showing agreement errors and continuous discrepancy" src="img/fig20_dataset_b_agreement_ablations.png" alt="B nine-cell grid showing agreement errors and continuous discrepancy" /></p>
+<h3 id="what-the-additional-controls-tell-us">What the additional
+controls tell us</h3>
+<p><strong>Training support and direction (EMA weights).</strong> At the
+central target, cascade agreement changes from 63.96% under the old
+synchronous protocol to 84.19% under the asymmetric protocol. This is
+consistent with better support for its conditioning states, but RNG
+handling and reference/checkpoint procedures also changed.
+Continuous-first generation performs poorly in the directional
+extension; its required conditions were weakly supported, so this does
+not establish an intrinsic superiority of the discrete-first order. Even
+an exact final category posterior cannot repair an already distorted
+continuous marginal.</p>
+<p><strong>Standardization.</strong> Scored with EMA weights,
+standardizing X looked harmful: at β=0, cascade N=32, VR fell from about
+0.545 to about 0.47. Re-scored with raw weights, the difference almost
+vanishes (VR 0.861 → 0.849; differences of −0.008 to −0.012 at N=16–64,
+one training seed). Standardization also changes the balance between
+coordinate MSE and categorical loss, so B gives no real evidence for a
+loss-balance trade-off (W6); C&#39;s direct test of the edge-loss weight was
+also inconclusive.</p>
+<p><strong>Candidate selection (EMA weights).</strong> Selecting
+higher-density samples from M already-conditional proposals raises
+agreement from 84.43% at M=1 to 89.42% at M=8, while worsening W1 from
+0.2820 to 0.3624. The extension’s reference agreement is 85.03%. This
+procedure favors high-density cores and is not a calibrated correction:
+weighting an exact conditional proposal by that same conditional density
+approaches a density-squared distribution as the candidate pool grows.
+Appendix C retains its full diagnostics and compute caveat.</p>
+<h3 id="what-we-infer-1">What we infer</h3>
+<p>Predicting an average at each step loses spread, and more steps
+reduce but do not remove that loss. This is B’s remaining dispersion
+problem, and with raw weights the trained network adds only 1–2% to it
+at β=0. The larger gap in B’s original results was the EMA weights, now
+confirmed on every asymmetric checkpoint. Sampling order is a trade-off
+at fixed NFE: the cascade pairs best, parallel keeps the numbers best,
+and no tested method solves agreement, whole-row structure and
+continuous fidelity together. The β=1 failure is real (it survives raw
+weights; its cause is unknown): whole-row structure collapses, and the
+continuous values are much worse than at β ≤ 0.5. Invertibility means it
+is not caused by information being removed from the target; curvature
+and conditioning are plausible contributors, not tested. All asymmetric
+and standardised B findings rest on one training seed per cell, and the
+fixed 35,000-step budget is not proof of convergence.</p>
+<h2 id="dataset-c">Dataset C</h2>
+<h3 id="what-we-are-checking-2">What we are checking</h3>
+<p>C asks whether the mechanisms found in A and B also appear when
+<strong>discrete topology and continuous geometry must satisfy
+relational constraints</strong>, and whether a generator keeps the many
+valid shapes one graph can take. If generation fails, is the cause the
+average step, the sampler order, the training support, or the learned
+network? C is a controlled geometry benchmark, not a molecular
+simulator.</p>
+<h3 id="the-experiment-and-how-it-works-2">The experiment and how it
+works</h3>
+<p>Each example has <strong>five labelled nodes, a graph on the ten
+possible edges and five 2D positions</strong>. Graphs are paths, random
+spanning trees or cycle-rich graphs with 5–6 edges.</p>
+<ul>
+<li><strong>Constraints:</strong> bonded nodes sit at distance 1 ± 0.15;
+unbonded nodes are at least 0.60 apart.</li>
+<li><strong>Symmetry:</strong> shapes are centred, with full freedom to
+rotate and reflect, so one graph has many valid shapes.</li>
+<li><strong>Dependence:</strong> at ρ = 1 every graph comes with a
+matching shape. At ρ = 0 the shape is unrelated to the graph, and ρ =
+0.5 mixes the two. Reference validity is 1.000, 0.515 and 0.031
+respectively.</li>
+</ul>
+<p><strong>Figure C1. An admissible illustrative graph and its
+geometry.</strong> This four-edge tree is connected, each active edge
+has length 1, and all non-edges satisfy the separation threshold. The
+orange plus marks the centroid. This is a design illustration, not a
+learned sample.</p>
+<p><img role="img" aria-label="C graph geometry and evaluation design" src="img/c_geometry_design.png" alt="C graph geometry and evaluation design" /></p>
+<p><strong>Noising.</strong> As in A and B, the forward process adds
+Gaussian noise to the coordinates and masks edges. In C each data type
+has its own noise time,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>X</mi></msub><annotation encoding="application/x-tex">t_X</annotation></semantics></math>
+for coordinates and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>C</mi></msub><annotation encoding="application/x-tex">t_C</annotation></semantics></math>
+for edges, so a model can be asked to denoise one while the other is
+clean, noisy or fully masked.</p>
+<p><strong>Figure C2. Forward noising used in training.</strong> Top
+row: both data types are noised together
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><msub><mi>t</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">t_X = t_C</annotation></semantics></math>),
+the path used by parallel, micro-cascade and interleaved sampling.
+Middle: coordinates are noised first, then edges are masked; a
+topology-first cascade reverses this path. Bottom: edges are masked
+first, then coordinates are noised; a geometry-first cascade reverses
+it. Grey dots are all nodes of 400 validation rows; the coloured graph
+is one example; dotted lines are masked edges. Source: C figure 37.</p>
+<p><img role="img" aria-label="C forward noising along the three paths used in training" src="img/fig37_dataset_c_forward_corruption.png" alt="C forward noising along the three paths used in training" /></p>
+<p><strong>Model and training.</strong> A <strong>1.9-million-parameter
+relational Transformer</strong>, which treats nodes symmetrically,
+predicts clean coordinates and edge probabilities from the noisy state
+and both noise times. It is trained for 100,000 steps with coordinate
+MSE plus a weighted edge cross-entropy. The noise times are drawn from a
+mixture: 40% equal times, plus independent times and the clean-or-masked
+conditions that the two cascades and the conditional tasks need. Raw and
+EMA weights are both scored; <strong>raw weights are
+reported</strong>.</p>
+<p><strong>Samplers.</strong> Five reverse samplers share one interface.
+Four cost two network calls per step, so samplers are compared at
+matched network calls (NFE).</p>
+<table>
+<thead>
+<tr>
+<th>Sampler</th>
+<th>How generation proceeds</th>
+<th style="text-align: right;">Network calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel</td>
+<td>Update topology and geometry together</td>
+<td style="text-align: right;">N</td>
+</tr>
+<tr>
+<td>Topology-first (C-first) cascade</td>
+<td>Generate the graph fully, then the shape given the clean graph</td>
+<td style="text-align: right;">2N</td>
+</tr>
+<tr>
+<td>Geometry-first (X-first) cascade</td>
+<td>Generate the shape fully, then read the graph off the clean
+shape</td>
+<td style="text-align: right;">2N</td>
+</tr>
+<tr>
+<td>Micro-cascade</td>
+<td>Within each step, update the graph, then the shape given the new
+graph</td>
+<td style="text-align: right;">2N</td>
+</tr>
+<tr>
+<td>Interleaved</td>
+<td>Alternate shape and graph updates</td>
+<td style="text-align: right;">2N</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exact oracles.</strong> C has no closed-form density, so the
+oracles are exact for a bank of 200,000 clean examples, symmetrised over
+rotations and reflections. Given a noisy state, the bank posterior
+weights each example by how well it explains the noisy coordinates and
+the unmasked edges.</p>
+<ul>
+<li>The <strong>mean oracle</strong> returns the posterior mean: the
+perfect version of what an MSE-trained network outputs, as in A and
+B.</li>
+<li>The <strong>sampling oracle</strong> returns one bank example drawn
+from the posterior. It turns every sampler into an exact sampler of the
+bank, so it tests the sampler, noise and metric code.</li>
+</ul>
+<p><strong>Gate G0.</strong> Before any learned result was read, the
+sampling oracle was passed through all 5 samplers at 7 step counts at ρ
+= 1. It reproduced the reference within the pre-declared pass rule (at
+most 14 of 140 tests above the floor, none above 1.5×): against the
+floors used at the time, 10 of 140 tests exceeded the finite-sample
+floor, the largest by 19%; against the later 200-draw floors it is 7 of
+140 and 11%. Validity and chord collapse matched exactly in all 35
+cells. At ρ &lt; 1 no gate was written; three-seed means pass the same
+rule, but one seed at ρ = 0.5 had four validity cells above 1.5× the
+floor (likely bank sampling error, much smaller than the later
+deficits). Every deficit below is therefore a property of the denoiser,
+mean or learned.</p>
+<p><strong>Tasks.</strong> Task 1 is joint generation (5,000 rows per
+cell). Task 2 generates a shape for each of five fixed graphs: a path, a
+star, a 5-cycle, a Y-shaped tree and the most common 6-edge graph,
+called top6. Task 3 reads the graph off a given clean shape.</p>
+<p><strong>Table C1. Dataset C diagnostics.</strong> Floors are the 95th
+percentile of the metric&#39;s distance from the target over 200 independent
+clean-data draws of the same size, at ρ = 1.</p>
+<table>
+<thead>
+<tr>
+<th>Diagnostic</th>
+<th>What it checks</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validity</td>
+<td>Share of rows whose graph meets every bond and spacing rule
+(disconnected graphs are caught by the class metric, not here)</td>
+<td>Match the reference (1.000 at ρ = 1); two-sided at ρ &lt; 1. Floor 0
+at ρ = 1.</td>
+</tr>
+<tr>
+<td>Chord collapse</td>
+<td>Share of two-bond nodes whose bonds both fold too short</td>
+<td>Target 0; a sign that the shape was squashed to its centre.</td>
+</tr>
+<tr>
+<td>Struct-class TV</td>
+<td>Error in the mix of graph classes: path, branched tree, 5-edge,
+6-edge and other</td>
+<td>Lower is better; floor 0.015. The main topology metric.</td>
+</tr>
+<tr>
+<td>Shape dispersion ratio, CDR</td>
+<td>Spread of the ten pairwise distances in generated rows over the
+reference spread</td>
+<td>Target 1; the analogue of B&#39;s VR. Below 1 means too little spread.
+Primary on Task 2.</td>
+</tr>
+<tr>
+<td>Bond-angle W1</td>
+<td>Error in the distribution of angles between bonds</td>
+<td>Lower is better; floor 0.010.</td>
+</tr>
+<tr>
+<td>Edge–distance contingency TV</td>
+<td>Whether edges sit at the right distances</td>
+<td>Lower is better; floor 0.0045.</td>
+</tr>
+</tbody>
+</table>
+<p>Learned values are means over <strong>3 training seeds × 3 evaluation
+seeds</strong> (the ρ = 0 run has one training seed); oracle values
+average 3 evaluation seeds. 19 models were trained in all: the main
+model (E1), edge-loss weights (E2), joint-only training (E3), and ρ =
+0.5 and 0 (E4).</p>
+<p><strong>Figure C3. Reverse denoising with the same starting noise,
+parallel sampler, N = 16.</strong> Rows: learned model (raw weights),
+mean oracle, sampling oracle. The learned model and the mean oracle
+follow almost the same path from the same start, which is the visual
+form of Result 2. The sampling oracle draws a different but equally
+valid graph. Validity is over 400 rows, so these values are
+illustrative. Source: C figure 32.</p>
+<p><img role="img" aria-label="C reverse denoising trajectories for learned model and both oracles" src="img/fig32_dataset_c_reverse_parallel.png" alt="C reverse denoising trajectories for learned model and both oracles" /></p>
+<h3 id="result-1-the-average-step-squashes-shapes-and-parallel-sampling-is-best-at-low-cost">Result
+1: The average step squashes shapes, and parallel sampling is best at
+low cost</h3>
+<p>At full noise, the average of a law that can be rotated freely is its
+centre, so a one-step mean predictor puts every node on the centroid,
+whatever the data. The evidence is how slowly it recovers as steps are
+added.</p>
+<p><strong>Table C2. Mean-oracle validity on Task 2, by number of
+steps.</strong> ρ = 1. The sampling oracle is 100% valid at every N.</p>
+<table>
+<thead>
+<tr>
+<th>Fixed graph</th>
+<th style="text-align: right;">N = 1</th>
+<th style="text-align: right;">N = 2</th>
+<th style="text-align: right;">N = 4</th>
+<th style="text-align: right;">N = 8</th>
+<th style="text-align: right;">N = 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>Star</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>5-cycle</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>Y-tree</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>top6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure C4. Final samples against the number of steps,
+parallel sampler.</strong> At N = 1 the learned model and the mean
+oracle put all nodes at one point; by N = 4 shapes appear but most break
+a rule. The sampling oracle is valid at every N. Source: C figure
+33.</p>
+<p><img role="img" aria-label="C final samples against number of steps for learned model and both oracles" src="img/fig33_dataset_c_final_samples_parallel.png" alt="C final samples against number of steps for learned model and both oracles" /></p>
+<p><strong>Table C3. Matched network calls, Task 1, ρ = 1.</strong>
+Learned / mean oracle. Bold marks the best learned value at each
+budget.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">NFE</th>
+<th style="text-align: right;">Parallel validity</th>
+<th style="text-align: right;">Parallel struct TV</th>
+<th style="text-align: right;">C-first validity</th>
+<th style="text-align: right;">C-first struct TV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><strong>0.748</strong> / 0.917</td>
+<td style="text-align: right;"><strong>0.150</strong> / 0.141</td>
+<td style="text-align: right;">0.333 / 0.375</td>
+<td style="text-align: right;">0.264 / 0.265</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>0.927</strong> / 0.994</td>
+<td style="text-align: right;"><strong>0.082</strong> / 0.071</td>
+<td style="text-align: right;">0.849 / 0.960</td>
+<td style="text-align: right;">0.149 / 0.152</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;"><strong>0.969</strong> / 1.000</td>
+<td style="text-align: right;"><strong>0.054</strong> / 0.034</td>
+<td style="text-align: right;">0.959 / 0.995</td>
+<td style="text-align: right;">0.082 / 0.086</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.974 / 1.000</td>
+<td style="text-align: right;">0.047 / 0.026</td>
+<td style="text-align: right;"><strong>0.978</strong> / 0.999</td>
+<td style="text-align: right;"><strong>0.041</strong> / 0.044</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">0.971 / 1.000</td>
+<td style="text-align: right;">0.038 / 0.008</td>
+<td style="text-align: right;"><strong>0.976</strong> / 0.999</td>
+<td style="text-align: right;"><strong>0.017</strong> / 0.020</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure C5. Left: mean-oracle validity against steps, per
+graph. Right: learned validity against matched network calls.</strong>
+Values from the C report §6.1 and §7.3.</p>
+<p><img role="img" aria-label="C exact mean oracle collapse and learned samplers at matched cost" src="img/c_results_exact_vs_learned.png" alt="C exact mean oracle collapse and learned samplers at matched cost" /></p>
+<ul>
+<li><strong>The average step collapses the geometry.</strong> No graph
+is valid at one or two steps, and the hardest graph needs about 16
+steps. The sampling oracle shows that drawing instead of averaging
+removes the failure.</li>
+<li><strong>The cost is larger when the graph constrains the shape
+less</strong> (ρ &lt; 1), and for flexible graphs such as the star.</li>
+<li><strong>Validity alone can be misleading in another way.</strong>
+Shape spread (CDR) for top6 is about 1.02 at N = 4 while only 7% of
+graphs are valid, so validity and chord collapse are the primary
+readouts of this failure.</li>
+<li><strong>Matched cost changes the ranking.</strong> Up to 32 calls,
+parallel sampling is best for both the learned model and the oracle;
+below about 16 calls every sampler fails because the average step fails.
+At 64 calls the learned graph-first cascade is already slightly ahead
+(validity 0.978 against 0.974, struct TV 0.041 against 0.047), although
+the mean oracle still prefers parallel. At 128 calls, deciding the graph
+first is clearly best for the learned model (struct TV 0.017, near the
+0.015 floor, better than parallel in all 9 seed pairs).</li>
+</ul>
+<h3 id="result-2-the-trained-model-keeps-nearly-as-much-spread-as-the-perfect-average-predictor">Result
+2: The trained model keeps nearly as much spread as the perfect average
+predictor</h3>
+<p><strong>Table C4. Shape spread (CDR) on Task 2 at N = 64, parallel
+sampler.</strong> Target 1; floors 0.008–0.029.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Path</th>
+<th style="text-align: right;">Star</th>
+<th style="text-align: right;">5-cycle</th>
+<th style="text-align: right;">Y-tree</th>
+<th style="text-align: right;">top6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learned, raw weights</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">1.015</td>
+</tr>
+<tr>
+<td>Mean oracle</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">1.013</td>
+<td style="text-align: right;">1.011</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No extra shrinkage.</strong> The learned CDR is within 0.1
+of the mean oracle&#39;s in all 10 Task-2 cells and 8 of 10 Task-1 cells at
+N ≥ 32. No cell is at or below 0.8× the oracle, the pre-registered
+threshold for an extra learned gap. B&#39;s apparent learned shrinkage (VR
+0.53 against 0.87) was mostly an EMA effect, as B&#39;s later raw-weight
+re-scoring confirmed.</li>
+<li><strong>A small shortfall remains.</strong> Spread measured per
+labelled graph is 1–7% below the oracle&#39;s.</li>
+<li><strong>Raw and EMA weights</strong> differ by less than 0.1 in CDR
+from N = 8. Raw weights carry a little extra geometric noise, which EMA
+averaging removes.</li>
+</ul>
+<h3 id="result-3-small-geometric-errors-made-large-by-treating-generated-shapes-as-exact">Result
+3: Small geometric errors, made large by treating generated shapes as
+exact</h3>
+<p><strong>Table C5. Learned model against both oracles, Task 1 at N =
+64, ρ = 1.</strong> Learned ± SE over training seeds / mean oracle /
+sampling oracle.</p>
+<table>
+<thead>
+<tr>
+<th>Sampler</th>
+<th style="text-align: right;">Validity</th>
+<th style="text-align: right;">Struct TV</th>
+<th style="text-align: right;">Shape CDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel</td>
+<td style="text-align: right;">0.974 ± 0.002 / 1.000 / 1.000</td>
+<td style="text-align: right;">0.047 / 0.026 / 0.013</td>
+<td style="text-align: right;">0.999 / 0.993</td>
+</tr>
+<tr>
+<td>C-first</td>
+<td style="text-align: right;">0.976 ± 0.001 / 0.999 / 1.000</td>
+<td style="text-align: right;"><strong>0.017</strong> / 0.020 /
+0.007</td>
+<td style="text-align: right;">0.997 / 1.009</td>
+</tr>
+<tr>
+<td>X-first</td>
+<td style="text-align: right;">0.962 ± 0.007 / 1.000 / 1.000</td>
+<td style="text-align: right;"><strong>0.209</strong> / 0.043 /
+0.007</td>
+<td style="text-align: right;">0.887 / 0.991</td>
+</tr>
+<tr>
+<td>Floor / target</td>
+<td style="text-align: right;">0 / 1.000</td>
+<td style="text-align: right;">0.015 / 0</td>
+<td style="text-align: right;">0.044 / 1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Near misses.</strong> Learned validity plateaus at about
+0.975. 75–91% of invalid graphs fail only on spacing (all five samplers;
+75–88% for the three shown), typically two unbonded nodes about 0.01 too
+close. This holds even for C-first, which fixes the graph before any
+shape exists, so these are geometric errors.</li>
+<li><strong>The hardest graph shows it most.</strong> top6 reaches
+0.85–0.90 validity, against 1.00 for the oracle. The model gets its two
+shape modes and their weights right, but the spread within the rarer
+mode is ten times the data&#39;s.</li>
+<li><strong>The cause is mostly the network.</strong> Given
+<em>true</em> shapes with a little noise, one denoising call puts 58% of
+bonds within 0.005 of length 1, against 83% in the data and 51% in
+generated samples (parallel sampler). About three quarters of the
+parallel sampler&#39;s precision gap appears even from true inputs.</li>
+<li><strong>The graph is written into fine detail of the shape.</strong>
+The data generator relaxes each bond to almost exactly length 1, so 83%
+of bonds lie within 0.005 of it while unbonded pairs spread widely. The
+network uses this: from clean shapes it reads the exact true graph 98.5%
+of the time, as good as the true graphs on every metric.</li>
+</ul>
+<p><strong>Figure C6. Geometry-first cascade, N = 16: eight examples per
+panel.</strong> The shape is generated first (first two columns), then
+the graph is read off it (third column). The learned model and the mean
+oracle produce similar shapes, but the learned graph readout is told the
+shape is exact. Validity is over 400 rows. Source: C figure 32g.</p>
+<p><img role="img" aria-label="C geometry-first reverse trajectories for learned model and both oracles" src="img/fig32g_dataset_c_reverse_cascade_x_first.png" alt="C geometry-first reverse trajectories for learned model and both oracles" /></p>
+<p><strong>Telling the network the shape is exact turns small errors
+into large ones.</strong> The X-first cascade reads the graph off its
+own slightly imprecise shape while telling the network that shape is
+exact
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_X = 0</annotation></semantics></math>).
+Its graph error is five times the oracle&#39;s (0.209 against 0.043). The
+same readout recovers when told an effective noise level instead.</p>
+<p><strong>Table C6. Graph readout from imprecise shapes: told exact
+against told slightly noisy.</strong> Struct TV, learned readout,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">N = 64</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th>Shape that is read</th>
+<th style="text-align: right;">Told exact
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_X = 0</annotation></semantics></math>)</th>
+<th style="text-align: right;">Told noisy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>True shape + jitter 0.02</td>
+<td style="text-align: right;">0.243</td>
+<td style="text-align: right;"><strong>0.008</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">t_X = 0.02</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td>True shape + jitter 0.05</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;"><strong>0.014</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">t_X = 0.05</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td>Mean oracle&#39;s generated shape</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;"><strong>0.029</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">t_X = 0.01</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td>Exact true shape</td>
+<td style="text-align: right;"><strong>0.010</strong></td>
+<td style="text-align: right;">0.034
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">t_X = 0.02</annotation></semantics></math>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table C7. The X-first cascade with a tuned noise
+level.</strong> The level was chosen on a held-out split by a fixed rule
+(lowest graph error at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">N = 64</annotation></semantics></math>),
+which picked
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">t_X = 0.03</annotation></semantics></math>,
+and was then reported once.</p>
+<table>
+<thead>
+<tr>
+<th>X-first cascade,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">N = 64</annotation></semantics></math></th>
+<th style="text-align: right;">Told exact</th>
+<th style="text-align: right;">Tuned,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>X</mi></msub><mo>=</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">t_X = 0.03</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Struct TV,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = 1</annotation></semantics></math></td>
+<td style="text-align: right;">0.209</td>
+<td style="text-align: right;"><strong>0.052</strong></td>
+</tr>
+<tr>
+<td>Validity,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = 1</annotation></semantics></math></td>
+<td style="text-align: right;"><strong>0.962</strong></td>
+<td style="text-align: right;">0.929</td>
+</tr>
+<tr>
+<td>Validity, ρ = 0.5 (reference 0.515)</td>
+<td style="text-align: right;">0.228</td>
+<td style="text-align: right;"><strong>0.440</strong></td>
+</tr>
+<tr>
+<td>Contingency TV, ρ = 0.5</td>
+<td style="text-align: right;">0.099</td>
+<td style="text-align: right;"><strong>0.026</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure C7. Left: graph error when a shape is read as exact
+against read as slightly noisy. Right: validity before and after one
+extra denoising call (exploratory).</strong> Values from the C report
+§7.4 and §7.5.</p>
+<p><img role="img" aria-label="C reading generated geometry with an effective noise level, and one extra denoising call" src="img/c_interface_fixes.png" alt="C reading generated geometry with an effective noise level, and one extra denoising call" /></p>
+<ul>
+<li><strong>The fix costs some validity.</strong> The graph error falls
+by a factor of four, at a cost of 3.3 points of validity, because the
+readout now accepts slightly imperfect bonds.</li>
+<li><strong>Re-noising and refining finished samples makes them
+worse</strong> (parallel validity 0.974 → 0.957–0.975).</li>
+<li><strong>One extra call that treats a finished sample as slightly
+noisy</strong> (t = 0.05, no noise added) raises validity to about 0.99
+and top6 from 0.85 to 0.98. It keeps the graph fixed, so it fixes
+consistency, not the graph distribution. Its reading was not
+pre-registered, so it is exploratory.</li>
+<li><strong>A possible reading:</strong> the network corrects errors up
+to the noise level it is told. At the last step its input carries larger
+errors than that, so it under-corrects. An alternative, that the call
+acts as a learned projection, is not ruled out.</li>
+</ul>
+<h3 id="what-the-additional-controls-tell-us-1">What the additional
+controls tell us</h3>
+<p><strong>Edge-loss weight (E2, B&#39;s trade-off).</strong> A larger edge
+weight lowers validity and geometric precision without sharpening
+topology, so the sharpness side of B&#39;s trade-off does not reproduce;
+spread falls only weakly, for 2 of 5 graphs. Weights 0.1–0.3 are best of
+those tested. The verdict is inconclusive.</p>
+<p><strong>Training support (E3).</strong> Trained only on equal noise
+times, the cascades and graph-conditioned generation break. With the
+mixture, the parallel sampler loses about one point of validity and
+about 0.008 of struct TV (3–3.5 standard errors; “not confirmed” by the
+floor rule written in advance); its geometry and spread are
+unaffected.</p>
+<p><strong>Dependence (E4, ρ = 0.5 and 0).</strong> The trained model
+loses part of the mix of matched and unrelated rows, most for cyclic
+graphs; the oracles keep it. Given clean shapes at ρ = 0.5, the graph
+readout needs many steps (validity 0.30 at N = 1, 0.51 at N = 64,
+reference 0.52), because the posterior then spreads over many correlated
+graphs.</p>
+<p><strong>Rare collapse (E5).</strong> Learned chord collapse is at
+most 6 × 10⁻⁵ from N = 32 in Tasks 1 and 2 (at most 4.3 × 10⁻⁴ at N =
+16, in top6), so the planned equivariant-network control was not
+triggered (under a rule fixed after one seed&#39;s data).</p>
+<h3 id="what-we-infer-2">What we infer</h3>
+<ul>
+<li><strong>The average step is the main source of lost spread</strong>
+in B and C, now including multimodal shapes, and it dominates at low
+budgets. With raw weights the trained model adds little to it.</li>
+<li><strong>The trained model&#39;s own errors are small geometric
+inaccuracies near hard limits,</strong> mostly from its accuracy at very
+low noise.</li>
+<li><strong>Treating generated values as exact can turn those small
+errors into large ones.</strong> Stating an effective noise level for
+the generated value is a cheap fix that removes most of the damage, at
+some cost in validity.</li>
+<li><strong>Sampler choice depends on budget.</strong> Parallel is best
+at low cost; deciding the graph first is best at high cost, because it
+never reads edges off its own imprecise shape.</li>
+</ul>
+<p>Two cautions: C&#39;s precision fingerprint is a property of how its data
+were generated, and the noise-level corrections are heuristics, not
+models of the error. Full results, verdicts and limitations are in the
+<a href="DATASET_C_MILESTONE_REPORT.html">C milestone report</a>.</p>
+<h2 id="what-the-literature-review-changed">What the literature review
+changed</h2>
+<p>Two deep literature reviews (22 November 2026; Claude, Neon) placed
+A–C against prior work. They agree on the main points.</p>
+<table>
+<thead>
+<tr>
+<th>Our finding</th>
+<th>What the literature says</th>
+<th>What stays open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The average step loses spread at few steps (A, B, C)</td>
+<td><strong>Known theory.</strong> The optimal reverse covariance
+(Analytic-DPM, 2022) predicts it. With our schedule, a unit Gaussian
+keeps 0.436 / 0.774 / 0.872 / 0.931 of its variance at N = 4 / 16 / 32 /
+64 under a perfect average step, against B&#39;s 0.430 / 0.774 / 0.880 /
+0.940. Adding the missing covariance term keeps 1.000 at every N</td>
+<td>Few-step steps that keep validity when the posterior is branched or
+shaped by symmetry, over coupled label–value states</td>
+</tr>
+<tr>
+<td>Independent label and value draws break the pairing (A); column
+scores hide whole-row errors (B)</td>
+<td><strong>Known</strong> for purely discrete diffusion and for tabular
+evaluation</td>
+<td>A bound for coupled Gaussian × masked steps</td>
+</tr>
+<tr>
+<td>EMA without warm-up shrinks spread (A, B)</td>
+<td><strong>A known pitfall</strong> (EDM2); reviewers will read it as a
+configuration error. In B it inflated continuous error 2–6× at β ≤ 0.5
+and created two spurious findings (the learned shrinkage and the
+standardisation effect)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Treating a generated value as exact makes small errors large
+(C)</td>
+<td><strong>Known within one data type:</strong> conditioning
+augmentation in cascaded diffusion, shifted timesteps, Diffusion
+Forcing</td>
+<td>The cross-modal version; a rule for the noise level; how it depends
+on decision sharpness; calibration of generated decisions</td>
+</tr>
+<tr>
+<td>Parallel best at low cost, graph-first best at high cost (C)</td>
+<td><strong>Not found</strong> in prior work</td>
+<td>A theory of which data type to generate first</td>
+</tr>
+<tr>
+<td>Exact-oracle benchmark for mixed data</td>
+<td><strong>Not found;</strong> precedents exist only for purely
+discrete or purely continuous models</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One idea, two mechanisms.</strong> &quot;A single best guess is
+used where uncertainty should be passed on&quot; holds only if two cases are
+kept apart:</p>
+<ul>
+<li><strong>The average step:</strong> the step uses the mean where the
+posterior is genuinely broad. This happens even with a perfect
+denoiser.</li>
+<li><strong>Exact conditioning:</strong> a step treats a generated value
+as if it came from the data. If it did, exact conditioning would be
+correct. So this failure needs the generated value to be
+off-distribution.</li>
+</ul>
+<p>The two meet when an average-step history is the off-distribution
+input. D tested that link (below).</p>
+<p><strong>What this means for D.</strong> Neither review found prior
+work on D&#39;s core questions: decision calibration against exact
+probabilities, branch blending against exact likelihoods, the dependence
+on decision sharpness, and joint against step-by-step generation at
+matched cost. D was the most clearly new part of the programme at the
+time; its results are below.</p>
+<h2 id="dataset-d">Dataset D</h2>
+<h3 id="what-this-dataset-checks">What this dataset checks</h3>
+<p>D asks whether mixed generation preserves <strong>decision
+probabilities, decision-dependent motion, and uncertainty across a
+sequence</strong>. It follows directly from C: does treating generated
+history as exact cause wrong decisions and accumulating errors over
+time?</p>
+<p>Each example is a short pick-and-place story in 2D.</p>
+<ul>
+<li>A gripper moves towards an object, and a grasp succeeds or fails,
+with a probability that depends on how close it got.</li>
+<li>After a successful grasp the arm holds the object (heavier) and
+carries it to a deposit point.</li>
+<li>After a failure it recoils and tries again.</li>
+<li>A successful place releases the object and sends the arm back.</li>
+</ul>
+<p>Motion and events alternate, and each depends on the other.</p>
+<p><strong>Figure D1. Eight examples of the Dataset D data</strong> (two
+events, three motion blocks). Circles are successes, crosses failures;
+dashed lines are the reach thresholds; titles give the outcomes and
+their true probabilities. Source: the D data report.</p>
+<p><img role="img" aria-label="Eight Dataset D examples" src="img/fig47_dataset_d_gallery.png" alt="Eight Dataset D examples" /></p>
+<h3 id="what-the-data-are-like">What the data are like</h3>
+<ul>
+<li><strong>Every probability is known.</strong> The generator is built
+so that every probability is known exactly: given the events, the motion
+is exactly Gaussian, and each event follows a known probit of the
+gripper&#39;s progress. Every example stores the true probability of each
+event. Models can therefore be scored against the truth, not only
+against other samples.</li>
+<li><strong>Events are genuinely uncertain.</strong> About 55–65% are
+close calls (probability between 0.1 and 0.9), and both outcomes are
+common.</li>
+<li><strong>Events shape the motion clearly.</strong> After a failure
+the arm recoils and retries; after a success it heads to the deposit.
+The two futures are well separated, so a model that blends them would be
+easy to detect.</li>
+<li><strong>Long sequences are stable,</strong> so errors that grow over
+time will belong to the model.</li>
+</ul>
+<p><strong>Figure D2. The motion after the first event, by
+outcome.</strong> Thin lines are examples; thick lines the exact mean
+paths; the dotted line is their average, which is what predicting an
+average would aim for. Left to right: the real task, a version where
+only mass and recoil depend on the event, and a control where nothing
+does. Source: the D data report.</p>
+<p><img role="img" aria-label="D branches after the first event" src="img/fig42_dataset_d_feedback_branches.png" alt="D branches after the first event" /></p>
+<h3 id="what-the-exact-oracles-showed">What the exact oracles
+showed</h3>
+<p>D was closed after its oracle phase (23 November 2026). No model was
+trained. The infrastructure check passed: the perfect sampler, run
+through every sampler and step count, matches the data. A calibrated
+pass rule replaced one that would have failed perfect samples 96% of the
+time. Numbers come from
+<code>docs/DATASET_D_MILESTONE_REPORT.md</code>.</p>
+<ul>
+<li><strong>The average step bunches the motion, exactly as
+derived.</strong> The spread of the decision-relevant position is 38% of
+the truth at 4 steps and 82% at 32, matching the formula to within
+0.011. At 4–16 steps, 92–98% of rows are more typical than the data&#39;s
+top 0.1%.</li>
+<li><strong>Getting the branch weights right does not help; getting the
+spread right does.</strong> The step that knows the exact branch weights
+but not the spread inside each branch is as bunched as the plain
+average. Adding the spread recovers the data.</li>
+<li><strong>Bunched motion makes the decisions that read it too
+confident.</strong> The calibration error has the predicted size: 0.047
+measured against 0.063 predicted at the sharpest setting. It also has
+the predicted ordering over decision sharpness.</li>
+<li><strong>Telling the decision step that its input is noisy trades one
+error for another.</strong> Calibration across the dataset improves
+(0.033 to 0.020–0.024 at 4 steps), and agreement between each decision
+and its own motion gets worse (0.014 to 0.032–0.041).</li>
+<li><strong>Blending the two futures was not the main failure.</strong>
+It appeared only at 1–2 steps. Success and failure lead to futures that
+are too similar and settle too early for averaging to show at realistic
+budgets.</li>
+</ul>
+<h3 id="what-we-infer-3">What we infer</h3>
+<p>In sequences too, the average step&#39;s missing spread is the dominant
+error. It passes into the discrete tokens as miscalibration of a
+predictable size. Only a step with the correct spread fixes both
+calibration and consistency, the same lesson as A–C. D could not test
+coupling: its decisions are outcomes of the motion, the motion never
+depends on a later decision, and the two futures are alike.</p>
+<h3 id="why-d-was-closed-and-what-came-next">Why D was closed and what
+came next</h3>
+<p>The question we care about is about <em>choices</em>: several actions
+(reach, push, grasp, pull, place), each with continuous amounts (force,
+distance, location). The action choice depends on the motion, and the
+motion prepares for actions that come later. D&#39;s binary outcomes could
+not provide that, so D was replaced by Dataset E (below), which adds
+very different futures for different actions and motion that anticipates
+the next action, while keeping the law exactly solvable.</p>
+<h2 id="dataset-e">Dataset E</h2>
+<h3 id="what-we-are-checking-3">What we are checking</h3>
+<p>E asks whether a few-step hybrid sampler keeps the <strong>fine
+motion noise</strong> of robot-like trajectories, and whether the
+<strong>order</strong> in which actions and motion are generated matters
+when the motion anticipates the next action. It also asks whether a
+network trained the usual way behaves like the exact average step, and
+whether standard variance fixes help.</p>
+<h3 id="the-experiment-and-how-it-works-3">The experiment and how it
+works</h3>
+<p>Each row is a short <strong>robot-arm episode on a table</strong>: a
+scene, an 8-step approach, then four actions (REACH, PUSH, PULL, GRASP,
+PLACE; a grammar allows 142 plans), each with two continuous amounts and
+16 motion steps of the gripper and the object. That is 372 numbers and 4
+action tokens. The last 6 steps of every segment move the arm to the
+<strong>next</strong> action&#39;s starting pose, so the motion carries the
+next action before its token.</p>
+<p><strong>Figure E1. One episode.</strong> Left: the gripper path
+(light to dark over time), the object (dashed) and the goal (yellow).
+Right: the gripper opening and relative position over 72 steps; blue
+shading marks the transitions, where the arm prepares for the next
+action. Source: E figure 50.</p>
+<p><img role="img" aria-label="One Dataset E episode" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One Dataset E episode" /></p>
+<ul>
+<li><strong>Every probability is exact.</strong> Given the plan, every
+continuous quantity is Gaussian, and each choice is a probit of the
+state. Law F decides and then moves; law J also lets the choice lean
+towards what the arm is already prepared for (sampled exactly by
+rejection).</li>
+<li><strong>Fine motion noise is tiny.</strong> The object moves by
+0.005 per step when untouched, against positions of order 1. This small,
+real randomness is what the results are about.</li>
+<li><strong>Settings:</strong> J-core (main), F-core, and two controls:
+J-no-anticipation (transitions go to a neutral pose) and open-loop
+(actions ignore the state).</li>
+<li><strong>Five sampler orders,</strong> compared at matched network
+calls: joint, plan_seq (actions first, one per call), plan_first,
+block_seg (each segment&#39;s transition is finished <strong>before</strong>
+the next action) and block_dec (each transition is drawn
+<strong>after</strong> its action).</li>
+<li><strong>Exact oracles:</strong> B0 is the exact average step (what a
+squared-error network learns); B1 draws from one Gaussian with the exact
+posterior mean and covariance; B2c draws a plan and then from that
+plan&#39;s Gaussian; B3 is an exact sampler. Six networks were trained
+(three seeds in J-core), and six more for the repeat with uniform action
+noise.</li>
+</ul>
+<h3 id="result-1-the-average-step-throws-away-the-fine-motion-noise">Result
+1: The average step throws away the fine motion noise</h3>
+<p>At up to 84 network calls per row, no B0 cell with a resolved plan
+keeps more than <strong>0.452</strong> of the law&#39;s step-to-step
+variance, and the block orders keep at most 0.18. In cells with under 5%
+grammar violations every row is too smooth to be real (99–190 nats above
+the law). B2c restores it in all 40 of its cells (0.996–1.005). Trained
+networks reproduce B0 wherever they are accurate (at most 0.48 kept).
+With one or two calls per block their own error replaces the missing
+noise, but as wrong motion: up to 51% of rows impossible.</p>
+<p><strong>Figure E2. How much motion noise each step keeps,
+J-core</strong> (log scales; law = 1). Blue: exact average step; green:
+exact Gaussian draws; orange: trained network; pink and yellow: variance
+fixes. Source: E figure 74.</p>
+<p><img role="img" aria-label="E motion noise against calls" src="img/fig74_motion_noise.png" alt="E motion noise against calls" /></p>
+<h3 id="result-2-finishing-the-preparation-before-the-decision-collapses-the-plan">Result
+2: Finishing the preparation before the decision collapses the plan</h3>
+<p>In block_seg with one step per block, the average step puts
+<strong>95%</strong> of J-core rows on one plan (plan TV 0.94). Even
+exact B1 makes <strong>52–70%</strong> of rows impossible at one step
+per block, because one Gaussian bridges the next-action modes. Drawing
+the action first (block_dec, plan_seq) or about 8 steps per block avoids
+it, and the control without anticipation is clean (0.1% impossible
+rows). Trained networks show the full effect at one step per block and
+39–77% of it at two.</p>
+<p><strong>Figure E3. Plan shares in J-core with one step per
+block.</strong> The average step collapses onto one plan; B1 spreads
+rows onto the wrong plans; B2c matches the law. Source: E figure 77.</p>
+<p><img role="img" aria-label="E plan collapse" src="img/fig77_plan_collapse.png" alt="E plan collapse" /></p>
+<h3 id="result-3-per-coordinate-variance-fixes-have-the-wrong-shape">Result
+3: Per-coordinate variance fixes have the wrong shape</h3>
+<p>Diagonal and scalar variance fixes, modelled on published methods at
+their exact-mean optimum, over-disperse the motion steps <strong>8.9–339
+times</strong> and make every row impossible, while the diagonal fix&#39;s
+decision calibration looks fine (within law noise). Positions add up the
+steps, so independent noise per coordinate is huge next to the
+0.005-sized increments. Covariances in the plan&#39;s own basis, or local in
+time, give 1.00–1.04: the missing structure is local in time and
+plan-dependent (a diagnosis, not a method).</p>
+<h3 id="what-the-additional-checks-tell-us">What the additional checks
+tell us</h3>
+<ul>
+<li><strong>Sampler configuration.</strong> E&#39;s samplers are stochastic
+on an even grid, the worst configuration tested in closed form. A
+second-order sampler on a grid packed near the clean end keeps 94–99% of
+the motion noise at about 31 calls; at about 16 calls no configuration
+tested keeps more than about two thirds. The order and covariance-shape
+results do not depend on this.</li>
+<li><strong>Masking against uniform action noise.</strong> E was
+repeated in full (oracle grid, six new networks) with actions replaced
+at random instead of masked: 0 differences in 1,118 oracle comparisons
+where the law is the same. They differ mainly when actions are revealed
+gradually with few steps; in plan_first a small difference remains at
+moderate step counts, whose sign depends on the setting (about 1 point
+in uniform noise&#39;s favour in two settings, 2–3 points against it in the
+other two).</li>
+<li><strong>Laws F and J.</strong> Sampler consistency did not depend on
+the law, although many individual values differ between F-core and
+J-core.</li>
+</ul>
+<h3 id="what-we-infer-4">What we infer</h3>
+<p>The average step&#39;s missing spread transfers to trajectories, now as
+missing <em>fine</em> motion noise that marginal and decision-only
+metrics do not see. E also shows the coupling failure D could not:
+continuous tokens that anticipate a discrete choice must not be finished
+before that choice at coarse budgets. The literature review for E found
+the mechanism itself to be prior art; a within-mode measurement against
+held-out data, and calibration of decisions that read generated
+continuous data, were not found in a budget-stopped search. A problem
+statement for the next phase (measure on real robot data, then the
+downstream cost, and only then a method) awaits confirmation (<a href="DATASET_E_PROBLEM_STATEMENT.html">problem statement</a>).</p>
+<h2 id="decisions-for-discussion">Decisions for discussion</h2>
+<ol type="1">
+<li><strong>Confirm the problem statement for the next phase</strong>
+(<a href="DATASET_E_PROBLEM_STATEMENT.html">v2</a>), framed beyond
+robotics with robotics as the primary testbed: measure within-mode
+fine-variability loss at about 16 calls or fewer on real data, then its
+cost for the decisions that read it, and only then a method.</li>
+<li><strong>Approve Phase 3.0,</strong> which needs no training: a
+spectral precheck on candidate real datasets, a Robomimic replay audit
+and a second-domain feasibility audit.</li>
+<li><strong>Confirm the real dataset and baselines</strong> proposed in
+the problem statement (Robomimic Square and Can; HDP, Diffusion Policy,
+a same-weights ODE gate, a flow-matching policy, Consistency Policy, a
+coordinate-variance probe and a causal autoregressive policy), or change
+them.</li>
+<li><strong>Potential next problems</strong> to choose from: a real-data
+measurement and its downstream cost (above); a structured reverse step,
+local in time and mode-dependent, only if both hold; a rule for the
+effective noise level when one data type conditions on the other&#39;s
+generated values (C); a theory of which data type to generate first
+against budget and anticipation (B, C, E); and packaging the A–E exact
+oracles as a benchmark for mixed data, for which no precedent was
+found.</li>
+<li><strong>Keep the process:</strong> predictions written down before
+data, floors for every metric, one-sided tests for each predicted
+failure direction and two-sided targets where both directions are
+errors, tuning only on held-out data, all compute on the cluster.</li>
+</ol>
+<h2 id="appendix-a-additional-evidence-for-dataset-a">Appendix A:
+Additional evidence for Dataset A</h2>
+<h3 id="full-exact-oracle-step-sweep">Full exact-oracle step sweep</h3>
+<p>Each cell is <strong>agreement (%) / joint TV</strong>. The oracle
+evaluations use 4,000 generated samples and a 10,000-row reference.
+Values are reported point estimates without a repeated-run uncertainty
+band; tiny differences among near-perfect oracles should not be ranked.
+Source: A milestone report, Phase 2.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Exact joint</th>
+<th style="text-align: right;">Exact factorized</th>
+<th style="text-align: right;">Exact sequential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99.95 / 0.002</td>
+<td style="text-align: right;">50.15 / 0.498</td>
+<td style="text-align: right;">99.98 / 0.007</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">99.98 / 0.002</td>
+<td style="text-align: right;">95.10 / 0.049</td>
+<td style="text-align: right;">100.00 / 0.009</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">100.00 / 0.007</td>
+<td style="text-align: right;">99.10 / 0.009</td>
+<td style="text-align: right;">100.00 / 0.015</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">100.00 / 0.009</td>
+<td style="text-align: right;">99.85 / 0.007</td>
+<td style="text-align: right;">100.00 / 0.008</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">100.00 / 0.012</td>
+<td style="text-align: right;">100.00 / 0.022</td>
+<td style="text-align: right;">100.00 / 0.012</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">99.98 / 0.015</td>
+<td style="text-align: right;">100.00 / 0.008</td>
+<td style="text-align: right;">100.00 / 0.015</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">100.00 / 0.012</td>
+<td style="text-align: right;">100.00 / 0.011</td>
+<td style="text-align: right;">100.00 / 0.009</td>
+</tr>
+</tbody>
+</table>
+<p>At N=1, sliced W1 is 0.022 / 0.050 / 0.032 for joint / factorized /
+sequential oracles, respectively. Together with Table A1, this shows
+small continuous-marginal discrepancy despite the factorized oracle’s
+failed pairing.</p>
+<h3 id="raw-and-ema-weight-comparison">Raw and EMA weight
+comparison</h3>
+<p>Raw values average 12 runs; EMA values average one sampling seed for
+each of the three trained models. This is a weight diagnostic, not an
+equal-repeat uncertainty comparison. Source: A corrected Phase 4
+re-evaluation.</p>
+<table>
+<thead>
+<tr>
+<th>Weights</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Agreement (%)</th>
+<th style="text-align: right;">Joint TV</th>
+<th style="text-align: right;">Coordinate W1</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">99.96</td>
+<td style="text-align: right;">0.0143</td>
+<td style="text-align: right;">0.0854</td>
+<td style="text-align: right;">0.0789</td>
+</tr>
+<tr>
+<td>EMA</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">99.90</td>
+<td style="text-align: right;">0.0205</td>
+<td style="text-align: right;">0.4108</td>
+<td style="text-align: right;">0.3926</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">99.99</td>
+<td style="text-align: right;">0.0140</td>
+<td style="text-align: right;">0.0591</td>
+<td style="text-align: right;">0.0547</td>
+</tr>
+<tr>
+<td>EMA</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">99.98</td>
+<td style="text-align: right;">0.0253</td>
+<td style="text-align: right;">0.5933</td>
+<td style="text-align: right;">0.5527</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure A4. Reverse trajectories at N=16.</strong> All three
+rows end in recognizable category-paired clusters. This figure
+illustrates multi-step recovery, not the N=1 failures shown in Figure
+A3. It is an archived illustrative run. Source: A Figure 8.</p>
+<p><img role="img" aria-label="A exact joint factorized and learned reverse dynamics at N16" src="img/fig8_three_way_reverse_dynamics.png" alt="A exact joint factorized and learned reverse dynamics at N16" /></p>
+<h2 id="appendix-b-full-dataset-b-result-grid">Appendix B: Full Dataset
+B result grid</h2>
+<p>All tables use <strong>NFE=64</strong>: parallel N=64, cascade and
+interleaved N=32. Raw weights, EMA in brackets. Each cell uses one
+trained model and three evaluation repeats. References come from the
+5,000-row reference sets (a 20,000-row diagnostic gives 27.22% and
+13.53% for the whole-vector references). Source: B report §6. The
+original EMA tables at NFE=32 are in the archived B report.</p>
+<h3 id="mean-column-agreement">Mean-column agreement</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">Reference</th>
+<th style="text-align: right;">Parallel N=64</th>
+<th style="text-align: right;">Cascade N=32</th>
+<th style="text-align: right;">Interleaved N=32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.90 (24.88)</td>
+<td style="text-align: right;">24.98 (25.01)</td>
+<td style="text-align: right;">25.15 (25.00)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">53.72 (54.59)</td>
+<td style="text-align: right;">56.94 (58.45)</td>
+<td style="text-align: right;">55.81 (56.43)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">85.36 (84.33)</td>
+<td style="text-align: right;">87.13 (87.39)</td>
+<td style="text-align: right;">86.23 (85.40)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">24.93 (24.91)</td>
+<td style="text-align: right;">24.92 (25.01)</td>
+<td style="text-align: right;">25.17 (24.98)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">51.00 (53.26)</td>
+<td style="text-align: right;">53.78 (56.41)</td>
+<td style="text-align: right;">52.14 (53.97)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">79.75 (81.19)</td>
+<td style="text-align: right;">81.10 (83.14)</td>
+<td style="text-align: right;">80.18 (81.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.24</td>
+<td style="text-align: right;">25.01 (24.86)</td>
+<td style="text-align: right;">24.99 (24.78)</td>
+<td style="text-align: right;">25.00 (25.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">54.84</td>
+<td style="text-align: right;">37.90 (35.87)</td>
+<td style="text-align: right;">38.89 (41.13)</td>
+<td style="text-align: right;">38.49 (36.21)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.92</td>
+<td style="text-align: right;">55.58 (58.30)</td>
+<td style="text-align: right;">56.85 (60.81)</td>
+<td style="text-align: right;">56.55 (58.17)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="whole-vector-agreement">Whole-vector agreement</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">Reference</th>
+<th style="text-align: right;">Parallel N=64</th>
+<th style="text-align: right;">Cascade N=32</th>
+<th style="text-align: right;">Interleaved N=32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">12.61 (11.19)</td>
+<td style="text-align: right;">14.91 (15.98)</td>
+<td style="text-align: right;">14.07 (12.47)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">27.19 (24.95)</td>
+<td style="text-align: right;">32.68 (33.76)</td>
+<td style="text-align: right;">30.60 (28.08)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">6.26 (6.57)</td>
+<td style="text-align: right;">7.02 (8.12)</td>
+<td style="text-align: right;">6.53 (6.33)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">15.73 (18.20)</td>
+<td style="text-align: right;">18.13 (22.17)</td>
+<td style="text-align: right;">16.61 (17.95)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">0.17 (0.05)</td>
+<td style="text-align: right;">0.13 (0.12)</td>
+<td style="text-align: right;">0.16 (0.03)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.02</td>
+<td style="text-align: right;">0.95 (1.40)</td>
+<td style="text-align: right;">1.21 (2.11)</td>
+<td style="text-align: right;">0.91 (1.25)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="continuous-fidelity-sliced-w1-over-its-floor-and-vr">Continuous
+fidelity: sliced W1 over its floor, and VR</h3>
+<p>Floors are 0.03282 at β=0, 0.03743 at β=0.5 and 0.08622 at β=1:
+descriptive baselines, not calibrated z-scores. At β=1 VR is inflated by
+wrong labels, which mix clusters inside each label&#39;s group.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">W1/floor: P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+<th style="text-align: right;">VR: P</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.8 (9.5)</td>
+<td style="text-align: right;">2.2 (8.7)</td>
+<td style="text-align: right;">2.2 (8.8)</td>
+<td style="text-align: right;">0.94 (0.49)</td>
+<td style="text-align: right;">0.88 (0.52)</td>
+<td style="text-align: right;">0.88 (0.53)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.6 (10.1)</td>
+<td style="text-align: right;">2.0 (8.9)</td>
+<td style="text-align: right;">2.1 (9.2)</td>
+<td style="text-align: right;">0.94 (0.46)</td>
+<td style="text-align: right;">0.88 (0.48)</td>
+<td style="text-align: right;">0.88 (0.49)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6 (8.3)</td>
+<td style="text-align: right;">1.8 (6.9)</td>
+<td style="text-align: right;">2.0 (7.5)</td>
+<td style="text-align: right;">0.93 (0.52)</td>
+<td style="text-align: right;">0.86 (0.54)</td>
+<td style="text-align: right;">0.87 (0.55)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.3 (10.0)</td>
+<td style="text-align: right;">3.3 (9.6)</td>
+<td style="text-align: right;">3.3 (9.6)</td>
+<td style="text-align: right;">0.91 (0.50)</td>
+<td style="text-align: right;">0.84 (0.52)</td>
+<td style="text-align: right;">0.84 (0.52)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.3 (9.8)</td>
+<td style="text-align: right;">3.1 (9.2)</td>
+<td style="text-align: right;">3.2 (9.4)</td>
+<td style="text-align: right;">0.91 (0.51)</td>
+<td style="text-align: right;">0.82 (0.52)</td>
+<td style="text-align: right;">0.83 (0.52)</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.3 (9.5)</td>
+<td style="text-align: right;">2.4 (7.9)</td>
+<td style="text-align: right;">2.9 (8.8)</td>
+<td style="text-align: right;">0.89 (0.50)</td>
+<td style="text-align: right;">0.84 (0.54)</td>
+<td style="text-align: right;">0.83 (0.53)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.2 (4.0)</td>
+<td style="text-align: right;">6.4 (6.4)</td>
+<td style="text-align: right;">6.3 (6.4)</td>
+<td style="text-align: right;">0.81 (0.65)</td>
+<td style="text-align: right;">0.68 (0.57)</td>
+<td style="text-align: right;">0.69 (0.57)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4.2 (6.4)</td>
+<td style="text-align: right;">6.1 (7.6)</td>
+<td style="text-align: right;">6.3 (8.3)</td>
+<td style="text-align: right;">0.80 (0.56)</td>
+<td style="text-align: right;">0.67 (0.48)</td>
+<td style="text-align: right;">0.67 (0.48)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.3 (7.1)</td>
+<td style="text-align: right;">4.7 (6.0)</td>
+<td style="text-align: right;">6.2 (8.5)</td>
+<td style="text-align: right;">0.80 (0.53)</td>
+<td style="text-align: right;">0.72 (0.54)</td>
+<td style="text-align: right;">0.68 (0.47)</td>
+</tr>
+</tbody>
+</table>
+<p>With raw weights, parallel has the lowest W1 and the highest VR in
+all 18 (setting, NFE) comparisons at NFE 32 and 64, and the cascade has
+the highest agreement in every dependent setting. Under the old
+synchronous protocol (EMA), parallel N=64 whole-vector agreement at β=1,
+ρ=1 was 1.13%, so the β=1 failure predates the asymmetric training
+change.</p>
+<h3 id="the-clean-marginal-control">The clean-marginal control</h3>
+<p>At β=0.5, ρ=1, sampling the exact clean conditional yields 85.02%
+agreement and W1 0.0415. Independently drawing exact terminal modality
+marginals yields 24.97% agreement and W1 0.0420. This directly
+demonstrates dependence loss with a good continuous marginal in B. It is
+a clean-terminal control, not an exact noisy-time oracle for β&gt;0.
+Source: B report §4.</p>
+<h2 id="appendix-c-diagnostic-extensions-for-dataset-b">Appendix C:
+Diagnostic extensions for Dataset B</h2>
+<h3 id="directional-factorization">Directional factorization</h3>
+<p>β=0.5, ρ=1; <strong>EMA weights</strong> (not re-scored); three
+evaluation seeds × 5,000 rows. This extension uses its own 5,000-row
+reference: <strong>85.03% mean-column agreement and 26.58% whole-vector
+agreement</strong>. Its values should not be substituted into the
+primary-grid rows. Source: B report §7.1 (the full table with ± values
+is in the archived technical B report, §11.1).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">NFE</th>
+<th>Sampler</th>
+<th style="text-align: right;">Nominal N</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">Whole-vector agreement</th>
+<th style="text-align: right;">Sliced W1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Parallel joint</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">79.73 ± 0.09%</td>
+<td style="text-align: right;">15.69 ± 0.62%</td>
+<td style="text-align: right;">0.3499 ± 0.0006</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Discrete-first, C → X</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">86.75 ± 0.13%</td>
+<td style="text-align: right;">31.31 ± 0.61%</td>
+<td style="text-align: right;">0.2984 ± 0.0021</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Interleaved</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">82.87 ± 0.07%</td>
+<td style="text-align: right;">21.96 ± 0.27%</td>
+<td style="text-align: right;">0.3800 ± 0.0002</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Continuous-first, learned X → C</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">68.58 ± 0.16%</td>
+<td style="text-align: right;">4.70 ± 0.23%</td>
+<td style="text-align: right;">0.4374 ± 0.0040</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Continuous-first, exact p(C given X)</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">77.23 ± 0.06%</td>
+<td style="text-align: right;">12.01 ± 0.28%</td>
+<td style="text-align: right;">0.3699 ± 0.0029</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Parallel joint</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.55 ± 0.12%</td>
+<td style="text-align: right;">17.34 ± 0.64%</td>
+<td style="text-align: right;">0.3393 ± 0.0038</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Discrete-first, C → X</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">84.36 ± 0.10%</td>
+<td style="text-align: right;">25.22 ± 0.17%</td>
+<td style="text-align: right;">0.2813 ± 0.0024</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Interleaved</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">81.50 ± 0.21%</td>
+<td style="text-align: right;">18.74 ± 0.35%</td>
+<td style="text-align: right;">0.3360 ± 0.0033</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Continuous-first, learned X → C</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">69.72 ± 0.19%</td>
+<td style="text-align: right;">5.57 ± 0.30%</td>
+<td style="text-align: right;">0.3699 ± 0.0029</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Continuous-first, exact p(C given X)</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">77.19 ± 0.22%</td>
+<td style="text-align: right;">12.25 ± 0.72%</td>
+<td style="text-align: right;">0.3526 ± 0.0025</td>
+</tr>
+</tbody>
+</table>
+<p>The two continuous-first rows at the same N share identical W1 values
+by construction: the exact p(C given X) control reuses the coordinates X
+generated by the learned continuous-first run and changes only how the
+categories are drawn. For the exact p(C given X) control, the continuous
+sampler costs N network calls and the final category draw is analytic.
+NFE excludes that analytic computation. Continuous-first learned
+generation uses two N-step stages. Its training support differs from the
+discrete-first cascade, so this is not an isolated ordering test.</p>
+<p><strong>Figure B5. Directional diagnostics across nominal step
+budgets.</strong> The horizontal axis is N, not matched NFE. Use the
+table for compute-matched comparisons; the figure additionally shows
+correlation and covariance discrepancy. Source: B Figure 29.</p>
+<p><img role="img" aria-label="B directional factorization agreement and continuous diagnostics" src="img/fig29_dataset_b_directional_factorizations.png" alt="B directional factorization agreement and continuous diagnostics" /></p>
+<h3 id="density-weighted-conditional-candidate-selection">Density-weighted
+conditional candidate selection</h3>
+<p>β=0.5, ρ=1; <strong>EMA weights</strong> (not re-scored); one
+evaluation seed, so the values are point estimates. Reference agreement
+is <strong>85.03% / 26.58%</strong> for mean-column / whole-vector
+agreement. An independent clean control scores 84.92% / 26.02% with W1
+0.0374; those are control-sample estimates, not a replacement reference.
+Source: B report §7.2 (correlation and covariance columns: archived
+technical B report, §11.2).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidate count M</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">Whole-vector agreement</th>
+<th style="text-align: right;">Sliced W1</th>
+<th style="text-align: right;">Correlation Frobenius error</th>
+<th style="text-align: right;">Covariance log-det gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">84.43%</td>
+<td style="text-align: right;">24.62%</td>
+<td style="text-align: right;">0.2820</td>
+<td style="text-align: right;">0.945</td>
+<td style="text-align: right;">18.60</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">86.42%</td>
+<td style="text-align: right;">30.30%</td>
+<td style="text-align: right;">0.3197</td>
+<td style="text-align: right;">1.153</td>
+<td style="text-align: right;">21.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">88.23%</td>
+<td style="text-align: right;">35.18%</td>
+<td style="text-align: right;">0.3385</td>
+<td style="text-align: right;">1.267</td>
+<td style="text-align: right;">23.66</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">89.42%</td>
+<td style="text-align: right;">39.26%</td>
+<td style="text-align: right;">0.3624</td>
+<td style="text-align: right;">1.495</td>
+<td style="text-align: right;">25.52</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure B6. More candidates sharpen agreement while worsening
+W1 and increasing cost.</strong> The implementation uses 16M network
+evaluations per row (16 steps for each of M candidates), so M is not a
+matched-compute comparison. Effective sample size rises much more slowly
+than the candidate count. Reported times are specific to the recorded
+execution. Source: B Figure 30.</p>
+<p><img role="img" aria-label="B candidate selection agreement discrepancy effective sample size and runtime" src="img/fig30_dataset_b_candidate_resampling.png" alt="B candidate selection agreement discrepancy effective sample size and runtime" /></p>
+<h3 id="standardized-coordinate-retraining">Standardized-coordinate
+retraining</h3>
+<p>ρ=1 in both targets; each unstandardized/standardized cell has one
+training seed, final step 35,000 EMA, and three evaluation seeds. VR
+lists the individual repeat values unless marked pooled; the other
+metrics average repeats. The unstandardized β=0 cascade N=64 W1 was not
+supplied in the archived report table. Source: B report §7.3 (per-seed
+values: archived technical B report, §12).</p>
+<table>
+<thead>
+<tr>
+<th>Cell / sampler</th>
+<th style="text-align: right;">N</th>
+<th>Unstandardized VR by evaluation seed</th>
+<th>Standardized VR by evaluation seed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">16</td>
+<td>0.538 / 0.549 / 0.540</td>
+<td>0.486 / 0.494 / 0.492</td>
+</tr>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">32</td>
+<td>0.545 / 0.545 / 0.543</td>
+<td><strong>0.467 / 0.475 / 0.470</strong></td>
+</tr>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">64</td>
+<td>0.509 / 0.507 / 0.514</td>
+<td>0.426 / 0.429 / 0.427</td>
+</tr>
+<tr>
+<td>β0 parallel</td>
+<td style="text-align: right;">32</td>
+<td>0.551 / 0.556 / 0.543</td>
+<td>0.487 / 0.492 / 0.477</td>
+</tr>
+<tr>
+<td>β0 parallel</td>
+<td style="text-align: right;">64</td>
+<td>0.514 / 0.513 / 0.518</td>
+<td>0.436 / 0.436 / 0.439</td>
+</tr>
+<tr>
+<td>β0.5 cascade</td>
+<td style="text-align: right;">16</td>
+<td>0.540 / 0.550 / 0.533</td>
+<td>0.534 / 0.535 / 0.529</td>
+</tr>
+<tr>
+<td>β0.5 cascade</td>
+<td style="text-align: right;">32</td>
+<td>0.547 / 0.542 / 0.541</td>
+<td>0.525 / 0.525 / 0.533</td>
+</tr>
+<tr>
+<td>β0.5 parallel</td>
+<td style="text-align: right;">32</td>
+<td>0.528 (pooled)</td>
+<td>0.524 / 0.538 / 0.521</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cell / sampler</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Agreement unstd. → std (%)</th>
+<th style="text-align: right;">Whole-vector unstd. → std (%)</th>
+<th style="text-align: right;">W1 unstd. → std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">88.58 → 89.94</td>
+<td style="text-align: right;">37.32 → 42.11</td>
+<td style="text-align: right;">0.2084 → 0.2357</td>
+</tr>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">87.39 → 88.94</td>
+<td style="text-align: right;">33.76 → 38.88</td>
+<td style="text-align: right;">0.2264 → 0.2688</td>
+</tr>
+<tr>
+<td>β0 cascade</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">86.4 → 88.02</td>
+<td style="text-align: right;">30.9 → 36.05</td>
+<td style="text-align: right;">— → 0.3157</td>
+</tr>
+<tr>
+<td>β0 parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">84.43 → 85.92</td>
+<td style="text-align: right;">25.57 → 29.37</td>
+<td style="text-align: right;">0.2481 → 0.2873</td>
+</tr>
+<tr>
+<td>β0 parallel</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">84.33 → 85.86</td>
+<td style="text-align: right;">24.95 → 28.90</td>
+<td style="text-align: right;">0.2730 → 0.3276</td>
+</tr>
+<tr>
+<td>β0.5 cascade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">84.19 → 85.91</td>
+<td style="text-align: right;">24.65 → 29.05</td>
+<td style="text-align: right;">0.2833 → 0.2840</td>
+</tr>
+<tr>
+<td>β0.5 cascade</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">83.14 → 84.67</td>
+<td style="text-align: right;">22.17 → 25.88</td>
+<td style="text-align: right;">0.2939 → 0.3063</td>
+</tr>
+<tr>
+<td>β0.5 parallel</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">80.31 → 82.33</td>
+<td style="text-align: right;">16.85 → 20.55</td>
+<td style="text-align: right;">0.3390 → 0.3320</td>
+</tr>
+</tbody>
+</table>
+<p>The β=0 cascade N=32 standardized VR fails the pre-registered ≥0.80
+success criterion and lies below the 0.60 failure threshold. Because
+feature rescaling changes the effective loss balance, the result does
+not isolate scale from loss weighting.</p>
+<p><strong>Re-scored with raw weights (29 November).</strong> β=0
+cascade, raw weights with EMA in brackets; mean of 3 evaluation seeds.
+The failure above was an EMA effect.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cascade N</th>
+<th style="text-align: right;">Unstandardized VR</th>
+<th style="text-align: right;">Standardized VR</th>
+<th style="text-align: right;">Unstandardized agreement (%)</th>
+<th style="text-align: right;">Standardized agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.761 (0.542)</td>
+<td style="text-align: right;">0.750 (0.491)</td>
+<td style="text-align: right;">88.56 (88.58)</td>
+<td style="text-align: right;">88.92 (89.94)</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.861 (0.545)</td>
+<td style="text-align: right;">0.849 (0.471)</td>
+<td style="text-align: right;">87.13 (87.39)</td>
+<td style="text-align: right;">87.46 (88.94)</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0.922 (0.510)</td>
+<td style="text-align: right;">0.913 (0.427)</td>
+<td style="text-align: right;">86.34 (86.44)</td>
+<td style="text-align: right;">86.40 (88.02)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="synchronous-versus-asymmetric-training">Synchronous versus
+asymmetric training</h3>
+<p>Parallel N=64, matched target and training seed 42; <strong>EMA
+weights</strong> (the synchronous models were not re-scored). Source: B
+report §6 (ratios; the W1 values are in the archived technical B report,
+§6). This comparison bundles training-support, RNG, and validation
+changes.</p>
+<table>
+<thead>
+<tr>
+<th>β / ρ</th>
+<th style="text-align: right;">Synchronous W1</th>
+<th style="text-align: right;">Asymmetric W1</th>
+<th style="text-align: right;">Asymmetric / synchronous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 1</td>
+<td style="text-align: right;">0.2460</td>
+<td style="text-align: right;">0.2730</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr>
+<td>0.5 / 0</td>
+<td style="text-align: right;">0.3991</td>
+<td style="text-align: right;">0.3756</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr>
+<td>0.5 / 0.5</td>
+<td style="text-align: right;">0.3182</td>
+<td style="text-align: right;">0.3676</td>
+<td style="text-align: right;">1.16</td>
+</tr>
+<tr>
+<td>0.5 / 1</td>
+<td style="text-align: right;">0.2998</td>
+<td style="text-align: right;">0.3557</td>
+<td style="text-align: right;">1.19</td>
+</tr>
+<tr>
+<td>1 / 1</td>
+<td style="text-align: right;">0.3566</td>
+<td style="text-align: right;">0.6088</td>
+<td style="text-align: right;">1.71</td>
+</tr>
+</tbody>
+</table>
+<h3 id="continuous-correlations-and-reverse-trajectories">Continuous
+correlations and reverse trajectories</h3>
+<p><strong>Figure B7. A single-condition correlation diagnostic (EMA
+weights).</strong> Reference and generated 32×32 correlations at β=0.5,
+ρ=1; parallel N=16, evaluation seed 11001, final step-35,000 asymmetric
+checkpoint. This is not a seed or sampler average. Source: central
+asymmetric run, Figure 15.</p>
+<p><img role="img" aria-label="B continuous correlation matrices and absolute differences" src="img/fig15_dataset_b_correlation_comparison.png" alt="B continuous correlation matrices and absolute differences" /></p>
+<p><strong>Figure B8. Reverse trajectories in a two-coordinate
+projection (EMA weights).</strong> Central target; parallel and
+discrete-first cascade, both at N=16. This means NFE=16 for parallel and
+32 for cascade, so the figure is not compute matched. The cascade’s
+coordinates are generated after its categories have been sampled. A
+two-dimensional projection cannot establish full 32-dimensional
+fidelity. Source: B Figure 18.</p>
+<p><img role="img" aria-label="B projected reverse trajectories" src="img/fig18_dataset_b_reverse_trajectories.png" alt="B projected reverse trajectories" /></p>
+<h2 id="sources-and-provenance">Sources and provenance</h2>
+<ul>
+<li><a href="DATASET_A_MILESTONE_REPORT.html">Dataset A milestone
+report</a>: analytical-oracle sweep and corrected Phase 4 multi-seed
+raw/EMA evaluation. Table A2 and Figure A2 use the corrected aggregate.
+The older archived learned-versus-oracle Figure 9 represents different
+numerical results and is not used here.</li>
+<li><a href="DATASET_B_MILESTONE_REPORT.html">Dataset B milestone
+report</a> (rewritten 29 November; the β = 1 values at NFE = 32 in
+Result 3 come from
+<code>outputs/dataset_b/raw_vs_ema_grid/asym_beta_1.0_rho_1.0/results.json</code>):
+§3 for definitions, §4 for the original EMA central result, §5 for the
+oracles and the raw-vs-EMA re-scoring, §6 for the grid, §7 for
+directional, candidate and standardization controls, §8 for synthesis.
+The earlier technical version, which older section references point to,
+is in <code>docs/archive/</code>.</li>
+<li><a href="DATASET_B_SPEC.html">Dataset B specification</a>: target
+construction and experimental motivation; completed-result provenance is
+governed by the milestone report.</li>
+<li><a href="DATASET_C_MILESTONE_REPORT.html">Dataset C milestone
+report</a>: source of every C number in this brief except the floors in
+Table C4, which come from the archived technical version of the report
+(<code>docs/archive/DATASET_C_MILESTONE_REPORT_TECHNICAL_2026-11-22.md</code>).
+Figures C5 and C7 were replotted from that archived version&#39;s tables:
+C5&#39;s micro-cascade and interleaved curves appear only there, and C7
+shows the parallel sampler&#39;s as-generated validity as 0.974, where the
+current report prints 0.976. Figures C2, C3, C4 and C6 are its figures
+37, 32, 33 and 32g; Figure C5 replots §6.1 and §7.3; Figure C7 replots
+§7.4 and §7.5. Its appendix describes the audits, the independent
+verification and the external reads.</li>
+<li>Dataset D: <a href="DATASET_D_MILESTONE_REPORT.html">milestone
+report</a> (source of the oracle-phase numbers), <a href="DATASET_D_SPEC.html">specification</a> (§9 binding rules, §10
+implemented law), <a href="DATASET_D_DATA_REPORT.html">data report</a>
+(Figures D1 and D2 are its figures 47 and 42) and <a href="DATASET_D_PLAN.html">plan</a> (second revision, 22 November 2026;
+research log <code>PLAN-20261122-D-REV2</code>). No D model was trained;
+D was closed after its oracle phase.</li>
+<li>Dataset E: <a href="DATASET_E_MILESTONE_REPORT.html">milestone
+report</a> (source of every E number in this brief; Figures E1–E3 are
+its figures 50, 74 and 77), with the <a href="DATASET_E_DATA_REPORT.html">data</a>, <a href="DATASET_E_ORACLE_REPORT.html">oracle-phase</a> and <a href="DATASET_E_LEARNED_REPORT.html">learned-phase</a> reports, the <a href="DATASET_E_PROBLEM_STATEMENT.html">problem statement</a> and the
+literature review.</li>
+<li>Literature review: Claude deep research and Neon deep research. The
+variance figures quoted in &quot;What the literature review changed&quot; come
+from a closed-form calculation with this repository&#39;s schedule (also
+given in the Dataset B report, §5.4).</li>
+</ul>
+<p>Original experiment figures retain their original identifiers inside
+the images. This document uses A1–A4, B1–B8, C1–C7, D1–D2 and E1–E3 to
+identify their role in the discussion. Newly drawn figures summarize
+reported measurements or illustrate the design; no new model experiment
+is represented in them. The raw-weight B numbers come from an
+inference-only re-scoring of the saved checkpoints
+(<code>outputs/dataset_b/raw_vs_ema_grid/</code>, from
+<code>scripts/dataset_b_raw_vs_ema.py</code>; verdicts from
+<code>scripts/dataset_b_raw_vs_ema_verdicts.py</code>; research log
+<code>PLAN-</code> and <code>EXP-20261129-B-RAWEMA</code>).</p>
+</body>
+</html>
