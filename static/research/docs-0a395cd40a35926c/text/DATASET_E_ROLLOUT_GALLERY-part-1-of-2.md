@@ -6,7 +6,7 @@
 
 **Settings shown:** **J-core**, the main case (the next action also leans towards how the arm is already prepared, and the arm prepares for the next action); **F-core**, the forward case (decide, then move); **J-no-anticipation**, the control (at the end of each action the arm moves to a neutral pose instead of preparing for the next one).
 **Status:** made 11 December 2026 from stored call-by-call records, with no new sampling. They are illustrations only: no hypothesis was tested with them and they change no result.
-**Related:** [Dataset E report](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-1-of-5.md) (§7 shows the still pictures of the same runs; §7.4 introduces these animations) · [final report on all experiments](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-1-of-7.md) · research log (entry `DOC-20261211-E-ROLLOUT-GIFS`).
+**Related:** [Dataset E report](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-1-of-5.md) (§7 shows the still pictures of the same runs; §7.4 introduces these animations) · [final report on all experiments](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-1-of-8.md) · research log (entry `DOC-20261211-E-ROLLOUT-GIFS`).
 
 ---
 

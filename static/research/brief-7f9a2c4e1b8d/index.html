@@ -92,7 +92,7 @@ white-space: nowrap; }
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
-<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-1-of-7.md">part 1 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-2-of-7.md">part 2 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-3-of-7.md">part 3 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-7.md">part 4 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-5-of-7.md">part 5 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-6-of-7.md">part 6 of 7</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-7-of-7.md">part 7 of 7</a></div>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-1-of-8.md">part 1 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-2-of-8.md">part 2 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-3-of-8.md">part 3 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-8.md">part 4 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-5-of-8.md">part 5 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-6-of-8.md">part 6 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-7-of-8.md">part 7 of 8</a> · <a href="../docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-8-of-8.md">part 8 of 8</a></div>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#hybrid-diffusion-research-final-report-on-all-experiments" id="toc-hybrid-diffusion-research-final-report-on-all-experiments">Hybrid
@@ -268,8 +268,13 @@ established, and what is not</a></li>
 <li><a href="#123-implications" id="toc-123-implications">12.3
 Implications</a></li>
 </ul></li>
-<li><a href="#13-decisions-for-discussion" id="toc-13-decisions-for-discussion">13. Decisions for
-discussion</a></li>
+<li><a href="#13-decisions-for-discussion" id="toc-13-decisions-for-discussion">13. Decisions for discussion</a>
+<ul>
+<li><a href="#131-thesis-level-questions-from-the-pre-read-of-11-december" id="toc-131-thesis-level-questions-from-the-pre-read-of-11-december">13.1
+Thesis-level questions (from the pre-read of 11 December)</a></li>
+<li><a href="#132-project-decisions-still-open" id="toc-132-project-decisions-still-open">13.2 Project decisions still
+open</a></li>
+</ul></li>
 <li><a href="#14-process-lessons" id="toc-14-process-lessons">14.
 Process lessons</a></li>
 <li><a href="#appendix-a-additional-evidence-for-dataset-a" id="toc-appendix-a-additional-evidence-for-dataset-a">Appendix A:
@@ -312,8 +317,10 @@ predictions</a></li>
 Diffusion Research: Final Report on All Experiments</h1>
 <p><strong>Datasets A to F and the real robot data check (Phase
 3.0)</strong></p>
-<p><strong>Final version, 10 December 2026.</strong> It replaces the
-discussion brief of 4 December, which is kept in <a href="../docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204.html"><code>archive/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204.md</code></a>.
+<p><strong>Final version, 10 December 2026; updated 11 December</strong>
+(Dataset E rollout animations, and the thesis-direction parts aligned
+with the pre-read of 11 December). It replaces the discussion brief of 4
+December, which is kept in <a href="../docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204.html"><code>archive/DATASETS_A_TO_D_DISCUSSION_BRIEF_20261204.md</code></a>.
 Every number is copied from the dataset reports and the research log
 named in &quot;Sources&quot; at the end, except two small worked examples (§2.1,
 §3.2), which were computed for this report. No new experiment was run
@@ -507,34 +514,68 @@ noise level instead of telling the network the value is exact, and check
 what it costs. Do not finish motion that prepares for a choice before
 the choice is made. Check that a variance fix has the right shape
 (correlated in time), not only that decision scores improve.</li>
-<li><strong>For the thesis direction.</strong> Two threads remain open:
+<li><strong>For the thesis direction</strong> (as planned in the
+pre-read of 11 December, §1.5). The results feed one theme, keeping
+discrete and continuous parts consistent in hybrid generative models,
+planned as three papers:
 <ul>
-<li><strong>The &quot;dispersion&quot; thread:</strong> do trained robot policies
-actually lose fine motion detail, and does it cost anything? This is
-Phase 3.1, a capped 3-week test on Can with Diffusion Policy, if its
-budget is approved. Its downstream test (GO 2: does the loss hurt
-decision calibration, coverage or task success?) decides, and if it
-fails the thread closes.</li>
-<li><strong>The &quot;anticipation&quot; thread (Blueprint 1):</strong> the oracle
-gate says ordering is enough whenever every hidden choice is a token and
-no information arrives late. Where timing is hidden in committed chunks,
-a single Gaussian per step cannot work, which motivates a learned
-mixture (distributional) denoiser; F&#39;s follow-ups show it would need
-many components (about 17 even for two possible lengths). The next step,
-after separate approval, is F&#39;s learned arms (not yet coded) plus a
-&quot;late information&quot; variant.</li>
+<li><strong>Paper 1, generate:</strong> a joint hybrid denoiser, trained
+with a loss that is lowest only at the true joint distribution. Its
+evidence is A&#39;s pairing collapse, C&#39;s budget-dependent best order, E&#39;s
+plan collapse and F&#39;s result that every committed order fails when
+segment timing is hidden, while exact mixture draws (B2c; the pre-read&#39;s
+&quot;exact coupled draws&quot;) reach the floor in 9 calls. F also ruled out
+revision (fixing bad steps after the fact) as the thesis centre. The
+paper absorbs the short sampler study (as its diagnostic section) and
+the robot skill-switching work (as its robot chapter).</li>
+<li><strong>Paper 2, check:</strong> flag generated samples whose parts
+each look fine but do not belong together, on tables and robot policies
+(not molecules). Its kill test runs first: if per-part detectors already
+reach AUROC 0.95, the paper stops. A and B are its toy checks.</li>
+<li><strong>Paper 3, track:</strong> keep a calibrated hybrid belief
+over time on a real robot. C&#39;s calibrated noise level, and the A1 rule
+that sets it without tuning (§11), become one module of it.</li>
+<li><strong>Scope:</strong> the main results use mixed-type tables and
+robot manipulation; molecules stay in reserve and driving is dropped. No
+new toy datasets are planned after F: A–F serve as short checks that
+separate sampler errors from network errors.</li>
+<li><strong>Order:</strong> a short test before starting decides which
+paper goes first: on tables, TabDiff on Adult at few steps plus paper
+2&#39;s kill test; on robots, HDP&#39;s sorting tasks with committed chunks. A
+large robot gap, or a table gap a joint loss can close, puts paper 1
+first; small gaps with real mismatches that the pair score catches put
+papers 2 and 3 first; if per-part detectors already suffice, paper 2 is
+dropped; if everything is small and paper 2 fails, paper 3 goes first
+and molecules are reconsidered for paper 1 only after a discussion with
+the advisor.</li>
+<li><strong>Alongside:</strong> the Robomimic training (Phase 3.1, about
+3 weeks of GPU) checks whether the predicted loss of fine motion detail
+lowers success. It stops if there is no cost, and it does not decide the
+first paper.</li>
 </ul></li>
 </ul>
 <h3 id="15-results-used-in-the-thesis-direction-pre-read">1.5 Results
 used in the thesis-direction pre-read</h3>
-<p>The thesis-direction pre-read (9 December) uses the results below.
-Each is marked in this report with a
+<p>The thesis-direction pre-read (version of 11 December) proposes one
+theme, keeping discrete and continuous parts consistent in hybrid
+generative models, as three papers: <strong>paper 1, generate</strong>
+(a joint hybrid denoiser), <strong>paper 2, check</strong> (flag
+generated samples whose parts do not fit together) and <strong>paper 3,
+track</strong> (a calibrated hybrid belief over time on a robot, with
+the calibrated noise level of Dataset C as one module). A short test
+before starting decides which paper goes first. The results below are
+the ones it uses. Each is marked in this report with a
 <span class="preread">Pre-read</span> tag where it appears, so it can be
-checked against its full context.</p>
+checked against its full context. The second column says where the
+pre-read uses it: &quot;why hybrid&quot; is its comparison with simpler options,
+&quot;findings&quot; its table and figures of what the exact-oracle studies
+established, and &quot;room left&quot; its table of how much each paper could
+still gain.</p>
 <table>
 <thead>
 <tr>
 <th>Pre-read claim</th>
+<th>Used for</th>
 <th>Key number</th>
 <th>Where in this report</th>
 </tr>
@@ -543,78 +584,106 @@ checked against its full context.</p>
 <tr>
 <td>Independent draws in one step break the pairing while the parts look
 perfect (A)</td>
-<td>50.15% agreement at one step (four-seed mean 50.4%); learned 49.79%
-→ 97.5% → 99.96% at 1 / 4 / 16 steps; W1 1.96 → 0.059 (floor 0.035)</td>
-<td>§3.3, Table A1, Figure A2</td>
+<td>findings; evidence for papers 1 and 2; the toy checks of papers 1
+and 2 (in A the true pairing score is known exactly, §3.2)</td>
+<td>factorized oracle 50.15% agreement at one step (rounded to 50.2% in
+the pre-read&#39;s table), with its coordinate W1 0.047 close to the floor
+(0.035 ± 0.012), then 95.1% at 2 and 99.1% at 4; coupled oracles right
+in one step (99.95% joint, 99.98% sequential); learned 49.79% / 97.5% /
+99.96% / 99.99% at 1 / 4 / 16 / 64 steps; W1 1.96 / 0.085 / 0.059 at 1 /
+16 / 64 (floor 0.035)</td>
+<td>§3.2, §3.3, Tables A1 and A2, Figure A2, Appendix A</td>
 </tr>
 <tr>
-<td>Column scores hide whole-row failure (B)</td>
-<td>whole-row agreement 0.82% against 13.89% at equal column
-agreement</td>
-<td>§4.5, Table B3</td>
+<td>Column scores hide whole-row failure; each part at the floor while
+the pairing is at chance (B)</td>
+<td>findings; evidence for paper 2</td>
+<td>whole-row agreement 0.82% against 13.89% at equal column agreement;
+drawing the two exact clean marginals independently gives chance
+category agreement (24.97%) with continuous W1 0.0420, against 85.02%
+and 0.0415 for the exact joint</td>
+<td>§4.5, Table B3, Appendix B</td>
 </tr>
 <tr>
 <td>The average step loses spread and the network copies it; an unwarmed
 EMA faked extra loss (B)</td>
+<td>findings</td>
 <td>VR at 4 / 16 / 32 / 64 steps: exact mean 0.430 / 0.774 / 0.880 /
 0.940, raw 0.424 / 0.761 / 0.861 / 0.922, EMA 0.369 / 0.542 / 0.545 /
-0.510; closed-form average step for a unit Gaussian 0.436 / 0.774 /
-0.872 / 0.931 (adding the missing term back, as Analytic-DPM does, keeps
-1.000)</td>
-<td>§2.3, §4.4, Table B2</td>
+0.510; exact sampling 1.004–1.011; closed-form average step for a unit
+Gaussian 0.436 / 0.774 / 0.872 / 0.931 (the pre-read calls this
+Analytic-DPM&#39;s closed form; adding the missing term back, as
+Analytic-DPM does, keeps 1.000)</td>
+<td>§2.3, §4.4, Table B2, Figure B3</td>
 </tr>
 <tr>
 <td>Averaging breaks shapes at few steps (C)</td>
-<td>mean-oracle validity 0 at 1–2 steps, 0.07–0.64 at 4, 1.00 at 16;
-chord collapse</td>
+<td>findings</td>
+<td>mean-oracle validity 0 at 1–2 steps, 0.07–0.64 at 4, 0.88–0.99 at 8
+(the pre-read&#39;s 0.96–0.99 leaves out the top6 graph, 0.88), 1.00 at 16;
+chord collapse (two mirror-image folds average to a shortened bond)</td>
 <td>§5.3, Table C2</td>
 </tr>
 <tr>
 <td>The best order depends on the budget (C)</td>
-<td>parallel best up to 32 calls (0.748 against 0.333 at 8); graph-first
-ahead at 64 and best at 128 (struct TV 0.017 against 0.038, 9 of 9 seed
-pairs)</td>
+<td>findings; evidence for paper 1</td>
+<td>parallel best up to 32 calls (validity 0.748 against 0.333 at 8);
+graph-first slightly ahead at 64 and best at 128 (struct TV 0.017
+against 0.038, 9 of 9 seed pairs)</td>
 <td>§5.3, Table C3, Figure C5</td>
 </tr>
 <tr>
 <td>Reading the graph off a generated shape as exact magnifies error; a
 noise level repairs most of it (C)</td>
-<td>struct TV 0.209 against 0.043 (oracle); 0.052 tuned, at 3.3 validity
-points; jittered shapes 0.243 / 0.316 → 0.008 / 0.014; one extra call
-0.85 → 0.98, 0.49 → 0.93</td>
+<td>findings; evidence for paper 3&#39;s noise-level module; room left</td>
+<td>struct TV 0.209 against 0.043 (oracle), about five times; 0.052 with
+t_X = 0.03 tuned on held-out data, at 3.3 validity points (0.962 to
+0.929); jittered shapes 0.243 / 0.316 → 0.008 / 0.014 (true shapes
+0.010); one extra call 0.85 → 0.98, 0.49 → 0.93</td>
 <td>§5.5, Tables C5–C7, Figure C7</td>
 </tr>
 <tr>
 <td>A no-tuning rule for the noise level (Option 2 A1)</td>
-<td>closes 82% of the gap (0.081), costs 1.1 validity points, level
-about 0.4 times the tuned one</td>
+<td>paper 3&#39;s noise-level module</td>
+<td>0.081, closing 82% of the gap, at 1.1 validity points (a third of
+the tuned level&#39;s 3.3)</td>
 <td>§11, Table O1</td>
 </tr>
 <tr>
 <td>The average step loses the fine motion noise (E)</td>
+<td>findings; paper 1&#39;s one-row figure</td>
 <td>at most 0.452 kept up to 84 calls (block orders 0.18), rows 99–190
-nats too smooth; B2c 0.996–1.005; network at most 0.48; variance fixes
-8.9–339 times too noisy</td>
+nats too smooth; B2c 0.996–1.005 (the pre-read&#39;s &quot;exact plan-first
+draws&quot; are B2c, which draws a plan by its posterior weight and then from
+that plan&#39;s Gaussian, not the plan_first sampler order; its &quot;plan first,
+20 motion calls&quot; figure is plan_seq); network at most 0.48; variance
+fixes 8.9–339 times too noisy</td>
 <td>§8.3, §8.6, Figures E2 and E4</td>
 </tr>
 <tr>
 <td>Drawing the preparation before the decision collapses the plan
 (E)</td>
-<td>95% on one plan (plan TV 0.94); exact B1 52–70% impossible rows at
-one step per block; network 81% on one plan; decide-first drifts (plan
-TV 0.51–0.52)</td>
-<td>§8.4, Figures E5 and E6</td>
+<td>findings; paper 1&#39;s evidence and figures</td>
+<td>142 possible plans (§8.2); 95% on one plan (plan TV 0.94); exact B1
+52%, 70% and 69% impossible rows at one step per block (F-core, J-core,
+open-loop), about 0 by 8 steps; network 81% on one plan; decide-first
+drifts (plan TV 0.51–0.52)</td>
+<td>§8.2, §8.4, Figures E5 and E6</td>
 </tr>
 <tr>
 <td>Limits of E&#39;s results</td>
-<td>second-order solver keeps 94–99% at about 31 calls; choosing the
-action first (block_dec, plan_seq) or about 8 steps per block (44 calls)
-avoids the order error</td>
+<td>findings (limits line)</td>
+<td>second-order solver keeps 94–99% at about 31 calls; deciding the
+action first (block_dec, one block of lookahead; or plan_seq) or about 8
+steps per block (44 calls) avoids the order error, in F-core, J-core and
+open-loop alike (the pre-read&#39;s &quot;in open loop&quot; reads as if this held
+only in the open-loop setting)</td>
 <td>§8.4, §8.8</td>
 </tr>
 <tr>
 <td>With exact draws every order is exact; the failure needs a mean or
 single-Gaussian step</td>
+<td>paper 1&#39;s key observation</td>
 <td>E: the exact sampler recovers the law in every order; F: exact
 mixture draws at the floor</td>
 <td>§8.4 (Figure E6), §10.1, §10.3</td>
@@ -622,63 +691,71 @@ mixture draws at the floor</td>
 <tr>
 <td>Hidden timing breaks every committed order; exact joint draws do not
 (F)</td>
+<td>why hybrid (two separate models); findings; paper 1&#39;s F figure and
+&quot;why paper 1 first&quot;; room left</td>
 <td>excess +0.10 to +0.78 at 14–15 calls, none at the floor by 25;
-uncommitted +0.005 to +0.012; exact draws at the floor at 9 calls;
-closed form 97% against 96% measured</td>
-<td>§10.3, Table F1, Figure F1</td>
+control and two ahead: block_dec −0.001, plan_seq −0.003 (two ahead),
+revision 0.005 / 0.009; variable lengths (F-dur / F-both): block_dec
+0.688 / 0.775, plan_seq 0.477 / 0.477, revision 0.239 / 0.244, receding
+horizon 0.121 / 0.100; uncommitted +0.005 to +0.012; exact draws −0.011
+to 0.012, at the floor at 9 calls; closed form 97% of rows failing at
+one call per chunk against 96% measured</td>
+<td>§10.2, §10.3, Table F1, Figure F1</td>
 </tr>
 <tr>
-<td>F&#39;s barrier and caveats</td>
-<td>information up to 3.4 nats per chunk; single-Gaussian TV bound
-0.10–0.45 per chunk where lengths vary; revision&#39;s last chunk fails in
-19% of rows; receding horizon gets an extra motion step; gate largest z
-1.89 against 2.99, 3 of 36 single checks fail; 10 of 15 predictions
-held</td>
-<td>§10.2, §10.3</td>
-</tr>
-<tr>
-<td>A mixture head needs about one component per mode (F)</td>
-<td>5–8 components in F-dur, about 17 in F-both</td>
-<td>§10.4</td>
-</tr>
-<tr>
-<td>A warning signal: the one-Gaussian barrier ranks failures</td>
-<td>F: 96% measured against 97% predicted; E: right ranking,
-under-predicted by up to 2.3 times</td>
-<td>§10.3, §10.4</td>
+<td>F&#39;s caveats</td>
+<td>paper 1 (caveats on F)</td>
+<td>revision&#39;s last chunk fails in 19% of rows; receding horizon gets an
+extra motion step per chunk; gate largest z 1.89 against 2.99, 3 of 36
+single checks fail; 10 of 15 predictions held</td>
+<td>§10.3</td>
 </tr>
 <tr>
 <td>Deployed robot samplers would lose fine motion detail (Robomimic,
 closed form)</td>
-<td>7 of 8 GO; DP keeps 29–38% (48–52% even at 100 calls), flow Euler
-3–13%; abs E 0.40–0.45 (DP) and 0.07–0.17 (flow); delta E 0.76–0.93,
-phase-0 position 0.55–0.77</td>
+<td>why hybrid (binning); findings; paper 1&#39;s diagnostic section;
+&quot;alongside&quot;</td>
+<td>7 of 8 GO (Square&#39;s DP verdict in delta actions UNCLEAR); DP keeps
+29–38% (48–52% even at 100 calls), flow Euler 3–13%; abs E 0.40–0.45
+(DP, 8–16 calls) and 0.07–0.17 (flow, 4 and 10 calls); delta E
+0.76–0.93, approach-phase position 0.55–0.77</td>
 <td>§9.4, Table P1, Figures P1 and P2</td>
 </tr>
 <tr>
 <td>Much of DP&#39;s loss is the noise floor; lowering the floor alone is
 not a cheap fix</td>
-<td>R₁₀₀ 0.48–0.52; few-step factor 0.62–0.74</td>
-<td>§9.4, Table P2</td>
+<td>findings</td>
+<td>R₁₀₀ 0.48 (Can) and 0.52 (Square) in abs, 0.94 in delta; few-step
+factor 0.62–0.74 (DP), 0.04–0.18 (flow, abs); a lower floor lowers
+retention at 8–16 calls</td>
+<td>§9.4, Table P2, Figure P2</td>
 </tr>
 <tr>
-<td>In delta actions a better grid removes the excess</td>
+<td>In delta actions a better time grid removes the excess</td>
+<td>findings</td>
 <td>quadratic and Karras grids, E 0.92–1.06</td>
 <td>§9.5</td>
 </tr>
 <tr>
 <td>Gripper timing is uncertain; anticipation is a shift within one mode
 (Robomimic)</td>
-<td>neighbour agreement 0.25–0.38; separation 0.33–0.72 (Can contact),
-0.63–1.10 (Square contact); actions add 0.05–0.12 bits; gaps in at most
-5.1% of queries (0–1.2% pooled)</td>
+<td>findings; evidence for papers 2 and 3</td>
+<td>neighbour agreement 0.25–0.38 for close and release; contact
+predictable only in its last 2–5 steps; separation 0.33–0.72 (Can
+contact), 0.63–1.10 (Square contact), except Can close; actions add
+0.05–0.12 bits; gaps in at most 5.1% of queries (0–1.2% pooled)</td>
 <td>§9.6, Figure P5</td>
 </tr>
 </tbody>
 </table>
-<p>The pre-read rounds a few numbers; all match this report. Its B
-spread values (0.861 raw, 0.545 EMA, 0.880 exact mean at 32 steps) are
-the three-seed values of Table B2.</p>
+<p>The pre-read rounds a few numbers; apart from the four wording points
+noted in the table (C&#39;s validity range at 8 steps, &quot;plan-first draws&quot;
+meaning B2c, the &quot;plan first&quot; one-row figure being plan_seq, and &quot;in
+open loop&quot;), they match this report. Its B spread values (0.861 raw,
+0.545 EMA, 0.880 exact mean at 32 steps) are the three-seed values of
+Table B2. Results the earlier version used and this one does not (the
+one-seed EMA check of §4.4, the mixture head&#39;s component counts and the
+barrier&#39;s ranking of E&#39;s failures, §10.4) are no longer tagged.</p>
 <hr />
 <h2 id="2-shared-tools-words-and-derivations">2. Shared tools, words and
 derivations</h2>
@@ -985,8 +1062,8 @@ blobs and the label shares stay the same; only the pairing changes. The
 printed percentages describe these illustrative samples. Source: A
 report, Figure 1 (file fig1).</p>
 <p><img role="img" aria-label="A ground truth under three dependence settings" loading="lazy" src="../docs-0a395cd40a35926c/img/fig1_clean_distribution_rho_sweep.png" alt="A ground truth under three dependence settings" /></p>
-<p><strong>Derivation 4: the exact posterior over blobs.</strong> Given
-a noisy pair
+<p><strong>Derivation 4: the exact posterior over blobs.</strong>
+<span class="preread">Pre-read</span> Given a noisy pair
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_t, c_t)</annotation></semantics></math>,
 Bayes&#39; rule weighs each blob k by how well it explains both parts:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>∝</mo><mspace width="0.278em"></mspace><mi>𝒩</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>;</mo><mspace width="0.222em"></mspace><msub><mi>α</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><msubsup><mi>α</mi><mi>t</mi><mn>2</mn></msubsup><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>I</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>×</mo><mspace width="0.278em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>t</mi></msub><mo>∣</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">P(K = k \mid x_t, c_t) \;\propto\; \mathcal N\big(x_t;\ \alpha_t \mu_k,\ (\alpha_t^2 \sigma^2 + \sigma_t^2) I\big)\; \times\; p(c_t \mid k),</annotation></semantics></math></p>
@@ -1080,10 +1157,11 @@ to the blob centres). This is the average step of §2.3 in its most
 extreme form.</li>
 </ul>
 <p><strong>Table A2. Learned results with more steps, against the
-floor.</strong> Raw weights; 12 runs per budget (3 trained models × 4
-sampling seeds), each with 4,000 generated and 10,000 reference samples.
-Floors use 300 comparisons of exact data at the same sizes. Source: A
-report, &quot;Phase 4 Multi-Seed Re-Evaluation&quot;.</p>
+floor.</strong> <span class="preread">Pre-read</span> Raw weights; 12
+runs per budget (3 trained models × 4 sampling seeds), each with 4,000
+generated and 10,000 reference samples. Floors use 300 comparisons of
+exact data at the same sizes. Source: A report, &quot;Phase 4 Multi-Seed
+Re-Evaluation&quot;.</p>
 <table>
 <thead>
 <tr>
@@ -1392,15 +1470,14 @@ overshoot above the data (87.13% against 87.09% at N = 32).</li>
 hold about 3% of the random starting weights and average in earlier,
 less-trained weights. So B&#39;s &quot;learned shrinkage&quot; was almost entirely the
 EMA.</li>
-<li><strong>How this was checked.</strong>
-<span class="preread">Pre-read</span> A first check on 17 November (one
-seed, 1,024 rows) found raw VR 0.838 against EMA 0.531 at N = 32. On 29
-November all 11 asymmetric and standardised checkpoints were re-scored.
-The repeat of the original EMA evaluation matched to 4 decimals in every
-repeated condition. Of four predictions written beforehand, three held
-and one failed narrowly: raw weights had more spread in all 54
-conditions but lower W1 in only 52 (the two exceptions are at β = 1, ρ =
-0). Log: <code>EXP-20261129-B-RAWEMA</code>.</li>
+<li><strong>How this was checked.</strong> A first check on 17 November
+(one seed, 1,024 rows) found raw VR 0.838 against EMA 0.531 at N = 32.
+On 29 November all 11 asymmetric and standardised checkpoints were
+re-scored. The repeat of the original EMA evaluation matched to 4
+decimals in every repeated condition. Of four predictions written
+beforehand, three held and one failed narrowly: raw weights had more
+spread in all 54 conditions but lower W1 in only 52 (the two exceptions
+are at β = 1, ρ = 0). Log: <code>EXP-20261129-B-RAWEMA</code>.</li>
 </ul>
 <h3 id="45-result-3-column-averages-miss-whole-row-failures">4.5 Result
 3: column averages miss whole-row failures</h3>
@@ -2411,13 +2488,14 @@ step, and do the standard <strong>variance fixes</strong> help?</li>
 (decide, then move) or jointly (plan and motion shape each other)?</li>
 </ol>
 <h3 id="82-how-it-works">8.2 How it works</h3>
-<p><strong>One row is a short table-top episode:</strong> a scene, an
-8-step approach, then four actions from {REACH, PUSH, PULL, GRASP,
-PLACE}. Each action has two continuous <strong>amounts</strong> (how far
-to push, how hard to grip, where to place) and 16 motion steps of the
-gripper (position, opening) and the object (position). That is 4 action
-tokens and 372 numbers. A grammar (after GRASP only PLACE is allowed)
-leaves <strong>142</strong> possible plans.</p>
+<p><span class="preread">Pre-read</span> <strong>One row is a short
+table-top episode:</strong> a scene, an 8-step approach, then four
+actions from {REACH, PUSH, PULL, GRASP, PLACE}. Each action has two
+continuous <strong>amounts</strong> (how far to push, how hard to grip,
+where to place) and 16 motion steps of the gripper (position, opening)
+and the object (position). That is 4 action tokens and 372 numbers. A
+grammar (after GRASP only PLACE is allowed) leaves <strong>142</strong>
+possible plans.</p>
 <p><strong>Anticipation.</strong> Each 16-step segment has three phases:
 align (4 steps), act (6 steps) and <strong>transition</strong> (6
 steps). During the transition the arm moves to the <strong>next</strong>
@@ -2933,7 +3011,11 @@ phase (v2.1, confirmed 5 December; <a href="../docs-0a395cd40a35926c/DATASET_E_P
 beyond robotics with robotics as the main testbed. It has three tiers:
 first measure the fine-detail loss on real data at about 16 calls or
 fewer; then its cost for the decisions that read it; only then a method.
-Phase 3.0 is the first tier (§9).</li>
+Phase 3.0 is the first tier (§9). The pre-read of 11 December narrows
+this: the main domains are tables and robots, and the order of work is
+set by a short test before starting, not by these tiers. The Robomimic
+check (the first tier) and the Robomimic training continue alongside the
+three papers (§1.4).</li>
 </ul>
 <hr />
 <h2 id="9-phase-30-would-deployed-robot-policies-lose-fine-motion-detail-real-data-closed-form">9.
@@ -3559,7 +3641,9 @@ one shape per molecule or weights on request; the driving planners
 (nuPlan, NAVSIM) fail; the sports model JointDiff has no released code.
 A FlowMol3 smoke test (one CPU job: install at a fixed version and
 sample 20 molecules at 249 and 20 calls, recording only time and
-success) has been prepared but not submitted.</p>
+success) has been prepared but not submitted. The pre-read of 11
+December keeps molecules in reserve and drops driving, so this audit and
+the smoke test are now reserve items.</p>
 <p><strong>The Hybrid Diffusion Planner check</strong> (the same HDP
 repository whose sampler is a Tier B arm; a likely baseline): its code
 is public (MIT licence, one commit, which we already pin), but no
@@ -3575,7 +3659,9 @@ weeks</strong>.</li>
 actually lose the detail?</li>
 <li><strong>GO 2:</strong> does the loss cost anything downstream
 (decision calibration, coverage, success rate)? <strong>GO 2 decides: if
-it fails, the thread closes.</strong></li>
+it fails, the thread closes.</strong> In the pre-read this training runs
+alongside the test before starting and does not decide which thesis
+paper goes first.</li>
 <li>A solver/schedule check: Heun and DPM-Solver, plus the quadratic and
 Karras DDIM grids.</li>
 </ul>
@@ -3603,10 +3689,11 @@ success lower by at least 5 points (150 episodes per cell).</li>
 on a quadratic grid, DDIM on Karras grids (ρ 7 and 10), Heun and
 DPM-Solver++ (2M).</li>
 <li><strong>Stop rule:</strong> if GO 2 fails, the thread closes as a
-write-up; if it passes, method work needs separate approval. <strong>GO
-0&#39;s closed form already predicts that GO 1 as written fails for DP in
-both action spaces</strong>, because the few-step part alone never
-reaches 0.5:</li>
+write-up; if it passes, method work on this Robomimic line needs
+separate approval (the thesis papers&#39; order is set by the test before
+starting, §1.4). <strong>GO 0&#39;s closed form already predicts that GO 1
+as written fails for DP in both action spaces</strong>, because the
+few-step part alone never reaches 0.5:</li>
 </ul>
 <table>
 <thead>
@@ -3662,9 +3749,10 @@ differ in timing, not choice; Square&#39;s phases are gripper segments.</li>
 <h2 id="10-blueprint-1-and-dataset-f-when-output-is-frozen-chunk-by-chunk">10.
 Blueprint 1 and Dataset F: when output is frozen chunk by chunk</h2>
 <h3 id="101-the-claim-under-test">10.1 The claim under test</h3>
-<p><strong>Blueprint 1</strong> is a candidate thesis direction
-(&quot;anticipatory hybrid generation&quot;), not adopted. Its claim, narrowed
-after checking it against E:</p>
+<p><strong>Blueprint 1</strong> was a candidate thesis direction
+(&quot;anticipatory hybrid generation&quot;), not adopted; in the pre-read of 11
+December, F&#39;s results are evidence for paper 1 (§1.4). Its claim,
+narrowed after checking it against E:</p>
 <ul>
 <li>Some generators <strong>commit</strong> their output piece by piece
 (streaming, receding-horizon and block-causal samplers). A committed
@@ -4120,15 +4208,15 @@ the single Gaussian fails by blending.</li>
 <li><strong>What remains is wrong frequencies.</strong> With K = 1 the
 segment lengths collapse (timing TV 0.53–0.61, against 0.01–0.03 for
 exact draws).</li>
-<li><span class="preread">Pre-read</span> <strong>F-dur needs between 5
-and 8 components:</strong> K = 4 still gets timing wrong (timing TV 0.04
-at 14 calls); K = 8 is at the floor on every measure at both budgets.
-<strong>F-both needs about 17</strong>, the number of modes in its first
-chunk: K = 8 fails clearly; K = 16 sits at the edge of the floor (it
-drops one light mode, so P(first segment short) becomes 0.487 instead of
-0.5). A keep-the-heaviest rule drains the short-segment branch first,
-because its modes are lighter: the long branch has 4 modes of 1/8, the
-short branch 12 of 1/32 plus one of 1/8.</li>
+<li><strong>F-dur needs between 5 and 8 components:</strong> K = 4 still
+gets timing wrong (timing TV 0.04 at 14 calls); K = 8 is at the floor on
+every measure at both budgets. <strong>F-both needs about 17</strong>,
+the number of modes in its first chunk: K = 8 fails clearly; K = 16 sits
+at the edge of the floor (it drops one light mode, so P(first segment
+short) becomes 0.487 instead of 0.5). A keep-the-heaviest rule drains
+the short-segment branch first, because its modes are lighter: the long
+branch has 4 modes of 1/8, the short branch 12 of 1/32 plus one of
+1/8.</li>
 </ul>
 <table>
 <thead>
@@ -4185,17 +4273,17 @@ one dropped and its share grows; with two of four the biases cancel to
 first order. No saving in components over the unstructured head is shown
 (up to 14 components per call).</li>
 </ul>
-<p><strong>Does the barrier predict E&#39;s failures?</strong>
-<span class="preread">Pre-read</span> Run on E&#39;s orders, it ranks them
-correctly (the order that commits a transition before its action fails;
-the first chunk fails most; J-core more than F-core), but under-predicts
-their size (up to about 2.3 times in later chunks), and its step-count
-estimate is one doubling short. A second measure (TV between each
-chunk&#39;s law and its moment-matched Gaussian, with the same mean and
-covariance) ranks the same way but over-predicts (1.3–3.1 times) and
-meets the ±0.05 / 30% rule in 6 of 15 F chunks against 9 of 15 for the
-barrier. So on laws it was not built for, the barrier is <strong>a
-ranking tool, not a calibrated predictor.</strong></p>
+<p><strong>Does the barrier predict E&#39;s failures?</strong> Run on E&#39;s
+orders, it ranks them correctly (the order that commits a transition
+before its action fails; the first chunk fails most; J-core more than
+F-core), but under-predicts their size (up to about 2.3 times in later
+chunks), and its step-count estimate is one doubling short. A second
+measure (TV between each chunk&#39;s law and its moment-matched Gaussian,
+with the same mean and covariance) ranks the same way but over-predicts
+(1.3–3.1 times) and meets the ±0.05 / 30% rule in 6 of 15 F chunks
+against 9 of 15 for the barrier. So on laws it was not built for, the
+barrier is <strong>a ranking tool, not a calibrated
+predictor.</strong></p>
 <p><strong>The uncommitted samplers stay near the floor beyond the
 score</strong> (timing 8 of 8, decisions 32 of 32 for exact draws), with
 one unexplained open-loop exception at the high budget in F-both.</p>
@@ -4208,16 +4296,22 @@ is a token (in F-two this needs the action two ahead decided first, by
 block_dec2 or by deciding the whole plan; deciding only the chunk&#39;s own
 action is not enough). Where timing is hidden in committed chunks, no
 order works, but an exact mixture draw does, even at 9 calls.</li>
-<li><strong>So the case for a learned mixture (distributional) denoiser
-stands for that regime:</strong> committed chunks, hidden timing with
-separate modes, few calls. F&#39;s follow-ups show the cost: even two
-possible lengths need about 17 mixture components, and continuous timing
-or uncommitted generation may behave differently. On Robomimic the
-demos&#39; timing anticipation is one broad mode (§9.6), so real tasks with
-branching choices are needed.</li>
+<li><strong>So the case for a denoiser that draws coupled samples stands
+for that regime:</strong> committed chunks, hidden timing with separate
+modes, few calls. This is paper 1&#39;s evidence in the pre-read. Its
+planned method is a joint distributional denoiser (a small head predicts
+the discrete part step by step, then an energy score rates the
+continuous part given it), with a shared mixture head only as a
+baseline: F&#39;s follow-ups show that a truncated mixture head is costly
+(even two possible lengths need about 17 components), and continuous
+timing or uncommitted generation may behave differently. On Robomimic
+the demos&#39; timing anticipation is one broad mode (§9.6), so real tasks
+with branching choices are needed.</li>
 <li><strong>Next, as fixed before the run:</strong> F&#39;s learned arms
 (1–4 calls per block; specified, not started) plus a late-information
-variant, after separate approval.</li>
+variant, after separate approval. The pre-read does not schedule them:
+it uses F as paper 1&#39;s toy check, drops revision as the thesis centre,
+and plans no new toy datasets.</li>
 </ul>
 <hr />
 <h2 id="11-option-2-step-a1-can-the-readout-noise-level-be-set-without-tuning">11.
@@ -4232,7 +4326,10 @@ decisions read off generated motion on Robomimic; T2, bonds read off
 generated FlowMol3 geometry; T3, pair abstention scored on exact laws.
 Each has a kill rule; for T3, if per-part scores already reach AUROC
 0.95, the leg loses its point. Steps A1–A3 are cheap analyses; only A1
-has run.</p>
+has run. In the pre-read of 11 December, T3 grows into paper 2 (with the
+same AUROC 0.95 kill test, and molecules dropped there), the readout
+noise level becomes paper 3&#39;s noise-level module, and T2&#39;s molecules are
+in reserve.</p>
 <p>In C, telling the network that its generated shape is slightly noisy
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>X</mi></msub><annotation encoding="application/x-tex">t_X</annotation></semantics></math>
 = 0.03, tuned on held-out data) cut the graph error four times (§5.5).
@@ -4312,9 +4409,11 @@ the tuned level&quot; fails, and so does the older prediction (level within
 parts.</li>
 <li><strong>Next candidate (not run):</strong> a rule based on the
 generated shape&#39;s own distance to the exact posterior. The rest of
-Option 2 waits for approval; its open points are the decision label for
-T1, whether F&#39;s exact law may serve as a third testbed for T3, and a GPU
-budget of 10–20 GPU-hours for T1 on Can.</li>
+Option 2 was drafted with open points (the decision label for T1,
+whether F&#39;s exact law may serve as a third testbed for T3, and 10–20
+GPU-hours for T1 on Can). The pre-read of 11 December has since folded
+T3 into paper 2, with A and B as its toy checks, and the noise level
+into paper 3; it does not include T1, T2 or their GPU time.</li>
 </ul>
 <hr />
 <h2 id="12-putting-it-together">12. Putting it together</h2>
@@ -4416,8 +4515,11 @@ that it costs anything (GO 2);</li>
 <li>that revision beats the best cheap fix anywhere (F: never at matched
 calls, though it did beat the decide-first orders where lengths
 vary);</li>
-<li>that a learned mixture denoiser would fix the hidden-timing failure
-at an acceptable cost;</li>
+<li>that a trained joint (distributional) denoiser, or a learned mixture
+head, would fix the hidden-timing failure at an acceptable cost;</li>
+<li>that real tables and robot tasks show pairing gaps worth closing, or
+natural mismatches that per-part detectors miss (the pre-read&#39;s test
+before starting);</li>
 <li>a theory of which data type to generate first, or of the right
 readout noise level;</li>
 <li>why strong warping breaks whole rows in B.</li>
@@ -4441,31 +4543,63 @@ on decision scores.</li>
 <li>At few calls, the time grid and the smallest noise level matter as
 much as the number of steps.</li>
 </ol>
-<p><strong>For the research direction:</strong></p>
+<p><strong>For the research direction</strong> (the three papers of the
+pre-read, §1.4):</p>
 <ul>
-<li><strong>The dispersion thread</strong> now rests on Phase 3.1. The
-perfect-network closed form predicts part of the outcome: in absolute
-actions the deployed loss is large but mostly a schedule-floor effect,
-so a narrow, floor-dominated claim would pass GO 1 under reading (B),
-and a &quot;few steps lose detail&quot; claim would not, for Diffusion Policy. A
-trained network&#39;s own error can move this either way, and GO 2 decides
-whether any of it matters.</li>
-<li><strong>The anticipation thread</strong> survives only in a narrowed
-form: one Gaussian per step cannot handle hidden, multi-mode timing in
-committed chunks, which motivates a learned mixture (distributional)
-denoiser, at a cost of many components. Whether a trained network shows
-this, and whether revision helps with late information, are the next
-questions.</li>
-<li><strong>A benchmark of exact oracles for mixed data</strong> (A–F)
-has no precedent in the literature we found, and is a possible
-contribution on its own.</li>
+<li><strong>Paper 1, generate,</strong> rests on oracle evidence: in A
+independent draws break the pairing; in C the best order depends on the
+budget; in E motion finished before the decision it prepares for
+collapses the plan; in F hidden segment timing breaks every committed
+order. In E and F exact draws (the exact sampler, exact mixture draws)
+avoid these failures. Whether real tables and robot tasks show a gap
+worth a new trained model is the test before starting&#39;s question.</li>
+<li><strong>Paper 2, check,</strong> rests on A and B, where each part
+is at or close to its floor while the pairing is at chance. Whether
+natural mismatches exist, and whether per-part detectors already catch
+them (AUROC 0.95 stops the paper), is its kill test.</li>
+<li><strong>Paper 3, track,</strong> uses C&#39;s noise-level result (graph
+error 0.209 told exact, 0.052 tuned, 0.081 by the A1 rule) as one
+module; the belief over time on a robot is new work.</li>
+<li><strong>The Robomimic training</strong> (Phase 3.1) runs alongside.
+The perfect-network closed form predicts part of its outcome: in
+absolute actions the deployed loss is large but mostly a schedule-floor
+effect, so a narrow, floor-dominated claim would pass GO 1 under reading
+(B), and a &quot;few steps lose detail&quot; claim would not, for Diffusion
+Policy. A trained network&#39;s own error can move this either way, and GO 2
+decides whether any of it matters.</li>
+<li><strong>The exact-oracle datasets (A–F)</strong> serve as short
+checks that separate sampler errors from network errors; no new toy
+datasets are planned after F.</li>
 </ul>
 <hr />
 <h2 id="13-decisions-for-discussion">13. Decisions for discussion</h2>
+<h3 id="131-thesis-level-questions-from-the-pre-read-of-11-december">13.1
+Thesis-level questions (from the pre-read of 11 December)</h3>
 <ol type="1">
-<li><strong>Phase 3.1 budget:</strong> approve 80 A100 GPU-hours, about
-150 CPU-hours and about 3 weeks for Can with Diffusion Policy (abs and
-native, 3 seeds each)?</li>
+<li>Does one theme with three papers (generate, check, track) fit where
+the lab is heading, including its programme on persistent
+representations? Or is a narrower thesis better, such as papers 1 and 3
+only?</li>
+<li>Where are the boundaries with ongoing lab work on nearby topics
+(uncertainty and navigation, streaming policies, reward guidance, pose
+tracking, and the lab&#39;s skill-switching work)? Should any part be joint
+work?</li>
+<li>Should the test before starting decide the first paper, or is there
+already a preference?</li>
+<li>Is narrowing to tables and robots right, with molecules in reserve
+and driving dropped?</li>
+<li>What robot access is realistic: the Franka with touch sensing for
+paper 3, and a small sorting task for paper 1?</li>
+<li>Can the plan have GPU time: a little for tables, a few days for
+HDP&#39;s tasks, and about 3 weeks for the Robomimic training (item 1
+below)?</li>
+</ol>
+<h3 id="132-project-decisions-still-open">13.2 Project decisions still
+open</h3>
+<ol type="1">
+<li><strong>Phase 3.1 budget</strong> (the Robomimic training of
+question 6): approve 80 A100 GPU-hours, about 150 CPU-hours and about 3
+weeks for Can with Diffusion Policy (abs and native, 3 seeds each)?</li>
 <li><strong>Which loss is Phase 3.1 about?</strong> (A) the few-step
 loss only, with GO 1 as written (predicted to fail); or (B, recommended)
 the loss Diffusion Policy has at deployment, with the few-step part
@@ -4482,22 +4616,27 @@ family-wise);</li>
 <li>whether to run the diagnostic with two calls in revision&#39;s last
 chunk (recommended: no; report the sensitivity instead), and the
 optional rerun of the control at 24 calls with fresh seeds;</li>
-<li>by the kill rule, Blueprint 1 shrinks to a barrier-plus-ordering
-paper; whether to keep the learned mixture-denoiser follow-up (F&#39;s
-learned arms plus a late-information variant), which needs code, GPU
-time and separate approval.</li>
+<li>by the kill rule, Blueprint 1 shrank to a barrier-plus-ordering
+result, and the pre-read now uses F as paper 1&#39;s evidence and toy check,
+with revision dropped as the thesis centre; whether to keep the learned
+follow-up (F&#39;s learned arms plus a late-information variant), which
+needs code, GPU time and separate approval. The pre-read does not
+schedule it and asks no GPU time for it.</li>
 </ul></li>
-<li><strong>Option 2:</strong> approve, change or drop the draft plan
-(T1 gripper and phase readout on Robomimic, T2 bonds from FlowMol3
-geometry, T3 pair abstention); settle its open points (the T1 decision
-label, F&#39;s law as a T3 testbed, 10–20 GPU-hours for T1); and decide
-whether the next A1 rule (based on the generated shape&#39;s own error) is
-worth running.</li>
-<li><strong>FlowMol3:</strong> whether to submit the prepared smoke test
-(one CPU job: install, sample 20 molecules at 249 and 20 calls, record
-time and success). Option 2&#39;s step A3 (about 200 molecules and a check
-that a geometry-clamp hook runs, under 1 GPU-hour) would come after
-it.</li>
+<li><strong>Option 2:</strong> the pre-read folds T3 into paper 2 (toy
+checks A and B) and the readout noise level into paper 3. It does not
+include T1 (gripper and phase readout on Robomimic) or T2 (bonds read
+off FlowMol3 geometry; molecules are kept in reserve only for paper 1),
+and asks no GPU time for them. Still open: whether to drop T1 and T2
+formally, and whether the next A1 rule (based on the generated shape&#39;s
+own error) is worth running for paper 3&#39;s module.</li>
+<li><strong>FlowMol3:</strong> a reserve item now. The pre-read
+reconsiders molecules for paper 1 only if the test before starting finds
+both gaps small and paper 2 fails, and only after a discussion with the
+advisor. Until then: whether to submit the prepared smoke test (one CPU
+job: install, sample 20 molecules at 249 and 20 calls, record time and
+success); Option 2&#39;s step A3 (about 200 molecules and a check that a
+geometry-clamp hook runs, under 1 GPU-hour) would come after it.</li>
 <li><strong>Keep the process:</strong> predictions written before data,
 floors for every score, one-sided tests for each predicted failure
 direction, tuning only on held-out data, all compute on the cluster, and
@@ -4539,11 +4678,12 @@ matrices.</p>
 <h2 id="appendix-a-additional-evidence-for-dataset-a">Appendix A:
 Additional evidence for Dataset A</h2>
 <h3 id="full-exact-oracle-step-sweep">Full exact-oracle step sweep</h3>
-<p>Each cell is <strong>agreement (%) / joint TV</strong>. The oracle
-evaluations use 4,000 generated samples and a 10,000-row reference.
-Values are reported point estimates without a repeated-run uncertainty
-band; tiny differences among near-perfect oracles should not be ranked.
-Source: A milestone report, Phase 2.</p>
+<p><span class="preread">Pre-read</span> Each cell is <strong>agreement
+(%) / joint TV</strong>. The oracle evaluations use 4,000 generated
+samples and a 10,000-row reference. Values are reported point estimates
+without a repeated-run uncertainty band; tiny differences among
+near-perfect oracles should not be ranked. Source: A milestone report,
+Phase 2.</p>
 <table>
 <thead>
 <tr>
@@ -4935,12 +5075,12 @@ synchronous protocol (EMA), parallel N=64 whole-vector agreement at β=1,
 ρ=1 was 1.13%, so the β=1 failure predates the asymmetric training
 change.</p>
 <h3 id="the-clean-marginal-control">The clean-marginal control</h3>
-<p>At β=0.5, ρ=1, sampling the exact clean conditional yields 85.02%
-agreement and W1 0.0415. Independently drawing exact terminal modality
-marginals yields 24.97% agreement and W1 0.0420. This directly
-demonstrates dependence loss with a good continuous marginal in B. It is
-a clean-terminal control, not an exact noisy-time oracle for β&gt;0.
-Source: B report §4.</p>
+<p><span class="preread">Pre-read</span> At β=0.5, ρ=1, sampling the
+exact clean conditional yields 85.02% agreement and W1 0.0415.
+Independently drawing exact terminal modality marginals yields 24.97%
+agreement and W1 0.0420. This directly demonstrates dependence loss with
+a good continuous marginal in B. It is a clean-terminal control, not an
+exact noisy-time oracle for β&gt;0. Source: B report §4.</p>
 <h2 id="appendix-c-diagnostic-extensions-for-dataset-b">Appendix C:
 Diagnostic extensions for Dataset B</h2>
 <h3 id="directional-factorization">Directional factorization</h3>
