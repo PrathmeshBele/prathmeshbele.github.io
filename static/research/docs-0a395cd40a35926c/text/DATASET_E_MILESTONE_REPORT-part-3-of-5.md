@@ -58,7 +58,7 @@ The earlier job (`scripts/run_dataset_e_trajectories.py`, job 1230170, 14 CPU ta
 
 ![Denoising one row, plan_seq N = 20](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png)
 
-**Figure E14. One J-core row through plan_seq N = 20.** Each panel row is an arm; the columns are the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. Light dots are the noisy input, the blue line the gripper path of the estimate, the dashed line the object. The plan is drawn in the first four calls. B0, B1 and both network arms draw the same plan from the same noise (PUSH > REACH > PULL > PUSH; the panel titles shorten both PUSH and PULL to "PU", and Animation E-A of §7.4 spells them out); B3 draws its plan from the exact posterior's own random stream and gets a different one.
+**Figure E14. One J-core row through plan_seq N = 20.** Each panel row is an arm; the columns are the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. Light dots are the noisy input, the blue line the gripper path of the estimate, the dashed line the object. The plan is drawn in the first four calls. B0, B1 and both network arms draw the same plan from the same noise (PUSH > REACH > PULL > PUSH); B3 draws its plan from the exact posterior's own random stream and gets a different one.
 - **B3** (top) shows a complete, realistic episode already at t = 1, because each call draws a full exact sample; later calls only refine it.
 - **B0 and the network mean** are almost indistinguishable: straight, smooth segments from the first call to the last. This is the missing motion noise of §5.1 and §6.3 seen directly.
 - **B1** follows the same plan with small wiggles: the motion noise is put back.
