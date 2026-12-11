@@ -1,5 +1,31 @@
 > Plain text version of "Dataset E: Action Plans with Amounts and Anticipatory Motion", part 4 of 5. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-3-of-5.md) | [Next part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-5-of-5.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASET_E_MILESTONE_REPORT.html)
 
+### 9.4 With the exact oracle
+
+![Where the two kinds of noise agree](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig83_kernel_summary.png)
+
+**Figure E19. How often the two kinds of noise agree.** Each bar collects comparisons (one cell, one measure); grey = similar, hatched = unclear, blue = masking closer to the law, orange = uniform closer. Top four bars: exact oracle. Bottom four: trained networks (§9.5). (`fig83_kernel_summary`)
+
+- **Samplers that draw each action in one step:** 0 differences in 1,118 comparisons (99% similar, the rest unclear). The built-in check passes. (The prediction O-1 below counts 1,090 of them: it leaves out block_seg N = 2, which had already been looked at in the first small test.)
+- **B2 and B2c** (the plan is drawn first): 0 differences in 168.
+- **joint and plan_first with more steps** (N ≥ 14 for joint, N ≥ 22 for plan_first): 0 differences in 252.
+- **joint and plan_first with N up to 12:** 93 of 336 comparisons differ, and they point both ways (56 favour masking, 37 uniform).
+
+![The joint trade-off](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png)
+
+**Figure E20. The joint sampler: a trade-off at few steps.** Top: the share of rows whose action order breaks the grammar (for example, something other than PLACE after GRASP). Bottom: plan error minus what real data rows give at the same row count (0 = as good as real data). Lines: exact oracle B0; diamonds: trained networks (mean, EMA; J-core averaged over 3 seeds). Blue = masking, orange = uniform. (`fig84_kernel_joint`)
+
+The joint sampler shows a clear trade-off between N = 2 and 8, the same in all four settings:
+- **Uniform noise almost removes impossible action orders:** at N = 2 the share falls from 0.20–0.27 to 0.03–0.15, and at N = 4 from 0.07–0.09 to 0.00. A likely reason (not tested separately): under masking, several hidden actions can be revealed in the same step, each from its own probabilities, and nothing checks them against each other afterwards. Under uniform noise every action stays open to change until the last step, so a conflicting pair can still be repaired.
+- **But uniform noise gets the plan frequencies more wrong:** at N = 2 the plan error rises from 0.29–0.50 to 0.55–0.81 (J-core 0.504 → 0.814).
+- At one step both are equally bad. By N = 8–24 both lines meet.
+
+![plan_first](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig85_kernel_plan_first.png)
+
+**Figure E21. The plan_first sampler: share of rows with an impossible action order.** Same colours as Figure E20. (`fig85_kernel_plan_first`)
+
+In plan_first, uniform noise is **worse** at N = 2 and 4 in every setting (J-core N = 2: 0.454 against 0.345), and the two come together by N = 22–42. At moderate N the first run pointed the other way in some settings: in J-no-anticipation, uniform had fewer impossible orders at every N from 7 to 42 (N = 7: 0.096 against 0.126), and in F-core at N = 22 and 42. The trained networks show the same sign there (N = 12: 0.050 against 0.072). Each of these two cells was only just over the margin on its own. A confirmation run with ten times more rows (§9.9) found the effect real but small (about 1.3 points), and **not** specific to that setting: F-core shows a smaller version, while J-core and open-loop go the other way.
+
 ### 9.5 With trained networks
 
 ![Both kinds of noise side by side](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig88_kernel_side_by_side.png)
@@ -47,6 +73,8 @@ Figures E12 and E13 (§7.1–7.2) already show both kinds of noise on one time a
 The 300 finished rows of the same runs (joint N = 8) agree with the main grid:
 - **The motion noise is the same under both kinds of noise:** exact mean step 0.108 against 0.107 in J-core, exact sampler 0.994 against 0.998.
 - **Impossible action orders disappear under uniform noise:** from 4 and 7 rows of 300 (J-core, J-no-anticipation) to 0 for the exact mean step, and from 1 and 10 to 0 for the network mean.
+
+The joint runs of this job (8 and 4 calls) are played back as robot episodes in the [rollout gallery](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_ROLLOUT_GALLERY-part-1-of-2.md) (kinds C and D; §7.4), with F-core added from a later run of the same job.
 
 ### 9.7 Verdicts at a glance
 
@@ -183,25 +211,5 @@ python -m visualization.plot_dataset_e_trajectories
 python -m visualization.plot_dataset_e_kernels
 python -m visualization.plot_dataset_e_roundtrip
 ```
-
-## Appendix B. Code map
-
-| Piece | File |
-| :--- | :--- |
-| configuration and calibration | `configs/dataset_e_config.py`, `scripts/calibrate_dataset_e.py` |
-| generator, choice factors, innovations, densities | `datasets/dataset_e.py` |
-| splits and audit | `scripts/generate_dataset_e_splits.py`, `scripts/audit_dataset_e.py` |
-| exact oracles (all rungs), layout, standardiser | `samplers/oracle_samplers_e.py` |
-| samplers | `samplers/sequence_samplers_e.py` |
-| metrics, floors, gate | `evaluation/sequence_metrics_e.py` |
-| closed-form analyses (B0/B1 algebra, shapes, DDIM/Heun) | `evaluation/closed_form_e.py`, `evaluation/anticipation_e.py` |
-| oracle grid and stage 1 | `scripts/run_dataset_e_oracle.py`, `scripts/run_dataset_e_step4b.py` |
-| network, patterns, loss, training | `models/sequence_transformer_e.py`, `processes/token_patterns_e.py`, `losses/sequence_loss_e.py`, `scripts/train_dataset_e.py` |
-| learned arms and evaluation | `samplers/learned_denoiser_e.py`, `scripts/eval_dataset_e_learned.py` |
-| follow-ups | `scripts/run_dataset_e_followups.py`, `scripts/run_dataset_e_percall.py` |
-| verdicts (torch-free) | `scripts/dataset_e_oracle_verdicts.py`, `scripts/dataset_e_step4b_verdicts.py`, `scripts/dataset_e_learned_verdicts.py` |
-| trajectories for §7 | `scripts/run_dataset_e_trajectories.py`, `visualization/plot_dataset_e_trajectories.py`; there and back and round trips: `scripts/run_dataset_e_roundtrip.py`, `visualization/plot_dataset_e_roundtrip.py` (92–93) |
-| masking against uniform (§9) | oracle grid `scripts/run_dataset_e_uniform.py`; row bootstrap `scripts/boot_dataset_e_cells.py`; comparison rule `scripts/dataset_e_kernel_compare.py`; verdicts `scripts/dataset_e_uniform_full_verdicts.py`; jobs `scripts/submit_e_uniform_all.sh`; confirmation run `scripts/run_dataset_e_uniform_confirm.py`, `scripts/dataset_e_uniform_confirm_verdicts.py` |
-| figures | `visualization/plot_dataset_e.py` (50–57), `plot_dataset_e_results.py` (60–67), `plot_dataset_e_step4b.py` (68–70), `plot_dataset_e_story.py` (71–78), `plot_dataset_e_trajectories.py` (79–82), `plot_dataset_e_kernels.py` (83–91, 94), `plot_dataset_e_roundtrip.py` (92–93) |
 
 > End of part 4 of 5. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-5-of-5.md

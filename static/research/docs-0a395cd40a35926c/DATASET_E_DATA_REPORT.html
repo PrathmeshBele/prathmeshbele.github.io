@@ -162,7 +162,7 @@ are probit. So every probability needed later can be computed
 exactly.</p>
 <hr />
 <h2 id="2-anatomy-of-one-example">2. Anatomy of one example</h2>
-<p><img role="img" aria-label="One J-core episode" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One J-core episode" /></p>
+<p><img role="img" aria-label="One J-core episode" loading="lazy" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One J-core episode" /></p>
 <p><strong>Figure E1. One J-core episode (val row 0): PULL &gt; GRASP
 &gt; PLACE &gt; PUSH.</strong></p>
 <ul>
@@ -236,7 +236,7 @@ the prepared-arm readout, the float64 log choice factors and the plan
 index.</p>
 <hr />
 <h2 id="3-what-episodes-look-like">3. What episodes look like</h2>
-<p><img role="img" aria-label="J-core gallery" src="img/fig51_gallery_J-core.png" alt="J-core gallery" /></p>
+<p><img role="img" aria-label="J-core gallery" loading="lazy" src="img/fig51_gallery_J-core.png" alt="J-core gallery" /></p>
 <p><strong>Figure E2. One real J-core episode per plan type.</strong>
 There is one gallery per setting
 (<code>fig51_gallery_&lt;setting&gt;.png</code>) and one episode figure
@@ -252,7 +252,7 @@ contact.</li>
 <p>Grammar: after GRASP the arm is holding and only PLACE is allowed.
 That leaves <strong>142</strong> allowed 4-action plans, 33 of which end
 while holding.</p>
-<p><img role="img" aria-label="Gripper paths" src="img/fig56_paths.png" alt="Gripper paths" /></p>
+<p><img role="img" aria-label="Gripper paths" loading="lazy" src="img/fig56_paths.png" alt="Gripper paths" /></p>
 <p><strong>Figure E3. Gripper paths relative to the object start,
 coloured by the first action (150 val rows per setting).</strong></p>
 <ul>
@@ -289,7 +289,7 @@ nominal pre-pose. The choice is the argmax of
 with Gaussian
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math>
 (probit).</p>
-<p><img role="img" aria-label="Actions by position" src="img/fig52_actions.png" alt="Actions by position" /></p>
+<p><img role="img" aria-label="Actions by position" loading="lazy" src="img/fig52_actions.png" alt="Actions by position" /></p>
 <p><strong>Figure E4. Action shares by position (top) and the eight most
 frequent plan types (bottom), per setting (val).</strong></p>
 <table>
@@ -453,7 +453,7 @@ The law&#39;s conditionals come from the Phase-2 oracle.</p>
 <hr />
 <h2 id="5-how-the-arm-anticipates-the-next-action">5. How the arm
 anticipates the next action</h2>
-<p><img role="img" aria-label="Prepared arm by next action" src="img/fig53_readout.png" alt="Prepared arm by next action" /></p>
+<p><img role="img" aria-label="Prepared arm by next action" loading="lazy" src="img/fig53_readout.png" alt="Prepared arm by next action" /></p>
 <p><strong>Figure E5. The prepared arm just before each free decision,
 coloured by the action that follows (val).</strong> Top: position
 relative to the object. Bottom: x position against opening.</p>
@@ -488,7 +488,7 @@ whatever comes next.</li>
 <p>PUSH, PULL and GRASP sit only 0.3 apart in position. GRASP lies at
 their midpoint, so only the opening separates a PUSH/PULL blend from a
 GRASP.</p>
-<p><img role="img" aria-label="Transitions by next action" src="img/fig57_timecourse.png" alt="Transitions by next action" /></p>
+<p><img role="img" aria-label="Transitions by next action" loading="lazy" src="img/fig57_timecourse.png" alt="Transitions by next action" /></p>
 <p><strong>Figure E6. Transition phases coloured by the next action
 (F-core, J-core).</strong> Opening (top) and gripper-to-object distance
 (bottom). Within six steps the paths split by next action.</p>
@@ -525,7 +525,7 @@ separation into the step count N* at which mean-step samplers stop
 blending.</p>
 <hr />
 <h2 id="6-amounts">6. Amounts</h2>
-<p><img role="img" aria-label="Amounts" src="img/fig54_amounts.png" alt="Amounts" /></p>
+<p><img role="img" aria-label="Amounts" loading="lazy" src="img/fig54_amounts.png" alt="Amounts" /></p>
 <p><strong>Figure E7. Amounts per setting (val).</strong> Left:
 PUSH/PULL distance against the goal offset Δ at the decision. Middle:
 GRASP force. Right: PLACE location minus goal.</p>
@@ -566,7 +566,7 @@ searched a grid declared in <code>configs/dataset_e_config.py</code>.
 Among the grid points meeting every target, it took the one closest to
 the spec&#39;s v1 values. If no point met every target, the run stopped with
 status &quot;fail&quot; and wrote no data.</p>
-<p><img role="img" aria-label="Calibration" src="img/fig55_calibration.png" alt="Calibration" /></p>
+<p><img role="img" aria-label="Calibration" loading="lazy" src="img/fig55_calibration.png" alt="Calibration" /></p>
 <p><strong>Figure E8. Calibration readouts.</strong></p>
 <ul>
 <li><strong>Left:</strong> step response, T4.</li>

@@ -482,7 +482,7 @@ a table-top episode we fully understand</h2>
 parameters live in <code>configs/dataset_e_config.py</code>. The <a href="DATASET_E_DATA_REPORT.html">data report</a> shows many more
 pictures.</p>
 <h3 id="11-one-episode">1.1 One episode</h3>
-<p><img role="img" aria-label="One J-core episode" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One J-core episode" /></p>
+<p><img role="img" aria-label="One J-core episode" loading="lazy" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One J-core episode" /></p>
 <p><strong>Figure E1. One J-core episode.</strong> Left: the 2D gripper
 path (light to dark over time), the object (dashed) and the goal region
 (yellow). Right: the gripper opening and the gripper position relative
@@ -706,7 +706,7 @@ and its amounts</strong>: the motion &quot;knows&quot; the next action before th
 action&#39;s token. PUSH, PULL and GRASP sit only 0.3 apart in position;
 GRASP is at their midpoint, so only the opening tells a PUSH/PULL blend
 apart from a GRASP.</p>
-<p><img role="img" aria-label="Prepared arm by next action" src="img/fig53_readout.png" alt="Prepared arm by next action" /></p>
+<p><img role="img" aria-label="Prepared arm by next action" loading="lazy" src="img/fig53_readout.png" alt="Prepared arm by next action" /></p>
 <p><strong>Figure E2. Where the arm is just before each decision,
 coloured by the action that follows</strong> (val rows). With
 anticipation
@@ -805,7 +805,7 @@ J-weak (β = 0.01) flips 13%, J-core (β = 0.056) 42%, J-strong (β =
 holdout 200,000 rows each). The oracle and learned phases used the
 <strong>lean four</strong>: J-core, F-core, J-no-anticipation and
 open-loop.</p>
-<p><img role="img" aria-label="Actions by position" src="img/fig52_actions.png" alt="Actions by position" /></p>
+<p><img role="img" aria-label="Actions by position" loading="lazy" src="img/fig52_actions.png" alt="Actions by position" /></p>
 <p><strong>Figure E3. Action shares by position and the most frequent
 plans, per setting.</strong> F-core is task-driven (one plan, PUSH &gt;
 GRASP &gt; PLACE &gt; REACH, makes up a quarter of the rows). Coupling
@@ -843,7 +843,7 @@ an action is hidden with probability
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">1 - (1-t)^\gamma</annotation></semantics></math>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma = 1</annotation></semantics></math>
 unless stated).</p>
-<p><img role="img" aria-label="Forward noising" src="img/fig71_forward_noising.png" alt="Forward noising" /></p>
+<p><img role="img" aria-label="Forward noising" loading="lazy" src="img/fig71_forward_noising.png" alt="Forward noising" /></p>
 <p><strong>Figure E4. Forward noising of one J-core row.</strong> Top:
 gripper (blue) and object (grey) positions; bottom: the gripper opening.
 Already at t = 0.25 the 0.005-sized object wiggle is buried, and by t =
@@ -941,7 +941,7 @@ prepares for.</strong> This is law F&#39;s own generating order.</td>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>)
 and later blocks pure noise
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>).</p>
-<p><img role="img" aria-label="Noise schedules" src="img/fig72_noise_schedules.png" alt="Noise schedules" /></p>
+<p><img role="img" aria-label="Noise schedules" loading="lazy" src="img/fig72_noise_schedules.png" alt="Noise schedules" /></p>
 <p><strong>Figure E5. What each sampler shows the denoiser at each
 call.</strong> Each column is one call, each row a token; dark means
 noisy, light means clean. The bottom rows are the 4 action tokens (dark
@@ -1152,7 +1152,7 @@ orders keep at most 0.18. Every row is too smooth (whole-row log-density
 99–190 nats above the law in cells with under 5% grammar violations).
 B2c restores it in all 40 of its cells (0.996–1.005; typ_row ≤
 0.004).</p>
-<p><img role="img" aria-label="Motion noise against calls, J-core" src="img/fig74_motion_noise.png" alt="Motion noise against calls, J-core" /></p>
+<p><img role="img" aria-label="Motion noise against calls, J-core" loading="lazy" src="img/fig74_motion_noise.png" alt="Motion noise against calls, J-core" /></p>
 <p><strong>Figure E6. How much motion noise each reverse step keeps,
 J-core</strong> (log scales; law = 1). Blue: oracle B0, rising slowly
 with calls but far below 1. Green: B2c and B1 (hollow) at 1. Orange: the
@@ -1161,7 +1161,7 @@ trained network&#39;s mean (§6). Pink and yellow: the variance fixes (§5.5,
 law-like noise: there the plan is not yet decided when the motion is
 drawn, so the recovered &quot;draws&quot; measure misfit to the final plan.
 (<code>fig74_motion_noise</code>)</p>
-<p><img role="img" aria-label="Row log-density" src="img/fig73_row_density.png" alt="Row log-density" /></p>
+<p><img role="img" aria-label="Row log-density" loading="lazy" src="img/fig73_row_density.png" alt="Row log-density" /></p>
 <p><strong>Figure E7. How law-like the generated rows are.</strong>
 Left: the whole-row log-density of law rows (grey), B1 and B2c (green,
 on top of the law), B0 (blue) and the network mean (orange). B0 and the
@@ -1201,7 +1201,7 @@ settings</strong>, in an instructive way: with five actions and unequal
 covariances, the blended mean sits closest to one mode. So block_seg
 <strong>collapses</strong> onto one next action instead of producing
 inconsistent rows.</p>
-<p><img role="img" aria-label="Plan collapse" src="img/fig77_plan_collapse.png" alt="Plan collapse" /></p>
+<p><img role="img" aria-label="Plan collapse" loading="lazy" src="img/fig77_plan_collapse.png" alt="Plan collapse" /></p>
 <p><strong>Figure E8. Plan shares in J-core with one step per
 block.</strong> Law rows spread over many plans. B0 in block_seg puts
 95% of rows on one plan (PUSH &gt; REACH &gt; REACH &gt; REACH); plan TV
@@ -1404,7 +1404,7 @@ decay, full float32, EMA with decay 0.9999 <em>and warm-up</em> (Dataset
 B&#39;s lesson), 100,000 steps (fixed by a pre-registered pilot rule). Six
 runs: J-core seeds 0–2, F-core, J-no-anticipation, open-loop.</p></li>
 </ul>
-<p><img role="img" aria-label="Training curves" src="img/fig78_training.png" alt="Training curves" /></p>
+<p><img role="img" aria-label="Training curves" loading="lazy" src="img/fig78_training.png" alt="Training curves" /></p>
 <p><strong>Figure E9. Holdout losses of the six networks.</strong> Flat
 by the end: the EMA holdout loss improved by only 0.01–0.10% between 70k
 and 100k steps. The three J-core seeds lie on top of each other.</p>
@@ -1526,7 +1526,7 @@ apart.</p>
 <p><strong>H-E2 in detail.</strong> The contrast is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="normal">plan TV(block_seg)</mtext><mo>−</mo><mtext mathvariant="normal">plan TV(block_dec)</mtext></mrow><annotation encoding="application/x-tex">D(N) = \text{plan TV(block\_seg)} - \text{plan TV(block\_dec)}</annotation></semantics></math>
 at matched row counts.</p>
-<p><img role="img" aria-label="Order x anticipation contrast" src="img/fig75_order_contrast.png" alt="Order x anticipation contrast" /></p>
+<p><img role="img" aria-label="Order x anticipation contrast" loading="lazy" src="img/fig75_order_contrast.png" alt="Order x anticipation contrast" /></p>
 <p><strong>Figure E10. The order × anticipation contrast D(N), oracle B0
 (blue) against the network&#39;s mean arms (orange).</strong> With one step
 per block, the network shows the full oracle effect in every
@@ -1570,7 +1570,7 @@ on the same input. The difference is the network&#39;s error alone. (The
 oracle&#39;s own repeat noise is at most
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7 \times 10^{-6}</annotation></semantics></math>,
 far below.)</p>
-<p><img role="img" aria-label="Per-call error" src="img/fig76_percall.png" alt="Per-call error" /></p>
+<p><img role="img" aria-label="Per-call error" loading="lazy" src="img/fig76_percall.png" alt="Per-call error" /></p>
 <p><strong>Figure E11. One network call compared with the exact
 posterior mean, J-core.</strong> Left: the squared difference in model
 units by call noise time; block_dec calls (orange) err 5–25 times more
@@ -1623,7 +1623,7 @@ hypothesis and cannot change any result above. Its motion-noise values
 reproduce the oracle grid: B0 at plan_seq N = 4 keeps 0.051 (grid
 0.051), and B1, B2c and B3 sit at 0.99–1.01 in every cell but one: B1 in
 J-core block_seg N = 1 gives 1.22, the bridging of §5.3.</p>
-<p><img role="img" aria-label="Denoising one row, plan_seq N = 20" src="img/fig79_denoising_J-core.png" alt="Denoising one row, plan_seq N = 20" /></p>
+<p><img role="img" aria-label="Denoising one row, plan_seq N = 20" loading="lazy" src="img/fig79_denoising_J-core.png" alt="Denoising one row, plan_seq N = 20" /></p>
 <p><strong>Figure E12. One J-core row through plan_seq N = 20.</strong>
 Each panel row is an arm; the columns are the call&#39;s clean estimate at t
 = 1, 0.75, 0.5 and 0.25, and the finished row. Light dots are the noisy
@@ -1645,7 +1645,7 @@ motion noise is put back.</li>
 <li><strong>diag</strong> (bottom) is a tangle at t = 1 and still
 visibly jittery at the end: independent per-coordinate noise.</li>
 </ul>
-<p><img role="img" aria-label="Denoising one row, block_seg N = 1" src="img/fig80_block_seg_J-core.png" alt="Denoising one row, block_seg N = 1" /></p>
+<p><img role="img" aria-label="Denoising one row, block_seg N = 1" loading="lazy" src="img/fig80_block_seg_J-core.png" alt="Denoising one row, block_seg N = 1" /></p>
 <p><strong>Figure E13. One J-core row through block_seg N = 1:</strong>
 the clean estimate after each block call (each block is finished in that
 one call). The actions above each panel are those drawn so far. Look at
@@ -1655,7 +1655,7 @@ same plan (PUSH &gt; REACH &gt; REACH &gt; ...), the plan B0 collapses
 onto in Figure E8. B1 and B3 draw a GRASP &gt; PLACE plan with law-like
 motion in this row; the 300-row readout below shows where B1 goes
 wrong.</p>
-<p><img role="img" aria-label="Prepared arm before each decision" src="img/fig81_readout.png" alt="Prepared arm before each decision" /></p>
+<p><img role="img" aria-label="Prepared arm before each decision" loading="lazy" src="img/fig81_readout.png" alt="Prepared arm before each decision" /></p>
 <p><strong>Figure E14. Where the arm is before decisions 2–4, coloured
 by the action that follows</strong> (300 rows per panel; top J-core,
 bottom J-no-anticipation). This is the clearest picture of the order ×
@@ -1683,7 +1683,7 @@ the law&#39;s: the missing motion noise again.</li>
 anticipate, so B1 and B3 match the law; B0 and the network still shrink
 the cloud to a point, the missing noise without the order error.</li>
 </ul>
-<p><img role="img" aria-label="Recovered step draws" src="img/fig82_step_draws.png" alt="Recovered step draws" /></p>
+<p><img role="img" aria-label="Recovered step draws" loading="lazy" src="img/fig82_step_draws.png" alt="Recovered step draws" /></p>
 <p><strong>Figure E15. The hidden random draws behind each row&#39;s motion,
 J-core plan_seq N = 4.</strong> Left: histograms of the recovered step
 draws (log scale); right: their root mean square (law = 1). Law rows, B1

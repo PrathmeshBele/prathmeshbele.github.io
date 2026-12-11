@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Dataset E: Rollout Animations</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { background: #f3f4f5; }
+body { margin: 28px auto; max-width: 1020px; padding: 50px 62px; background: white;
+color: #202124; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000; line-height: 1.22; font-weight: 700; }
+h1 { font-size: 32px; margin: 0 0 20px; }
+h2 { font-size: 25px; margin: 42px 0 18px; }
+h3 { font-size: 19px; margin: 28px 0 13px; }
+p { margin: 12px 0; }
+strong { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 25px;
+font-size: 13.2px; line-height: 1.42; }
+th { background: #e9eef2; color: #17202a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cdd4da; padding: 9px 10px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+img { max-width: 100%; height: auto; display: block; margin: 18px auto 26px; }
+a { color: #245d7e; text-decoration: underline; }
+li { margin: 9px 0; }
+code { font-family: Consolas, monospace; font-size: .91em; }
+@media (max-width: 900px) {
+body { padding: 25px 20px; margin: 0; font-size: 14px; }
+th, td { padding: 6px; }
+table { font-size: 12px; }
+}
+@media print {
+@page { size: A4; margin: 18mm; }
+html, body { background: white; }
+body { padding: 0; margin: 0; max-width: none; font-size: 10.5pt; }
+h1 { font-size: 24pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+img, tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table { font-size: 8.5pt; }
+th, td { padding: 5px; }
+}
+</style>
+  <style type="text/css">
+div.note, div.tip, div.important, div.warning, div.caution {
+border-left: 4px solid #245d7e; background: #f1f6f9;
+padding: 4px 16px; margin: 18px 0; }
+div.important { border-color: #7a4aa0; background: #f6f1fa; }
+div.warning, div.caution { border-color: #b3541e; background: #fbf3ee; }
+div.tip { border-color: #2e7d4f; background: #f0f8f3; }
+div.title p { font-weight: 700; margin: 8px 0 0; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+pre.mermaid { background: white; border: 1px solid #e1e4e8; text-align: center; }
+blockquote { margin: 16px 0; padding: 2px 16px; border-left: 4px solid #cdd4da;
+color: #444; }
+math[display="block"] { overflow-x: auto; max-width: 100%; display: block;
+margin: 14px 0; }
+nav#TOC { background: #f8fafb; border: 1px solid #e1e4e8; border-radius: 4px;
+padding: 8px 18px; margin: 18px 0 28px; font-size: 14px; }
+nav#TOC ul { list-style: none; padding-left: 18px; margin: 4px 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 3px 0; }
+.page-index li { margin: 7px 0; }
+.page-index .path { color: #666; font-size: 12.5px; }
+.text-version { background: #eef6ee; border: 1px solid #b9d6b9;
+border-radius: 4px; padding: 8px 14px; margin: 14px 0 20px;
+font-size: 14px; }
+.preread { background: #fff3c4; border: 1px solid #e0b100; border-radius: 3px;
+padding: 0 4px; font-size: 0.85em; font-weight: 700; color: #6b4e00;
+white-space: nowrap; }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="text-version"><strong>Plain text version, for assistants and for reading in pieces:</strong> <a href="text/DATASET_E_ROLLOUT_GALLERY-part-1-of-2.md">part 1 of 2</a> · <a href="text/DATASET_E_ROLLOUT_GALLERY-part-2-of-2.md">part 2 of 2</a></div>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dataset-e-rollout-animations" id="toc-dataset-e-rollout-animations">Dataset E: Rollout Animations</a>
+<ul>
+<li><a href="#1-what-you-are-looking-at" id="toc-1-what-you-are-looking-at">1. What you are looking at</a>
+<ul>
+<li><a href="#11-the-light-dots-in-the-background-where-they-come-from-and-what-they-mean" id="toc-11-the-light-dots-in-the-background-where-they-come-from-and-what-they-mean">1.1
+The light dots in the background: where they come from and what they
+mean</a></li>
+</ul></li>
+<li><a href="#2-the-five-kinds-and-what-to-look-for" id="toc-2-the-five-kinds-and-what-to-look-for">2. The five kinds, and
+what to look for</a></li>
+<li><a href="#3-how-they-were-made" id="toc-3-how-they-were-made">3. How
+they were made</a></li>
+<li><a href="#4-the-gallery" id="toc-4-the-gallery">4. The gallery</a>
+<ul>
+<li><a href="#a-plan-first-then-20-motion-calls-plan_seq-n--20" id="toc-a-plan-first-then-20-motion-calls-plan_seq-n--20">A. Plan first,
+then 20 motion calls (plan_seq, N = 20)</a></li>
+<li><a href="#b-everything-together-8-calls-actions-hidden-joint-n--8-masking" id="toc-b-everything-together-8-calls-actions-hidden-joint-n--8-masking">B.
+Everything together, 8 calls, actions hidden (joint, N = 8,
+masking)</a></li>
+<li><a href="#c-everything-together-8-calls-actions-replaced-by-random-ones-joint-n--8-uniform" id="toc-c-everything-together-8-calls-actions-replaced-by-random-ones-joint-n--8-uniform">C.
+Everything together, 8 calls, actions replaced by random ones (joint, N
+= 8, uniform)</a></li>
+<li><a href="#d-everything-together-4-calls-actions-replaced-by-random-ones-joint-n--4-uniform" id="toc-d-everything-together-4-calls-actions-replaced-by-random-ones-joint-n--4-uniform">D.
+Everything together, 4 calls, actions replaced by random ones (joint, N
+= 4, uniform)</a></li>
+<li><a href="#e-one-block-at-a-time-one-call-per-block-block_seg-n--1" id="toc-e-one-block-at-a-time-one-call-per-block-block_seg-n--1">E. One
+block at a time, one call per block (block_seg, N = 1)</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="dataset-e-rollout-animations">Dataset E: Rollout Animations</h1>
+<p><strong>What this page is.</strong> 60 short animations that play
+Dataset E rows back as robot episodes. They answer one question: <em>if
+we stopped the sampler part-way and used its current guess of the clean
+row, how would the robot move?</em> Each animation runs for about 10
+seconds and loops.</p>
+<p><strong>Settings shown:</strong> <strong>J-core</strong>, the main
+case (the next action also leans towards how the arm is already
+prepared, and the arm prepares for the next action);
+<strong>F-core</strong>, the forward case (decide, then move);
+<strong>J-no-anticipation</strong>, the control (at the end of each
+action the arm moves to a neutral pose instead of preparing for the next
+one). <strong>Status:</strong> made 11 December 2026 from stored
+call-by-call records, with no new sampling. They are illustrations only:
+no hypothesis was tested with them and they change no result.
+<strong>Related:</strong> <a href="DATASET_E_MILESTONE_REPORT.html">Dataset E report</a> (§7 shows
+the still pictures of the same runs; §7.4 introduces these animations) ·
+<a href="DATASETS_A_TO_D_DISCUSSION_BRIEF.html">final report on all
+experiments</a> · research log (entry
+<code>DOC-20261211-E-ROLLOUT-GIFS</code>).</p>
+<hr />
+<h2 id="1-what-you-are-looking-at">1. What you are looking at</h2>
+<p>A Dataset E row already <em>is</em> a motion: for each of its 72 time
+steps it stores where the gripper is, how wide it is open, and where the
+object is. So a row can be played back step by step: the gripper traces
+its path, and the object moves when it is pushed, pulled or carried.
+<strong>Nothing is simulated again</strong>: the animation draws the
+numbers the sampler produced, exactly as they are.</p>
+<p><strong>One panel, piece by piece:</strong></p>
+<ul>
+<li><strong>Black fingers:</strong> the gripper. The gap between the
+fingers is how wide it is open.</li>
+<li><strong>Grey square:</strong> the object. A dashed grey line is the
+object&#39;s path.</li>
+<li><strong>Star and yellow disc:</strong> the goal.</li>
+<li><strong>Coloured path:</strong> the gripper&#39;s path, coloured by the
+action being carried out at that moment. A <strong>grey</strong> path
+means that action is not settled yet (still hidden, or still possibly a
+random one). The first 8 steps, the approach from the home position, are
+always drawn grey, even when every action is settled.</li>
+<li><strong>Strip along the top:</strong> the plan, four actions. The
+action being carried out is highlighted. A <strong>?</strong> means the
+action is still hidden (masking). Under uniform noise,
+<strong>rand</strong> marks the first call (t = 1), where every action
+is a pure random draw, and <strong>name~</strong> marks later calls,
+where the shown action may still be a random replacement.</li>
+<li><strong>Light dots</strong> (in the panels that show a noise level):
+the noisy input the denoiser sees at that call. Blue dots are gripper
+positions, grey dots object positions. They are explained in full in
+§1.1 below.</li>
+</ul>
+<h3 id="11-the-light-dots-in-the-background-where-they-come-from-and-what-they-mean">1.1
+The light dots in the background: where they come from and what they
+mean</h3>
+<p><strong>Where they come from.</strong> A diffusion sampler does not
+work on a clean row. At every call it holds a <strong>noisy
+row</strong>, x_t, and hands it to the denoiser, which answers with its
+guess of the clean row (the coloured path in the same panel). The light
+dots are that noisy row: the exact input of that call, saved by the
+tracing job before the call ran, unpacked into positions and turned back
+from model units into table units. There is one blue dot for the gripper
+and one grey dot for the object at each of the 72 time steps. A few dots
+can fall outside the drawn area, which is fitted to most of them.</p>
+<p><strong>The recipe for one dot.</strong> For a real row noised to
+level t, each coordinate becomes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dot</mtext><mo>=</mo><mi>m</mi><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">position</mtext><mo>−</mo><mi>m</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>+</mo><mi>s</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>ε</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{dot} = m + \cos(\pi t/2)\,\big(\text{position} - m\big) + s\,\sin(\pi t/2)\,\varepsilon,\qquad \varepsilon \sim \mathcal N(0, 1),</annotation></semantics></math></p>
+<p>where m and s are the dataset&#39;s average and spread for that
+coordinate. They are <strong>the same for all 72 steps</strong>: in
+J-core the average gripper position is about (3.15, 0.49) with spread
+about (0.67, 0.57), and the average object position about (3.43, 0.27)
+with spread about (0.51, 0.44). Read the recipe in two parts:</p>
+<ul>
+<li><strong>pull:</strong> the true position is pulled towards the one
+average point, keeping a share cos(πt/2) of its distance;</li>
+<li><strong>jitter:</strong> fresh random noise of size s · sin(πt/2) is
+added.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Noise level t</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">0.75</th>
+<th style="text-align: right;">0.5</th>
+<th style="text-align: right;">0.25</th>
+<th style="text-align: right;">0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">share of the distance from the average
+kept, cos(πt/2)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">jitter as a share of the spread,
+sin(πt/2)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">typical object jitter in J-core (0.47 ×
+that share; 0.47 is the average of the two object spreads)</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A small example.</strong> Take an object position 1.0 to the
+right of the average at t = 0.5. Its dot sits on average 0.71 to the
+right of the average, plus a left-right jitter of typical size 0.51 ×
+0.71 ≈ 0.36 (the object&#39;s left-right spread is 0.51). At t = 0.25 the
+same point sits about 0.92 to the right, with jitter about 0.51 × 0.38 ≈
+0.19.</p>
+<p><strong>What they mean, column by column.</strong></p>
+<ul>
+<li><strong>t = 1:</strong> the pull keeps nothing, so the dots are
+<strong>pure noise</strong> spread around the dataset&#39;s average
+position. They say nothing about this row. Everything the denoiser draws
+here comes from what it learned, plus the actions already decided (in
+plan_seq the whole plan is fixed by then).</li>
+<li><strong>t = 0.75 and 0.5:</strong> a blurred, <strong>shrunken copy
+of the path</strong> starts to show, still pulled towards the average
+and buried in jitter. This is why the dots are <strong>not centred on
+the path</strong>: they gather around the shrunken copy, not around the
+path itself.</li>
+<li><strong>t = 0.25:</strong> the dots lie close to the path, but their
+jitter (about 0.18 for the object) is still about <strong>36
+times</strong> the object&#39;s real step-to-step wiggle of 0.005. So at
+every call shown, the noisy input hides the fine motion noise
+completely.</li>
+</ul>
+<p><strong>Why this matters for the findings.</strong> The fine wiggle
+(Dataset E report §1.4: object steps of size 0.005) could only be read
+from the input once the jitter shrinks to about its size. On these
+coarse grids that never happens: even at the last call of plan_seq with
+20 motion calls (t = 0.05) the object&#39;s jitter is about 0.47 × 0.08 ≈
+0.037, still about 7 times the wiggle, and at the last call of joint
+with 8 calls (t = 0.125) about 0.09. From there the last step jumps
+straight to the clean row and adds no noise. The exact sampler draws the
+wiggle anyway, because it samples from the true posterior; the mean step
+and the network can only return the average, which is smooth (Dataset E
+report §5.1 and §7.1).</p>
+<p><strong>One caution.</strong> The recipe above describes a
+<em>real</em> row noised forwards. Inside a sampler, x_t is the
+sampler&#39;s own running state, not a noised copy of its final row: at the
+first call (t = 1) it is the starting noise itself, before any row
+exists. For the exact sampler the state is spread exactly like real rows
+noised to level t, so the recipe describes it fully. The mean step and
+the network move their states with their own steps, so for them the
+recipe is only a guide; Dataset E report §7.1 (Figure E12) shows that
+one part of the state, the object&#39;s jitter while untouched, follows the
+exact sampler&#39;s until the last step. At t = 1 all arms receive the same
+starting noise, so the dots in the first column are identical in every
+row; later columns differ, because each arm moves its own state.</p>
+<p><strong>One animation, piece by piece.</strong> Most animations are a
+grid:</p>
+<ul>
+<li><strong>Columns</strong> are moments inside one sampling run: the
+call&#39;s <strong>clean estimate</strong> at noise level t = 1, 0.75, 0.5
+and 0.25, and on the right the <strong>final row</strong> the sampler
+returns. &quot;Clean estimate at t = 0.5&quot; means: the guess of the finished
+row that the denoiser makes at the call where half the noise is left.
+Playing it is the answer to &quot;if we used the output at noise level 0.5,
+the robot would have moved like this&quot;.</li>
+<li><strong>Rows</strong> are the samplers (&quot;arms&quot;), all started from
+<strong>the same initial noise</strong>:
+<ul>
+<li><strong>exact sampler (B3):</strong> draws from the true posterior
+at every call, so its answers are always realistic episodes;</li>
+<li><strong>exact mean step (B0):</strong> the exact posterior
+<em>average</em>, which is what a network trained with squared error
+learns;</li>
+<li><strong>trained network (mean, EMA weights):</strong> the real
+network of the learned phase;</li>
+<li>in the block_seg animations also <strong>one exact Gaussian per call
+(B1).</strong></li>
+</ul></li>
+<li>The exact sampler draws its plan from its own random stream, so its
+plan usually differs from the other rows&#39;.</li>
+<li>The scene (object start and goal) is part of each estimate too, so
+it can move a little between columns.</li>
+</ul>
+<h2 id="2-the-five-kinds-and-what-to-look-for">2. The five kinds, and
+what to look for</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">File name</th>
+<th style="text-align: left;">Sampler</th>
+<th style="text-align: left;">Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;"><code>rollout_noise_levels_&lt;setting&gt;_row&lt;r&gt;.gif</code></td>
+<td style="text-align: left;">plan_seq, N = 20: the 4 actions are drawn
+first (calls 1–4), then the motion is denoised in 20 calls</td>
+<td style="text-align: left;">calls 5, 10, 15, 20 of 24 (t = 1, 0.75,
+0.5, 0.25), final row</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;"><code>rollout_joint_&lt;setting&gt;_row&lt;r&gt;.gif</code></td>
+<td style="text-align: left;">joint, N = 8, masking: all tokens denoised
+together; actions are revealed as t falls</td>
+<td style="text-align: left;">calls 1, 3, 5, 7 of 8 (t = 1, 0.75, 0.5,
+0.25), final row</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><code>rollout_joint_uniform_N8_&lt;setting&gt;_row&lt;r&gt;.gif</code></td>
+<td style="text-align: left;">joint, N = 8, uniform action noise:
+actions are never hidden; each is a random replacement with probability
+1 − (1 − t)^γ, shown in each panel title</td>
+<td style="text-align: left;">calls 1, 3, 5, 7 of 8, final row</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;"><code>rollout_joint_uniform_N4_&lt;setting&gt;_row&lt;r&gt;.gif</code></td>
+<td style="text-align: left;">joint, N = 4, uniform action noise</td>
+<td style="text-align: left;">calls 1, 2, 3, 4 of 4, final row</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;"><code>rollout_block_seg_&lt;setting&gt;_row&lt;r&gt;.gif</code></td>
+<td style="text-align: left;">block_seg, N = 1: each block is finished
+in one call before the next action is drawn</td>
+<td style="text-align: left;">final rows only, one panel per arm</td>
+</tr>
+</tbody>
+</table>
+<p>Each kind exists for the three settings (J-core, F-core,
+J-no-anticipation) and four traced rows (0–3): 5 × 3 × 4 = 60
+animations, all below.</p>
+<p><strong>What to look for:</strong></p>
+<ol type="1">
+<li><strong>Kind A: the plan is fixed, so the actions are the same in
+every column.</strong> plan_seq draws all four actions before any motion
+call, so every motion call already knows the plan. Only the motion
+changes between columns, and it settles early: over rows 0–3 of J-core,
+the clean estimate&#39;s gripper position at t = 0.5 is on average 0.08–0.17
+away from the final one, while the final path&#39;s size (its width or
+height, whichever is larger) is 2.2–2.9, so about 5% of it. At t = 1 the
+exact sampler&#39;s guess can still be 0.20–0.87 away.</li>
+<li><strong>Kind A: smooth against wiggly.</strong> The exact sampler&#39;s
+paths keep small wiggles in every column. The exact mean step and the
+network draw <strong>straight, smooth segments</strong> from the first
+call to the last, and they look almost the same as each other. This is
+the main finding of Dataset E in motion: the average step never puts the
+fine motion noise back (Dataset E report §5.1 and §6.3).</li>
+<li><strong>Kind B: actions appear during the run.</strong> Under
+masking the plan strip starts as &quot;? ? ? ?&quot;, and paths stay grey until
+their action is revealed. Early estimates are guesses of a motion whose
+plan is not yet decided.</li>
+<li><strong>Kinds C and D: actions can still change.</strong> Under
+uniform noise no action is ever hidden: at the first call every action
+is a pure random draw (&quot;rand&quot;), from the second call each shows a name
+that may still be a random replacement (&quot;name~&quot;), and an action can
+switch before the last call. Compare with kind B to see the two ways of
+adding noise to an action (Dataset E report §9). Kind D has only 4
+calls, so the jumps between columns are larger.</li>
+<li><strong>Kind E: the order × anticipation error.</strong> In
+block_seg the end of each block (the arm moving towards the next
+action&#39;s start) is finished before that next action is drawn. In J-core
+the exact mean step draws the <strong>same plan, PUSH &gt; REACH &gt;
+REACH &gt; REACH, in all four rows</strong>: the plan collapse of the
+Dataset E report §5.3, where 95% of its 5,000 rows take that plan. The
+network also repeats one plan in all four rows (PUSH &gt; REACH &gt;
+REACH &gt; GRASP). The exact sampler and B1 draw varied plans. B1&#39;s rows
+can look reasonable one at a time; its failure (52–70% impossible rows)
+shows only over many rows (Dataset E report, Figure E16). In
+J-no-anticipation there is nothing to anticipate, so this error is
+absent; the mean step&#39;s paths are still smooth.</li>
+</ol>
+<p><strong>Caveats.</strong> Four rows per setting are examples, not
+statistics; every number quoted above comes from the stored records or
+from the Dataset E report. The network rows use the seed-0 network with
+EMA weights. F-core and J-no-anticipation have one network each; the
+uniform kinds use the networks trained with uniform action noise.</p>
+<h2 id="3-how-they-were-made">3. How they were made</h2>
+<ul>
+<li><strong>Records:</strong>
+<code>scripts/run_dataset_e_trajectories.py</code> (cluster, CPU)
+stored, for 4 rows per cell, every call&#39;s noisy input, clean estimate
+and actions, under masking
+(<code>outputs/dataset_e/trajectories/</code>) and uniform noise
+(<code>--kernel uniform</code>,
+<code>outputs/dataset_e/trajectories_uniform/</code>). J-core and
+J-no-anticipation come from jobs 1230170 and 1241979; F-core was run
+later the same way.</li>
+<li><strong>Animations:</strong>
+<code>visualization/animate_dataset_e_rollouts.py</code>, run locally:
+<code>python -m visualization.animate_dataset_e_rollouts --settings J-core J-no-anticipation F-core --rows 0 1 2 3</code></li>
+<li><strong>Files:</strong>
+<code>figures/dataset_e/rollout_*.gif</code>, each with an
+<code>.npz</code> of the rows it plays. Each animation has 72–84 frames
+(identical frames are merged) and plays for about 10.1 seconds.</li>
+<li><strong>Checks:</strong> all 60 files present and open, none extra;
+frames inspected by eye for each kind; the script was reviewed twice by
+Gemini, and every finding was fixed.</li>
+</ul>
+<hr />
+<h2 id="4-the-gallery">4. The gallery</h2>
+<p>All 60 animations, grouped by kind, then by setting, then by row. On
+the website they load as you scroll.</p>
+<h3 id="a-plan-first-then-20-motion-calls-plan_seq-n--20">A. Plan first,
+then 20 motion calls (plan_seq, N = 20)</h3>
+<p>Rows: exact sampler B3, exact mean step B0, trained network mean.</p>
+<h4 id="a-j-core-main-case-joint-law-with-anticipation">A, J-core (main
+case: joint law, with anticipation)</h4>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-core, row 0" loading="lazy" src="img/rollout_noise_levels_J-core_row0.gif" alt="Plan first, then 20 motion calls, J-core, row 0" /></p>
+<p><em>J-core, row 0 (file
+rollout_noise_levels_J-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-core, row 1" loading="lazy" src="img/rollout_noise_levels_J-core_row1.gif" alt="Plan first, then 20 motion calls, J-core, row 1" /></p>
+<p><em>J-core, row 1 (file
+rollout_noise_levels_J-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-core, row 2" loading="lazy" src="img/rollout_noise_levels_J-core_row2.gif" alt="Plan first, then 20 motion calls, J-core, row 2" /></p>
+<p><em>J-core, row 2 (file
+rollout_noise_levels_J-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-core, row 3" loading="lazy" src="img/rollout_noise_levels_J-core_row3.gif" alt="Plan first, then 20 motion calls, J-core, row 3" /></p>
+<p><em>J-core, row 3 (file
+rollout_noise_levels_J-core_row3.gif)</em></p>
+<h4 id="a-f-core-forward-law-decide-then-move">A, F-core (forward law:
+decide, then move)</h4>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, F-core, row 0" loading="lazy" src="img/rollout_noise_levels_F-core_row0.gif" alt="Plan first, then 20 motion calls, F-core, row 0" /></p>
+<p><em>F-core, row 0 (file
+rollout_noise_levels_F-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, F-core, row 1" loading="lazy" src="img/rollout_noise_levels_F-core_row1.gif" alt="Plan first, then 20 motion calls, F-core, row 1" /></p>
+<p><em>F-core, row 1 (file
+rollout_noise_levels_F-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, F-core, row 2" loading="lazy" src="img/rollout_noise_levels_F-core_row2.gif" alt="Plan first, then 20 motion calls, F-core, row 2" /></p>
+<p><em>F-core, row 2 (file
+rollout_noise_levels_F-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, F-core, row 3" loading="lazy" src="img/rollout_noise_levels_F-core_row3.gif" alt="Plan first, then 20 motion calls, F-core, row 3" /></p>
+<p><em>F-core, row 3 (file
+rollout_noise_levels_F-core_row3.gif)</em></p>
+<h4 id="a-j-no-anticipation-control-transitions-go-to-a-neutral-pose">A,
+J-no-anticipation (control: transitions go to a neutral pose)</h4>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-no-anticipation, row 0" loading="lazy" src="img/rollout_noise_levels_J-no-anticipation_row0.gif" alt="Plan first, then 20 motion calls, J-no-anticipation, row 0" /></p>
+<p><em>J-no-anticipation, row 0 (file
+rollout_noise_levels_J-no-anticipation_row0.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-no-anticipation, row 1" loading="lazy" src="img/rollout_noise_levels_J-no-anticipation_row1.gif" alt="Plan first, then 20 motion calls, J-no-anticipation, row 1" /></p>
+<p><em>J-no-anticipation, row 1 (file
+rollout_noise_levels_J-no-anticipation_row1.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-no-anticipation, row 2" loading="lazy" src="img/rollout_noise_levels_J-no-anticipation_row2.gif" alt="Plan first, then 20 motion calls, J-no-anticipation, row 2" /></p>
+<p><em>J-no-anticipation, row 2 (file
+rollout_noise_levels_J-no-anticipation_row2.gif)</em></p>
+<p><img role="img" aria-label="Plan first, then 20 motion calls, J-no-anticipation, row 3" loading="lazy" src="img/rollout_noise_levels_J-no-anticipation_row3.gif" alt="Plan first, then 20 motion calls, J-no-anticipation, row 3" /></p>
+<p><em>J-no-anticipation, row 3 (file
+rollout_noise_levels_J-no-anticipation_row3.gif)</em></p>
+<h3 id="b-everything-together-8-calls-actions-hidden-joint-n--8-masking">B.
+Everything together, 8 calls, actions hidden (joint, N = 8,
+masking)</h3>
+<p>Rows: exact sampler B3, exact mean step B0, trained network mean.</p>
+<h4 id="b-j-core-main-case-joint-law-with-anticipation">B, J-core (main
+case: joint law, with anticipation)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-core, row 0" loading="lazy" src="img/rollout_joint_J-core_row0.gif" alt="Everything together, 8 calls, actions hidden, J-core, row 0" /></p>
+<p><em>J-core, row 0 (file rollout_joint_J-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-core, row 1" loading="lazy" src="img/rollout_joint_J-core_row1.gif" alt="Everything together, 8 calls, actions hidden, J-core, row 1" /></p>
+<p><em>J-core, row 1 (file rollout_joint_J-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-core, row 2" loading="lazy" src="img/rollout_joint_J-core_row2.gif" alt="Everything together, 8 calls, actions hidden, J-core, row 2" /></p>
+<p><em>J-core, row 2 (file rollout_joint_J-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-core, row 3" loading="lazy" src="img/rollout_joint_J-core_row3.gif" alt="Everything together, 8 calls, actions hidden, J-core, row 3" /></p>
+<p><em>J-core, row 3 (file rollout_joint_J-core_row3.gif)</em></p>
+<h4 id="b-f-core-forward-law-decide-then-move">B, F-core (forward law:
+decide, then move)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, F-core, row 0" loading="lazy" src="img/rollout_joint_F-core_row0.gif" alt="Everything together, 8 calls, actions hidden, F-core, row 0" /></p>
+<p><em>F-core, row 0 (file rollout_joint_F-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, F-core, row 1" loading="lazy" src="img/rollout_joint_F-core_row1.gif" alt="Everything together, 8 calls, actions hidden, F-core, row 1" /></p>
+<p><em>F-core, row 1 (file rollout_joint_F-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, F-core, row 2" loading="lazy" src="img/rollout_joint_F-core_row2.gif" alt="Everything together, 8 calls, actions hidden, F-core, row 2" /></p>
+<p><em>F-core, row 2 (file rollout_joint_F-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, F-core, row 3" loading="lazy" src="img/rollout_joint_F-core_row3.gif" alt="Everything together, 8 calls, actions hidden, F-core, row 3" /></p>
+<p><em>F-core, row 3 (file rollout_joint_F-core_row3.gif)</em></p>
+<h4 id="b-j-no-anticipation-control-transitions-go-to-a-neutral-pose">B,
+J-no-anticipation (control: transitions go to a neutral pose)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-no-anticipation, row 0" loading="lazy" src="img/rollout_joint_J-no-anticipation_row0.gif" alt="Everything together, 8 calls, actions hidden, J-no-anticipation, row 0" /></p>
+<p><em>J-no-anticipation, row 0 (file
+rollout_joint_J-no-anticipation_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-no-anticipation, row 1" loading="lazy" src="img/rollout_joint_J-no-anticipation_row1.gif" alt="Everything together, 8 calls, actions hidden, J-no-anticipation, row 1" /></p>
+<p><em>J-no-anticipation, row 1 (file
+rollout_joint_J-no-anticipation_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-no-anticipation, row 2" loading="lazy" src="img/rollout_joint_J-no-anticipation_row2.gif" alt="Everything together, 8 calls, actions hidden, J-no-anticipation, row 2" /></p>
+<p><em>J-no-anticipation, row 2 (file
+rollout_joint_J-no-anticipation_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions hidden, J-no-anticipation, row 3" loading="lazy" src="img/rollout_joint_J-no-anticipation_row3.gif" alt="Everything together, 8 calls, actions hidden, J-no-anticipation, row 3" /></p>
+<p><em>J-no-anticipation, row 3 (file
+rollout_joint_J-no-anticipation_row3.gif)</em></p>
+<h3 id="c-everything-together-8-calls-actions-replaced-by-random-ones-joint-n--8-uniform">C.
+Everything together, 8 calls, actions replaced by random ones (joint, N
+= 8, uniform)</h3>
+<p>Rows: exact sampler B3, exact mean step B0, trained network mean (a
+network trained with uniform action noise).</p>
+<h4 id="c-j-core-main-case-joint-law-with-anticipation">C, J-core (main
+case: joint law, with anticipation)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-core, row 0" loading="lazy" src="img/rollout_joint_uniform_N8_J-core_row0.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-core, row 0" /></p>
+<p><em>J-core, row 0 (file
+rollout_joint_uniform_N8_J-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-core, row 1" loading="lazy" src="img/rollout_joint_uniform_N8_J-core_row1.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-core, row 1" /></p>
+<p><em>J-core, row 1 (file
+rollout_joint_uniform_N8_J-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-core, row 2" loading="lazy" src="img/rollout_joint_uniform_N8_J-core_row2.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-core, row 2" /></p>
+<p><em>J-core, row 2 (file
+rollout_joint_uniform_N8_J-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-core, row 3" loading="lazy" src="img/rollout_joint_uniform_N8_J-core_row3.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-core, row 3" /></p>
+<p><em>J-core, row 3 (file
+rollout_joint_uniform_N8_J-core_row3.gif)</em></p>
+<h4 id="c-f-core-forward-law-decide-then-move">C, F-core (forward law:
+decide, then move)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, F-core, row 0" loading="lazy" src="img/rollout_joint_uniform_N8_F-core_row0.gif" alt="Everything together, 8 calls, actions replaced by random ones, F-core, row 0" /></p>
+<p><em>F-core, row 0 (file
+rollout_joint_uniform_N8_F-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, F-core, row 1" loading="lazy" src="img/rollout_joint_uniform_N8_F-core_row1.gif" alt="Everything together, 8 calls, actions replaced by random ones, F-core, row 1" /></p>
+<p><em>F-core, row 1 (file
+rollout_joint_uniform_N8_F-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, F-core, row 2" loading="lazy" src="img/rollout_joint_uniform_N8_F-core_row2.gif" alt="Everything together, 8 calls, actions replaced by random ones, F-core, row 2" /></p>
+<p><em>F-core, row 2 (file
+rollout_joint_uniform_N8_F-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, F-core, row 3" loading="lazy" src="img/rollout_joint_uniform_N8_F-core_row3.gif" alt="Everything together, 8 calls, actions replaced by random ones, F-core, row 3" /></p>
+<p><em>F-core, row 3 (file
+rollout_joint_uniform_N8_F-core_row3.gif)</em></p>
+<h4 id="c-j-no-anticipation-control-transitions-go-to-a-neutral-pose">C,
+J-no-anticipation (control: transitions go to a neutral pose)</h4>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 0" loading="lazy" src="img/rollout_joint_uniform_N8_J-no-anticipation_row0.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 0" /></p>
+<p><em>J-no-anticipation, row 0 (file
+rollout_joint_uniform_N8_J-no-anticipation_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 1" loading="lazy" src="img/rollout_joint_uniform_N8_J-no-anticipation_row1.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 1" /></p>
+<p><em>J-no-anticipation, row 1 (file
+rollout_joint_uniform_N8_J-no-anticipation_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 2" loading="lazy" src="img/rollout_joint_uniform_N8_J-no-anticipation_row2.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 2" /></p>
+<p><em>J-no-anticipation, row 2 (file
+rollout_joint_uniform_N8_J-no-anticipation_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 3" loading="lazy" src="img/rollout_joint_uniform_N8_J-no-anticipation_row3.gif" alt="Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 3" /></p>
+<p><em>J-no-anticipation, row 3 (file
+rollout_joint_uniform_N8_J-no-anticipation_row3.gif)</em></p>
+<h3 id="d-everything-together-4-calls-actions-replaced-by-random-ones-joint-n--4-uniform">D.
+Everything together, 4 calls, actions replaced by random ones (joint, N
+= 4, uniform)</h3>
+<p>Rows: exact sampler B3, exact mean step B0, trained network mean
+(uniform network).</p>
+<h4 id="d-j-core-main-case-joint-law-with-anticipation">D, J-core (main
+case: joint law, with anticipation)</h4>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-core, row 0" loading="lazy" src="img/rollout_joint_uniform_N4_J-core_row0.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-core, row 0" /></p>
+<p><em>J-core, row 0 (file
+rollout_joint_uniform_N4_J-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-core, row 1" loading="lazy" src="img/rollout_joint_uniform_N4_J-core_row1.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-core, row 1" /></p>
+<p><em>J-core, row 1 (file
+rollout_joint_uniform_N4_J-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-core, row 2" loading="lazy" src="img/rollout_joint_uniform_N4_J-core_row2.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-core, row 2" /></p>
+<p><em>J-core, row 2 (file
+rollout_joint_uniform_N4_J-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-core, row 3" loading="lazy" src="img/rollout_joint_uniform_N4_J-core_row3.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-core, row 3" /></p>
+<p><em>J-core, row 3 (file
+rollout_joint_uniform_N4_J-core_row3.gif)</em></p>
+<h4 id="d-f-core-forward-law-decide-then-move">D, F-core (forward law:
+decide, then move)</h4>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, F-core, row 0" loading="lazy" src="img/rollout_joint_uniform_N4_F-core_row0.gif" alt="Everything together, 4 calls, actions replaced by random ones, F-core, row 0" /></p>
+<p><em>F-core, row 0 (file
+rollout_joint_uniform_N4_F-core_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, F-core, row 1" loading="lazy" src="img/rollout_joint_uniform_N4_F-core_row1.gif" alt="Everything together, 4 calls, actions replaced by random ones, F-core, row 1" /></p>
+<p><em>F-core, row 1 (file
+rollout_joint_uniform_N4_F-core_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, F-core, row 2" loading="lazy" src="img/rollout_joint_uniform_N4_F-core_row2.gif" alt="Everything together, 4 calls, actions replaced by random ones, F-core, row 2" /></p>
+<p><em>F-core, row 2 (file
+rollout_joint_uniform_N4_F-core_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, F-core, row 3" loading="lazy" src="img/rollout_joint_uniform_N4_F-core_row3.gif" alt="Everything together, 4 calls, actions replaced by random ones, F-core, row 3" /></p>
+<p><em>F-core, row 3 (file
+rollout_joint_uniform_N4_F-core_row3.gif)</em></p>
+<h4 id="d-j-no-anticipation-control-transitions-go-to-a-neutral-pose">D,
+J-no-anticipation (control: transitions go to a neutral pose)</h4>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 0" loading="lazy" src="img/rollout_joint_uniform_N4_J-no-anticipation_row0.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 0" /></p>
+<p><em>J-no-anticipation, row 0 (file
+rollout_joint_uniform_N4_J-no-anticipation_row0.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 1" loading="lazy" src="img/rollout_joint_uniform_N4_J-no-anticipation_row1.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 1" /></p>
+<p><em>J-no-anticipation, row 1 (file
+rollout_joint_uniform_N4_J-no-anticipation_row1.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 2" loading="lazy" src="img/rollout_joint_uniform_N4_J-no-anticipation_row2.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 2" /></p>
+<p><em>J-no-anticipation, row 2 (file
+rollout_joint_uniform_N4_J-no-anticipation_row2.gif)</em></p>
+<p><img role="img" aria-label="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 3" loading="lazy" src="img/rollout_joint_uniform_N4_J-no-anticipation_row3.gif" alt="Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 3" /></p>
+<p><em>J-no-anticipation, row 3 (file
+rollout_joint_uniform_N4_J-no-anticipation_row3.gif)</em></p>
+<h3 id="e-one-block-at-a-time-one-call-per-block-block_seg-n--1">E. One
+block at a time, one call per block (block_seg, N = 1)</h3>
+<p>Panels: exact sampler B3, exact mean step B0, one exact Gaussian per
+call B1, trained network mean. Final rows only.</p>
+<h4 id="e-j-core-main-case-joint-law-with-anticipation">E, J-core (main
+case: joint law, with anticipation)</h4>
+<p><img role="img" aria-label="One block at a time, one call per block, J-core, row 0" loading="lazy" src="img/rollout_block_seg_J-core_row0.gif" alt="One block at a time, one call per block, J-core, row 0" /></p>
+<p><em>J-core, row 0 (file rollout_block_seg_J-core_row0.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-core, row 1" loading="lazy" src="img/rollout_block_seg_J-core_row1.gif" alt="One block at a time, one call per block, J-core, row 1" /></p>
+<p><em>J-core, row 1 (file rollout_block_seg_J-core_row1.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-core, row 2" loading="lazy" src="img/rollout_block_seg_J-core_row2.gif" alt="One block at a time, one call per block, J-core, row 2" /></p>
+<p><em>J-core, row 2 (file rollout_block_seg_J-core_row2.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-core, row 3" loading="lazy" src="img/rollout_block_seg_J-core_row3.gif" alt="One block at a time, one call per block, J-core, row 3" /></p>
+<p><em>J-core, row 3 (file rollout_block_seg_J-core_row3.gif)</em></p>
+<h4 id="e-f-core-forward-law-decide-then-move">E, F-core (forward law:
+decide, then move)</h4>
+<p><img role="img" aria-label="One block at a time, one call per block, F-core, row 0" loading="lazy" src="img/rollout_block_seg_F-core_row0.gif" alt="One block at a time, one call per block, F-core, row 0" /></p>
+<p><em>F-core, row 0 (file rollout_block_seg_F-core_row0.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, F-core, row 1" loading="lazy" src="img/rollout_block_seg_F-core_row1.gif" alt="One block at a time, one call per block, F-core, row 1" /></p>
+<p><em>F-core, row 1 (file rollout_block_seg_F-core_row1.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, F-core, row 2" loading="lazy" src="img/rollout_block_seg_F-core_row2.gif" alt="One block at a time, one call per block, F-core, row 2" /></p>
+<p><em>F-core, row 2 (file rollout_block_seg_F-core_row2.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, F-core, row 3" loading="lazy" src="img/rollout_block_seg_F-core_row3.gif" alt="One block at a time, one call per block, F-core, row 3" /></p>
+<p><em>F-core, row 3 (file rollout_block_seg_F-core_row3.gif)</em></p>
+<h4 id="e-j-no-anticipation-control-transitions-go-to-a-neutral-pose">E,
+J-no-anticipation (control: transitions go to a neutral pose)</h4>
+<p><img role="img" aria-label="One block at a time, one call per block, J-no-anticipation, row 0" loading="lazy" src="img/rollout_block_seg_J-no-anticipation_row0.gif" alt="One block at a time, one call per block, J-no-anticipation, row 0" /></p>
+<p><em>J-no-anticipation, row 0 (file
+rollout_block_seg_J-no-anticipation_row0.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-no-anticipation, row 1" loading="lazy" src="img/rollout_block_seg_J-no-anticipation_row1.gif" alt="One block at a time, one call per block, J-no-anticipation, row 1" /></p>
+<p><em>J-no-anticipation, row 1 (file
+rollout_block_seg_J-no-anticipation_row1.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-no-anticipation, row 2" loading="lazy" src="img/rollout_block_seg_J-no-anticipation_row2.gif" alt="One block at a time, one call per block, J-no-anticipation, row 2" /></p>
+<p><em>J-no-anticipation, row 2 (file
+rollout_block_seg_J-no-anticipation_row2.gif)</em></p>
+<p><img role="img" aria-label="One block at a time, one call per block, J-no-anticipation, row 3" loading="lazy" src="img/rollout_block_seg_J-no-anticipation_row3.gif" alt="One block at a time, one call per block, J-no-anticipation, row 3" /></p>
+<p><em>J-no-anticipation, row 3 (file
+rollout_block_seg_J-no-anticipation_row3.gif)</em></p>
+</body>
+</html>

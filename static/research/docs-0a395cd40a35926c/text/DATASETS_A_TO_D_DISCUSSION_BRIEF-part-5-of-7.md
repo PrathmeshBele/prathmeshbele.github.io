@@ -1,5 +1,34 @@
 > Plain text version of "Hybrid Diffusion Research: Final Report on All Experiments", part 5 of 7. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-7.md) | [Next part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-6-of-7.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASETS_A_TO_D_DISCUSSION_BRIEF.html)
 
+### 9.3 How GO 0 predicts what a sampler keeps
+
+**Derivation 5: retention from the data's covariance.**
+1. Estimate Σ, the covariance of the next chunk given the observation and the phase, from the demos. For each chunk, the nearest chunks of *other* demos in the same phase are found, a local linear regression predicts the chunk, and the leftovers (residuals) give Σ. Settings are chosen by cross-validation, and three neighbouring settings must agree.
+2. For a Gaussian direction with variance λ, a sampler with a perfect network keeps a predictable share $g_N(\lambda)$ of it, computed by replaying the sampler's own step arithmetic (a one-number recursion like the one in §2.3, for each library's exact scheduler).
+3. What is scored is the **fine detail**: the variance of the step-to-step changes $a_k - a_{k-1}$ over the executed steps (position in metres, and rotation), through a scoring map L. With $u_i$ the directions of Σ and weights $w_i = \lVert L u_i \rVert^2$,
+
+$$R_N = \frac{\sum_i g_N(\lambda_i)\, w_i}{\sum_i \lambda_i\, w_i}.$$
+
+**Why R alone is not enough: the excess ratio.** Every first-order sampler loses variance at 4–8 calls whatever the data; even a direction at the prior's own scale keeps only 0.63 under DP's DDIM at N = 4. So GO 0 compares R with what the same sampler keeps of **structure-free noise** at the data's own scale (white in time, each coordinate at its own variance), $R_N^{\text{marg}}$:
+
+$$E_N = R_N / R_N^{\text{marg}}.$$
+
+White noise gives E = 1 exactly. **E below 1 means the fine detail is lost more than generic noise would be.** Two more numbers per cell: $R_{100}$ (100 calls), and the few-step factor $F_N = R_N / R_{100}$.
+
+**Samplers.**
+- **Tier A (deployed):** **DP-DDIM-lead**, the DDIM sampler (a deterministic first-order sampler) that DP uses on real robots, with its library's "leading" spacing of time steps, at 8, 10 and 16 calls; **FM-Euler-u**, flow matching with Euler steps on a uniform time grid (as in the GR00T and π0 robot models) at 4 and 10 calls.
+- **Tier B (shipped at 100 steps, read "as if run fast"):** the stochastic DDPM loops of the Hybrid Diffusion Planner (HDP, Høeg et al., a published planner that generates symbolic plans and motion together; the Phase 3.0 report calls it "Hierarchical Diffusion Policy") and of DP's simulation setup.
+- **Competitors:** better solvers or time grids at the same calls: DDIM on a smoothed or a quadratic grid (more steps near the clean end), Heun (a second-order solver), DPM-Solver++ (2M) (a popular multistep solver), flow Euler on a quadratic grid, and a tuned **Karras grid** (a family of grids that packs steps near the clean end, with an exponent ρ; chosen on half the demos, scored on the other half).
+- **Normalisers:** DP maps each absolute position coordinate's range to [−1, 1] ("DP's normaliser"); a **z-score** normaliser (subtract the mean, divide by the SD) is reported beside it.
+
+**How a verdict is read** (rules frozen before any estimate was read).
+- Uncertainty comes from 500 random halves of each set's demos.
+- A cell is **UNDER** when the upper bounds of both R and E are below 0.8 (the loss is clear, beyond generic noise); **NO-EXCESS** when the lower bound of E is at least 0.8; otherwise **UNCLEAR**.
+- A **verdict cell** is one sampler, call count, coordinate group (position or rotation) and phase (or phases pooled). An arm is **GO** if some cell is UNDER; **NO-GO** if every cell is NO-EXCESS; otherwise UNCLEAR.
+- **Early warnings** ask whether something cheaper (another normaliser, action format, solver or grid) shows no excess loss. A warning **fires** when every cell it reads is NO-EXCESS, and **binds** (so the next phase must include that competitor) when every cell also clears extra margins: lower bound of E at least 0.90, R at least 0.2, and at least 100 demos.
+- **Why GO can be trusted and NO-GO is weak.** Before real data, the estimator was tested on synthetic demos with a known answer, and it failed that test as written. The user chose to go on under a waiver. The upper bounds (used by GO) covered the truth in 10 of 10 replicates. The lower bounds (used by NO-GO) did not (coverage 0.51 pooled, 0.20 in the worst phase). So a NO-GO binds only when every cell also has a lower bound of E of at least 0.90, R of at least 0.2, and at least 100 demos.
+- **Checks on the machinery:** each sampler's closed form matched the library's own scheduler in 188 checks (deterministic ones to 8 × 10⁻¹⁴). DP clips its predicted clean chunk to [−1, 1] at every step, which the closed form ignores; a simulation with DP's own schedulers changed no Tier A verdict (it mostly touches native position and Square abs rotation, where it makes the loss larger, so the rule that marks those cells UNCLEAR is conservative). Two GPU card types agreed at the verdict level. All 16 production runs passed their input checks.
+
 ### 9.4 What we found
 
 **Table P1. The eight binding verdicts** <span class="preread">Pre-read</span> (DP's normaliser, clean build). The primary cell is position, phases pooled.
@@ -169,43 +198,5 @@ E already shows simple escapes (choose first; plan first; more steps; a mixture 
 So with perfect Gaussian steps, revision can win only where something cannot be decided first. In F that is **segment timing**, which is hidden (not a token), as in real demonstrations.
 
 **Kill rule (the user's):** if, in every structural variant and at both budgets, some cheap fix (block_dec, plan_seq or receding-horizon replanning) matches revision (its L within δ = 0.02 of revision's; it need not be within its own floor), the verdict is **SHRINK**: Blueprint 1 shrinks to a "barrier-plus-ordering" paper. If revision wins in at least one variant at both budgets and is never worse, the verdict is SURVIVES; anything else is PARTIAL.
-
-### 10.2 How F works
-
-F reuses E's open-loop law (choices ignore the state, so the law is an exact Gaussian mixture), its grammar, dynamics and oracles. It adds three knobs, each with a control:
-
-| Setting | Segment act lengths | Two-ahead offset κ | Mixture components | Role |
-| --- | --- | --- | --- | --- |
-| F-ctrl | 6 (fixed) | 0 | 142 | control |
-| F-dur | 4 or 8, hidden | 0 | 1,136 | variable lengths alone |
-| F-two | 6 | 0.125 | 142 | anticipation two ahead alone |
-| F-both | 4 or 8, hidden | 0.125 | 1,136 | both |
-
-- **Variable lengths:** each of the first three act phases lasts 4 or 8 steps with probability ½, independent of everything else, and is never a token. So switches drift away from the fixed chunk boundaries.
-- **Two-ahead anticipation:** the transitions before actions 1–3 have their target shifted by κ times an offset that depends on the action **after** the next one (REACH up, PUSH left, PULL right, GRASP and PLACE none; the offsets are deliberately uneven, so a blend leans towards GRASP, as in E). κ = 0.125 puts those modes 7.5 SD apart, closer together than E's one-ahead modes (19.1 SD on the same measure).
-- **Committed execution** (all main arms): the row's 82 steps are split into 5 fixed chunks. Chunks are executed in order and frozen once executed. The control is open-loop whole-row generation, where nothing is committed.
-
-**Arms, at matched calls** (low budget 14–15 calls, high 24–25):
-- **Cheap fixes:** block_dec (decide the chunk's own action, then the chunk), plan_seq (all actions first), RH (receding-horizon replanning over a two-chunk window).
-- **Revision:** re-noise the chunk, re-decide the next action from the noised chunk, then re-denoise ("revision-dec"; a window version "revision-RH").
-- **Single-kind ablations:** ReRoll (re-noise motion only) and HFM-style remasking (re-hide unsure actions only).
-- **Exact reference:** B2c (an exact mixture draw) through block_dec (at 9 and 14 calls), plan_seq and RH; it also stands for "decide the timing first".
-
-**Score:** $L$ = plan TV + share of impossible rows, against the exact law, compared with its floor at the same row count. Decision scores (action and action-pair TV) are reported but do not decide.
-
-**A closed-form barrier, before the grid.** For each order and chunk: the information the chunk carries about what is still undecided ($I_c$), and a **lower bound on the error of any single-Gaussian call**, from the worst 1D projection (a projection cannot increase TV, and a projected Gaussian is a 1D Gaussian). Selected rows (full table: `outputs/dataset_f/barrier_table.md`):
-
-| Setting, order | Chunk | $I_c$ (nats) | Single-Gaussian TV bound | One-call B1 impossible share |
-| --- | ---: | ---: | ---: | ---: |
-| F-ctrl, block_dec | 0–4 | 0 | 0 | 0 |
-| F-ctrl, decide after the chunk (E's block_seg) | 0 | 1.386 | 0.650 | 1.000 |
-| F-both, decide after the chunk | 0 | 3.410 | 0.519 | 1.000 |
-| F-two, plan_seq | 0–4 | 0 | 0 | 0 |
-| F-two, block_dec | 0 / 1 / 2 | 1.031 / 1.116 / 1.104 | 0.368 / 0.392 / 0.388 | 0.060 / 0.098 / 0.083 |
-| F-dur, block_dec | 0 / 2 | 1.196 / 1.409 | 0.330 / 0.425 | 0.474 / 0.836 |
-| F-dur, plan_seq | 0 / 2 | 0.685 / 0.867 | 0.353 / 0.436 | 0.579 / 0.828 |
-| F-both, plan_seq | 0 / 2 | 0.686 / 0.863 | 0.368 / 0.450 | 0.580 / 0.826 |
-
-<span class="preread">Pre-read</span> Where every hidden choice is a token, some order makes the barrier exactly zero. Where lengths vary, **no order** does, because no order can decide the timing first; for the decide-first orders the single-Gaussian TV bound there is 0.10–0.45 per chunk. (In F-two, block_dec carries information about the undecided action, but one-call B1 flags only 6–10% of rows per chunk as impossible (about a quarter of rows overall), because modes 7.5 SD apart blend into rows that the impossible-row test only half-detects at about 13 SD.)
 
 > End of part 5 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-6-of-7.md

@@ -1,5 +1,25 @@
 > Plain text version of "Dataset E: Action Plans with Amounts and Anticipatory Motion", part 5 of 5. [Previous part](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-4-of-5.md) | [All documents](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/index.md) | [Web page](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/DATASET_E_MILESTONE_REPORT.html)
 
+## Appendix B. Code map
+
+| Piece | File |
+| :--- | :--- |
+| configuration and calibration | `configs/dataset_e_config.py`, `scripts/calibrate_dataset_e.py` |
+| generator, choice factors, innovations, densities | `datasets/dataset_e.py` |
+| splits and audit | `scripts/generate_dataset_e_splits.py`, `scripts/audit_dataset_e.py` |
+| exact oracles (all rungs), layout, standardiser | `samplers/oracle_samplers_e.py` |
+| samplers | `samplers/sequence_samplers_e.py` |
+| metrics, floors, gate | `evaluation/sequence_metrics_e.py` |
+| closed-form analyses (B0/B1 algebra, shapes, DDIM/Heun) | `evaluation/closed_form_e.py`, `evaluation/anticipation_e.py` |
+| oracle grid and stage 1 | `scripts/run_dataset_e_oracle.py`, `scripts/run_dataset_e_step4b.py` |
+| network, patterns, loss, training | `models/sequence_transformer_e.py`, `processes/token_patterns_e.py`, `losses/sequence_loss_e.py`, `scripts/train_dataset_e.py` |
+| learned arms and evaluation | `samplers/learned_denoiser_e.py`, `scripts/eval_dataset_e_learned.py` |
+| follow-ups | `scripts/run_dataset_e_followups.py`, `scripts/run_dataset_e_percall.py` |
+| verdicts (torch-free) | `scripts/dataset_e_oracle_verdicts.py`, `scripts/dataset_e_step4b_verdicts.py`, `scripts/dataset_e_learned_verdicts.py` |
+| trajectories for §7 | `scripts/run_dataset_e_trajectories.py`, `visualization/plot_dataset_e_trajectories.py`; there and back and round trips: `scripts/run_dataset_e_roundtrip.py`, `visualization/plot_dataset_e_roundtrip.py` (92–93) |
+| masking against uniform (§9) | oracle grid `scripts/run_dataset_e_uniform.py`; row bootstrap `scripts/boot_dataset_e_cells.py`; comparison rule `scripts/dataset_e_kernel_compare.py`; verdicts `scripts/dataset_e_uniform_full_verdicts.py`; jobs `scripts/submit_e_uniform_all.sh`; confirmation run `scripts/run_dataset_e_uniform_confirm.py`, `scripts/dataset_e_uniform_confirm_verdicts.py` |
+| figures | `visualization/plot_dataset_e.py` (50–57), `plot_dataset_e_results.py` (60–67), `plot_dataset_e_step4b.py` (68–70), `plot_dataset_e_story.py` (71–78), `plot_dataset_e_trajectories.py` (79–82), `plot_dataset_e_kernels.py` (83–91, 94), `plot_dataset_e_roundtrip.py` (92–93) |
+
 ## Appendix C. Figures
 
 | Figure in this report | File | What it shows |

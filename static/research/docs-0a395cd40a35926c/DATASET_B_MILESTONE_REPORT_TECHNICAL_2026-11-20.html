@@ -725,7 +725,7 @@ NFE=32 (80.24% versus 80.31%), while its W1 rises from 0.2964 to 0.3390.
 Thus “invariant to training protocol” is too broad even at the central
 target. The before/after cascade gain is large, but the shared-weight
 comparison is the basis for sampler conclusions.</p>
-<p><img role="img" aria-label="Figure 19: Corrected central comparison and variance diagnostics" src="img/fig19_dataset_b_three_seed_summary.png" alt="Figure 19: Corrected central comparison and variance diagnostics" /></p>
+<p><img role="img" aria-label="Figure 19: Corrected central comparison and variance diagnostics" loading="lazy" src="img/fig19_dataset_b_three_seed_summary.png" alt="Figure 19: Corrected central comparison and variance diagnostics" /></p>
 <p><em>Figure 19: Refreshed from corrected results. All curves use
 training seed 42 and are plotted against NFE, not equal N. Error bars in
 agreement/W1 are sampling-repeat SD. The last panel pools the 32
@@ -1255,7 +1255,7 @@ mean-column deficit suggests.</p>
 </tr>
 </tbody>
 </table>
-<p><img role="img" aria-label="Figure 20: Matched-compute full-grid discrepancies" src="img/fig20_dataset_b_agreement_ablations.png" alt="Figure 20: Matched-compute full-grid discrepancies" /></p>
+<p><img role="img" aria-label="Figure 20: Matched-compute full-grid discrepancies" loading="lazy" src="img/fig20_dataset_b_agreement_ablations.png" alt="Figure 20: Matched-compute full-grid discrepancies" /></p>
 <p><em>Figure 20: Refreshed for all nine asymmetric cells at NFE=32.
 Top: signed agreement minus reference, in percentage points; positive
 values denote excess agreement. Bottom: W1 divided by the target-matched
@@ -1526,17 +1526,17 @@ GPU-hours for nine runs on that device; the actual T4/Titan training mix
 differs, so the projection is not the measured total study cost.</p>
 <h2 id="9-visual-evidence-and-artifact-interpretation">9. Visual
 evidence and artifact interpretation</h2>
-<p><img role="img" aria-label="Primary asymmetric sweep" src="img/fig14_dataset_b_step_budget_sweep.png" alt="Primary asymmetric sweep" /></p>
+<p><img role="img" aria-label="Primary asymmetric sweep" loading="lazy" src="img/fig14_dataset_b_step_budget_sweep.png" alt="Primary asymmetric sweep" /></p>
 <p><em>Primary sweep: agreement, W1, continuous target log-density, and
 synchronized sampling time. Equal N on this source plot means different
 NFE across samplers; Figure 19 provides the matched-NFE view. The
 cascade/interleaved curves stop at N=32 because of the NFE cap.</em></p>
-<p><img role="img" aria-label="High-nonlinearity partial-dependence sweep" src="img/fig14_dataset_b_step_budget_sweep-a4480dc4.png" alt="High-nonlinearity partial-dependence sweep" /></p>
+<p><img role="img" aria-label="High-nonlinearity partial-dependence sweep" loading="lazy" src="img/fig14_dataset_b_step_budget_sweep-a4480dc4.png" alt="High-nonlinearity partial-dependence sweep" /></p>
 <p><em>High-beta/partial-dependence counterexample: the cascade can be
 nearer reference agreement while its continuous marginal remains
 substantially distorted. The target log-density curve is a diagnostic,
 not a distribution-distance objective.</em></p>
-<p><img role="img" aria-label="Asymmetric learned reverse trajectories" src="img/fig18_dataset_b_reverse_trajectories.png" alt="Asymmetric learned reverse trajectories" /></p>
+<p><img role="img" aria-label="Asymmetric learned reverse trajectories" loading="lazy" src="img/fig18_dataset_b_reverse_trajectories.png" alt="Asymmetric learned reverse trajectories" /></p>
 <p><em>Reverse trajectories: 1,200 generated rows projected to the first
 two continuous coordinates, categorical column zero, N=16, seed 42.
 Actual displayed continuous times are 1.00, 0.69, 0.38, and 0.00. The
@@ -1922,7 +1922,7 @@ exact
 so its sampling time is included in the learned row. *This entry
 includes a transient stall; the other continuous-first timings are about
 twice the parallel timings at equal N, as expected.</em></p>
-<p><img role="img" aria-label="Figure 29: Directional Reverse Factorizations Comparison" src="img/fig29_dataset_b_directional_factorizations.png" alt="Figure 29: Directional Reverse Factorizations Comparison" /></p>
+<p><img role="img" aria-label="Figure 29: Directional Reverse Factorizations Comparison" loading="lazy" src="img/fig29_dataset_b_directional_factorizations.png" alt="Figure 29: Directional Reverse Factorizations Comparison" /></p>
 <p><em>Figure 29: Mean ± SD over 3 evaluation seeds; most error bars are
 smaller than the markers. The dotted line in panel (a) is the reference
 agreement.</em></p>
@@ -2355,7 +2355,7 @@ NFE per row is
 </tr>
 </tbody>
 </table>
-<p><img role="img" aria-label="Figure 30: Candidate Resampling Study" src="img/fig30_dataset_b_candidate_resampling.png" alt="Figure 30: Candidate Resampling Study" /></p>
+<p><img role="img" aria-label="Figure 30: Candidate Resampling Study" loading="lazy" src="img/fig30_dataset_b_candidate_resampling.png" alt="Figure 30: Candidate Resampling Study" /></p>
 <h4 id="finite-m-candidate-selection-mathematics--density-squaring-effect">Finite-M
 Candidate Selection Mathematics &amp; Density-Squaring Effect</h4>
 <p>For a proposal distribution

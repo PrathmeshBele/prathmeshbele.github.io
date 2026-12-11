@@ -450,7 +450,7 @@ Cluster locations and class frequencies stay fixed as ρ changes; the
 category-to-cluster pairing changes. The displayed empirical percentages
 describe these illustrative samples. Source: archived Dataset A Figure
 1.</p>
-<p><img role="img" aria-label="A ground truth under three dependence settings" src="img/fig1_clean_distribution_rho_sweep.png" alt="A ground truth under three dependence settings" /></p>
+<p><img role="img" aria-label="A ground truth under three dependence settings" loading="lazy" src="img/fig1_clean_distribution_rho_sweep.png" alt="A ground truth under three dependence settings" /></p>
 <p>Forward diffusion adds Gaussian noise to coordinates and
 progressively masks the category. Reverse generation starts from noise
 and a masked label. Three analytical samplers isolate the sampling rule:
@@ -574,7 +574,7 @@ the reference floor.</strong> Replotted from Table A2 and the oracle
 sweep. Neural error bars show across-run SD; shading shows floor mean ±
 one SD. Lines connect reported budgets and do not add measurements
 between them.</p>
-<p><img role="img" aria-label="Corrected multi-seed A agreement and coordinate Wasserstein results" src="img/a_corrected_step_results.png" alt="Corrected multi-seed A agreement and coordinate Wasserstein results" /></p>
+<p><img role="img" aria-label="Corrected multi-seed A agreement and coordinate Wasserstein results" loading="lazy" src="img/a_corrected_step_results.png" alt="Corrected multi-seed A agreement and coordinate Wasserstein results" /></p>
 <p><strong>Figure A3. The two one-step failures are visually
 distinct.</strong> The exact factorized sampler has four spatial
 clusters with mismatched colors; the learned sampler collapses near the
@@ -582,7 +582,7 @@ origin. At larger budgets the learned samples resolve into clusters.
 These are archived illustrative runs, drawn on 1 November 2026 from an
 earlier evaluation and not regenerated; their printed scores are not the
 aggregate estimates in Table A2. Source: A Figure 10.</p>
-<p><img role="img" aria-label="A final sample distributions at several step budgets" src="img/fig10_final_distribution_scatter_comparison.png" alt="A final sample distributions at several step budgets" /></p>
+<p><img role="img" aria-label="A final sample distributions at several step budgets" loading="lazy" src="img/fig10_final_distribution_scatter_comparison.png" alt="A final sample distributions at several step budgets" /></p>
 <h3 id="what-we-infer">What we infer</h3>
 <p><strong>Established:</strong> correct modality marginals do not imply
 a correct joint distribution. Exact sequential conditioning avoids A’s
@@ -627,7 +627,7 @@ invertible flow changes continuous geometry as β rises. Each panel has
 its own fitted PCA projection and axis scale; these are illustrative
 views, not aligned coordinates or a measure of information loss. Source:
 B Figure 11.</p>
-<p><img role="img" aria-label="B latent and observed geometry across transformation strengths" src="img/fig11_dataset_b_latent_vs_observed_geometry.png" alt="B latent and observed geometry across transformation strengths" /></p>
+<p><img role="img" aria-label="B latent and observed geometry across transformation strengths" loading="lazy" src="img/fig11_dataset_b_latent_vs_observed_geometry.png" alt="B latent and observed geometry across transformation strengths" /></p>
 <p>The shared denoiser is a <strong>16.63-million-parameter, 40-token
 Transformer</strong>, trained for 35,000 steps using clean-coordinate
 MSE plus categorical cross entropy. Comparisons use the final raw
@@ -747,7 +747,7 @@ show the effect of the bundled training-protocol revision. All curves
 use training seed 42; error bars are evaluation-repeat SD. The
 historical filename “three_seed” does not mean three asymmetric training
 seeds. Source: corrected B Figure 19.</p>
-<p><img role="img" aria-label="B central matched-NFE results and conditional variance retention" src="img/fig19_dataset_b_three_seed_summary.png" alt="B central matched-NFE results and conditional variance retention" /></p>
+<p><img role="img" aria-label="B central matched-NFE results and conditional variance retention" loading="lazy" src="img/fig19_dataset_b_three_seed_summary.png" alt="B central matched-NFE results and conditional variance retention" /></p>
 <h3 id="result-2-exact-oracles-separate-the-cost-of-mean-prediction-from-the-effect-of-the-weights">Result
 2: Exact oracles separate the cost of mean prediction from the effect of
 the weights</h3>
@@ -812,7 +812,7 @@ for both. Sources: B report §5.1 and §5.3.</p>
 exact-mean oracle; the EMA weights do not.</strong> Replotted from Table
 B2; both learned curves also include N=2 and 8 from the same
 re-scoring.</p>
-<p><img role="img" aria-label="B exact posterior sampling versus exact mean and learned cascade variance" src="img/b_oracle_variance_decomposition.png" alt="B exact posterior sampling versus exact mean and learned cascade variance" /></p>
+<p><img role="img" aria-label="B exact posterior sampling versus exact mean and learned cascade variance" loading="lazy" src="img/b_oracle_variance_decomposition.png" alt="B exact posterior sampling versus exact mean and learned cascade variance" /></p>
 <p>The table separates <strong>the cost of predicting an
 average</strong> from <strong>the effect of the weights</strong>. Even a
 perfect average predictor (the exact-mean oracle) loses spread when N is
@@ -886,7 +886,7 @@ signed agreement error; bottom panels show W1 divided by its matched
 floor. Zero signed error and a ratio near one are the desired reference
 behavior. A low agreement error alone is insufficient. Source: B Figure
 20; one training seed per cell.</p>
-<p><img role="img" aria-label="B nine-cell grid showing agreement errors and continuous discrepancy" src="img/fig20_dataset_b_agreement_ablations.png" alt="B nine-cell grid showing agreement errors and continuous discrepancy" /></p>
+<p><img role="img" aria-label="B nine-cell grid showing agreement errors and continuous discrepancy" loading="lazy" src="img/fig20_dataset_b_agreement_ablations.png" alt="B nine-cell grid showing agreement errors and continuous discrepancy" /></p>
 <h3 id="what-the-additional-controls-tell-us">What the additional
 controls tell us</h3>
 <p><strong>Training support and direction (EMA weights).</strong> At the
@@ -959,7 +959,7 @@ geometry.</strong> This four-edge tree is connected, each active edge
 has length 1, and all non-edges satisfy the separation threshold. The
 orange plus marks the centroid. This is a design illustration, not a
 learned sample.</p>
-<p><img role="img" aria-label="C graph geometry and evaluation design" src="img/c_geometry_design.png" alt="C graph geometry and evaluation design" /></p>
+<p><img role="img" aria-label="C graph geometry and evaluation design" loading="lazy" src="img/c_geometry_design.png" alt="C graph geometry and evaluation design" /></p>
 <p><strong>Noising.</strong> As in A and B, the forward process adds
 Gaussian noise to the coordinates and masks edges. In C each data type
 has its own noise time,
@@ -977,7 +977,7 @@ topology-first cascade reverses this path. Bottom: edges are masked
 first, then coordinates are noised; a geometry-first cascade reverses
 it. Grey dots are all nodes of 400 validation rows; the coloured graph
 is one example; dotted lines are masked edges. Source: C figure 37.</p>
-<p><img role="img" aria-label="C forward noising along the three paths used in training" src="img/fig37_dataset_c_forward_corruption.png" alt="C forward noising along the three paths used in training" /></p>
+<p><img role="img" aria-label="C forward noising along the three paths used in training" loading="lazy" src="img/fig37_dataset_c_forward_corruption.png" alt="C forward noising along the three paths used in training" /></p>
 <p><strong>Model and training.</strong> A <strong>1.9-million-parameter
 relational Transformer</strong>, which treats nodes symmetrically,
 predicts clean coordinates and edge probabilities from the noisy state
@@ -1118,7 +1118,7 @@ follow almost the same path from the same start, which is the visual
 form of Result 2. The sampling oracle draws a different but equally
 valid graph. Validity is over 400 rows, so these values are
 illustrative. Source: C figure 32.</p>
-<p><img role="img" aria-label="C reverse denoising trajectories for learned model and both oracles" src="img/fig32_dataset_c_reverse_parallel.png" alt="C reverse denoising trajectories for learned model and both oracles" /></p>
+<p><img role="img" aria-label="C reverse denoising trajectories for learned model and both oracles" loading="lazy" src="img/fig32_dataset_c_reverse_parallel.png" alt="C reverse denoising trajectories for learned model and both oracles" /></p>
 <h3 id="result-1-the-average-step-squashes-shapes-and-parallel-sampling-is-best-at-low-cost">Result
 1: The average step squashes shapes, and parallel sampling is best at
 low cost</h3>
@@ -1187,7 +1187,7 @@ parallel sampler.</strong> At N = 1 the learned model and the mean
 oracle put all nodes at one point; by N = 4 shapes appear but most break
 a rule. The sampling oracle is valid at every N. Source: C figure
 33.</p>
-<p><img role="img" aria-label="C final samples against number of steps for learned model and both oracles" src="img/fig33_dataset_c_final_samples_parallel.png" alt="C final samples against number of steps for learned model and both oracles" /></p>
+<p><img role="img" aria-label="C final samples against number of steps for learned model and both oracles" loading="lazy" src="img/fig33_dataset_c_final_samples_parallel.png" alt="C final samples against number of steps for learned model and both oracles" /></p>
 <p><strong>Table C3. Matched network calls, Task 1, ρ = 1.</strong>
 Learned / mean oracle. Bold marks the best learned value at each
 budget.</p>
@@ -1242,7 +1242,7 @@ budget.</p>
 <p><strong>Figure C5. Left: mean-oracle validity against steps, per
 graph. Right: learned validity against matched network calls.</strong>
 Values from the C report §6.1 and §7.3.</p>
-<p><img role="img" aria-label="C exact mean oracle collapse and learned samplers at matched cost" src="img/c_results_exact_vs_learned.png" alt="C exact mean oracle collapse and learned samplers at matched cost" /></p>
+<p><img role="img" aria-label="C exact mean oracle collapse and learned samplers at matched cost" loading="lazy" src="img/c_results_exact_vs_learned.png" alt="C exact mean oracle collapse and learned samplers at matched cost" /></p>
 <ul>
 <li><strong>The average step collapses the geometry.</strong> No graph
 is valid at one or two steps, and the hardest graph needs about 16
@@ -1381,7 +1381,7 @@ panel.</strong> The shape is generated first (first two columns), then
 the graph is read off it (third column). The learned model and the mean
 oracle produce similar shapes, but the learned graph readout is told the
 shape is exact. Validity is over 400 rows. Source: C figure 32g.</p>
-<p><img role="img" aria-label="C geometry-first reverse trajectories for learned model and both oracles" src="img/fig32g_dataset_c_reverse_cascade_x_first.png" alt="C geometry-first reverse trajectories for learned model and both oracles" /></p>
+<p><img role="img" aria-label="C geometry-first reverse trajectories for learned model and both oracles" loading="lazy" src="img/fig32g_dataset_c_reverse_cascade_x_first.png" alt="C geometry-first reverse trajectories for learned model and both oracles" /></p>
 <p><strong>Telling the network the shape is exact turns small errors
 into large ones.</strong> The X-first cascade reads the graph off its
 own slightly imprecise shape while telling the network that shape is
@@ -1474,7 +1474,7 @@ and was then reported once.</p>
 against read as slightly noisy. Right: validity before and after one
 extra denoising call (exploratory).</strong> Values from the C report
 §7.4 and §7.5.</p>
-<p><img role="img" aria-label="C reading generated geometry with an effective noise level, and one extra denoising call" src="img/c_interface_fixes.png" alt="C reading generated geometry with an effective noise level, and one extra denoising call" /></p>
+<p><img role="img" aria-label="C reading generated geometry with an effective noise level, and one extra denoising call" loading="lazy" src="img/c_interface_fixes.png" alt="C reading generated geometry with an effective noise level, and one extra denoising call" /></p>
 <ul>
 <li><strong>The fix costs some validity.</strong> The graph error falls
 by a factor of four, at a cost of 3.3 points of validity, because the
@@ -1635,7 +1635,7 @@ carries it to a deposit point.</li>
 events, three motion blocks). Circles are successes, crosses failures;
 dashed lines are the reach thresholds; titles give the outcomes and
 their true probabilities. Source: the D data report.</p>
-<p><img role="img" aria-label="Eight Dataset D examples" src="img/fig47_dataset_d_gallery.png" alt="Eight Dataset D examples" /></p>
+<p><img role="img" aria-label="Eight Dataset D examples" loading="lazy" src="img/fig47_dataset_d_gallery.png" alt="Eight Dataset D examples" /></p>
 <h3 id="what-the-data-are-like">What the data are like</h3>
 <ul>
 <li><strong>Every probability is known.</strong> The generator is built
@@ -1660,7 +1660,7 @@ paths; the dotted line is their average, which is what predicting an
 average would aim for. Left to right: the real task, a version where
 only mass and recoil depend on the event, and a control where nothing
 does. Source: the D data report.</p>
-<p><img role="img" aria-label="D branches after the first event" src="img/fig42_dataset_d_feedback_branches.png" alt="D branches after the first event" /></p>
+<p><img role="img" aria-label="D branches after the first event" loading="lazy" src="img/fig42_dataset_d_feedback_branches.png" alt="D branches after the first event" /></p>
 <h3 id="what-the-exact-oracles-showed">What the exact oracles
 showed</h3>
 <p>D was closed after its oracle phase (23 November 2026). No model was
@@ -1730,7 +1730,7 @@ next action before its token.</p>
 Right: the gripper opening and relative position over 72 steps; blue
 shading marks the transitions, where the arm prepares for the next
 action. Source: E figure 50.</p>
-<p><img role="img" aria-label="One Dataset E episode" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One Dataset E episode" /></p>
+<p><img role="img" aria-label="One Dataset E episode" loading="lazy" src="img/fig50_episode_J-core_PUSH-PULL-GRASP-PLACE.png" alt="One Dataset E episode" /></p>
 <ul>
 <li><strong>Every probability is exact.</strong> Given the plan, every
 continuous quantity is Gaussian, and each choice is a probit of the
@@ -1769,7 +1769,7 @@ noise, but as wrong motion: up to 51% of rows impossible.</p>
 J-core</strong> (log scales; law = 1). Blue: exact average step; green:
 exact Gaussian draws; orange: trained network; pink and yellow: variance
 fixes. Source: E figure 74.</p>
-<p><img role="img" aria-label="E motion noise against calls" src="img/fig74_motion_noise.png" alt="E motion noise against calls" /></p>
+<p><img role="img" aria-label="E motion noise against calls" loading="lazy" src="img/fig74_motion_noise.png" alt="E motion noise against calls" /></p>
 <h3 id="result-2-finishing-the-preparation-before-the-decision-collapses-the-plan">Result
 2: Finishing the preparation before the decision collapses the plan</h3>
 <p>In block_seg with one step per block, the average step puts
@@ -1783,7 +1783,7 @@ rows). Trained networks show the full effect at one step per block and
 <p><strong>Figure E3. Plan shares in J-core with one step per
 block.</strong> The average step collapses onto one plan; B1 spreads
 rows onto the wrong plans; B2c matches the law. Source: E figure 77.</p>
-<p><img role="img" aria-label="E plan collapse" src="img/fig77_plan_collapse.png" alt="E plan collapse" /></p>
+<p><img role="img" aria-label="E plan collapse" loading="lazy" src="img/fig77_plan_collapse.png" alt="E plan collapse" /></p>
 <h3 id="result-3-per-coordinate-variance-fixes-have-the-wrong-shape">Result
 3: Per-coordinate variance fixes have the wrong shape</h3>
 <p>Diagonal and scalar variance fixes, modelled on published methods at
@@ -1976,7 +1976,7 @@ re-evaluation.</p>
 rows end in recognizable category-paired clusters. This figure
 illustrates multi-step recovery, not the N=1 failures shown in Figure
 A3. It is an archived illustrative run. Source: A Figure 8.</p>
-<p><img role="img" aria-label="A exact joint factorized and learned reverse dynamics at N16" src="img/fig8_three_way_reverse_dynamics.png" alt="A exact joint factorized and learned reverse dynamics at N16" /></p>
+<p><img role="img" aria-label="A exact joint factorized and learned reverse dynamics at N16" loading="lazy" src="img/fig8_three_way_reverse_dynamics.png" alt="A exact joint factorized and learned reverse dynamics at N16" /></p>
 <h2 id="appendix-b-full-dataset-b-result-grid">Appendix B: Full Dataset
 B result grid</h2>
 <p>All tables use <strong>NFE=64</strong>: parallel N=64, cascade and
@@ -2374,7 +2374,7 @@ discrete-first cascade, so this is not an isolated ordering test.</p>
 budgets.</strong> The horizontal axis is N, not matched NFE. Use the
 table for compute-matched comparisons; the figure additionally shows
 correlation and covariance discrepancy. Source: B Figure 29.</p>
-<p><img role="img" aria-label="B directional factorization agreement and continuous diagnostics" src="img/fig29_dataset_b_directional_factorizations.png" alt="B directional factorization agreement and continuous diagnostics" /></p>
+<p><img role="img" aria-label="B directional factorization agreement and continuous diagnostics" loading="lazy" src="img/fig29_dataset_b_directional_factorizations.png" alt="B directional factorization agreement and continuous diagnostics" /></p>
 <h3 id="density-weighted-conditional-candidate-selection">Density-weighted
 conditional candidate selection</h3>
 <p>β=0.5, ρ=1; <strong>EMA weights</strong> (not re-scored); one
@@ -2436,7 +2436,7 @@ evaluations per row (16 steps for each of M candidates), so M is not a
 matched-compute comparison. Effective sample size rises much more slowly
 than the candidate count. Reported times are specific to the recorded
 execution. Source: B Figure 30.</p>
-<p><img role="img" aria-label="B candidate selection agreement discrepancy effective sample size and runtime" src="img/fig30_dataset_b_candidate_resampling.png" alt="B candidate selection agreement discrepancy effective sample size and runtime" /></p>
+<p><img role="img" aria-label="B candidate selection agreement discrepancy effective sample size and runtime" loading="lazy" src="img/fig30_dataset_b_candidate_resampling.png" alt="B candidate selection agreement discrepancy effective sample size and runtime" /></p>
 <h3 id="standardized-coordinate-retraining">Standardized-coordinate
 retraining</h3>
 <p>ρ=1 in both targets; each unstandardized/standardized cell has one
@@ -2671,7 +2671,7 @@ weights).</strong> Reference and generated 32×32 correlations at β=0.5,
 ρ=1; parallel N=16, evaluation seed 11001, final step-35,000 asymmetric
 checkpoint. This is not a seed or sampler average. Source: central
 asymmetric run, Figure 15.</p>
-<p><img role="img" aria-label="B continuous correlation matrices and absolute differences" src="img/fig15_dataset_b_correlation_comparison.png" alt="B continuous correlation matrices and absolute differences" /></p>
+<p><img role="img" aria-label="B continuous correlation matrices and absolute differences" loading="lazy" src="img/fig15_dataset_b_correlation_comparison.png" alt="B continuous correlation matrices and absolute differences" /></p>
 <p><strong>Figure B8. Reverse trajectories in a two-coordinate
 projection (EMA weights).</strong> Central target; parallel and
 discrete-first cascade, both at N=16. This means NFE=16 for parallel and
@@ -2679,7 +2679,7 @@ discrete-first cascade, both at N=16. This means NFE=16 for parallel and
 coordinates are generated after its categories have been sampled. A
 two-dimensional projection cannot establish full 32-dimensional
 fidelity. Source: B Figure 18.</p>
-<p><img role="img" aria-label="B projected reverse trajectories" src="img/fig18_dataset_b_reverse_trajectories.png" alt="B projected reverse trajectories" /></p>
+<p><img role="img" aria-label="B projected reverse trajectories" loading="lazy" src="img/fig18_dataset_b_reverse_trajectories.png" alt="B projected reverse trajectories" /></p>
 <h2 id="sources-and-provenance">Sources and provenance</h2>
 <ul>
 <li><a href="DATASET_A_MILESTONE_REPORT.html">Dataset A milestone

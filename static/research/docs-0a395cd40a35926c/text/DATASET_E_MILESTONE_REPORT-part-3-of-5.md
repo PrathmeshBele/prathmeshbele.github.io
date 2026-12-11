@@ -58,7 +58,7 @@ The earlier job (`scripts/run_dataset_e_trajectories.py`, job 1230170, 14 CPU ta
 
 ![Denoising one row, plan_seq N = 20](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png)
 
-**Figure E14. One J-core row through plan_seq N = 20.** Each panel row is an arm; the columns are the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. Light dots are the noisy input, the blue line the gripper path of the estimate, the dashed line the object. The plan is drawn in the first four calls. B0, B1 and both network arms draw the same plan from the same noise (PUSH > REACH > PUSH > PUSH); B3 draws its plan from the exact posterior's own random stream and gets a different one.
+**Figure E14. One J-core row through plan_seq N = 20.** Each panel row is an arm; the columns are the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. Light dots are the noisy input, the blue line the gripper path of the estimate, the dashed line the object. The plan is drawn in the first four calls. B0, B1 and both network arms draw the same plan from the same noise (PUSH > REACH > PULL > PUSH; the panel titles shorten both PUSH and PULL to "PU", and Animation E-A of §7.4 spells them out); B3 draws its plan from the exact posterior's own random stream and gets a different one.
 - **B3** (top) shows a complete, realistic episode already at t = 1, because each call draws a full exact sample; later calls only refine it.
 - **B0 and the network mean** are almost indistinguishable: straight, smooth segments from the first call to the last. This is the missing motion noise of §5.1 and §6.3 seen directly.
 - **B1** follows the same plan with small wiggles: the motion noise is put back.
@@ -82,6 +82,27 @@ The earlier job (`scripts/run_dataset_e_trajectories.py`, job 1230170, 14 CPU ta
 ![Recovered step draws](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig82_step_draws.png)
 
 **Figure E17. The hidden random draws behind each row's motion, J-core plan_seq N = 4.** Left: histograms of the recovered step draws (log scale); right: their root mean square (law = 1). Law rows, B1 and B3 lie on the same standard-normal curve (rms 1.00). B0 is a narrow spike (rms 0.23, that is 0.051 of the variance), and the network mean is a little wider (rms 0.37). The diag arm is flat and wide (rms 7.8, many draws beyond ±5). This is the motion-noise metric of §4, drawn as a picture.
+
+### 7.4 Rollout animations: the rows played back as robot episodes
+
+The pictures above are still. Because an E row stores the motion itself (gripper position and opening, object position at each of the 72 steps), any row can also be **played back** as a robot episode: the gripper traces its path and the object moves when it is pushed, pulled or carried. The animations play the stored records of the same jobs (§7.3 and §9.6), with no new sampling, so they are illustrations only. Each column answers: *if we stopped at this noise level and used the call's clean estimate, the robot would have moved like this.* The playback draws the generated numbers as they are; nothing is simulated again. All arms start from the same initial noise; the exact sampler draws its plan from the exact posterior's own random stream, so its plan usually differs.
+
+There are 5 kinds × 3 settings (J-core, F-core, J-no-anticipation) × 4 rows = **60 animations**, all in the [rollout gallery](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_ROLLOUT_GALLERY-part-1-of-2.md), which also explains every mark in a panel. Three of them are shown here.
+
+![Rollout animation: plan_seq N = 20, J-core, row 0](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row0.gif)
+
+**Animation E-A. One J-core row through plan_seq N = 20, played back** (traced row 0, the row of Figure E14). Columns: the call's clean estimate at t = 1, 0.75, 0.5 and 0.25 (calls 5, 10, 15 and 20 of 24), and the final row. Rows: exact sampler B3, exact mean step B0, trained network mean. Path colours follow the action being carried out. (`animate_dataset_e_rollouts`)
+- **The light dots are the noisy row the denoiser receives at that call** (blue: gripper positions, grey: object positions, one of each per time step), converted back to table units. For a real row noised to level t, each dot would be the true position pulled towards the dataset's one average point, keeping a share cos(πt/2) of its distance, plus random jitter of size spread × sin(πt/2). Inside the sampler the noisy row is the arm's own running state: at t = 1 it is the shared starting noise (pure noise around the average, saying nothing about this row, identical for all arms), and only for the exact sampler is it spread exactly like a real noised row. Later the dots gather around a shrunken copy of the path, never around the path itself. Even at t = 0.25 the object's jitter (about 0.18) is about 36 times its real step-to-step wiggle (0.005), so the input hides the fine motion noise at every call shown. The [gallery](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_ROLLOUT_GALLERY-part-1-of-2.md) §1.1 explains them in full, with a worked example.
+- **The actions are the same in every column**, because plan_seq draws all four actions before the first motion call. Only the motion changes, and it settles early: over rows 0–3, the estimate's gripper position at t = 0.5 is on average 0.08–0.17 away from the final one, while the final path's width or height (whichever is larger) is 2.2–2.9.
+- **The exact sampler keeps its wiggles; the mean step and the network draw straight, smooth segments** in every column and look almost the same. This is §5.1 and §6.3 in motion.
+
+![Rollout animation: joint N = 8 with masking, J-core, row 0](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row0.gif)
+
+**Animation E-B. The same row through the joint sampler with 8 calls (masking).** Columns: calls 1, 3, 5 and 7 (t = 1, 0.75, 0.5, 0.25), and the final row. Here the actions are revealed during the run: "?" marks a hidden action, and its part of the path stays grey until it is revealed (the 8-step approach is always grey). Early estimates therefore guess a motion whose plan is not decided yet. The gallery has the same runs under uniform action noise (8 and 4 calls), where no action is ever hidden: at the first call every action is a random draw, later each may still be a random replacement, and it can still change (§9).
+
+![Rollout animation: block_seg N = 1, J-core, row 0](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row0.gif)
+
+**Animation E-C. Final rows of block_seg with one call per block, J-core, row 0:** exact sampler B3, exact mean step B0, one exact Gaussian per call B1 and the trained network mean. Each block's last steps prepare for an action that is drawn only afterwards (§5.3). Over the four traced J-core rows, B0 draws the same plan every time, PUSH > REACH > REACH > REACH, the plan it collapses onto in Figure E8; the network repeats one plan too (PUSH > REACH > REACH > GRASP). B3 and B1 vary. A single B1 row can look reasonable, though some visibly misplace the arm; its failure (70% impossible rows in J-core) shows clearly only over many rows (Figure E16).
 
 ## 8. How general is the main failure? The sampler-configuration check
 
@@ -136,31 +157,5 @@ For every cell, seven measures were compared: rows with an impossible action ord
 For J-core the three network seeds are averaged, and the uncertainty includes how much the seeds disagree. The other settings have one network per kind of noise, so their uncertainty covers row noise only: a difference between two individual training runs can show up there as "different".
 
 Two small corrections are on record. Two averages over decisions 2–4 (of the calibration error and of the log score) do not exist in one oracle cell, because F-core block_seg N = 1 never reaches a free decision 3, and the same holds for its two network-mean arms. The rule had counted them as missing data, which would have blocked two predictions forever. They are now marked "not applicable" (`AMEND-20261201-E-UNIFORM-NA`), and both readings are reported below.
-
-### 9.4 With the exact oracle
-
-![Where the two kinds of noise agree](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig83_kernel_summary.png)
-
-**Figure E19. How often the two kinds of noise agree.** Each bar collects comparisons (one cell, one measure); grey = similar, hatched = unclear, blue = masking closer to the law, orange = uniform closer. Top four bars: exact oracle. Bottom four: trained networks (§9.5). (`fig83_kernel_summary`)
-
-- **Samplers that draw each action in one step:** 0 differences in 1,118 comparisons (99% similar, the rest unclear). The built-in check passes. (The prediction O-1 below counts 1,090 of them: it leaves out block_seg N = 2, which had already been looked at in the first small test.)
-- **B2 and B2c** (the plan is drawn first): 0 differences in 168.
-- **joint and plan_first with more steps** (N ≥ 14 for joint, N ≥ 22 for plan_first): 0 differences in 252.
-- **joint and plan_first with N up to 12:** 93 of 336 comparisons differ, and they point both ways (56 favour masking, 37 uniform).
-
-![The joint trade-off](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png)
-
-**Figure E20. The joint sampler: a trade-off at few steps.** Top: the share of rows whose action order breaks the grammar (for example, something other than PLACE after GRASP). Bottom: plan error minus what real data rows give at the same row count (0 = as good as real data). Lines: exact oracle B0; diamonds: trained networks (mean, EMA; J-core averaged over 3 seeds). Blue = masking, orange = uniform. (`fig84_kernel_joint`)
-
-The joint sampler shows a clear trade-off between N = 2 and 8, the same in all four settings:
-- **Uniform noise almost removes impossible action orders:** at N = 2 the share falls from 0.20–0.27 to 0.03–0.15, and at N = 4 from 0.07–0.09 to 0.00. A likely reason (not tested separately): under masking, several hidden actions can be revealed in the same step, each from its own probabilities, and nothing checks them against each other afterwards. Under uniform noise every action stays open to change until the last step, so a conflicting pair can still be repaired.
-- **But uniform noise gets the plan frequencies more wrong:** at N = 2 the plan error rises from 0.29–0.50 to 0.55–0.81 (J-core 0.504 → 0.814).
-- At one step both are equally bad. By N = 8–24 both lines meet.
-
-![plan_first](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig85_kernel_plan_first.png)
-
-**Figure E21. The plan_first sampler: share of rows with an impossible action order.** Same colours as Figure E20. (`fig85_kernel_plan_first`)
-
-In plan_first, uniform noise is **worse** at N = 2 and 4 in every setting (J-core N = 2: 0.454 against 0.345), and the two come together by N = 22–42. At moderate N the first run pointed the other way in some settings: in J-no-anticipation, uniform had fewer impossible orders at every N from 7 to 42 (N = 7: 0.096 against 0.126), and in F-core at N = 22 and 42. The trained networks show the same sign there (N = 12: 0.050 against 0.072). Each of these two cells was only just over the margin on its own. A confirmation run with ten times more rows (§9.9) found the effect real but small (about 1.3 points), and **not** specific to that setting: F-core shows a smaller version, while J-core and open-loop go the other way.
 
 > End of part 3 of 5. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_E_MILESTONE_REPORT-part-4-of-5.md

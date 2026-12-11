@@ -209,25 +209,4 @@ Motion blocks of 16 steps alternate with yes/no events. Given the events, the mo
 
 **Motion noise score.** Given a row and its plan, every hidden random draw behind the motion can be recovered exactly. Their mean square is 1 for law rows (measured 0.997–1.002). An error of 0.005 in an object position already counts as one whole unit.
 
-### 8.3 Result 1: the average step throws away the fine motion noise
-
-- **Closed form** (one plan, already decided): B0 keeps 0.000 / 0.015 / about 0.05 / 0.10 / 0.17 / 0.27 of the law's step variance at N = 1 / 2 / 4 / 8 / 16 / 32.
-- <span class="preread">Pre-read</span> **Measured:** at up to 84 calls per row, no B0 cell with a resolved plan keeps more than **0.452**; the block orders keep at most 0.18. In cells with under 5% grammar breaks, every row is too smooth to be real (log-density 99–190 nats above the law).
-- <span class="preread">Pre-read</span> **Fix:** B2c restores it in all 40 of its cells (0.996–1.005). Exact B1 restores it (0.997–1.006) wherever each call's posterior has one main mode.
-- **Trained networks** reproduce B0 wherever they are accurate (at most 0.48 kept). With one or two calls per block, their own error replaces the missing noise, but as *wrong* motion: up to 51% of rows impossible.
-
-**Figure E2. Motion noise kept, J-core** <span class="preread">Pre-read</span> (log scales; law = 1). Blue: exact average step; green: exact Gaussian draws; orange: trained network; pink and yellow: the variance fixes. These are EMA weights. Source: E report, Figure E6 (file fig74).
-
-![E motion noise against calls](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png)
-
-**Figure E3. There and back: where the noise is lost.** Real rows are noised (left half), then sampled back (right half); joint sampler, 24 steps, 300 rows. The top panels follow the object's jitter while untouched (real rows = 1). All samplers retrace the forward curve until the **last step**. There the exact sampler lands on the law's value (median 1.01), while the average step lands at 0.23–0.24 and the network at 0.27: about a quarter of the jitter, or 5–7% of its variance. Bottom: the action tokens; left masking, right uniform noise. Source: E report, Figure E12 (file fig92).
-
-![E there and back](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig92_there_and_back.png)
-
-**Round trips** (E report §7.2): starting from real rows noised to t0 = 0.25 or 0.5, every sampler brings back the plan in 99–100% of rows, but the brought-back rows keep only 0.11–0.12 of the motion noise with the average step and 0.16–0.18 with the network, against 0.99–1.01 for the exact sampler. Starting closer to the clean row does not help, because the loss happens in the last step.
-
-**Figure E4. One J-core row, call by call** <span class="preread">Pre-read</span> (plan_seq, 20 motion calls; every arm starts from the same noise). Columns: the call's clean estimate at t = 1, 0.75, 0.5 and 0.25, and the finished row. The exact sampler B3 shows a realistic, wiggly episode from the first call. The exact average step B0 and the network mean draw straight, smooth segments from first call to last: the missing motion noise seen directly. B1 puts the wiggles back; the diagonal variance fix is a tangle. Source: E report, Figure E14 (file fig79).
-
-![E one row denoised call by call](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png)
-
 > End of part 3 of 7. Next part: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASETS_A_TO_D_DISCUSSION_BRIEF-part-4-of-7.md

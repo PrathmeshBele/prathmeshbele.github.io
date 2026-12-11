@@ -24,8 +24,10 @@ Every figure of the documents, with its address and the caption written under it
 - E motion noise against calls: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig74_motion_noise.png
 - E there and back: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig92_there_and_back.png
 - E one row denoised call by call: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig79_denoising_J-core.png
+- E rollout animation, plan_seq N = 20, J-core: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row0.gif
 - E plan collapse: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig77_plan_collapse.png
 - E prepared arm before each decision: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig81_readout.png
+- E rollout animation, block_seg N = 1, J-core: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row0.gif
 - E order x anticipation contrast: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig75_order_contrast.png
 - E per-call error: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig76_percall.png
 - E joint sampler under masking and uniform noise: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png
@@ -129,6 +131,9 @@ Every figure of the documents, with its address and the caption written under it
 - Denoising one row, block_seg N = 1: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig80_block_seg_J-core.png
 - Prepared arm before each decision: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig81_readout.png
 - Recovered step draws: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig82_step_draws.png
+- Rollout animation: plan_seq N = 20, J-core, row 0: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row0.gif
+- Rollout animation: joint N = 8 with masking, J-core, row 0: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row0.gif
+- Rollout animation: block_seg N = 1, J-core, row 0: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row0.gif
 - Forward noising of the actions: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig89_kernel_forward.png
 - Where the two kinds of noise agree: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig83_kernel_summary.png
 - The joint trade-off: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png
@@ -145,6 +150,69 @@ Every figure of the documents, with its address and the caption written under it
 - Where the kernels agree: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig83_kernel_summary.png
 - joint trade-off: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig84_kernel_joint.png
 - plan_first: https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig85_kernel_plan_first.png
+
+## Dataset E: Rollout Animations
+
+- Plan first, then 20 motion calls, J-core, row 0 (J-core, row 0 (file rollout_noise_levels_J-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row0.gif
+- Plan first, then 20 motion calls, J-core, row 1 (J-core, row 1 (file rollout_noise_levels_J-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row1.gif
+- Plan first, then 20 motion calls, J-core, row 2 (J-core, row 2 (file rollout_noise_levels_J-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row2.gif
+- Plan first, then 20 motion calls, J-core, row 3 (J-core, row 3 (file rollout_noise_levels_J-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-core_row3.gif
+- Plan first, then 20 motion calls, F-core, row 0 (F-core, row 0 (file rollout_noise_levels_F-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_F-core_row0.gif
+- Plan first, then 20 motion calls, F-core, row 1 (F-core, row 1 (file rollout_noise_levels_F-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_F-core_row1.gif
+- Plan first, then 20 motion calls, F-core, row 2 (F-core, row 2 (file rollout_noise_levels_F-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_F-core_row2.gif
+- Plan first, then 20 motion calls, F-core, row 3 (F-core, row 3 (file rollout_noise_levels_F-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_F-core_row3.gif
+- Plan first, then 20 motion calls, J-no-anticipation, row 0 (J-no-anticipation, row 0 (file rollout_noise_levels_J-no-anticipation_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-no-anticipation_row0.gif
+- Plan first, then 20 motion calls, J-no-anticipation, row 1 (J-no-anticipation, row 1 (file rollout_noise_levels_J-no-anticipation_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-no-anticipation_row1.gif
+- Plan first, then 20 motion calls, J-no-anticipation, row 2 (J-no-anticipation, row 2 (file rollout_noise_levels_J-no-anticipation_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-no-anticipation_row2.gif
+- Plan first, then 20 motion calls, J-no-anticipation, row 3 (J-no-anticipation, row 3 (file rollout_noise_levels_J-no-anticipation_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_noise_levels_J-no-anticipation_row3.gif
+- Everything together, 8 calls, actions hidden, J-core, row 0 (J-core, row 0 (file rollout_joint_J-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row0.gif
+- Everything together, 8 calls, actions hidden, J-core, row 1 (J-core, row 1 (file rollout_joint_J-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row1.gif
+- Everything together, 8 calls, actions hidden, J-core, row 2 (J-core, row 2 (file rollout_joint_J-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row2.gif
+- Everything together, 8 calls, actions hidden, J-core, row 3 (J-core, row 3 (file rollout_joint_J-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-core_row3.gif
+- Everything together, 8 calls, actions hidden, F-core, row 0 (F-core, row 0 (file rollout_joint_F-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_F-core_row0.gif
+- Everything together, 8 calls, actions hidden, F-core, row 1 (F-core, row 1 (file rollout_joint_F-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_F-core_row1.gif
+- Everything together, 8 calls, actions hidden, F-core, row 2 (F-core, row 2 (file rollout_joint_F-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_F-core_row2.gif
+- Everything together, 8 calls, actions hidden, F-core, row 3 (F-core, row 3 (file rollout_joint_F-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_F-core_row3.gif
+- Everything together, 8 calls, actions hidden, J-no-anticipation, row 0 (J-no-anticipation, row 0 (file rollout_joint_J-no-anticipation_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-no-anticipation_row0.gif
+- Everything together, 8 calls, actions hidden, J-no-anticipation, row 1 (J-no-anticipation, row 1 (file rollout_joint_J-no-anticipation_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-no-anticipation_row1.gif
+- Everything together, 8 calls, actions hidden, J-no-anticipation, row 2 (J-no-anticipation, row 2 (file rollout_joint_J-no-anticipation_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-no-anticipation_row2.gif
+- Everything together, 8 calls, actions hidden, J-no-anticipation, row 3 (J-no-anticipation, row 3 (file rollout_joint_J-no-anticipation_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_J-no-anticipation_row3.gif
+- Everything together, 8 calls, actions replaced by random ones, J-core, row 0 (J-core, row 0 (file rollout_joint_uniform_N8_J-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-core_row0.gif
+- Everything together, 8 calls, actions replaced by random ones, J-core, row 1 (J-core, row 1 (file rollout_joint_uniform_N8_J-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-core_row1.gif
+- Everything together, 8 calls, actions replaced by random ones, J-core, row 2 (J-core, row 2 (file rollout_joint_uniform_N8_J-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-core_row2.gif
+- Everything together, 8 calls, actions replaced by random ones, J-core, row 3 (J-core, row 3 (file rollout_joint_uniform_N8_J-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-core_row3.gif
+- Everything together, 8 calls, actions replaced by random ones, F-core, row 0 (F-core, row 0 (file rollout_joint_uniform_N8_F-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_F-core_row0.gif
+- Everything together, 8 calls, actions replaced by random ones, F-core, row 1 (F-core, row 1 (file rollout_joint_uniform_N8_F-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_F-core_row1.gif
+- Everything together, 8 calls, actions replaced by random ones, F-core, row 2 (F-core, row 2 (file rollout_joint_uniform_N8_F-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_F-core_row2.gif
+- Everything together, 8 calls, actions replaced by random ones, F-core, row 3 (F-core, row 3 (file rollout_joint_uniform_N8_F-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_F-core_row3.gif
+- Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 0 (J-no-anticipation, row 0 (file rollout_joint_uniform_N8_J-no-anticipation_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-no-anticipation_row0.gif
+- Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 1 (J-no-anticipation, row 1 (file rollout_joint_uniform_N8_J-no-anticipation_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-no-anticipation_row1.gif
+- Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 2 (J-no-anticipation, row 2 (file rollout_joint_uniform_N8_J-no-anticipation_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-no-anticipation_row2.gif
+- Everything together, 8 calls, actions replaced by random ones, J-no-anticipation, row 3 (J-no-anticipation, row 3 (file rollout_joint_uniform_N8_J-no-anticipation_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N8_J-no-anticipation_row3.gif
+- Everything together, 4 calls, actions replaced by random ones, J-core, row 0 (J-core, row 0 (file rollout_joint_uniform_N4_J-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-core_row0.gif
+- Everything together, 4 calls, actions replaced by random ones, J-core, row 1 (J-core, row 1 (file rollout_joint_uniform_N4_J-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-core_row1.gif
+- Everything together, 4 calls, actions replaced by random ones, J-core, row 2 (J-core, row 2 (file rollout_joint_uniform_N4_J-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-core_row2.gif
+- Everything together, 4 calls, actions replaced by random ones, J-core, row 3 (J-core, row 3 (file rollout_joint_uniform_N4_J-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-core_row3.gif
+- Everything together, 4 calls, actions replaced by random ones, F-core, row 0 (F-core, row 0 (file rollout_joint_uniform_N4_F-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_F-core_row0.gif
+- Everything together, 4 calls, actions replaced by random ones, F-core, row 1 (F-core, row 1 (file rollout_joint_uniform_N4_F-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_F-core_row1.gif
+- Everything together, 4 calls, actions replaced by random ones, F-core, row 2 (F-core, row 2 (file rollout_joint_uniform_N4_F-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_F-core_row2.gif
+- Everything together, 4 calls, actions replaced by random ones, F-core, row 3 (F-core, row 3 (file rollout_joint_uniform_N4_F-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_F-core_row3.gif
+- Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 0 (J-no-anticipation, row 0 (file rollout_joint_uniform_N4_J-no-anticipation_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-no-anticipation_row0.gif
+- Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 1 (J-no-anticipation, row 1 (file rollout_joint_uniform_N4_J-no-anticipation_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-no-anticipation_row1.gif
+- Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 2 (J-no-anticipation, row 2 (file rollout_joint_uniform_N4_J-no-anticipation_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-no-anticipation_row2.gif
+- Everything together, 4 calls, actions replaced by random ones, J-no-anticipation, row 3 (J-no-anticipation, row 3 (file rollout_joint_uniform_N4_J-no-anticipation_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_joint_uniform_N4_J-no-anticipation_row3.gif
+- One block at a time, one call per block, J-core, row 0 (J-core, row 0 (file rollout_block_seg_J-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row0.gif
+- One block at a time, one call per block, J-core, row 1 (J-core, row 1 (file rollout_block_seg_J-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row1.gif
+- One block at a time, one call per block, J-core, row 2 (J-core, row 2 (file rollout_block_seg_J-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row2.gif
+- One block at a time, one call per block, J-core, row 3 (J-core, row 3 (file rollout_block_seg_J-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-core_row3.gif
+- One block at a time, one call per block, F-core, row 0 (F-core, row 0 (file rollout_block_seg_F-core_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_F-core_row0.gif
+- One block at a time, one call per block, F-core, row 1 (F-core, row 1 (file rollout_block_seg_F-core_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_F-core_row1.gif
+- One block at a time, one call per block, F-core, row 2 (F-core, row 2 (file rollout_block_seg_F-core_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_F-core_row2.gif
+- One block at a time, one call per block, F-core, row 3 (F-core, row 3 (file rollout_block_seg_F-core_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_F-core_row3.gif
+- One block at a time, one call per block, J-no-anticipation, row 0 (J-no-anticipation, row 0 (file rollout_block_seg_J-no-anticipation_row0.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-no-anticipation_row0.gif
+- One block at a time, one call per block, J-no-anticipation, row 1 (J-no-anticipation, row 1 (file rollout_block_seg_J-no-anticipation_row1.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-no-anticipation_row1.gif
+- One block at a time, one call per block, J-no-anticipation, row 2 (J-no-anticipation, row 2 (file rollout_block_seg_J-no-anticipation_row2.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-no-anticipation_row2.gif
+- One block at a time, one call per block, J-no-anticipation, row 3 (J-no-anticipation, row 3 (file rollout_block_seg_J-no-anticipation_row3.gif)): https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/rollout_block_seg_J-no-anticipation_row3.gif
 
 ## Dataset F gate: result note
 
