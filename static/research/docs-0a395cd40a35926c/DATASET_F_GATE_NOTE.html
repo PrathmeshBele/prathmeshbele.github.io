@@ -128,6 +128,20 @@ above)</a></li>
 <li><a href="#second-round-of-follow-ups-preliminary-10-dec-they-change-nothing-above" id="toc-second-round-of-follow-ups-preliminary-10-dec-they-change-nothing-above">Second
 round of follow-ups (preliminary, 10 Dec; they change nothing
 above)</a></li>
+<li><a href="#what-f-looks-like-and-how-it-differs-from-e-figures-11-dec" id="toc-what-f-looks-like-and-how-it-differs-from-e-figures-11-dec">What
+F looks like, and how it differs from E (figures, 11 Dec)</a>
+<ul>
+<li><a href="#how-f-differs-from-e" id="toc-how-f-differs-from-e">How F
+differs from E</a></li>
+<li><a href="#one-row" id="toc-one-row">One row</a></li>
+<li><a href="#noising" id="toc-noising">Noising</a></li>
+<li><a href="#what-each-sampler-shows-the-denoiser" id="toc-what-each-sampler-shows-the-denoiser">What each sampler shows
+the denoiser</a></li>
+<li><a href="#why-one-gaussian-per-call-fails-when-timing-is-hidden" id="toc-why-one-gaussian-per-call-fails-when-timing-is-hidden">Why one
+Gaussian per call fails when timing is hidden</a></li>
+<li><a href="#how-a-row-is-denoised" id="toc-how-a-row-is-denoised">How
+a row is denoised</a></li>
+</ul></li>
 </ul></li>
 </ul>
 </nav>
@@ -136,7 +150,8 @@ above)</a></li>
 before any run&quot; were written before the grid and are unchanged. The
 Results section was added after the grid (job 1292514). Two preliminary
 follow-up sections (10 Dec) come after it; they change nothing in the
-verdict. The binding rules are in <a href="DATASET_F_SPEC.html"><code>DATASET_F_SPEC.md</code></a> v2.2 (§9
+verdict. A last section (11 Dec) shows what F looks like and how it
+differs from E, in figures. The binding rules are in <a href="DATASET_F_SPEC.html"><code>DATASET_F_SPEC.md</code></a> v2.2 (§9
 metrics, §11 kill rule and predictions); the claim under test is in <a href="BLUEPRINT1_STATEMENT.html"><code>BLUEPRINT1_STATEMENT.md</code></a>.</p>
 <hr />
 <h2 id="written-before-any-run">Written before any run</h2>
@@ -641,5 +656,89 @@ call.</li>
 </ul>
 <p>Numbers: <code>EXP-20261210-F-PREMEETING-2</code> and
 <code>EXP-20261210-F-STRUCTURED-BRANCH</code> in the research log.</p>
+<hr />
+<h2 id="what-f-looks-like-and-how-it-differs-from-e-figures-11-dec">What
+F looks like, and how it differs from E (figures, 11 Dec)</h2>
+<p>These figures explain the dataset; they add no result. They are drawn
+from the generator and from closed-form Gaussian conditioning, except
+the call-by-call figure, which records real oracle runs.</p>
+<h3 id="how-f-differs-from-e">How F differs from E</h3>
+<p><img role="img" aria-label="How Dataset F differs from Dataset E" loading="lazy" src="img/fig_f_vs_e.png" alt="How Dataset F differs from Dataset E" /></p>
+<p><em>F keeps E&#39;s actions, grammar (142 plans), dynamics, targets and
+amounts, under E&#39;s open law (choices uniform, so the law is an exact
+Gaussian mixture). It changes three things, each with a
+control:</em></p>
+<ul>
+<li><strong>Hidden timing (F-dur).</strong> In E every act lasts 6
+steps, so each switch falls exactly on a chunk boundary. In F, acts 1–3
+last 4 or 8 steps at random. The length is never a token, so a switch
+can fall inside a chunk at a time the sampler has to infer (left: the
+same plan and noise with acts of 6, 4 and 8 steps).</li>
+<li><strong>Anticipation two ahead (F-two).</strong> In E the transition
+before an action aims at that action. In F it also leans towards the
+action after it: its target shifts by 0.125 in a direction set by that
+action (middle: the four possible last actions shift the end of the
+transition before action 3 by about 0.12; in E the four paths
+coincide).</li>
+<li><strong>Committed execution.</strong> E&#39;s samplers generate the
+whole row before any of it is used. F executes fixed chunks in order and
+never changes an executed chunk, like a robot executing action chunks.
+The open loop (whole row, nothing committed) stays as the control.</li>
+<li>The time line has 82 steps (E: 72; the last transition is longer),
+cut into 5 fixed chunks. In the control, F-ctrl, every component equals
+E&#39;s open law exactly (a test).</li>
+</ul>
+<h3 id="one-row">One row</h3>
+<p><img role="img" aria-label="What a Dataset F row looks like" loading="lazy" src="img/fig_f_rows.png" alt="What a Dataset F row looks like" /></p>
+<p><em>(a) Five time lines against the fixed chunks. In the control (E&#39;s
+time line) each chunk ends exactly where an act ends; with acts of 4 or
+8 steps the ends move. (b) One plan and one noise draw under all eight
+act-length rows: the motion is the same, shifted in time. (c) One row in
+the plane, coloured by phase.</em></p>
+<h3 id="noising">Noising</h3>
+<p><img role="img" aria-label="Forward noising of one F-both row" loading="lazy" src="img/fig_f_noising.png" alt="Forward noising of one F-both row" /></p>
+<p><em>The continuous tokens are noised with the cosine schedule and the
+actions are masked with probability t, as in E. The act lengths are not
+tokens, so nothing noises them: the denoiser has to read them from the
+motion.</em></p>
+<h3 id="what-each-sampler-shows-the-denoiser">What each sampler shows
+the denoiser</h3>
+<p><img role="img" aria-label="Noise time of every token at every call" loading="lazy" src="img/fig_f_schedules.png" alt="Noise time of every token at every call" /></p>
+<p><em>At the low budget (14–15 calls per row). Plan-first decides all
+four actions, then generates each chunk in two calls; decide-per-block
+decides the next action just before its chunk; the receding horizon
+generates two chunks and keeps the first; the open loop denoises the
+whole row together. In the three committed arms a finished chunk is
+executed and never noised again.</em></p>
+<h3 id="why-one-gaussian-per-call-fails-when-timing-is-hidden">Why one
+Gaussian per call fails when timing is hidden</h3>
+<p><img role="img" aria-label="One chunk&#39;s exact law against one moment-matched Gaussian" loading="lazy" src="img/fig_f_one_chunk.png" alt="One chunk&#39;s exact law against one moment-matched Gaussian" /></p>
+<p><em>The first call on chunk 1 of one F-both row, with chunk 0
+executed and the whole plan known. Chunk 0 already shows that act 1
+lasted 4 steps; whether act 2 lasts 4 or 8 steps is still open, so the
+chunk&#39;s exact law has two branches of 1/2 each (left). One
+moment-matched Gaussian, the cheap fixes&#39; step, blends them: 90% of its
+draws are out of support, against 0.07% of exact draws (right). In E and
+F&#39;s control this chunk has one branch, and one Gaussian is exact there.
+The real oracle gives the same law. At this F-both context (job 1304711,
+4,000 copies) its mean estimate equals the closed form to 4e-9; its
+one-Gaussian draws match the closed-form mean and covariance (largest
+mean gap 0.03 SD, covariance gap 3%) and 91.2% fall out of support
+(closed form 91.4%); its exact draws match the same moments and 0.2%
+fall out of support.</em></p>
+<h3 id="how-a-row-is-denoised">How a row is denoised</h3>
+<p><img role="img" aria-label="Committed and open-loop runs, call by call" loading="lazy" src="img/fig_f_denoising.png" alt="Committed and open-loop runs, call by call" /></p>
+<p><em>Real oracle runs on F-both at the low budget (14 calls per row),
+all from the same start noise (job 1304711). In the committed runs the
+actions come first (plan-first: all four in calls 1–4; decide-per-block:
+each just before its chunk), then each chunk takes two calls and is
+executed; executed steps (black) never change. The open loop denoises
+the whole row together and uses none of it until the end. The rows were
+chosen by outcome, as the figure says: of the 4 traced rows, 3 of
+plan-first&#39;s and 2 of decide-per-block&#39;s one-Gaussian rows end out of
+support, and none of the exact-draw or open-loop rows do (the grid&#39;s
+rates: 48%, 66%, 0.2% and 0.4%). A single row shows the process rather
+than the failure; the failure itself is the blend in the one-chunk
+figure above.</em></p>
 </body>
 </html>

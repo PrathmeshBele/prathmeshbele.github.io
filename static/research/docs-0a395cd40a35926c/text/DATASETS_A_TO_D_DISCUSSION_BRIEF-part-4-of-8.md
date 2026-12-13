@@ -91,6 +91,7 @@
 ### 8.4 Result 2: finishing the preparation before the decision collapses the plan
 
 - <span class="preread">Pre-read</span> **Average step.** In block_seg with one step per block, B0 puts **95%** of J-core rows on one plan (plan TV 0.94; F-core 0.75, open-loop 0.98). The prediction written in advance expected blending; it failed, because with five actions the blended mean sits closest to one mode, so it **collapses** onto it.
+- **With more steps the collapse fades fast.** The extra plan error over choosing the action first (J-core) is 0.43, 0.23, 0.02 and 0.03 at 1, 2, 4 and 8 steps per block (Figure E7, in §8.7).
 - <span class="preread">Pre-read</span> **Even a perfect single Gaussian fails.** Exact B1 in block_seg makes rows impossible because one Gaussian bridges the next-action modes:
 
 | B1 in block_seg | F-core | J-core | open-loop |
@@ -153,7 +154,7 @@ All with the exact average step, J-core, 9–84 calls per row:
 
 All four fail as written, each for an understood reason. The directions mostly hold; the numeric rules were too blunt or too tight.
 
-**Figure E7. The order × anticipation contrast** D(N) = plan TV(block_seg) − plan TV(block_dec), oracle B0 (blue) against the networks' mean arms (orange). With one step per block the networks show the full oracle effect (J-core 0.37–0.41 against 0.43; open-loop 0.84 against 0.84); with two, 39–77% of it. The control without anticipation stays within ±0.06. Source: E report, Figure E10 (file fig75).
+**Figure E7. The order × anticipation contrast** D(N) = plan TV(block_seg) − plan TV(block_dec), oracle B0 (blue) against the networks' mean arms (orange). With one step per block the networks show the full oracle effect (J-core 0.37–0.41 against 0.43; open-loop 0.84 against 0.84); with two, 39–77% of it. At 4 and 8 steps the contrast is small for the average step (at most 0.07) and for the networks in J-core and F-core (at most 0.06); the open-loop network still shows 0.13–0.15 at 4 steps and about 0.05 at 8. The control without anticipation stays within ±0.06. D is a difference between two orders, so it shows the extra error of preparing before choosing, not block_seg's whole error: in F-core D is smaller at one step than at two because block_dec is also far off at one step. Source: E report, Figure E10 (file fig75).
 
 ![E order x anticipation contrast](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig75_order_contrast.png)
 

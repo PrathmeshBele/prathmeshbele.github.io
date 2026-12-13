@@ -2,7 +2,7 @@
 
 # Dataset F gate: result note
 
-**Status (9 Dec 2026):** the sections under "Written before any run" were written before the grid and are unchanged. The Results section was added after the grid (job 1292514). Two preliminary follow-up sections (10 Dec) come after it; they change nothing in the verdict. The binding rules are in [`DATASET_F_SPEC.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_F_SPEC-part-1-of-3.md) v2.2 (§9 metrics, §11 kill rule and predictions); the claim under test is in [`BLUEPRINT1_STATEMENT.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/BLUEPRINT1_STATEMENT.md).
+**Status (9 Dec 2026):** the sections under "Written before any run" were written before the grid and are unchanged. The Results section was added after the grid (job 1292514). Two preliminary follow-up sections (10 Dec) come after it; they change nothing in the verdict. A last section (11 Dec) shows what F looks like and how it differs from E, in figures. The binding rules are in [`DATASET_F_SPEC.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/DATASET_F_SPEC-part-1-of-3.md) v2.2 (§9 metrics, §11 kill rule and predictions); the claim under test is in [`BLUEPRINT1_STATEMENT.md`](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/text/BLUEPRINT1_STATEMENT.md).
 
 ---
 
@@ -227,5 +227,51 @@ Numbers: `EXP-20261210-F-PREMEETING` in the research log.
   - **What is dropped matters more than how much.** Only keeping every action value is unbiased; whether two values reliably reach the floor needs more rows or seeds than one 4,000-row cell. No saving in components over the unstructured head is shown: the branch-wise head with two values keeps up to 14 components in a call.
 
 Numbers: `EXP-20261210-F-PREMEETING-2` and `EXP-20261210-F-STRUCTURED-BRANCH` in the research log.
+
+---
+
+## What F looks like, and how it differs from E (figures, 11 Dec)
+
+These figures explain the dataset; they add no result. They are drawn from the generator and from closed-form Gaussian conditioning, except the call-by-call figure, which records real oracle runs.
+
+### How F differs from E
+
+![How Dataset F differs from Dataset E](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_vs_e.png)
+
+*F keeps E's actions, grammar (142 plans), dynamics, targets and amounts, under E's open law (choices uniform, so the law is an exact Gaussian mixture). It changes three things, each with a control:*
+- **Hidden timing (F-dur).** In E every act lasts 6 steps, so each switch falls exactly on a chunk boundary. In F, acts 1–3 last 4 or 8 steps at random. The length is never a token, so a switch can fall inside a chunk at a time the sampler has to infer (left: the same plan and noise with acts of 6, 4 and 8 steps).
+- **Anticipation two ahead (F-two).** In E the transition before an action aims at that action. In F it also leans towards the action after it: its target shifts by 0.125 in a direction set by that action (middle: the four possible last actions shift the end of the transition before action 3 by about 0.12; in E the four paths coincide).
+- **Committed execution.** E's samplers generate the whole row before any of it is used. F executes fixed chunks in order and never changes an executed chunk, like a robot executing action chunks. The open loop (whole row, nothing committed) stays as the control.
+- The time line has 82 steps (E: 72; the last transition is longer), cut into 5 fixed chunks. In the control, F-ctrl, every component equals E's open law exactly (a test).
+
+### One row
+
+![What a Dataset F row looks like](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_rows.png)
+
+*(a) Five time lines against the fixed chunks. In the control (E's time line) each chunk ends exactly where an act ends; with acts of 4 or 8 steps the ends move. (b) One plan and one noise draw under all eight act-length rows: the motion is the same, shifted in time. (c) One row in the plane, coloured by phase.*
+
+### Noising
+
+![Forward noising of one F-both row](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_noising.png)
+
+*The continuous tokens are noised with the cosine schedule and the actions are masked with probability t, as in E. The act lengths are not tokens, so nothing noises them: the denoiser has to read them from the motion.*
+
+### What each sampler shows the denoiser
+
+![Noise time of every token at every call](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_schedules.png)
+
+*At the low budget (14–15 calls per row). Plan-first decides all four actions, then generates each chunk in two calls; decide-per-block decides the next action just before its chunk; the receding horizon generates two chunks and keeps the first; the open loop denoises the whole row together. In the three committed arms a finished chunk is executed and never noised again.*
+
+### Why one Gaussian per call fails when timing is hidden
+
+![One chunk's exact law against one moment-matched Gaussian](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_one_chunk.png)
+
+*The first call on chunk 1 of one F-both row, with chunk 0 executed and the whole plan known. Chunk 0 already shows that act 1 lasted 4 steps; whether act 2 lasts 4 or 8 steps is still open, so the chunk's exact law has two branches of 1/2 each (left). One moment-matched Gaussian, the cheap fixes' step, blends them: 90% of its draws are out of support, against 0.07% of exact draws (right). In E and F's control this chunk has one branch, and one Gaussian is exact there. The real oracle gives the same law. At this F-both context (job 1304711, 4,000 copies) its mean estimate equals the closed form to 4e-9; its one-Gaussian draws match the closed-form mean and covariance (largest mean gap 0.03 SD, covariance gap 3%) and 91.2% fall out of support (closed form 91.4%); its exact draws match the same moments and 0.2% fall out of support.*
+
+### How a row is denoised
+
+![Committed and open-loop runs, call by call](https://prathmeshbele.github.io/research/docs-0a395cd40a35926c/img/fig_f_denoising.png)
+
+*Real oracle runs on F-both at the low budget (14 calls per row), all from the same start noise (job 1304711). In the committed runs the actions come first (plan-first: all four in calls 1–4; decide-per-block: each just before its chunk), then each chunk takes two calls and is executed; executed steps (black) never change. The open loop denoises the whole row together and uses none of it until the end. The rows were chosen by outcome, as the figure says: of the 4 traced rows, 3 of plan-first's and 2 of decide-per-block's one-Gaussian rows end out of support, and none of the exact-draw or open-loop rows do (the grid's rates: 48%, 66%, 0.2% and 0.4%). A single row shows the process rather than the failure; the failure itself is the blend in the one-chunk figure above.*
 
 > End of the document.

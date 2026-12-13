@@ -389,8 +389,10 @@ steps no graph is valid.</li>
 <li>D: motion keeps 38% of its spread at 4 steps, and decisions that
 read the motion become over-confident, close to the predicted
 amount.</li>
-<li>E: the tiny step-to-step motion noise of a robot arm is almost
-entirely lost (at most 45% kept even at 84 calls).</li>
+<li>E: the tiny step-to-step motion noise of a toy robot arm is almost
+entirely lost (at most 45% kept even at 84 calls) with E&#39;s sampler
+(random steps on an even grid). A second-order solver on a better grid
+keeps 94–99% at about 31 calls, in closed form (§8.8).</li>
 </ul></li>
 <li><strong>Trained networks add little to the lost spread, once the
 right weights are scored.</strong> An early &quot;learned shrinkage&quot; in B was
@@ -408,10 +410,14 @@ error by four. A rule that sets this noise level from the network&#39;s own
 error, without tuning, closes 82% of the gap (§11).</li>
 <li><strong>Order matters when motion prepares for a later
 decision</strong> (Dataset E). If the motion that prepares for the next
-action is finished before that action is chosen, the average step puts
-95% of rows on one plan, and even a perfect single-Gaussian step makes
-52–70% of rows impossible. Choosing the action first, or using about 8
-steps per block, avoids it.</li>
+action is finished before that action is chosen, then at one step per
+block the average step puts 95% of J-core rows on one plan, and even a
+perfect single-Gaussian step makes 52–70% of rows impossible. This is a
+few-step error: the average step&#39;s extra plan error is mostly gone by 4
+steps per block, and the single-Gaussian step&#39;s impossible rows by about
+8 (§8.4, Figure E7). Choosing the action first avoids it, although plan
+frequencies can still be off at one or two steps because the motion is
+too smooth.</li>
 <li><strong>The usual variance fixes have the wrong shape for
 trajectories</strong> (Dataset E). Adding independent noise to each
 coordinate makes the motion steps 9–339 times too noisy and every row
@@ -2671,6 +2677,9 @@ J-core rows on one plan (plan TV 0.94; F-core 0.75, open-loop 0.98). The
 prediction written in advance expected blending; it failed, because with
 five actions the blended mean sits closest to one mode, so it
 <strong>collapses</strong> onto it.</li>
+<li><strong>With more steps the collapse fades fast.</strong> The extra
+plan error over choosing the action first (J-core) is 0.43, 0.23, 0.02
+and 0.03 at 1, 2, 4 and 8 steps per block (Figure E7, in §8.7).</li>
 <li><span class="preread">Pre-read</span> <strong>Even a perfect single
 Gaussian fails.</strong> Exact B1 in block_seg makes rows impossible
 because one Gaussian bridges the next-action modes:</li>
@@ -2882,8 +2891,14 @@ tight.</p>
 plan TV(block_seg) − plan TV(block_dec), oracle B0 (blue) against the
 networks&#39; mean arms (orange). With one step per block the networks show
 the full oracle effect (J-core 0.37–0.41 against 0.43; open-loop 0.84
-against 0.84); with two, 39–77% of it. The control without anticipation
-stays within ±0.06. Source: E report, Figure E10 (file fig75).</p>
+against 0.84); with two, 39–77% of it. At 4 and 8 steps the contrast is
+small for the average step (at most 0.07) and for the networks in J-core
+and F-core (at most 0.06); the open-loop network still shows 0.13–0.15
+at 4 steps and about 0.05 at 8. The control without anticipation stays
+within ±0.06. D is a difference between two orders, so it shows the
+extra error of preparing before choosing, not block_seg&#39;s whole error:
+in F-core D is smaller at one step than at two because block_dec is also
+far off at one step. Source: E report, Figure E10 (file fig75).</p>
 <p><img role="img" aria-label="E order x anticipation contrast" loading="lazy" src="../docs-0a395cd40a35926c/img/fig75_order_contrast.png" alt="E order x anticipation contrast" /></p>
 <p><strong>Where the network&#39;s error comes from</strong> (per-call
 test). 500 law rows are noised exactly as a sampler would, and the
