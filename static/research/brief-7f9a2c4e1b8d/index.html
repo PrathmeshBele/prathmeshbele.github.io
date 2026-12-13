@@ -536,8 +536,9 @@ paper absorbs the short sampler study (as its diagnostic section) and
 the robot skill-switching work (as its robot chapter).</li>
 <li><strong>Paper 2, check:</strong> flag generated samples whose parts
 each look fine but do not belong together, on tables and robot policies
-(not molecules). Its kill test runs first: if per-part detectors already
-reach AUROC 0.95, the paper stops. A and B are its toy checks.</li>
+(not molecules). Its kill test runs first: if strong per-part detectors
+already match the pair score at the operating point that matters, the
+paper stops. A and B are its toy checks.</li>
 <li><strong>Paper 3, track:</strong> keep a calibrated hybrid belief
 over time on a real robot. C&#39;s calibrated noise level, and the A1 rule
 that sets it without tuning (§11), become one module of it.</li>
@@ -662,8 +663,9 @@ the tuned level&#39;s 3.3)</td>
 nats too smooth; B2c 0.996–1.005 (the pre-read&#39;s &quot;exact plan-first
 draws&quot; are B2c, which draws a plan by its posterior weight and then from
 that plan&#39;s Gaussian, not the plan_first sampler order; its &quot;plan first,
-20 motion calls&quot; figure is plan_seq); network at most 0.48; variance
-fixes 8.9–339 times too noisy</td>
+20 motion calls&quot; figure is plan_seq); network at most 0.48 where it gets
+enough calls (with 1–2 calls per block its own error adds wrong jitter
+instead); variance fixes 8.9–339 times too noisy</td>
 <td>§8.3, §8.6, Figures E2 and E4</td>
 </tr>
 <tr>
@@ -4341,8 +4343,9 @@ decisions read off generated motion on Robomimic; T2, bonds read off
 generated FlowMol3 geometry; T3, pair abstention scored on exact laws.
 Each has a kill rule; for T3, if per-part scores already reach AUROC
 0.95, the leg loses its point. Steps A1–A3 are cheap analyses; only A1
-has run. In the pre-read of 11 December, T3 grows into paper 2 (with the
-same AUROC 0.95 kill test, and molecules dropped there), the readout
+has run. In the pre-read of 11 December, T3 grows into paper 2 (with a
+kill test: it stops if strong per-part detectors match the pair score at
+the operating point that matters; molecules dropped there), the readout
 noise level becomes paper 3&#39;s noise-level module, and T2&#39;s molecules are
 in reserve.</p>
 <p>In C, telling the network that its generated shape is slightly noisy
@@ -4570,8 +4573,9 @@ avoid these failures. Whether real tables and robot tasks show a gap
 worth a new trained model is the test before starting&#39;s question.</li>
 <li><strong>Paper 2, check,</strong> rests on A and B, where each part
 is at or close to its floor while the pairing is at chance. Whether
-natural mismatches exist, and whether per-part detectors already catch
-them (AUROC 0.95 stops the paper), is its kill test.</li>
+natural mismatches exist, and whether strong per-part detectors already
+match the pair score at the operating point that matters, is its kill
+test.</li>
 <li><strong>Paper 3, track,</strong> uses C&#39;s noise-level result (graph
 error 0.209 told exact, 0.052 tuned, 0.081 by the A1 rule) as one
 module; the belief over time on a robot is new work.</li>
